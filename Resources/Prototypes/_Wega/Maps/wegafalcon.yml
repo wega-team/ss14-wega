@@ -1,7 +1,7 @@
 - type: gameMap
   id: WegaFalcon
   mapName: 'Falcon'
-  mapPath: /Maps/_Wega/WegaFalcon.yml
+  mapPath: /Maps/_Wega/wegafalcon.yml
   minPlayers: 0
   maxPlayers: 15
   stations:
@@ -14,7 +14,7 @@
             !type:NanotrasenNameGenerator
             prefixCreator: 'SS'
         - type: StationEmergencyShuttle
-          emergencyShuttlePath: /Maps/_Wega/Shuttles/emergency_courser.yml
+          emergencyShuttlePath: /Maps/Shuttles/emergency_courser.yml
         - type: StationArrivals
           shuttlePath: /Maps/_Wega/Shuttles/arrivals_falcon.yml
         - type: StationCargoShuttle
@@ -25,7 +25,6 @@
           availableJobs:
             # command
             Captain: [ 1, 1 ]
-            IAA: [ 1, 1 ]
             # cargo
             Quartermaster: [ 1, 1 ]
             ShaftMiner: [ 2, 2 ]
@@ -48,8 +47,7 @@
             # security
             HeadOfSecurity: [ 1, 1 ]
             Warden: [ 1, 1 ]
-            SecurityOfficer: [ 1, 1 ]
-            SecurityCadet: [ 1, 1 ]
+            SecurityOfficer: [ 2, 2 ]
             Detective: [ 1, 1 ]
             # service
             HeadOfPersonnel: [ 1, 1 ]

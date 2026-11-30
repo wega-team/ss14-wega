@@ -7209,16 +7209,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 3.518077,-19.456722
-- proto: ActionBibleSummon
-  entities:
-  - uid: 12388
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 12387
-    - type: Action
-      container: 12387
 - proto: AirAlarm
   entities:
   - uid: 19
@@ -35075,20 +35065,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -44.293045,12.354278
-    - type: Summonable
-      summonActionEntity: 12388
-    - type: ContainerContainer
-      containers:
-        storagebase: !type:Container
-          ents: []
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 12388
-          showEnts: False
-          occludes: True
-    - type: ActionsContainer
 - proto: BikeHorn
   entities:
   - uid: 12174
