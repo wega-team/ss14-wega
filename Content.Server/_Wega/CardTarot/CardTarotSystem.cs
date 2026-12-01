@@ -819,7 +819,7 @@ public sealed partial class CardTarotSystem : EntitySystem
             {
                 for (int i = 0; i < 8; i++)
                 {
-                    var angle = (float)i / 8 * MathHelper.TwoPi;
+                    var angle = (float)i / 8 * MathF.Tau;
                     var offset = new Vector2(
                         (float)Math.Cos(angle) * radiusStep,
                         (float)Math.Sin(angle) * radiusStep);

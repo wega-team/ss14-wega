@@ -179,8 +179,9 @@
     Ethanol:
       amount: 5
   effects:
-    - !type:SpawnEntity
-      entity: ShardCrystalRandomKostsl # Corvax-Wega-fix
+  - !type:SpawnEntityTable
+    table: !type:NestedSelector
+      tableId: RandomCrystalShardTable
 
 - type: reaction
   id: Gunpowder
