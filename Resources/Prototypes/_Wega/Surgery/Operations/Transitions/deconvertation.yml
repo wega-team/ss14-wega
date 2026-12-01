@@ -1,4 +1,4 @@
-﻿### VeilCult
+### VeilCult
 - type: surgeryTransition
   id: VeilCultistDeconvertationTransition
   target: VeilCultistDeconvertationOperation

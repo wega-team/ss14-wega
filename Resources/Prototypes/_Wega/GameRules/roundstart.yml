@@ -26,11 +26,11 @@
   - type: SubGamemodes
     rules:
     - id: Thief
-      prob: 0.25 
+      prob: 0.25
     - id: SubWizard
       prob: 0.05
     - id: SubXenoborgs
-      prob: 0.1 
+      prob: 0.1
     - id: SubBloodBrothers
       prob: 0.15
 

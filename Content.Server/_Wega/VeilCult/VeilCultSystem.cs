@@ -418,7 +418,7 @@ public sealed partial class VeilCultSystem : SharedVeilCultSystem
             }
         }
     }
-	
+
     private bool IsMindshielded(EntityUid target)
     {
         return TryComp<MindShieldStatusComponent>(target, out var shield)

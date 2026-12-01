@@ -11,9 +11,9 @@
   - type: Clothing
     sprite: _Wega/Clothing/Under/Bottom/boxers.rsi
     clothingVisuals:
-      underwearbottom:  
+      underwearbottom:
       - state: equipped-UNDERWEARBOTTOM
-        color: "#eb0c07"  
+        color: "#eb0c07"
 
 - type: entity
   parent: ClothingUnderBottomFBriefs
@@ -29,7 +29,7 @@
     clothingVisuals:
       underwearbottom:
       - state: equipped-UNDERWEARBOTTOM
-        color: "#eb0c07" 
+        color: "#eb0c07"
 
 - type: entity
   parent: ClothingUnderBottomMBriefs
@@ -45,7 +45,7 @@
     clothingVisuals:
       underwearbottom:
       - state: equipped-UNDERWEARBOTTOM
-        color: "#eb0c07" 
+        color: "#eb0c07"
 
 - type: entity
   parent: ClothingUnderBottomSport
@@ -61,7 +61,7 @@
     clothingVisuals:
       underwearbottom:
       - state: equipped-UNDERWEARBOTTOM
-        color: "#eb0c07" 
+        color: "#eb0c07"
 
 - type: entity
   parent: ClothingUnderBottomThong
@@ -77,7 +77,7 @@
     clothingVisuals:
       underwearbottom:
       - state: equipped-UNDERWEARBOTTOM
-        color: "#eb0c07" 
+        color: "#eb0c07"
 
 - type: entity
   parent: ClothingUnderBottomPanties
@@ -93,7 +93,7 @@
     clothingVisuals:
       underwearbottom:
       - state: equipped-UNDERWEARBOTTOM
-        color: "#eb0c07" 
+        color: "#eb0c07"
 
 - type: entity
   parent: ClothingUnderBottomBabydoll
@@ -109,7 +109,7 @@
     clothingVisuals:
       underwearbottom:
       - state: equipped-UNDERWEARBOTTOM
-        color: "#eb0c07" 
+        color: "#eb0c07"
 
 - type: entity
   parent: ClothingUnderBottomLizard

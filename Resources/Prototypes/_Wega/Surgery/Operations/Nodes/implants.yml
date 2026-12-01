@@ -291,7 +291,7 @@
   transitions:
     - ExtractMedHudTransition
     - EndRemoveMedHudTransition
-    
+
 # Diagnostic hud
 - type: surgeryNode
   id: RemoveDiaHudOperation
@@ -307,7 +307,7 @@
   transitions:
     - SlimeExtractMedHudTransition
     - SlimeEndRemoveMedHudTransition
-    
+
 # Diagnostic hud
 - type: surgeryNode
   id: SlimeRemoveDiaHudOperation

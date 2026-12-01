@@ -1,4 +1,4 @@
-﻿- type: entity
+- type: entity
   id: CombatRCD
   parent: [RCD, BaseGrandTheftContraband]
   name: Combat RCD
@@ -248,7 +248,7 @@
   - type: PointLight
     radius: 10
     energy: 2
-    
+
 - type: entity
   id: SlimePoisonSpeed
   parent: BaseItem
@@ -259,7 +259,7 @@
     sprite: _Wega/Objects/Consumable/Food/extracts.rsi
     state: red
   - type: SlimeSpeed
-  
+
 - type: entity
   id: SlimePoisonArmorRadiation
   parent: BaseItem
@@ -273,7 +273,7 @@
     modifiers:
       coefficients:
         Radiation: 0.85
-        
+
 - type: entity
   id: SlimePoisonArmorHeat
   parent: BaseItem
@@ -287,10 +287,10 @@
     modifiers:
       coefficients:
         Heat: 0.9
-        Blunt: 1.1       
-        Piercing: 1.1  
-        Slash: 1.1    
-        
+        Blunt: 1.1
+        Piercing: 1.1
+        Slash: 1.1
+
 - type: entity
   id: SlimePoisonArmorBrute
   parent: BaseItem
@@ -304,6 +304,6 @@
     modifiers:
       coefficients:
         Heat: 1.1
-        Blunt: 0.9        
-        Piercing: 0.9   
-        Slash: 0.9   
+        Blunt: 0.9
+        Piercing: 0.9
+        Slash: 0.9

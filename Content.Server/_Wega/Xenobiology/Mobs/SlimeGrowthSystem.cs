@@ -117,10 +117,10 @@ public sealed partial class SlimeGrowthSystem : SharedSlimeGrowthSystem
 
 		growth.Points = GetPoint(growth.SlimeType);
 		hunger.ModifierFood = GetModifier(growth.SlimeType);
-		
+
         Dirty(offspring, growth);
         ApplySlimeType(offspring);
-		
+
     }
 
     private void ApplySlimeType(EntityUid uid)

@@ -21,13 +21,13 @@
             - tag: AlienBerries
               name: construction-graph-tag-alienberries
               icon:
-                sprite: _Wega/Objects/Specific/Hydroponics/alien_berry.rsi 
+                sprite: _Wega/Objects/Specific/Hydroponics/alien_berry.rsi
                 state: produce
               doAfter: 2
             - tag: AlienBerries
               name: construction-graph-tag-alienberries
               icon:
-                sprite: _Wega/Objects/Specific/Hydroponics/alien_berry.rsi 
+                sprite: _Wega/Objects/Specific/Hydroponics/alien_berry.rsi
                 state: produce
               doAfter: 2
             - tag: AlienBerries

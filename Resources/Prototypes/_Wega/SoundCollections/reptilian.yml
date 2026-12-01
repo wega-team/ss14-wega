@@ -3,7 +3,7 @@
   files:
     - /Audio/_Wega/Voice/Reptilian/hiss.ogg
     - /Audio/_Wega/Voice/Reptilian/lizard_hiss.ogg
-    
+
 - type: soundCollection
   id: ReptilianPurr
   files:
@@ -11,7 +11,7 @@
     - /Audio/_Wega/Voice/Reptilian/urr2.ogg
     - /Audio/_Wega/Voice/Reptilian/urr3.ogg
     - /Audio/_Wega/Voice/Reptilian/hiss2.ogg
-    
+
 - type: soundCollection
   id: ReptilianGrowl
   files:

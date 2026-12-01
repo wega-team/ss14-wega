@@ -10,7 +10,7 @@ namespace Content.Server.Surgery;
 
 public sealed partial class SurgerySystem
 {
-	private static readonly ProtoId<ToolQualityPrototype>[] SharpQualities = 
+	private static readonly ProtoId<ToolQualityPrototype>[] SharpQualities =
 	{
         "Scalpel",
         "Hemostat",

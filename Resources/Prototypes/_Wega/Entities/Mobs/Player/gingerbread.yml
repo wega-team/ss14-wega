@@ -5,5 +5,4 @@
   name: Reformed Gingerbread
   components:
     - type: IsDeadIC
-    - type: RandomHumanoidAppearance 
-  
+    - type: RandomHumanoidAppearance

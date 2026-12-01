@@ -34,7 +34,7 @@ public sealed partial class ApcSystem
             args.Cancelled = true;
             return;
 		}
-		
+
         var apc = _entityLookup.GetEntitiesInRange<InteractionCogInfectedComponent>(Transform(ent.Owner).Coordinates, 1.5f);
         if (apc.Count > 0)
         {

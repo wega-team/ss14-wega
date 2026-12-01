@@ -28,7 +28,7 @@
     items:
     - ClothingModularControllerAdvancedPreassembled
     - ClothingOuterHardsuitEngineeringWhite
-        
+
 
 - type: entity
   parent: BaseHardsuitSelector
@@ -141,7 +141,7 @@
     items:
     - ClothingModularControllerPrototypePreassembled
     - ClothingOuterHardsuitSpatio
-    
+
 - type: entity
   parent: BaseHardsuitSelector
   id: HardsuitSecSelector

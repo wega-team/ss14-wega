@@ -68,7 +68,7 @@ public sealed partial class DamageOnActionHandler : ModuleActionHandler
 
         _satiation.ModifyValue((user, satiation), SatiationSystem.Hunger, -hunger);
         _damageable.TryChangeDamage(user, damageSpecifier, true, false);
-		
+
 		return true;
     }
 }

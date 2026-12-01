@@ -462,7 +462,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: FemaleRequired
-  groupBy: "wegalizard"  
+  groupBy: "wegalizard"
 
 - type: loadout
   id: ClothingUnderBottomLizardGrey
@@ -471,7 +471,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: FemaleRequired
-  groupBy: "wegalizard"  
+  groupBy: "wegalizard"
 
 - type: loadout
   id: ClothingUnderBottomLizardBlack
@@ -480,7 +480,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: FemaleRequired
-  groupBy: "wegalizard"  
+  groupBy: "wegalizard"
 
 - type: loadout
   id: ClothingUnderBottomLizardBlue
@@ -489,7 +489,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: FemaleRequired
-  groupBy: "wegalizard"  
+  groupBy: "wegalizard"
 
 - type: loadout
   id: ClothingUnderBottomLizardDarkBlue
@@ -498,7 +498,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: FemaleRequired
-  groupBy: "wegalizard"  
+  groupBy: "wegalizard"
 
 - type: loadout
   id: ClothingUnderBottomLizardBrown
@@ -507,7 +507,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: FemaleRequired
-  groupBy: "wegalizard"  
+  groupBy: "wegalizard"
 
 - type: loadout
   id: ClothingUnderBottomLizardDarkGreen
@@ -516,7 +516,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: FemaleRequired
-  groupBy: "wegalizard"  
+  groupBy: "wegalizard"
 
 - type: loadout
   id: ClothingUnderBottomLizardGreen
@@ -525,7 +525,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: FemaleRequired
-  groupBy: "wegalizard"  
+  groupBy: "wegalizard"
 
 - type: loadout
   id: ClothingUnderBottomLizardLightBrown
@@ -534,7 +534,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: FemaleRequired
-  groupBy: "wegalizard"  
+  groupBy: "wegalizard"
 
 - type: loadout
   id: ClothingUnderBottomLizardMaroon
@@ -543,7 +543,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: FemaleRequired
-  groupBy: "wegalizard"  
+  groupBy: "wegalizard"
 
 - type: loadout
   id: ClothingUnderBottomLizardOrange
@@ -552,7 +552,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: FemaleRequired
-  groupBy: "wegalizard"  
+  groupBy: "wegalizard"
 
 - type: loadout
   id: ClothingUnderBottomLizardPink
@@ -561,7 +561,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: FemaleRequired
-  groupBy: "wegalizard"  
+  groupBy: "wegalizard"
 
 - type: loadout
   id: ClothingUnderBottomLizardPurple
@@ -570,7 +570,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: FemaleRequired
-  groupBy: "wegalizard"  
+  groupBy: "wegalizard"
 
 - type: loadout
   id: ClothingUnderBottomLizardRed
@@ -579,7 +579,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: FemaleRequired
-  groupBy: "wegalizard"  
+  groupBy: "wegalizard"
 
 - type: loadout
   id: ClothingUnderBottomLizardTeal
@@ -588,7 +588,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: FemaleRequired
-  groupBy: "wegalizard"  
+  groupBy: "wegalizard"
 
 - type: loadout
   id: ClothingUnderBottomLizardYellow
@@ -597,7 +597,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: FemaleRequired
-  groupBy: "wegalizard"  
+  groupBy: "wegalizard"
 
 # Lizzard end
 
@@ -609,7 +609,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: MaleRequired
-  groupBy: "wegamankiny" 
+  groupBy: "wegamankiny"
 
 - type: loadout
   id: ClothingUnderBottomMankinyGrey
@@ -618,7 +618,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: MaleRequired
-  groupBy: "wegamankiny" 
+  groupBy: "wegamankiny"
 
 - type: loadout
   id: ClothingUnderBottomMankinyBlack
@@ -627,7 +627,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: MaleRequired
-  groupBy: "wegamankiny" 
+  groupBy: "wegamankiny"
 
 - type: loadout
   id: ClothingUnderBottomMankinyDarkBlue
@@ -636,7 +636,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: MaleRequired
-  groupBy: "wegamankiny" 
+  groupBy: "wegamankiny"
 
 - type: loadout
   id: ClothingUnderBottomMankinyBrown
@@ -645,7 +645,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: MaleRequired
-  groupBy: "wegamankiny" 
+  groupBy: "wegamankiny"
 
 - type: loadout
   id: ClothingUnderBottomMankinyDarkGreen
@@ -654,7 +654,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: MaleRequired
-  groupBy: "wegamankiny" 
+  groupBy: "wegamankiny"
 
 - type: loadout
   id: ClothingUnderBottomMankinyGreen
@@ -663,7 +663,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: MaleRequired
-  groupBy: "wegamankiny" 
+  groupBy: "wegamankiny"
 
 - type: loadout
   id: ClothingUnderBottomMankinyLightBrown
@@ -672,7 +672,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: MaleRequired
-  groupBy: "wegamankiny" 
+  groupBy: "wegamankiny"
 
 - type: loadout
   id: ClothingUnderBottomMankinyMaroon
@@ -681,7 +681,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: MaleRequired
-  groupBy: "wegamankiny" 
+  groupBy: "wegamankiny"
 
 - type: loadout
   id: ClothingUnderBottomMankinyOrange
@@ -690,7 +690,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: MaleRequired
-  groupBy: "wegamankiny" 
+  groupBy: "wegamankiny"
 
 - type: loadout
   id: ClothingUnderBottomMankinyPink
@@ -699,7 +699,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: MaleRequired
-  groupBy: "wegamankiny" 
+  groupBy: "wegamankiny"
 
 - type: loadout
   id: ClothingUnderBottomMankinyPurple
@@ -708,7 +708,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: MaleRequired
-  groupBy: "wegamankiny" 
+  groupBy: "wegamankiny"
 
 - type: loadout
   id: ClothingUnderBottomMankinyRed
@@ -717,7 +717,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: MaleRequired
-  groupBy: "wegamankiny" 
+  groupBy: "wegamankiny"
 
 - type: loadout
   id: ClothingUnderBottomMankinyTeal
@@ -726,7 +726,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: MaleRequired
-  groupBy: "wegamankiny" 
+  groupBy: "wegamankiny"
 
 - type: loadout
   id: ClothingUnderBottomMankinyYellow
@@ -735,7 +735,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: MaleRequired
-  groupBy: "wegamankiny" 
+  groupBy: "wegamankiny"
 
 - type: loadout
   id: ClothingUnderBottomMankinyBlue
@@ -744,7 +744,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: MaleRequired
-  groupBy: "wegamankiny" 
+  groupBy: "wegamankiny"
 
 # Mankiny end
 
@@ -1090,7 +1090,7 @@
   - !type:GroupLoadoutEffect
     proto: FemaleRequired
   groupBy: "wegathong"
-  
+
 - type: loadout
   id: ClothingUnderBottomThongGrey
   equipment:
@@ -1828,7 +1828,7 @@
   - !type:GroupLoadoutEffect
     proto: FemaleRequired
   groupBy: "wegaswimcolor"
-    
+
 - type: loadout
   id: ClothingUniformSwimBlue
   equipment:
@@ -1855,7 +1855,7 @@
   - !type:GroupLoadoutEffect
     proto: FemaleRequired
   groupBy: "wegaswimcolor"
-    
+
 - type: loadout
   id: ClothingUniformSwimPurple
   equipment:

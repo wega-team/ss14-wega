@@ -156,5 +156,5 @@
       damageContainers:
       - Inorganic
       - Silicon
-      - Android 
+      - Android
     - type: ShowAccessReaderSettings

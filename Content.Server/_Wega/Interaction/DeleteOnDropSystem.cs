@@ -42,4 +42,3 @@ public sealed partial class DeleteOnDropSystem : EntitySystem
         QueueDel(uid);
     }
 }
-

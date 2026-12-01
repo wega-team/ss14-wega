@@ -9,7 +9,7 @@
   values:
     prefix: advertisement-cosinessmat-
     count: 20
-    
+
 - type: localizedDataset
   id: FashionOMatAds
   values:

@@ -1,4 +1,4 @@
-﻿using Content.Shared.Xenobiology.Systems;
+using Content.Shared.Xenobiology.Systems;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 
