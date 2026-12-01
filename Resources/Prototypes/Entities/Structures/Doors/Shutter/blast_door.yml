@@ -84,6 +84,8 @@
     airBlocked: false
   - type: RadiationBlocker
     enabled: false
+  - type: SoundInsulation # Corvax-Wega-SoundInsolation
+    isolates: false # Corvax-Wega-SoundInsolation
 
 - type: entity
   parent: [ BaseStructureDynamic, StructureHealthDoor ]
@@ -167,6 +169,8 @@
     airBlocked: false
   - type: RadiationBlocker
     enabled: false
+  - type: SoundInsulation # Corvax-Wega-SoundInsolation
+    isolates: false # Corvax-Wega-SoundInsolation
 
 - type: entity
   parent: BlastDoorFrame
@@ -220,3 +224,5 @@
     airBlocked: false
   - type: RadiationBlocker
     enabled: false
+  - type: SoundInsulation # Corvax-Wega-SoundInsolation
+    isolates: false # Corvax-Wega-SoundInsolation
