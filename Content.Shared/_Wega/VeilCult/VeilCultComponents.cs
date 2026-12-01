@@ -1,3 +1,4 @@
+using Content.Shared.Audio;
 using Content.Shared.Mind;
 using Content.Shared.StatusIcon;
 using Content.Shared.Teleportation.Components;
@@ -61,7 +62,7 @@ public sealed partial class InteractionCogInfectedComponent : Component
     public SoundSpecifier Sound = new SoundPathSpecifier("/Audio/_Wega/Effects/interaction_cog_drain.ogg");
 
     public float NextTimeTick { get; set; } = 5;
-	
+
     public float NextSoundTick { get; set; } = 30;
 }
 
@@ -83,7 +84,7 @@ public sealed partial class VeilCultPortalComponent : Component
 {
     public float NextTimeTick { get; set; }
 
-    [DataField]
+    [DataField, AllowStereo]
     public SoundSpecifier RitualMusic = new SoundCollectionSpecifier("BloodCultMusic");
 
     public bool SoundPlayed;
