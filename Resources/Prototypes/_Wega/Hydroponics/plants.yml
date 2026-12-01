@@ -28,34 +28,6 @@
 
 - type: entity
   parent: BasePlant
-  id: SunflowerPlants
-  name: sunflower
-  components:
-  - type: Sprite
-    sprite: _Wega/Objects/Specific/Hydroponics/sunflower.rsi
-  - type: PlantData
-    name: seeds-sunflower-name
-    packetPrototype: SunflowerSeeds
-    productPrototypes: [ FlowerSunflower ]
-    mutationPrototypes: [ ClownflowerPlants ]
-  - type: Plant
-    lifespan: 25
-    maturation: 10
-    production: 1
-    yield: 1
-    potency: 10
-    growthStages: 3
-  - type: PlantGrowth
-    waterConsumption: 0.6
-  - type: PlantChemicals
-    chemicals:
-      Nutriment:
-        min: 1
-        max: 10
-        potencyDivisor: 10
-
-- type: entity
-  parent: BasePlant
   id: ClownflowerPlants
   name: clownflower
   components:

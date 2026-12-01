@@ -48,7 +48,6 @@ using Robust.Shared.Containers;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Content.Shared.Disease.Components; // Corvax-Wega-Disease
-using Content.Server.NPC.Components; // Corvax-Wega-Zombie
 using Content.Shared.Mind; // Corvax-wega-Zomnie
 using Robust.Shared.Utility;
 
