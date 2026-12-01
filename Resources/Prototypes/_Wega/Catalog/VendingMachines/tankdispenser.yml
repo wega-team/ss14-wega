@@ -1,4 +1,7 @@
 - type: vendingMachineInventory
   id: TankDispenserExtO2Inventory
-  startingInventory:
-    OxygenTankFilled: 20
+  categories:
+  - name: vending-machine-category-equipment
+    icon: { entity: OxygenTankFilled }
+    startingInventory:
+      OxygenTankFilled: 20
