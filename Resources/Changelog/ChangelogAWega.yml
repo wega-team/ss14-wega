@@ -1879,3 +1879,10 @@ Entries:
   id: 240
   time: '2026-11-22T22:01:25Z'
   url: https://github.com/wega-team/ss14-wega/pull/599
+- author: SvarshikSatanist
+  changes:
+  - type: Remove
+    message: Удалено веселье!
+  id: 241
+  time: '2026-12-01T10:37:20Z'
+  url: https://github.com/wega-team/ss14-wega/pull/606
