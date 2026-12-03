@@ -3,7 +3,7 @@
   equipment:
     jumpsuit: ClothingUniformJumpsuitCasualBlue
   groupBy: "wegaCaJ"
-    
+
 - type: loadout
   id: JumpskirtCasualBlue
   equipment:
@@ -13,9 +13,9 @@
 - type: loadout
   id: JumpsuitCasualPurple
   equipment:
-    jumpsuit: ClothingUniformJumpsuitCasualPurple  
-  groupBy: "wegaCaJ"    
-    
+    jumpsuit: ClothingUniformJumpsuitCasualPurple
+  groupBy: "wegaCaJ"
+
 - type: loadout
   id: JumpskirtCasualPurple
   equipment:
@@ -25,9 +25,9 @@
 - type: loadout
   id: JumpsuitCasualRed
   equipment:
-    jumpsuit: ClothingUniformJumpsuitCasualRed  
+    jumpsuit: ClothingUniformJumpsuitCasualRed
   groupBy: "wegaCaJ"
-    
+
 - type: loadout
   id: JumpskirtCasualRed
   equipment:
@@ -38,12 +38,12 @@
   id: JumpsuitCasualGreen
   equipment:
     jumpsuit: ClothingUniformJumpsuitCasualGreen
-  groupBy: "wegaCaJ"    
-    
+  groupBy: "wegaCaJ"
+
 - type: loadout
   id: JumpskirtCasualGreen
   equipment:
-    jumpsuit: ClothingUniformJumpskirtCasualGreen  
+    jumpsuit: ClothingUniformJumpskirtCasualGreen
   groupBy: "wegaCaJ"
 
 - type: loadout
@@ -55,9 +55,9 @@
 - type: loadout
   id: ClothingUniformJumpskirtRedElegantDress
   equipment:
-    jumpsuit: ClothingUniformJumpskirtRedElegantDress  
+    jumpsuit: ClothingUniformJumpskirtRedElegantDress
   groupBy: "wegaCaJ"
-    
+
 - type: loadout
   id: ClothingUniformJumpskirtBlueElegantDress
   equipment:
@@ -68,48 +68,48 @@
   id: ClothingUniformJumpskirtPurpleElegantDress
   equipment:
     jumpsuit: ClothingUniformJumpskirtPurpleElegantDress
-  groupBy: "wegaCaJ"    
-    
+  groupBy: "wegaCaJ"
+
 - type: loadout
   id: ClothingUniformJumpskirtBlackElegantDress
   equipment:
-    jumpsuit: ClothingUniformJumpskirtBlackElegantDress  
+    jumpsuit: ClothingUniformJumpskirtBlackElegantDress
   groupBy: "wegaCaJ"
 
 - type: loadout
   id: ClothingUniformJumpskirtCyanStripedDress
   equipment:
-    jumpsuit: ClothingUniformJumpskirtCyanStripedDress  
+    jumpsuit: ClothingUniformJumpskirtCyanStripedDress
   groupBy: "wegaCaJ"
 
 - type: loadout
   id: ClothingUniformJumpskirtGreenStripedDress
   equipment:
-    jumpsuit: ClothingUniformJumpskirtGreenStripedDress  
+    jumpsuit: ClothingUniformJumpskirtGreenStripedDress
   groupBy: "wegaCaJ"
 
 - type: loadout
   id: ClothingUniformJumpskirtRedStripedDress
   equipment:
-    jumpsuit: ClothingUniformJumpskirtRedStripedDress  
+    jumpsuit: ClothingUniformJumpskirtRedStripedDress
   groupBy: "wegaCaJ"
 
 - type: loadout
   id: ClothingUniformJumpskirtOrangeStripedDress
   equipment:
-    jumpsuit: ClothingUniformJumpskirtOrangeStripedDress  
+    jumpsuit: ClothingUniformJumpskirtOrangeStripedDress
   groupBy: "wegaCaJ"
 
 - type: loadout
   id: ClothingUniformJumpskirtPinkStripedDress
   equipment:
-    jumpsuit: ClothingUniformJumpskirtPinkStripedDress  
+    jumpsuit: ClothingUniformJumpskirtPinkStripedDress
   groupBy: "wegaCaJ"
 
 - type: loadout
   id: ClothingUniformJumpskirtYellowOldDress
   equipment:
-    jumpsuit: ClothingUniformJumpskirtYellowOldDress  
+    jumpsuit: ClothingUniformJumpskirtYellowOldDress
   groupBy: "wegaCaJ"
 
   # - ClothingUniformJumpskirtGreenElegantDress
@@ -130,4 +130,4 @@
   # - JumpsuitCasualRed
   # - JumpskirtCasualRed
   # - JumpsuitCasualGreen
-  # - JumpskirtCasualGreen 
+  # - JumpskirtCasualGreen

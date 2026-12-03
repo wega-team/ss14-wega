@@ -233,14 +233,14 @@ namespace Content.Server.Xenobiology
             {
                 _transform.DropNextTo(item, extractor.Owner);
             }
-			
+
 			if (component.Points != 0)
 			{
 				_research.ModifyServerPoints(server.Value, component.Points, serverComp);
 				var message = Loc.GetString("extrator-point-get", ("points", component.Points));
 				_chat.TrySendInGameICMessage(extractor.Owner, message, InGameICChatType.Speak, true);
 			}
-			
+
             QueueDel(slime);
             Dirty(extractor, component);
         }

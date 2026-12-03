@@ -1186,7 +1186,7 @@
     - BorgModuleSecurity
     - BorgModuleLethalSec
 
-## Jaintor    
+## Jaintor
 
 - type: entity
   id: BorgModuleRestock

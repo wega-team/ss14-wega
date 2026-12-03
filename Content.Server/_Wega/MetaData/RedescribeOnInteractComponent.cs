@@ -22,7 +22,7 @@ public sealed partial class RedescribeOnInteractComponent : Component
 
     [DataField]
     public LocId NewNameConditions = "renameable-system-new-name-conditions";
-	
+
 	// При необходимости вставить текст кастомный текст в новое описание
     [DataField]
     public LocId DescIn = "change-desc-comp";
@@ -32,17 +32,17 @@ public sealed partial class RedescribeOnInteractComponent : Component
 
     [DataField]
     public ResPath VerbTexturePath = new("/Textures/Interface/AdminActions/redescribe.png");
-	
+
     [DataField]
     public int MaxLength = 40;
-	
+
     [DataField]
     public bool Used = false;
 
 	// При необходимости вставить текст кастомный текст в новое описание
     [DataField]
     public bool IsDescIn = false;
-	
+
     [DataField]
     public bool Namenaid = true;
 

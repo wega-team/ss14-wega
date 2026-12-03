@@ -18,7 +18,7 @@
 
 - type: soundCollection
   id: LPCMoans
-  files: 
+  files:
     - /Audio/_Wega/Voice/Android/android_moan_1.ogg
     - /Audio/_Wega/Voice/Android/android_moan_2.ogg
     - /Audio/_Wega/Voice/Android/android_moan_3.ogg

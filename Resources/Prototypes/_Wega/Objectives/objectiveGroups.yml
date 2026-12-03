@@ -59,7 +59,7 @@
     BloodBrotherSharedEliminateRandomPersonObjective: 1.0
     BloodBrotherSharedEliminateRandomHeadObjective: 0.5
     BloodBrotherKillStationAiObjective: 0.5
-    
+
 
 - type: weightedRandom
   id: BloodBrotherSharedStealObjectiveGroup

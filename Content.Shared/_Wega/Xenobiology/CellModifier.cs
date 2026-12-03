@@ -1,4 +1,4 @@
-﻿using Content.Shared.Xenobiology.Components.Container;
+using Content.Shared.Xenobiology.Components.Container;
 
 namespace Content.Shared.Xenobiology;
 

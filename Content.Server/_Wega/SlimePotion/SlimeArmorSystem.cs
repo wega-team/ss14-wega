@@ -69,17 +69,17 @@ public sealed partial class SlimeArmorSystem : EntitySystem
         var target = args.Target.Value;
 
 		var armor = EnsureComp<ArmorComponent>(target);
-		
+
         if (component.Modifiers != null)
         {
             armor.Modifiers = new DamageModifierSet
             {
-                Coefficients = component.Modifiers.Coefficients != null 
-                    ? new Dictionary<ProtoId<DamageTypePrototype>, float>(component.Modifiers.Coefficients) 
+                Coefficients = component.Modifiers.Coefficients != null
+                    ? new Dictionary<ProtoId<DamageTypePrototype>, float>(component.Modifiers.Coefficients)
                     : new Dictionary<ProtoId<DamageTypePrototype>, float>(),
-                    
-                FlatReductions = component.Modifiers.FlatReductions != null 
-                    ? new Dictionary<ProtoId<DamageTypePrototype>, float>(component.Modifiers.FlatReductions) 
+
+                FlatReductions = component.Modifiers.FlatReductions != null
+                    ? new Dictionary<ProtoId<DamageTypePrototype>, float>(component.Modifiers.FlatReductions)
                     : new Dictionary<ProtoId<DamageTypePrototype>, float>()
             };
         }
@@ -88,7 +88,7 @@ public sealed partial class SlimeArmorSystem : EntitySystem
             armor.Modifiers = new DamageModifierSet();
         }
 
-		Dirty(target, armor); 
+		Dirty(target, armor);
 
         _popup.PopupEntity(Loc.GetString("clothing-modifier-armor-success", ("target", target)), args.User, args.User);
         _audio.PlayPvs(new SoundPathSpecifier("/Audio/Items/Medical/ointment_begin.ogg"), target);
@@ -99,7 +99,7 @@ public sealed partial class SlimeArmorSystem : EntitySystem
         {
             component.Uses--;
             if (component.Uses <= 0)
-                QueueDel(uid); 
+                QueueDel(uid);
         }
     }
 }

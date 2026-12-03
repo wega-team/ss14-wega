@@ -61,4 +61,3 @@ public sealed partial class PolymorphismGenSystem : EntitySystem
         _dnaModifier.TryCloneHumanoid((ent, dna), (args.Target.Value, targetDna));
     }
 }
-

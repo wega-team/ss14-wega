@@ -23,7 +23,7 @@
       color: "#D381C9"
       map: ["enum.FlatpackVisualLayers.Overlay"]
     - state: icon-default
-    
+
 - type: entity
   parent: BaseFlatpack
   id: BaseMedicalFlatpack
@@ -118,7 +118,7 @@
   components:
   - type: Flatpack
     entity: SubstationBasicEmpty
-    
+
 - type: entity
   parent: BaseScietingFlatpack
   id: RNDServerFlatpack
@@ -127,7 +127,7 @@
   components:
   - type: Flatpack
     entity: ResearchAndDevelopmentServer
-    
+
 - type: entity
   parent: BaseScietingFlatpack
   id: MiningMonitoringConsoleFlatpack
@@ -136,7 +136,7 @@
   components:
   - type: Flatpack
     entity: MiningMonitoringConsole
-    
+
 - type: entity
   parent: BaseScietingFlatpack
   id: MiningServerFlatpack
@@ -154,7 +154,7 @@
   components:
   - type: Flatpack
     entity: MedicalScanner
-    
+
 - type: entity
   parent: BaseMedicalFlatpack
   id: CloningConsoleFlatpack
@@ -163,7 +163,7 @@
   components:
   - type: Flatpack
     entity: ComputerCloningConsole
-    
+
 - type: entity
   parent: BaseMedicalFlatpack
   id: CloningPodFlatpack

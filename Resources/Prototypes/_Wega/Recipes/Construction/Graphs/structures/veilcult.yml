@@ -24,7 +24,7 @@
           steps:
             - tool: Screwing
               doAfter: 10
-              
+
 - type: constructionGraph
   id: VeilCultStructureAltarGraph
   start: start
@@ -51,7 +51,7 @@
           steps:
             - tool: Screwing
               doAfter: 4
-              
+
 - type: constructionGraph
   id: VeilCultStructureLatheGraph
   start: start

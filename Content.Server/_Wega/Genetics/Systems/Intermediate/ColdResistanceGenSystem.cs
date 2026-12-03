@@ -23,4 +23,3 @@ public sealed partial class ColdResistanceGenSystem : EntitySystem
             temperature.ColdDamageThreshold = ent.Comp.OldColdResistance;
     }
 }
-

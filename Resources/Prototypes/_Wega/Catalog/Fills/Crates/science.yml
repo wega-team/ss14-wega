@@ -29,7 +29,7 @@
     - id: MiningServerFlatpack
       amount: 2
     - id: MiningMonitoringConsoleFlatpack
-    
+
 - type: entity
   id: CrateMiningServerFlatpack
   parent: CrateScience
@@ -39,7 +39,7 @@
   - type: StorageFill
     contents:
     - id: MiningServerFlatpack
-    
+
 - type: entity
   id: CrateGeneticAncestorCube
   parent: CrateScienceSecure
@@ -59,7 +59,7 @@
   - type: StorageFill
     contents:
       - id: MedkitAndroidFilled
-      
+
 - type: entity
   id: CrateMedkitAndroidBlack
   parent: CrateScience

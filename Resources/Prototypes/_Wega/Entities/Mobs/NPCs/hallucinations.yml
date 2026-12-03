@@ -139,7 +139,7 @@
       - ThrallOwner
   - type: TimedDespawn
     lifetime: 30.0
-    
+
 - type: entity
   parent: BaseEntityHallucination
   id: HallucinationMobVampV2
@@ -215,7 +215,7 @@
       - ThrallOwner
   - type: TimedDespawn
     lifetime: 30.0
-    
+
 - type: entity
   parent: BaseEntityHallucination
   id: HallucinationMobVampUV2
@@ -477,4 +477,3 @@
       - BloodCultist
   - type: TimedDespawn
     lifetime: 30.0
-

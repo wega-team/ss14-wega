@@ -1,4 +1,4 @@
-﻿- type: entity
+- type: entity
   name: ash guardian
   parent: MobGuardianBase
   id: MobAshGuardian

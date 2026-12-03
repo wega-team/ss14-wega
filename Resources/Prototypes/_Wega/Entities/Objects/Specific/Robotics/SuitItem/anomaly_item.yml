@@ -24,7 +24,7 @@
         startingItem: PowerCellSmallNuclear
         disableEject: true
         swap: false
-        
+
 - type: entity
   parent: BaseItemTogglerSuit
   id: FlamecoreItem
@@ -37,7 +37,7 @@
       tempChangePerSecond: 500
   - type: PowerCellDraw
     drawRate: 36 # 10 seconds
-    
+
 - type: entity
   parent: BaseItemTogglerSuit
   id: IcecoreItem
@@ -89,4 +89,3 @@
     - reagent:
       - ReagentId: Epinephrine
         Quantity: 1
-

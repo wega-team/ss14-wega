@@ -72,7 +72,7 @@
   components:
   - type: Stack
     count: 1
-    
+
 - type: entity
   parent: SheetChargedBrass
   id: SheetChargedBrass6

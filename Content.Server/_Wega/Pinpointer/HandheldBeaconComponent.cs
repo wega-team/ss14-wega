@@ -9,5 +9,5 @@ public sealed partial class HandheldBeaconComponent : Component
     public bool ActiveBeacon;
 
     [DataField]
-    public SoundSpecifier SoundActivation = new SoundPathSpecifier("/Audio/Effects/box_deploy.ogg");
+    public SoundSpecifier SoundActivation = new SoundPathSpecifier("/Audio/_Wega/Effects/box_deploy.ogg");
 }

@@ -78,7 +78,7 @@
           startingItem: PowerCellMicroreactor
           disableEject: true
           swap: false
-          
+
 - type: entity
   parent: HoloprojectorField
   id: MedicaloloprojectorField

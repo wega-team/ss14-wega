@@ -125,7 +125,7 @@
           path: /Audio/Items/change_drill.ogg
   - type: SurgicalTool
     modifier: 1.5
-    
+
 - type: entity
   name: omnitoolsergey
   id: OmnitoolSurgical
