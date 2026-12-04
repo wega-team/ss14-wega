@@ -64,7 +64,7 @@ public sealed partial class VampireSystem
             _stamina.TakeStaminaDamage(ent, ent.Comp.StaminaMod, visual: false);
             _blood.TryModifyBloodLevel(args.User, ent.Comp.ModifyBloodLevel);
             _blood.TryModifyBleedAmount(args.User, ent.Comp.BloodlossModifier);
-			
+
 			if (!_mobState.IsDead(hitEnt))
 			{
 				AddBloodEssence(args.User, ent.Comp.BloodStealAmount);

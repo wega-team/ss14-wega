@@ -33,7 +33,7 @@
     antagPrototype: BloodBrother
     roleType: TeamAntagonist
   - type: BloodBrotherRole
-  
+
 # VeilCultist
 - type: entity
   parent: BaseMindRoleAntag

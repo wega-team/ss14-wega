@@ -12,7 +12,7 @@
     Plastic: 250
     Glass: 300
     Gold: 100
-    
+
 - type: latheRecipe
   id: WeaponTaser
   result: WeaponTaser
@@ -25,7 +25,7 @@
     Glass: 300
     Gold: 200
     Silver: 200
-    
+
 - type: latheRecipe
   id: WeaponIonCarabine
   result: WeaponIonCarabine
@@ -38,7 +38,7 @@
     Glass: 300
     Gold: 200
     Uranium: 200
-    
+
 - type: latheRecipe
   id: WeaponImporator
   result: WeaponImporator
@@ -122,7 +122,7 @@
     Plasma: 50
     Gold: 50
     Silver: 50
-    
+
 - type: latheRecipe
   id: ClothingEyesGlassesNightVision
   result: ClothingEyesGlassesNightVision

@@ -198,9 +198,6 @@
   id: Sheild
 
 - type: Tag
-  id: BananiumClakson
-
-- type: Tag
   id: Ushanka
 
 - type: Tag
@@ -238,15 +235,6 @@
 
 - type: Tag
   id: Cook
-
-- type: Tag
-  id: MagazineEagle
-
-- type: Tag
-  id: MagazineHristov
-
-- type: Tag
-  id: ExtMagazineRifle
 
 - type: Tag
   id: ClockworkGlassShard
@@ -647,3 +635,89 @@
 
 - type: Tag
   id: XenoborgModuleHeavyBalance
+
+# Nuka Tags Start
+
+- type: Tag
+  id: MagazineEagle
+
+- type: Tag
+  id: MagazineHristov
+
+- type: Tag
+  id: ExtMagazineRifle
+
+- type: Tag
+  id: MagazinePistolSubMachineGunMG90
+
+- type: Tag
+  id: CartridgePistolMG90
+
+- type: Tag
+  id: GrenadeMini
+
+# Nuka Tags End
+
+- type: Tag
+  id: MobShadekin
+
+- type: Tag
+  id: RiftHealAura
+
+- type: Tag
+  id: Core
+
+- type: Tag
+  id: EyesImplants
+
+# Dwarf
+
+- type: Tag
+  id: DwarfLeftArm
+
+- type: Tag
+  id: DwarfRightArm
+
+- type: Tag
+  id: DwarfLeftHand
+
+- type: Tag
+  id: DwarfRightHand
+
+- type: Tag
+  id: DwarfLeftLeg
+
+- type: Tag
+  id: DwarfRightLeg
+
+- type: Tag
+  id: DwarfLeftFoot
+
+- type: Tag
+  id: DwarfRightFoot
+
+# Resomi
+
+- type: Tag
+  id: ResomiLeftArm
+
+- type: Tag
+  id: ResomiRightArm
+
+- type: Tag
+  id: ResomiLeftHand
+
+- type: Tag
+  id: ResomiRightHand
+
+- type: Tag
+  id: ResomiLeftLeg
+
+- type: Tag
+  id: ResomiRightLeg
+
+- type: Tag
+  id: ResomiLeftFoot
+
+- type: Tag
+  id: ResomiRightFoot

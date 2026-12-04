@@ -72,7 +72,7 @@ public sealed partial class VampireSystem
 
             if (TryComp<VampireDiablerieComponent>(ent, out var diablerie) && diablerie.DiablerieLevel >= 1)
                 _surgery.TryRemoveInternalDamage(ent, InternalBleeding);
-			
+
             if (TryComp<VampireDiablerieComponent>(ent, out var diea) && diea.DiablerieLevel >= 3)
 			{
 				if (TryComp<OperatedComponent>(ent, out var oper))
@@ -101,12 +101,9 @@ public sealed partial class VampireSystem
 
         var ev = new FlashAttemptEvent(target, args.Performer, null);
         RaiseLocalEvent(target, ref ev, true);
-		if (!HasComp<BorgChassisComponent>(target))
-		{
-			if ((ev.Cancelled && TryComp<VampireDiablerieComponent>(ent, out var dieal) && dieal.DiablerieLevel < 2) || (ev.Cancelled && !HasComp<VampireDiablerieComponent>(ent)))
-				return;
-		}
-		
+		if ((ev.Cancelled && TryComp<VampireDiablerieComponent>(ent, out var dieal) && dieal.DiablerieLevel < 2) || (ev.Cancelled && !HasComp<VampireDiablerieComponent>(ent)))
+			return;
+
         _stun.TryUpdateParalyzeDuration(target, TimeSpan.FromSeconds(5f));
         _flash.Flash(target, args.Performer, null, TimeSpan.FromSeconds(3f), 0.8f);
         _status.TryAddStatusEffectDuration(target, Muted, TimeSpan.FromSeconds(8f));
@@ -135,7 +132,7 @@ public sealed partial class VampireSystem
     {
         if (!Exists(uid) || currentTick >= args.Repeats)
             return;
-		
+
 		var healingSpec = new DamageSpecifier();
 
 		if (args.Advanced)

@@ -46,4 +46,3 @@ public sealed partial class TimeStopEffect : EntityEffectBase<TimeStopEffect>
     public override string EntityEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
         => Loc.GetString("entity-effect-guidebook-timestop-reaction-effect");
 }
-

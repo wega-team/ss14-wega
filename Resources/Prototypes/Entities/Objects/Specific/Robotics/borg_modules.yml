@@ -930,6 +930,7 @@
   - type: ItemBorgModule
     hands:
     - item: LightReplacerFilled
+    - item: BorgTrashBag
     # Corvax-Wega-Robot-Start
     - item: BorgGeneratorBoxLight
     - hand:
@@ -940,8 +941,21 @@
           - LightBulb
           tags:
           - Lightbox
+    - hand:
+        emptyLabel: borg-slot-box-light-mixed-empty
+        emptyRepresentative: BoxLightMixed
+        whitelist:
+          components:
+          - LightBulb
+          tags:
+          - Lightbox
+    - hand:
+        emptyLabel: borg-slot-box-light-empty
+        emptyRepresentative: LightBulbCrystalYellow
+        whitelist:
+          components:
+          - LightBulb
     # Corvax-Wega-Robot-end
-    - item: BorgTrashBag
     - item: Plunger
     - item: SoapNT
       hand:
@@ -1093,6 +1107,7 @@
     - item: BorgFireExtinguisher
     - item: BorgHandheldGPSBasic
     # Corvax-Wega-Robot-Start
+    - item: HandLabeler
     - hand:
         emptyLabel: borg-slot-table-empty
         emptyRepresentative: BorgIconRollerBed
@@ -1410,6 +1425,7 @@
         blacklist:
           components:
           - Clothing
+    - item: BoxFreezer
     # Corvax-Wega-Robot-Edit-end
   - type: BorgModuleIcon
     icon: { sprite: Interface/Actions/actions_borg.rsi, state: service-module }
@@ -1738,6 +1754,7 @@
   - type: ItemBorgModule
     hands:
     - item: WeaponLightMachineGunL6C
+    - item: CyborgEnergySword # Corvax-Wega-Robot
     - item: PinpointerSyndicateNuclear
     - item: PinpointerUniversal # Corvax-Wega-Robot
   # Corvax-Wega-Robot-start

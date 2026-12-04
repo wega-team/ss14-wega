@@ -8,7 +8,7 @@
     sprite: _Wega/Objects/Weapons/Melee/syndicate_rapier.rsi
   - type: DisarmMalus
     malus: 0.6
-  - type: MeleeWeapon 
+  - type: MeleeWeapon
     possibilityWideAtack: false
     wideAnimationRotation: -135
     angle: 0
@@ -27,9 +27,7 @@
     reflectProb: 0.1
     spread: 90
   - type: Item
-    size: Normal
-    shape:
-    - 0,0,0,3
+    size: Huge
     storedSprite:
       state: storage
       sprite: _Wega/Objects/Weapons/Melee/syndicate_rapier_storage_64x.rsi
@@ -38,4 +36,3 @@
     - SyndicateRapier
   - type: StaticPrice
     price: 3000
-

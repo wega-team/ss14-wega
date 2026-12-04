@@ -12,7 +12,7 @@
           # amount: 1
         # - id: WiretappingCamera
           # amount: 4
-          
+
 - type: entity
   id: BorgKit
   parent: [BoxCardboard, BaseSyndicateContraband]
@@ -36,7 +36,7 @@
   description: The Syndicate's Young Bartender's Kit consists of six Syndi-shakers for the entire company.
   components:
     - type: Sprite
-      layers: 
+      layers:
         - state: box_of_doom
         - state: vials
     - type: Storage

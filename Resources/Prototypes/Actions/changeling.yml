@@ -40,11 +40,11 @@
   - type: ActionRequirements
     failPopup: changeling-not-enough-chemicals
     failPopupType: SmallCaution
-    conditions:
+    requirements:
       Performer:
-      - !type:SatiationCondition
-        satiationType: Chemicals
-        min: 20
+      - condition: !type:SatiationCondition
+          satiationType: Chemicals
+          min: 20
     effects:
       Performer:
       - !type:Satiate
@@ -71,18 +71,18 @@
       map: ["enum.ActionVisuals.IconToggled"]
       visible: false
   - type: ActionRequirements
-    conditions:
+    requirements:
       Performer:
-      - !type:MouthUncoveredCondition
+      - condition: !type:MouthUncoveredCondition
   - type: TargetAction
   - type: EntityTargetAction
     event: !type:ChangelingDevourActionEvent
-    # Corvax-Wega-Start
+    # Corvax-MRP-start
     blacklist:
       components:
-        - Android
-        - Ipc
-    # Corvax-Wega-End
+      - Android # Corvax-Wega-Android
+      - Ipc
+    # Corvax-MRP-end
 
 - type: entity
   id: ActionChangelingTransform
@@ -182,11 +182,12 @@
       map: ["enum.ActionVisuals.IconToggled"]
       visible: false
   - type: ActionRequirements
-    conditions:
+    failPopup: changeling-not-enough-chemicals
+    requirements:
       Performer:
-      - !type:SatiationCondition
-        satiationType: Chemicals
-        min: 50
+      - condition: !type:SatiationCondition
+          satiationType: Chemicals
+          min: 50
     effects:
       Performer:
       - !type:Satiate
@@ -198,12 +199,12 @@
     whitelist:
       components:
       - HumanoidProfile
-# Corvax-Wega-Start
+    # Corvax-MRP-start
     blacklist:
       components:
-        - Android
-        - Ipc
-# Corvax-Wega-End
+      - Android # Corvax-Wega-Android
+      - Ipc
+    # Corvax-MRP-end
     event: !type:ChangelingStingDnaEvent
   - type: PopupOnAction
     popupType: Medium
@@ -220,21 +221,21 @@
     whitelist:
       components:
       - Bloodstream
-# Corvax-Wega-Start
+    # Corvax-MRP-start
     blacklist:
       components:
-        - Android
-        - Ipc
-# Corvax-Wega-End
+      - Android # Corvax-Wega-Android
+      - Ipc
+    # Corvax-MRP-end
     event: !type:EntityEffectActionEvent
   - type: ActionRequirements
     failPopup: changeling-not-enough-chemicals
     failPopupType: SmallCaution
-    conditions:
+    requirements:
       Performer:
-      - !type:SatiationCondition
-        satiationType: Chemicals
-        min: 30
+      - condition: !type:SatiationCondition
+          satiationType: Chemicals
+          min: 30
     effects:
       Performer:
       - !type:Satiate
@@ -306,11 +307,11 @@
     layers:
     - state: lethal_sting
   - type: ActionRequirements
-    conditions:
+    requirements:
       Performer:
-      - !type:SatiationCondition
-        satiationType: Chemicals
-        min: 50
+      - condition: !type:SatiationCondition
+          satiationType: Chemicals
+          min: 50
     effects:
       Performer:
       - !type:Satiate
@@ -358,11 +359,11 @@
     layers:
     - state: armblade_sting
   - type: ActionRequirements
-    conditions:
+    requirements:
       Performer:
-      - !type:SatiationCondition
-        satiationType: Chemicals
-        min: 50
+      - condition: !type:SatiationCondition
+          satiationType: Chemicals
+          min: 50
     effects:
       Performer:
       - !type:Satiate
@@ -450,12 +451,12 @@
     - state: take_over_corpse
   - type: EntityTargetAction
     event: !type:ChangelingTakeOverCorpseActionEvent
-    # Corvax-Wega-Start
+    # Corvax-MRP-start
     blacklist:
       components:
-        - Android
-        - Ipc
-    # Corvax-Wega-End
+      - Android # Corvax-Wega-Android
+      - Ipc
+    # Corvax-MRP-end
   - type: TargetAction
 
 - type: entity
@@ -534,16 +535,17 @@
   - type: TargetAction
     interactOnMiss: false
   - type: ActionRequirements
-    failPopup: changeling-action-fail-generic # Currently no way to tell which condition failed
     failPopupType: SmallCaution
-    conditions:
+    requirements:
       Performer:
-      - !type:SatiationCondition
-        satiationType: Chemicals
-        min: 35
+      - condition: !type:SatiationCondition
+          satiationType: Chemicals
+          min: 35
+        failPopup: changeling-not-enough-chemicals
       Target:
-      - !type:MobStateCondition
-        mobstate: Dead
+      - condition: !type:MobStateCondition
+          mobstate: Dead
+        failPopup: changeling-fleshtomb-not-dead
     effects:
       Performer:
       - !type:Satiate
@@ -565,22 +567,115 @@
     blacklist:
       components:
       - RandomHumanoidAppearance # Hungry... For... Salvage corpses... grrrr...
-    # Corvax-Wega-Start
-      - Android
-      - Ipc
-    # Corvax-Wega-End
+      - Rotting # The entire point of this ability is to give lings a reason to not rot corpses. We don't wanna make it usable on rotten corpses.
+      - Ipc # Corvax-MRP
+      - Android # Corvax-Wega-Android
     event: !type:EntityEffectActionEvent
   - type: EntityEffectAction
     effects:
+    # Anyone who has been fleshtombed before just goes in the normal one.
     - !type:TrapInContainer
       conditions:
       - !type:MobStateCondition
         mobstate: Dead
+      - !type:WhitelistCondition
+        whitelist:
+          components:
+          - RecentlyFleshtombed
       entity: ChangelingFleshCocoon
       container: storage
+      # First time an entity is fleshtombed, we spawn it in a "headstart" fleshtomb that starts with some DNA already.
+      # This is not per-ling and is meant primarly to encourage usage of fleshtomb via giving a small DNA bonus.
+    - !type:TrapInContainer
+      conditions:
+      - !type:MobStateCondition
+        mobstate: Dead
+      - !type:WhitelistCondition
+        blacklist:
+          components:
+          - RecentlyFleshtombed
+      entity: ChangelingFleshCocoonHeadstart
+      container: storage
+    - !type:AddComponents # We mark the target as fleshtombed before.
+      components:
+      - type: RecentlyFleshtombed
     - !type:PlaySound
       conditions:
       - !type:MobStateCondition
         mobstate: Dead
       sound:
         collection: gib
+
+- type: entity
+  parent: BaseDoAfterAction
+  id: ActionChangelingRapidRecovery
+  name: Rapid Recovery
+  description: "Rapidly closes our wounds and purges chemicals out of our bloodstream. It is painful and weakens us. \n\nRequires 10 Chemicals."
+  components:
+  - type: Action
+    useDelay: 1
+    itemIconStyle: BigAction
+    raiseOnAction: true
+    checkCanInteract: false
+    checkConsciousness: false
+  - type: Sprite
+    sprite: Interface/Actions/changeling2.rsi
+    layers:
+    - state: fleshmend
+  - type: ActionRequirements
+    requirements:
+      Performer:
+      - condition: !type:WhitelistCondition
+          blacklist:
+            components:
+            - ChangelingHorror # A bit arbitrary, but horror form already heals this and more. Maybe won't be neccessary, just need to keep an eye on it.
+        failPopup: changeling-rapid-recovery-in-horror-form
+        failPopupType: SmallCaution
+      - condition: !type:SatiationCondition
+          satiationType: Chemicals
+          min: 10
+        failPopup: changeling-not-enough-chemicals
+        failPopupType: SmallCaution
+      - condition: !type:MobStateCondition
+          mobstate: Dead
+          inverted: true
+        failPopup: changeling-rapid-recovery-dead
+        failPopupType: SmallCaution
+    effects:
+      Performer:
+      - !type:Satiate
+        satiationType: Chemicals
+        factor: -10
+  - type: DoAfterArgs
+    examineText: changeling-rapid-recovery-doafter
+    delay: 2
+    breakOnMove: false
+    breakOnDamage: false
+    requireCanInteract: false
+    hidden: true # We already play a sound and jitter.
+    repeat: true
+  - type: InstantAction
+    event: !type:EntityEffectInstantActionEvent
+  - type: EntityEffectAction
+    targetUser: true
+    effects:
+    - !type:EvenHealthChange
+      damage:
+        Burn: -2
+        Toxin: -4
+        Airloss: -4
+        Brute: -6
+    - !type:ModifyBleed
+      amount: -2
+    - !type:ModifyBloodLevel
+      amount: 10
+    - !type:Jitter
+    - !type:ModifyStatusEffect
+      effectProto: StatusEffectFrail # Reduced combat viability
+      time: 15
+      type: Update
+    - !type:CleanBloodstream
+      cleanseRate: 5
+    - !type:PlaySound
+      sound:
+        path: /Audio/Effects/lightburn.ogg # Good god please grant us more SFX

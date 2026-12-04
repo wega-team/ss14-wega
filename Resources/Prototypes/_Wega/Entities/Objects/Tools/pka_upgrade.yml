@@ -30,7 +30,7 @@
     examineText: gun-upgrade-examine-text-lifesteal
   - type: GunUpgradeLifesteal
     stealAmount: 2.5
-    
+
 - type: entity
   id: PKAUpgradePressure
   parent: BasePKAUpgrade

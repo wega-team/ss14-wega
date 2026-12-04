@@ -11,7 +11,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Server.Modular.Suit;
 
 public sealed partial class HealSurgeryModuleHandler : ModuleActionHandler
-{	
+{
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SurgerySystem _surgery = default!;

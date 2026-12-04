@@ -1,40 +1,58 @@
 - type: vendingMachineInventory
   id: IntimatInventory
-  startingInventory:
-    RandomDildo: 4
-    DildoAvian: 2
-    DildoCanine: 2
-    DildoDragon: 2
-    DildoEquine: 2
-    DildoHuman: 2
-    DildoTentacle: 2
-    PolyDildoSmall: 2
-    PolyDildoMedium: 2
-    PolyDildoBig: 2
-    DildoDouble: 2
-    ClothingAnalMetal: 2
-    ClothingAnalPink: 2
-    ClothingAnalTeal: 2
-    ClothingAnalYellow: 2
-    ClothingAnalGreen: 2
-    ClothingAnalTail: 2
-    ClothingOuterShibariWhite: 2
-    ClothingOuterShibariRed: 2
-    FleshlightGreen: 2
-    FleshlightPink: 2
-    FleshlightRed: 2
-    FleshlightTeal: 2
-    FleshlightYellow: 2
-    VibratorMagicwand: 2
-    VibratorGreen: 2
-    VibratorTeal: 2
-    VibratorPink: 2
-    VibratorRed: 2
-    VibratorYellow: 2
-    VibratorEggPink: 2
-    VibratorEggTeal: 2
-    VibratorRingPink: 2
-    VibratorRingTeal: 2
-    HoloprojectorSex: 1
-  #contrabandInventory:
+  categories:
+  - name: vending-machine-category-dildos
+    icon: { entity: DildoHuman }
+    startingInventory:
+      RandomDildo: 4
+      DildoAvian: 2
+      DildoCanine: 2
+      DildoDragon: 2
+      DildoEquine: 2
+      DildoHuman: 2
+      DildoTentacle: 2
+      PolyDildoSmall: 2
+      PolyDildoMedium: 2
+      PolyDildoBig: 2
+      DildoDouble: 2
+  - name: vending-machine-category-anal-toys
+    icon: { entity: ClothingAnalMetal }
+    startingInventory:
+      ClothingAnalMetal: 2
+      ClothingAnalPink: 2
+      ClothingAnalTeal: 2
+      ClothingAnalYellow: 2
+      ClothingAnalGreen: 2
+      ClothingAnalTail: 2
+  - name: vending-machine-category-shibari
+    icon: { entity: ClothingOuterShibariRed }
+    startingInventory:
+      ClothingOuterShibariWhite: 2
+      ClothingOuterShibariRed: 2
+  - name: vending-machine-category-fleshlights
+    icon: { entity: FleshlightPink }
+    startingInventory:
+      FleshlightGreen: 2
+      FleshlightPink: 2
+      FleshlightRed: 2
+      FleshlightTeal: 2
+      FleshlightYellow: 2
+  - name: vending-machine-category-vibrators
+    icon: { entity: VibratorMagicwand }
+    startingInventory:
+      VibratorMagicwand: 2
+      VibratorGreen: 2
+      VibratorTeal: 2
+      VibratorPink: 2
+      VibratorRed: 2
+      VibratorYellow: 2
+      VibratorEggPink: 2
+      VibratorEggTeal: 2
+      VibratorRingPink: 2
+      VibratorRingTeal: 2
+  - name: vending-machine-category-equipment
+    icon: { entity: HoloprojectorSex }
+    startingInventory:
+      HoloprojectorSex: 1
+    #contrabandInventory:
     #Сюда что надо, если надо, но потом

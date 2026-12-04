@@ -156,6 +156,7 @@
     - Firelock
   # Corvax-Wega-start
   - type: SoundInsulation # Corvax-Wega-SoundInsolation
+    isolates: false
   - type: StylishSprite # Corvax-Wega-Stylish
   # Corvax-Wega-end
 
@@ -261,7 +262,8 @@
     - type: StructureAligner
       alignerType:
       - DoNotAlign
-  # Corvax-Wega-SoundInsolation-start
+    # Corvax-Wega-SoundInsolation-start
     - type: SoundInsulation
       absorptionFactor: 0.05
-  # Corvax-Wega-SoundInsolation-end
+      isolates: false
+    # Corvax-Wega-SoundInsolation-end

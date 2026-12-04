@@ -1,4 +1,4 @@
-﻿using Content.Shared.Xenobiology.Systems;
+using Content.Shared.Xenobiology.Systems;
 
 namespace Content.Client._Wega.Xenobiology;
 

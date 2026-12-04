@@ -1,4 +1,4 @@
-﻿- type: surgeryTransition
+- type: surgeryTransition
   id: BruteHealingTransition
   target: BruteHealingOperation
   label: "Лечение механических травм"

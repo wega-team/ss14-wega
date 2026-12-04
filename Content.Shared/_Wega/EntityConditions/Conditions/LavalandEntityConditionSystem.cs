@@ -8,7 +8,7 @@ public sealed partial class LavalandEntityConditionSystem : EntityConditionSyste
     protected override void Condition(Entity<TransformComponent> entity, ref EntityConditionEvent<LavalandCondition> args)
     {
         var userTransform = Transform(entity);
-		
+
         if (HasComp<LavalandComponent>(userTransform.MapUid))
             args.Result = true;
     }

@@ -60,7 +60,7 @@
     weightlessModifier: 2.4
     friction: 0.125
     moleUsage: 0
-    
+
 - type: entity
   id: JetpackBlackSyndicate
   parent: BaseJetpack

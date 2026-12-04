@@ -1,4 +1,4 @@
-﻿using Content.Shared.CombatMode.Pacification;
+using Content.Shared.CombatMode.Pacification;
 using Content.Shared.Xenobiology.Components.Container;
 using JetBrains.Annotations;
 

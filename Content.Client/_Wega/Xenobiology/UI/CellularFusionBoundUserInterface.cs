@@ -1,4 +1,4 @@
-﻿using Content.Shared.Xenobiology.UI;
+using Content.Shared.Xenobiology.UI;
 using Robust.Client.UserInterface;
 
 namespace Content.Client._Wega.Xenobiology.UI;

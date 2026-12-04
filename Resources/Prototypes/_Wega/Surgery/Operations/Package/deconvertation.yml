@@ -1,4 +1,4 @@
-﻿- type: surgeryPackage
+- type: surgeryPackage
   id: DeconvertationPackage
   transitions:
     - VeilCultistDeconvertationTransition

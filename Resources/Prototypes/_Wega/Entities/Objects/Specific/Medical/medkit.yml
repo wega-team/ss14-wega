@@ -10,7 +10,7 @@
   - type: Item
     sprite: _Wega/Objects/Specific/Medical/firstaidkits.rsi
     heldPrefix: firstaid_android
-    
+
 - type: entity
   name: black android treatment kit
   description: "A specialized medical kit for when the toxins lab spontaneously burns down."

@@ -89,10 +89,10 @@ public sealed partial class OreProcessorPointsSystem : EntitySystem
             return false;
 
         var points = entity.Comp.AccumulatedPoints;
-		
+
 		if (entity.Comp.IsProm)
 			points *= entity.Comp.Multiplay;
-		
+
         pointsCard.Points += points;
         entity.Comp.AccumulatedPoints = 0;
 

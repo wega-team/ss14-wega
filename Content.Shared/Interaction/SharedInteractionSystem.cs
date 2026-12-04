@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Content.Shared._Wega.Interaction.Components; // Corvax-Wega-Add
 using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
 using Content.Shared.CCVar;
@@ -181,7 +182,7 @@ namespace Content.Shared.Interaction
                 return;
 
             // Key shouldn't ever be null.
-            if (!aUiComp.Key.Equals(ev.UiKey))
+            if (!ev.UiKey.Equals(aUiComp.Key))
                 return;
 
             if (aUiComp.SingleUser && aUiComp.CurrentSingleUser != null && aUiComp.CurrentSingleUser != ev.Actor)
@@ -398,6 +399,11 @@ namespace Content.Shared.Interaction
 
             if (combatEv.Cancelled)
                 return false;
+
+            //Corvax-Wega-Start
+            if (HasComp<BlockCombatModeInteractComponent>(user))
+                return false;
+            //Corvax-Wega-End
 
             return true;
         }

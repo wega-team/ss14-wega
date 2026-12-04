@@ -23,7 +23,7 @@ public sealed partial class TimeStopSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-		
+
         SubscribeLocalEvent<TimeStopActionEvent>(OnStopTime);
     }
 
@@ -38,7 +38,7 @@ public sealed partial class TimeStopSystem : EntitySystem
     {
         if (_net.IsClient)
             return;
-		
+
         if (args.Handled || !PassesSpellPrerequisites(args.Action, args.Performer))
             return;
 

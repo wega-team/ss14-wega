@@ -1,3 +1,4 @@
+using Content.Shared.Audio;
 using Robust.Shared.Audio;
 
 namespace Content.Shared.Lavaland.Components;
@@ -5,7 +6,7 @@ namespace Content.Shared.Lavaland.Components;
 [RegisterComponent]
 public sealed partial class BossMusicComponent : Component
 {
-    [DataField(required: true)]
+    [DataField(required: true), AllowStereo]
     public SoundSpecifier Music = default!;
 
     [DataField]
