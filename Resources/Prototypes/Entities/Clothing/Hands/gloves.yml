@@ -331,14 +331,19 @@
   - type: Insulated
   - type: Fiber
     fiberMaterial: fibers-insulative
-    # Corvax-Wega-Nuka-Start
+    # Wega-start:
   - type: Armor
     modifiers:
       coefficients:
         Slash: 0.95
         Blunt: 0.95
         Piercing: 0.95
-    # Corvax-Wega-Nuka-End
+  - type: DamageOnInteractProtection
+    damageProtection:
+      flatReductions:
+        Heat: 10
+        Caustic: 5
+    # Wega-end
 
 # can't parent combat gloves since they are butcherable
 - type: entity

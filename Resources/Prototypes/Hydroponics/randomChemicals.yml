@@ -10,11 +10,15 @@
     - HeartbreakerToxin
     - Honk
     - BuzzochloricBees
+    # Wega-start:
+    - Toxin
+    - CarpoToxin
+    # Wega-end.
   - quantity: 5 # Evil chems
-    weight: 1
+    weight: 0.7 # Wega: 1 > 0.7
     reagents:
     - Heparin
-    - Toxin
+#    - Toxin # Commented by Wega
     - Napalm
     - ChlorineTrifluoride
     - TearGas
@@ -22,7 +26,7 @@
     - Benzene
     - Phenol
     - Bleach
-    - Pax
+#    - Pax # Commented by Wega
   - quantity: 5 # Medical chems
     weight: 2
     reagents:
@@ -44,7 +48,7 @@
     - Oil
     - Slime
     - WeldingFuel
-    - CarpoToxin
+#    - CarpoToxin # Commented by Wega
     - Histamine
     - SulfuricAcid
     - Fersilicite

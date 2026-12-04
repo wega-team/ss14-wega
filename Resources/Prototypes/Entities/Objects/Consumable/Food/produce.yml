@@ -276,15 +276,15 @@
   - type: MeleeWeapon
     damage:
       types:
-        Heat: 8
-        Caustic: 8
+        Heat: 3 # Wega: 8 > 3
+        Caustic: 5 # Wega: 8 > 5
   - type: Solution
     solution:
       reagents:
       - ReagentId: SulfuricAcid
-        Quantity: 7.5
+        Quantity: # Wega: 7.5 > 5
       - ReagentId: FluorosulfuricAcid
-        Quantity: 7.5
+        Quantity: 5 # Wega: 7.5 > 5
   - type: Produce
     plantId: DeathNettlePlants
   - type: MeleeChemicalInjector
