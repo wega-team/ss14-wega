@@ -50,6 +50,7 @@
   storage:
     back:
     - Flash
+    - Telescopicbaton #Corvax Wega
     # - StationCharter
 
 - type: chameleonOutfit
@@ -72,7 +73,7 @@
     eyes: ClothingEyesGlassesCommand
     mask: ClothingMaskGasCaptain
     neck: ClothingNeckWhiteMantleCaptain
-    
+
 - type: chameleonOutfit
   id: SherifChameleonOutfit
   job: Captain
