@@ -1325,7 +1325,7 @@
     chemicals:
       Histamine:
         min: 1
-        max: 25
+        max: 10 # Wega: 25 > 10
         potencyDivisor: 4
 
 - type: entity
@@ -1345,25 +1345,25 @@
   - type: Plant
     lifespan: 25
     maturation: 8
-    production: 6
+    production: 2 # Wega: 6 > 2
     yield: 2
     potency: 20
     growthStages: 5
   - type: PlantGrowth
-    waterConsumption: 0.7
-    nutrientConsumption: 0.8
+    waterConsumption: 1.4 # Wega: 0.7 > 1.4
+    nutrientConsumption: 1.6 # Wega: 0.8 > 1.6
   - type: PlantAtmospheric
-    lowHeatTolerance: 288 # 15°C
-    highHeatTolerance: 308 # 35°C
+    lowHeatTolerance: 293 # 15°C # Wega: 288 > 293
+    highHeatTolerance: 300 # 35°C # Wega: 308  > 300
   - type: PlantChemicals
     chemicals:
       SulfuricAcid:
         min: 1
-        max: 15
+        max: 5 # Wega: 15 > 5
         potencyDivisor: 6
       FluorosulfuricAcid:
         min: 1
-        max: 15
+        max: 5 # Wega: 15 > 5
         potencyDivisor: 6
 
 - type: entity
