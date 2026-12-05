@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-4.0",
-    "copyright": "Taken from Paradise Station predator.",
+    "copyright": "Taken from Paradise Station predator. Organ Restoration created by Golub using the TiniestShark background",
     "size": {
         "x": 32,
         "y": 32
@@ -9,6 +9,9 @@
     "states": [
         {
             "name": "thermal"
+        },
+        {
+            "name": "organ_restoration"
         }
     ]
 }

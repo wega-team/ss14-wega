@@ -17,3 +17,26 @@
       visible: false
   - type: InstantAction
     event: !type:ToggleActionEvent
+
+- type: entity
+  id: ActionChangelingOrganRestoration
+  parent: BaseDoAfterAction
+  name: Restorate organs
+  description: "Restore all the lost organs."
+  components:
+  - type: Action
+    useDelay: 10
+    sound:
+      path: /Audio/Effects/Fluids/splat.ogg
+      params:
+        volume: 5
+  - type: DoAfterArgs
+    delay: 10
+    breakOnMove: false
+    breakOnDamage: true
+  - type: Sprite
+    sprite: _Wega/Interface/Actions/action_changeling.rsi
+    layers:
+    - state: organ_restoration
+  - type: InstantAction
+    event: !type:ChangelingOrganRestorationActionEvent
