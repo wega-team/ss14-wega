@@ -79,6 +79,7 @@
     - RemoveMedHudTransition
     - RemoveDiaHudTransition
     - RemoveFakeMindShieldTransition
+    - RemoveLoyaltyTransition
 
 - type: surgeryPackage
   id: SlimeHeadImplantPackage
@@ -105,6 +106,7 @@
     - AndroidRemoveDiaHudTransition
     - AndroidRemoveMindShieldTransition
     - AndroidRemoveFakeMindShieldTransition
+    - AndroidRemoveLoyaltyTransition
 
 - type: surgeryPackage
   id: IpcHeadImplantPackage
@@ -112,3 +114,4 @@
     - IpcImplantHeadTransition
     - IpcRemoveMindShieldTransition
     - IpcRemoveFakeMindShieldTransition
+    - IpcRemoveLoyaltyTransition
