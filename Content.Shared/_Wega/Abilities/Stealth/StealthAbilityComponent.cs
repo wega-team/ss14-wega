@@ -25,11 +25,11 @@ public sealed partial class StealthAbilityComponent : Component
     /// Entity to hold the action prototype.
     /// </summary>
     public EntityUid? ActionEntity;
-	
-	// Время действия стелса, я молю не ставьте его больше, чем 
+
+	// Время действия стелса, я молю не ставьте его больше, чем
     [DataField, AutoNetworkedField]
     public TimeSpan Time = TimeSpan.FromSeconds(5);
-	
+
 	// параметр SetVisibility
     [DataField, AutoNetworkedField]
     public float StealthСoefficient = 0.1f;

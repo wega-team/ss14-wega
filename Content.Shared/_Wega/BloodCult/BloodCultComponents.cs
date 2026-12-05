@@ -1,3 +1,4 @@
+using Content.Shared.Audio;
 using Content.Shared.Mind;
 using Content.Shared.StatusIcon;
 using Robust.Shared.Audio;
@@ -107,7 +108,7 @@ public sealed partial class BloodRitualDimensionalRendingComponent : Component
 
     public float NextTimeTick { get; set; }
 
-    [DataField("ritualMusic")]
+    [DataField, AllowStereo]
     public SoundSpecifier RitualMusic = new SoundCollectionSpecifier("BloodCultMusic");
 
     public bool SoundPlayed;
@@ -194,7 +195,11 @@ public sealed partial class BloodCultBolaComponent : Component;
 /// Заглушка для логики
 /// </summary>
 [RegisterComponent]
-public sealed partial class BloodCultistEyesComponent : Component;
+public sealed partial class BloodCultistEyesComponent : Component
+{
+    [DataField]
+    public Color? OriginalEyeColor;
+}
 
 [RegisterComponent, NetworkedComponent]
 public sealed partial class BloodPentagramDisplayComponent : Component;

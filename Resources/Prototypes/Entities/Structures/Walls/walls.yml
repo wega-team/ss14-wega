@@ -83,7 +83,12 @@
     key: walls
     states:
     - !type:DiagonalSpriteSmoothing
-      mask: [ walls, windows, grilles, marble, doors ]
+      mask:
+      - walls
+      - windows
+      - grilles
+      - marble
+      - doors
       base: state
   - type: Airtight
     noAirWhenFullyAirBlocked: false
@@ -140,10 +145,29 @@
             min: 1
             max: 1
   - type: IconSmooth
-    key: walls
+    key: walls-material
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls, windows, grilles, marble, doors ]
+      mask:
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-material
+      - walls-marble
+      - walls
+      - grilles
+      - doors
       base: brick
   # Corvax-Wega-SoundInsolation-start
   - type: SoundInsulation
@@ -176,10 +200,29 @@
       - &ChangeNodeGirder !type:ChangeConstructionNodeBehavior
         node: girder
   - type: IconSmooth
-    key: walls
+    key: walls-material
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls, windows, grilles, marble, doors ]
+      mask:
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-material
+      - walls-marble
+      - walls
+      - grilles
+      - doors
       base: brass
   # Corvax-Wega-SoundInsolation-start
   - type: SoundInsulation
@@ -187,7 +230,7 @@
   # Corvax-Wega-SoundInsolation-end
 
 - type: entity
-  parent: [ BaseWall, StructureHealthWallWeak ]
+  parent: [ BaseWall, StructureHealthWallWeak, EdibleBase ]
   id: WallMeat
   name: meat wall
   description: Sticky.
@@ -217,12 +260,51 @@
       - !type:PlaySoundBehavior
         sound:
           collection: gib
+      - !type:SpillBehavior
+        solution: wallmeat
   - type: IconSmooth
-    key: walls
+    key: walls-material
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls, windows, grilles, marble, doors ]
+      mask:
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-material
+      - walls-marble
+      - walls
+      - grilles
+      - doors
       base: meat
+  - type: Edible
+    solution: wallmeat
+    trash:
+      - Girder
+  - type: BadFood # mice no eat
+  - type: FlavorProfile
+    flavors:
+    - chewy
+  - type: Solution
+    id: wallmeat
+    solution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 100
+      - ReagentId: UncookedAnimalProteins
+        Quantity: 60
+      - ReagentId: Fat
+        Quantity: 40
   # Corvax-Wega-SoundInsolation-start
   - type: SoundInsulation
     absorptionFactor: 0.4
@@ -249,7 +331,12 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls, windows, grilles, marble, doors ]
+      mask:
+      - walls
+      - windows
+      - grilles
+      - marble
+      - doors
       base: debug
 
 - type: entity
@@ -267,7 +354,10 @@
     states:
     - !type:CardinalCornerSpriteSmoothing
       mask: [ walls ]
-      altMask: [ windows, grilles, marble, doors ]
+      altMask: [
+        windows,
+        walls-marble,
+      ]
       base: debug
 
 - type: entity
@@ -277,11 +367,14 @@
   suffix: DEBUG, AltB
   components:
   - type: IconSmooth
-    key: marble
+    key: walls-marble
     states:
     - !type:CardinalCornerSpriteSmoothing
-      mask: [ marble ]
-      altMask: [ windows, grilles, walls, doors ]
+      mask: [ walls-marble ]
+      altMask: [
+        windows,
+        walls,
+      ]
       base: debug
 
 - type: entity
@@ -323,10 +416,29 @@
         - WallLayer
         density: 4000
   - type: IconSmooth
-    key: walls
+    key: walls-material
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls, windows, grilles, marble, doors ]
+      mask:
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-material
+      - walls-marble
+      - walls
+      - grilles
+      - doors
       base: gold
   # Corvax-Wega-SoundInsolation-start
   - type: SoundInsulation
@@ -361,10 +473,29 @@
         spawn:
           SheetPlasma1: *BaseWallSpawn
   - type: IconSmooth
-    key: walls
+    key: walls-material
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls, windows, grilles, marble, doors ]
+      mask:
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-material
+      - walls-marble
+      - walls
+      - grilles
+      - doors
       base: plasma
   - type: RadiationBlocker
     resistance: 5
@@ -380,15 +511,36 @@
   suffix: indestructible
   components:
   - type: Sprite
-    sprite: Structures/Walls/plastitanium.rsi
+    sprite: _Wega/Structures/Walls/plastitanium.rsi  # Corvax-Wega-Stylish-Edit
   - type: Icon
-    sprite: Structures/Walls/plastitanium.rsi
+    sprite: _Wega/Structures/Walls/plastitanium.rsi  # Corvax-Wega-Stylish-Edit
   - type: IconSmooth
-    key: walls
+    key: walls-plastitanium
     states:
+    # Corvax-Wega-Stylish-Edit-start
     - !type:CornerSpriteSmoothing
-      mask: [ walls, windows, grilles, marble, doors ]
-      base: plastitanium
+      mask:
+      - walls-plastitanium
+    # Corvax-Wega-Stylish-Edit-end
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - walls-exo
+      - walls-shuttle
+      - walls-material
+      - walls-marble
+      - walls
+      - grilles
+      - doors
+      base: wall
   - type: Fixtures
     fixtures:
       fix1:
@@ -474,10 +626,10 @@
   name: reinforced wall
   components:
   - type: Sprite
-    sprite: Structures/Walls/solid.rsi
+    sprite: _Wega/Structures/Walls/solid-reinforced.rsi # Corvax-Wega-Stylish-Edit
   - type: Icon
-    sprite: Structures/Walls/solid.rsi
-    state: rgeneric
+    sprite: _Wega/Structures/Walls/solid-reinforced.rsi # Corvax-Wega-Stylish-Edit
+    state: full
   - type: Construction
     graph: Girder
     node: reinforcedWall
@@ -496,9 +648,31 @@
   - type: IconSmooth
     key: walls
     states:
+    # Corvax-Wega-Stylish-Edit-start
     - !type:CornerSpriteSmoothing
-      mask: [ walls, windows, grilles, marble, doors ]
-      base: reinf_over
+      mask:
+      - walls
+    # Corvax-Wega-Stylish-Edit-end
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-material
+      - walls-marble
+      - walls
+      - grilles
+      - doors
+      base: wall
   - type: Appearance
   - type: GenericVisualizer
     visuals:
@@ -544,19 +718,41 @@
   suffix: rusted
   components:
   - type: Sprite
-    sprite: Structures/Walls/solid-rust.rsi
+    sprite: _Wega/Structures/Walls/solid-reinforced-rust.rsi # Corvax-Wega-Stylish-Edit
   - type: Icon
-    sprite: Structures/Walls/solid-rust.rsi
-    state: rgeneric
+    sprite: _Wega/Structures/Walls/solid-reinforced-rust.rsi # Corvax-Wega-Stylish-Edit
+    state: full
   - type: Construction
     graph: Girder
     node: reinforcedWallRust
   - type: IconSmooth
     key: walls
     states:
+    # Corvax-Wega-Stylish-Edit-start
     - !type:CornerSpriteSmoothing
-      mask: [ walls, windows, grilles, marble, doors ]
-      base: reinf_over
+      mask:
+      - walls
+    # Corvax-Wega-Stylish-Edit-end
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-material
+      - walls-marble
+      - walls
+      - grilles
+      - doors
+      base: wall
     # Rusted walls should be made weaker through a damage mod status effect.
 
 - type: entity
@@ -593,11 +789,29 @@
   - type: Icon
     sprite: Structures/Walls/marble.rsi
   - type: IconSmooth
-    key: marble
+    key: walls-marble
     states:
     - !type:CardinalCornerSpriteSmoothing
-      mask: [ marble ]
-      altMask: [ walls, windows, grilles, doors ]
+      mask: [ walls-marble ]
+      altMask:
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-material
+      - walls
+      - grilles
+      - doors
       base: wall
   - type: Fixtures
     fixtures:
@@ -666,10 +880,29 @@
         spawn:
           IngotSilver1: *BaseWallSpawn
   - type: IconSmooth
-    key: walls
+    key: walls-material
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls, windows, grilles, marble, doors ]
+      mask:
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-material
+      - walls-marble
+      - walls
+      - grilles
+      - doors
       base: silver
   # Corvax-Wega-SoundInsolation-start
   - type: SoundInsulation
@@ -751,19 +984,40 @@
   - type: RadiationBlocker
     resistance: 5
   - type: Sprite
-    sprite: Structures/Walls/shuttle.rsi
+    sprite: _Wega/Structures/Walls/shuttle.rsi # Corvax-Wega-Stylish-Edit
   - type: Icon
-    sprite: Structures/Walls/shuttle.rsi
+    sprite: _Wega/Structures/Walls/shuttle.rsi # Corvax-Wega-Stylish-Edit
     state: full
   - type: Construction
     graph: Girder
     node: shuttleWall
   - type: IconSmooth
-    key: walls
+    key: walls-shuttle
     states:
+    # Corvax-Wega-Stylish-Edit-start
     - !type:CornerSpriteSmoothing
-      mask: [ walls, windows, grilles, marble, doors ]
-      base: state
+      mask:
+      - walls-shuttle
+    # Corvax-Wega-Stylish-Edit-end
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - walls-exo
+      - walls-plastitanium
+      - walls-material
+      - walls-marble
+      - walls
+      - grilles
+      - doors
+      base: wall
   - type: Appearance
   - type: GenericVisualizer
     visuals:
@@ -801,13 +1055,13 @@
   name: solid wall
   components:
   - type: Sprite
-    sprite: Structures/Walls/solid.rsi
+    sprite: _Wega/Structures/Walls/solid.rsi # Corvax-Wega-Stylish-Edit
   - type: WallReplacementMarker
   - type: Construction
     graph: Girder
     node: wall
   - type: Icon
-    sprite: Structures/Walls/solid.rsi
+    sprite: _Wega/Structures/Walls/solid.rsi # Corvax-Wega-Stylish-Edit
   - type: RCDDeconstructable
     cost: 6
     delay: 8
@@ -828,9 +1082,31 @@
   - type: IconSmooth
     key: walls
     states:
+    # Corvax-Wega-Stylish-Edit-start
     - !type:CornerSpriteSmoothing
-      mask: [ walls, windows, grilles, marble, doors ]
-      base: solid
+      mask:
+      - walls
+    # Corvax-Wega-Stylish-Edit-end
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-material
+      - walls-marble
+      - walls
+      - grilles
+      - doors
+      base: wall
 
 - type: entity
   parent: [ WallDiagonalBase, StructureHealthWall ]
@@ -864,12 +1140,32 @@
   - type: Construction
     graph: Girder
     node: wallrust
-  - type: IconSmooth
-    key: walls
-    states:
-    - !type:CornerSpriteSmoothing
-      mask: [ walls, windows, grilles, marble, doors ]
-      base: solid
+#  - type: IconSmooth
+#    key: walls
+#    states:
+#    - !type:CardinalCornerSpriteSmoothing
+#      mask: [ walls ]
+#      altMask:
+#      - windows
+#      - windows-reinf
+#      - windows-tinted
+#      - windows-plasma
+#      - windows-plasma-reinf
+#      - windows-uranium
+#      - windows-uranium-reinf
+#      - windows-exo
+#      - windows-shuttle
+#      - windows-plastitanium
+#      - windows-regal
+#      - walls-exo
+#      - walls-shuttle
+#      - walls-plastitanium
+#      - walls-material
+#      - walls-marble
+#      - walls
+#      - grilles
+#      - doors
+#      base: wall
   # Rusted walls should be made weaker through a damage mod status effect.
 
 - type: entity
@@ -887,15 +1183,36 @@
       - *SoundMetalSlam
       - *SpawnSteel
   - type: Sprite
-    sprite: Structures/Walls/exo.rsi
+    sprite: _Wega/Structures/Walls/exo.rsi # Corvax-Wega-Stylish-Edit
   - type: Icon
-    sprite: Structures/Walls/exo.rsi
+    sprite: _Wega/Structures/Walls/exo.rsi # Corvax-Wega-Stylish-Edit
   - type: IconSmooth
-    key: walls
+    key: walls-exo
     states:
+    # Corvax-Wega-Stylish-Edit-start
     - !type:CornerSpriteSmoothing
-      mask: [ walls, windows, grilles, marble, doors ]
-      base: solid
+      mask:
+      - walls-exo
+    # Corvax-Wega-Stylish-Edit-end
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-material
+      - walls-marble
+      - walls
+      - grilles
+      - doors
+      base: wall
   - type: Construction
     graph: Girder
     node: wallChitin
@@ -910,10 +1227,10 @@
   name: reinforced exodermis
   components:
   - type: Sprite
-    sprite: Structures/Walls/exo.rsi
+    sprite: _Wega/Structures/Walls/exo-reinforced.rsi # Corvax-Wega-Stylish-Edit
   - type: Icon
-    sprite: Structures/Walls/exo.rsi
-    state: rgeneric
+    sprite: _Wega/Structures/Walls/exo-reinforced.rsi # Corvax-Wega-Stylish-Edit
+    state: full
   - type: Damageable
     damageModifierSet: PlasteelStaticMod
   - type: Destructible
@@ -940,11 +1257,32 @@
   - type: RadiationBlocker
     resistance: 5
   - type: IconSmooth
-    key: walls
+    key: walls-exo
     states:
+    # Corvax-Wega-Stylish-Edit-start
     - !type:CornerSpriteSmoothing
-      mask: [ walls, windows, grilles, marble, doors ]
-      base: reinf_over
+      mask:
+      - walls-exo
+    # Corvax-Wega-Stylish-Edit-end
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-material
+      - walls-marble
+      - walls
+      - grilles
+      - doors
+      base: wall
   - type: Construction
     graph: Girder
     node: reinforcedWallChitin
@@ -960,15 +1298,21 @@
   name: mechadermis wall
   components:
   - type: Sprite
-    sprite: Structures/Walls/exo-borg.rsi
+    sprite: _Wega/Structures/Walls/exo-borg.rsi # Corvax-Wega-Stylish-Edit
   - type: Icon
-    sprite: Structures/Walls/exo-borg.rsi
+    sprite: _Wega/Structures/Walls/exo-borg.rsi # Corvax-Wega-Stylish-Edit
   - type: IconSmooth
-    key: walls
+    key: walls-exo-borg
     states:
+    # Corvax-Wega-Stylish-Edit-start
     - !type:CornerSpriteSmoothing
-      mask: [ walls, windows, grilles, marble, doors ]
-      base: xenoborg
+      mask:
+      - walls-exo-borg
+    # Corvax-Wega-Stylish-Edit-end
+      - windows-exo-borg
+      - grilles
+      - doors
+      base: wall
   # Corvax-Wega-SoundInsolation-start
   - type: SoundInsulation
     absorptionFactor: 0.3
@@ -988,6 +1332,16 @@
   - type: Icon
     sprite: Structures/Walls/exo-borg-diagonal.rsi
     state: state0
+  - type: IconSmooth
+    key: walls-exo-borg
+    states:
+    - !type:DiagonalSpriteSmoothing
+      mask:
+      - walls-exo-borg
+      - windows-exo-borg
+      - grilles
+      - doors
+      base: state
   # Corvax-Wega-SoundInsolation-start
   - type: SoundInsulation
     absorptionFactor: 0.3
@@ -1029,10 +1383,29 @@
         - WallLayer
         density: 6000
   - type: IconSmooth
-    key: walls
+    key: walls-material
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls, windows, grilles, marble, doors ]
+      mask:
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-material
+      - walls-marble
+      - walls
+      - grilles
+      - doors
       base: uranium
   - type: RadiationBlocker
     resistance: 6
@@ -1072,10 +1445,29 @@
         spawn:
           MaterialWoodPlank1: *BaseWallSpawn
   - type: IconSmooth
-    key: walls
+    key: walls-material
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls, windows, grilles, marble, doors ]
+      mask:
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-material
+      - walls-marble
+      - walls
+      - grilles
+      - doors
       base: wood
   # Corvax-Wega-SoundInsolation-start
   - type: SoundInsulation
@@ -1112,10 +1504,29 @@
         spawn:
           MaterialWebSilk1: *BaseWallSpawn
   - type: IconSmooth
-    key: webs
+    key: walls-material
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls, windows, grilles, marble, doors, webs ]
+      mask:
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-material
+      - walls-marble
+      - walls
+      - grilles
+      - doors
       base: wall
   - type: Construction
     graph: WebStructures
@@ -1146,7 +1557,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls, windows, grilles, marble, doors ]
+      mask:
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-material
+      - walls-marble
+      - walls
+      - grilles
+      - doors
       base: mining
   - type: Appearance
 
@@ -1252,7 +1682,26 @@
     key: walls
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ walls, windows, grilles, marble, doors ]
+      mask:
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - windows-regal
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-material
+      - walls-marble
+      - walls
+      - grilles
+      - doors
       base: concrete
   # Corvax-Wega-SoundInsolation-start
   - type: SoundInsulation
@@ -1318,12 +1767,16 @@
     key: cards
     states:
     - !type:CornerSpriteSmoothing
-      mask: [ cards ]
+      mask:
+      - cards
+      - grilles
+      - doors
       base: card
   - type: Occluder
   - type: BlockWeather
   - type: SunShadowCast
-  # Corvax-Wega-SoundInsolation-start
-  - type: SoundInsulation
+  # Corvax-Wega-start
+  - type: SoundInsulation # Corvax-Wega-SoundInsolation
     absorptionFactor: 0.08
-  # Corvax-Wega-SoundInsolation-end
+  - type: StylishSprite # Corvax-Wega-Stylish
+  # Corvax-Wega-end

@@ -24,7 +24,7 @@
   components:
   - type: Sprite
     sprite: _Wega/Clothing/Back/Satchels/captain_white.rsi
-    
+
 - type: entity
   parent: ClothingBackpackSatchel
   id: ClothingSatchelsCapitanGreen

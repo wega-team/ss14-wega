@@ -400,7 +400,7 @@
 
 - type: surgeryNode
   id: IpcAmputateRightFootProcess
-  description: Отсоединение правой стопы 
+  description: Отсоединение правой стопы
   bodyPart: right_foot
   transitions:
     - IpcAmputateRightFootProcessTransition

@@ -1,4 +1,4 @@
-﻿using Content.Shared.Veil.Cult;
+using Content.Shared.Veil.Cult;
 using Content.Shared.Veil.Cult.Components;
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;

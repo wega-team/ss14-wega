@@ -46,12 +46,12 @@
   parent: BaseJumpsuitRecipe
   id: ClothingUniformJumpsuitPostman
   result: ClothingUniformJumpsuitPostman
-  
+
 - type: latheRecipe
   parent: BaseJumpsuitRecipe
   id: ClothingUniformJumpskirtPostman
   result: ClothingUniformJumpskirtPostman
-  
+
 - type: latheRecipe
   parent: BaseCommandJumpsuitRecipe
   id: ClothingUniformJumpsuitBlueShield
@@ -158,7 +158,7 @@
   parent: BaseNeckClothingCommandRecipe
   id: ClothingNeckWhiteMantleCaptain
   result: ClothingNeckWhiteMantleCaptain
-  
+
 # Sheath
 - type: latheRecipe
   parent: BaseSheath
@@ -174,7 +174,7 @@
   parent: BaseSheath
   id: ClothingBeltSheath
   result: ClothingBeltSheath
-  
+
 # Pouch
 - type: latheRecipe
   parent: BasePouch
@@ -185,14 +185,13 @@
   parent: BasePouch
   id: PouchMaterial
   result: PouchMaterial
-  
+
 - type: latheRecipe
   parent: BasePouch
   id: PouchMedical
   result: PouchMedical
-  
+
 - type: latheRecipe
   parent: BasePouch
   id: PouchSec
   result: PouchSec
-

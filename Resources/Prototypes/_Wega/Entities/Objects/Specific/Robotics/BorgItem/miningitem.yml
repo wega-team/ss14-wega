@@ -55,7 +55,7 @@
   - type: ContainerContainer
     containers:
       upgrades: !type:Container
-      
+
 - type: entity
   id: MailBagBorg
   name: mail bag cyborg
@@ -89,7 +89,7 @@
     tags:
     - DocumentBorg
   - type: PointsCard
-  
+
 - type: entity
   name: plasma cutter adv
   parent: WeaponPlasmaCutter
@@ -100,10 +100,13 @@
     sprite: _Wega/Objects/Weapons/Guns/Plasma/adv_cutter.rsi
     state: icon
   - type: Gun
-    fireRate: 2
+    fireRate: 75
   - type: Battery
     maxCharge: 2500
     startingCharge: 2500
   - type: BatteryAmmoProvider
     proto: BulletPlasmaCutterMagma
     fireCost: 75
+  - type: EmpResistance
+    strengthMultiplier: 0
+    durationMultiplier: 0

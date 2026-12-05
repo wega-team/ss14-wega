@@ -66,7 +66,6 @@ namespace Content.IntegrationTests.Tests
         public override PoolSettings PoolSettings => new PoolSettings()
         {
             Connected = true,
-            Dirty = true,
         };
 
         private const bool SkipTestMaps = true;
@@ -154,10 +153,12 @@ namespace Content.IntegrationTests.Tests
         {
             {"/Maps/bagel.yml", ["RubberStampMime"]},
             {"/Maps/reach.yml", ["HandheldCrewMonitor"]},
+            {"/Maps/hike.yml", ["HandheldCrewMonitor"]},
             {"/Maps/Shuttles/ShuttleEvent/honki.yml", ["GoldenBikeHorn", "RubberStampClown"]},
             {"/Maps/Shuttles/ShuttleEvent/syndie_evacpod.yml", ["RubberStampSyndicate"]},
             {"/Maps/Shuttles/ShuttleEvent/cruiser.yml", ["ShuttleGunPerforator"]},
             {"/Maps/Shuttles/ShuttleEvent/instigator.yml", ["ShuttleGunFriendship"]},
+            {"/Maps/Nonstations/wizardsden.yml", ["RubberStampWizard"]},
         };
 
         /// <summary>

@@ -57,27 +57,27 @@
             - tag: Sunflower
               name: construction-graph-tag-sunflower
               icon:
-                sprite: _Wega/Objects/Specific/Hydroponics/sunflower.rsi
+                sprite: Objects/Specific/Hydroponics/sunflower.rsi
                 state: produce
             - tag: Sunflower
               name: construction-graph-tag-sunflower
               icon:
-                sprite: _Wega/Objects/Specific/Hydroponics/sunflower.rsi
+                sprite: Objects/Specific/Hydroponics/sunflower.rsi
                 state: produce
             - tag: Sunflower
               name: construction-graph-tag-sunflower
               icon:
-                sprite: _Wega/Objects/Specific/Hydroponics/sunflower.rsi
+                sprite: Objects/Specific/Hydroponics/sunflower.rsi
                 state: produce
             - tag: Sunflower
               name: construction-graph-tag-sunflower
               icon:
-                sprite: _Wega/Objects/Specific/Hydroponics/sunflower.rsi
+                sprite: Objects/Specific/Hydroponics/sunflower.rsi
                 state: produce
             - tag: Sunflower
               name: construction-graph-tag-sunflower
               icon:
-                sprite: _Wega/Objects/Specific/Hydroponics/sunflower.rsi
+                sprite: Objects/Specific/Hydroponics/sunflower.rsi
                 state: produce
               doAfter: 10
     - node: sunflowerbouquet
@@ -158,7 +158,7 @@
             - tag: Sunflower
               name: construction-graph-tag-sunflower
               icon:
-                sprite: _Wega/Objects/Specific/Hydroponics/sunflower.rsi
+                sprite: Objects/Specific/Hydroponics/sunflower.rsi
                 state: produce
             - tag: Peaceflower
               name: construction-graph-tag-peaceflower

@@ -655,11 +655,14 @@
     hands:
     - item: BorgGeneratorCommonCandy
     - hand:
-        emptyRepresentative: FoodProduceLollipopMedical
-        emptyLabel: borg-slot-candy-empty
+        emptyRepresentative: BorgIconKitchenIcon
+        emptyLabel: borg-slot-food-empty
         whitelist:
-          tags:
-          - Lollipops
+          components:
+          - Edible
+        blacklist:
+          components:
+          - Clothing
     - item: BorgDrinkSolutionBase
     - item: BorgGeneratorCup
     - hand:
@@ -778,6 +781,8 @@
           - FitsInDispenser
           tags:
           - Dinnerware
+          - Cook
+          - Cookware
     - hand:
         emptyLabel: borg-slot-ingredient-empty
         emptyRepresentative: BorgModuleRawIngredientPlaceholder
@@ -965,6 +970,7 @@
       overlaySprite:
         sprite: _Wega/Mobs/Silicon/chassis.rsi
         state: borg_sheild_teleskop
+    - type: FlashImmunity
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: sheild-module }
   - type: Tag
@@ -1012,6 +1018,7 @@
       reflectProb: 0.5
       reflects:
         - Energy
+    - type: FlashImmunity
     - type: SimpleSpriteOverlay
       overlaySprite:
         sprite: _Wega/Mobs/Silicon/chassis.rsi
@@ -1063,6 +1070,7 @@
       overlaySprite:
         sprite: _Wega/Mobs/Silicon/chassis.rsi
         state: borg_sheild_bullet
+    - type: FlashImmunity
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: sheild-module }
   - type: Tag
@@ -1106,6 +1114,7 @@
     - type: TelekinesisGen
       itemPrototype: RiotSheildBorg
       handPos: Left
+    - type: FlashImmunity
     - type: SimpleSpriteOverlay
       overlaySprite:
         sprite: _Wega/Mobs/Silicon/chassis.rsi
@@ -1188,7 +1197,7 @@
     - BorgModuleSecurity
     - BorgModuleLethalSec
 
-## Jaintor    
+## Jaintor
 
 - type: entity
   id: BorgModuleRestock
@@ -1610,6 +1619,7 @@
     hands:
     - item: BorgWeaponSniperHristovAdvanced
     - item: WeaponPistolDesertEagleBorg
+    - item: EnergyDaggerLoud
     - item: PinpointerSyndicateNuclear
     - item: PinpointerUniversal # Corvax-Wega-Robot-add
   - type: ComponentBorgModule
@@ -1650,7 +1660,7 @@
   - type: ItemBorgModule
     hands:
     - item: WeaponSubMachineGunC20rROWAdvensed
-    - item: CyborgEnergySword
+    - item: CyborgEnergySwordDouble
     - item: PinpointerSyndicateNuclear
     - item: PinpointerUniversal # Corvax-Wega-Robot-add
   - type: ComponentBorgModule
@@ -1779,9 +1789,9 @@
   - type: ItemBorgModule
     hands:
     - item: HandheldHealthAnalyzer
-    - item: BorgHypoGeneratedSyndieGeneral
     - item: BaseBorgHypoSyndie
     - item: DefibrillatorSyndicateCyborg
+    - item: BorgHypoGeneratedSyndieGeneral
     - item: Jug
       hand:
         emptyLabel: borg-slot-chemical-containers-empty

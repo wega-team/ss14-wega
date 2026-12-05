@@ -24,7 +24,7 @@
   components:
   - type: Sprite
     sprite: _Wega/Clothing/Back/Backpacks/postman.rsi
-    
+
 - type: entity
   parent: ClothingBackpack
   id: ClothingBackpackCapitanWhite
@@ -33,7 +33,7 @@
   components:
   - type: Sprite
     sprite: _Wega/Clothing/Back/Backpacks/captain_white.rsi
-    
+
 - type: entity
   parent: ClothingBackpack
   id: ClothingBackpackCapitanGreen

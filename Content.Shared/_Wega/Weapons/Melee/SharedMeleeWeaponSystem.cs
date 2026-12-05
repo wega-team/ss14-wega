@@ -22,4 +22,16 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         args.PushMarkup(Loc.GetString("damage-booster",
                 ("booster", booster)));
     }
+
+    [SubscribeLocalEvent]
+    private void OnArmorPenetrationExamine(EntityUid uid, MeleeWeaponComponent component, ExaminedEvent args)
+    {
+        if (component.ArmorPenetration <= 0f)
+            return;
+
+        var penetration = MathF.Round(component.ArmorPenetration * 100f);
+
+        args.PushMarkup(Loc.GetString("melee-armor-penetration",
+            ("penetration", penetration)));
+    }
 }

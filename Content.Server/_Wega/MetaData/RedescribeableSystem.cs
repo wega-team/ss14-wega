@@ -41,7 +41,7 @@ public sealed partial class RedescribeableSystem : EntitySystem
 		}
 		else
 			_metaData.SetEntityDescription(entity, name, entity.Comp2);
-		
+
         if (entity.Comp1.Namenaid && entity.Comp1.User != null)
 		{
 			var val = Loc.GetString(entity.Comp1.NameIn, ("owner", entity.Comp1.User));
@@ -50,7 +50,7 @@ public sealed partial class RedescribeableSystem : EntitySystem
 
 
 		entity.Comp1.Used = true;
-		
+
         return true;
     }
 

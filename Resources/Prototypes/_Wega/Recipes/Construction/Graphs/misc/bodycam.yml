@@ -43,4 +43,3 @@
       steps:
       - tool: Slicing
         doAfter: 2
-

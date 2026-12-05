@@ -17,7 +17,7 @@
     damage:
       types:
         Heat: -3
-        Blunt: -3   
+        Blunt: -3
         Slash: -3
         Piercing: -3
         Shock: -1

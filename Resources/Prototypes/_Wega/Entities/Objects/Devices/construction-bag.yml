@@ -27,7 +27,7 @@
       tags:
         - ConstructionMaterial
   - type: Dumpable
-  
+
 - type: entity
   parent: BaseStorageItem
   id: TechDiskBag
@@ -54,7 +54,7 @@
         - TechnologyDisk
   - type: Dumpable
   - type: MagnetPickup
-  
+
 - type: entity
   parent: BaseStorageItem
   id: TechDiskBagT3

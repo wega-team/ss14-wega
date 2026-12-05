@@ -142,6 +142,8 @@
     airBlocked: false
   - type: RadiationBlocker
     enabled: false
+  - type: SoundInsulation # Corvax-Wega-SoundInsolation
+    isolates: false # Corvax-Wega-SoundInsolation
 
 - type: entity
   parent: ShuttersNormal
@@ -185,6 +187,8 @@
     airBlocked: false
   - type: RadiationBlocker
     enabled: false
+  - type: SoundInsulation # Corvax-Wega-SoundInsolation
+    isolates: false # Corvax-Wega-SoundInsolation
 
 - type: entity
   id: ShuttersWindow
@@ -237,6 +241,8 @@
     airBlocked: false
   - type: RadiationBlocker
     enabled: false
+  - type: SoundInsulation # Corvax-Wega-SoundInsolation
+    isolates: false # Corvax-Wega-SoundInsolation
 
 # Frame for construction
 - type: entity
@@ -283,3 +289,4 @@
         - HighImpassable
   - type: Transform
     noRot: false
+  - type: StylishSprite # Corvax-Wega-Stylish

@@ -70,6 +70,7 @@
         types:
           Blunt: 5
           Slash: 7
+          Structural: 8
     - type: TypingIndicator
       proto: alien
     - type: Tag
@@ -195,6 +196,12 @@
       types:
         Blunt: 8
         Slash: 12
+  - type: Tag
+    tags:
+    - Carp
+    - DoorBumpOpener
+    - CannotSuicide
+    - RiftHealAura 
     # Corvax-Wega-End
 
 - type: entity
@@ -311,4 +318,10 @@
         Blunt: 10
         Slash: 15
         Bloodloss: 5
+  - type: Tag
+    tags:
+    - Carp
+    - DoorBumpOpener
+    - CannotSuicide
+    - RiftHealAura 
   # Corvax-Wega-mewmew-end

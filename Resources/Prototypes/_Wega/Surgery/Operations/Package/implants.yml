@@ -74,9 +74,22 @@
   id: HeadImplantPackage
   transitions:
     - ImplantingHeadTransition
+    - ImplantingEyesTransition
     - RemoveMindShieldTransition
+    - RemoveMedHudTransition
+    - RemoveDiaHudTransition
     - RemoveFakeMindShieldTransition
     - RemoveLoyaltyTransition
+
+- type: surgeryPackage
+  id: SlimeHeadImplantPackage
+  transitions:
+    - SlimeImplantingHeadTransition
+    - SlimeImplantingEyesTransition
+    - SlimeRemoveMindShieldTransition
+    - SlimeRemoveMedHudTransition
+    - SlimeRemoveDiaHudTransition
+    - SlimeRemoveFakeMindShieldTransition
 
 - type: surgeryPackage
   id: ThroatImplantPackage
@@ -88,6 +101,9 @@
   id: AndroidHeadImplantPackage
   transitions:
     - AndroidImplantHeadTransition
+    - AndroidImplantingEyesTransition
+    - AndroidRemoveMedHudTransition
+    - AndroidRemoveDiaHudTransition
     - AndroidRemoveMindShieldTransition
     - AndroidRemoveFakeMindShieldTransition
     - AndroidRemoveLoyaltyTransition

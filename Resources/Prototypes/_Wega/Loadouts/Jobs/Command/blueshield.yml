@@ -34,7 +34,7 @@
   id: BlueShieldJumpsuitAlt
   equipment:
     jumpsuit: ClothingUniformJumpsuitBlueShieldRock
-    
+
 - type: loadout
   id: BlueShieldJumpsuit
   equipment:
@@ -114,7 +114,7 @@
   id: BlueShieldOuterWinter
   equipment:
     outerClothing: ClothingOuterWinterBlueShield
-    
+
 - type: loadout
   id: BlueShieldOuterWinterAlt
   equipment:
