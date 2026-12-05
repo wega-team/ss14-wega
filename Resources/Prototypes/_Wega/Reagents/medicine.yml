@@ -47,10 +47,10 @@
       - !type:Satiate
         satiationType: Thirst
         factor: 3
-      - !type:EvenHealthChange  
+      - !type:EvenHealthChange
         conditions:
         - !type:MetabolizerTypeCondition
-          type: [ BloodCultist ] 
+          type: [ BloodCultist ]
         damage:
           Brute: -2.5
           Burn: -1.0
