@@ -1,1 +1,1 @@
-changeling-organ-restoration-doafter = [color=red]Из { CAPITALIZE(SUBJECT($user)) } появляются новые части тела![/color]
+changeling-organ-regeneration-doafter = Из {CAPITALIZE(THE($user))} вырастают новые части тела!

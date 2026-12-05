@@ -18,10 +18,10 @@
   productComponents: ChangelingThermalVisionDummy
 
 - type: listing
-  id: ChangelingOrganRestoration
-  name: changeling-catalog-organ-restoration-name
-  description: changeling-catalog-organ-restoration-desc
-  icon: { sprite: _Wega/Interface/Actions/action_changeling.rsi, state: organ_restoration }
+  id: ChangelingOrganRegeneration
+  name: changeling-catalog-organ-regeneration-name
+  description: changeling-catalog-organ-regeneration-desc
+  icon: { sprite: _Wega/Interface/Actions/action_changeling.rsi, state: organ_regeneration }
   applyToMob: true
   cost:
     ChangelingDNA: 10
@@ -30,5 +30,5 @@
   conditions:
   - !type:ListingLimitedStockCondition
     stock: 1
-  productAction: ActionChangelingOrganRestoration
+  productAction: ActionChangelingOrganRegeneration
 

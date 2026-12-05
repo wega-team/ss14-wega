@@ -1,5 +1,5 @@
 changeling-catalog-thermal-vision-name = Тепловое зрение
 changeling-catalog-thermal-vision-desc = Вы модифицируете свои фоторецепторы и обостряете свои чувства, чтобы обрести способность видеть сквозь стены живых существ. Становится доступно для приобретения после поглощения хотя бы двух тел.
 
-changeling-catalog-organ-restoration-name = Восстановление органов
-changeling-catalog-organ-restoration-desc = Вы настраиваете свои силы на создание потеряных органов. Это единственный способ восстановить органы, так как стазис на это не способен.
+changeling-catalog-organ-regeneration-name = Восстановление органов
+changeling-catalog-organ-regeneration-desc = Вы настраиваете свои силы на создание потеряных органов. Это единственный способ восстановить органы, так как стазис на это не способен.
