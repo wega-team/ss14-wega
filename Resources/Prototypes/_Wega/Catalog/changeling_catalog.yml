@@ -24,7 +24,7 @@
   icon: { sprite: _Wega/Interface/Actions/action_changeling.rsi, state: organ_regeneration }
   applyToMob: true
   cost:
-    ChangelingDNA: 10
+    ChangelingDNA: 0
   categories:
   - ChangelingStoreUtility
   conditions:
