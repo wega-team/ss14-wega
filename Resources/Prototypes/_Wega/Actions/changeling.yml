@@ -17,3 +17,25 @@
       visible: false
   - type: InstantAction
     event: !type:ToggleActionEvent
+
+- type: entity
+  id: ActionChangelingOrganRegeneration
+  parent: BaseDoAfterAction
+  name: Regenerate organs
+  description: "Regenerate all the lost organs."
+  components:
+  - type: Action
+    checkCanInteract: false 
+    raiseOnAction: true
+    useDelay: 10
+  - type: DoAfterArgs
+    delay: 10
+    breakOnMove: false
+    breakOnDamage: true
+  - type: Sprite
+    sprite: _Wega/Interface/Actions/action_changeling.rsi
+    layers:
+    - state: organ_regeneration
+  - type: InstantAction
+    event: !type:ChangelingOrganRegenerationActionEvent
+  - type: ChangelingOrganRegeneration

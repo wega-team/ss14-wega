@@ -175,7 +175,7 @@ public sealed partial class SurgerySystem : EntitySystem
         }
     }
 
-    private void RestoreMissingOrgans(Entity<OperatedComponent> entity)
+    public void RestoreMissingOrgans(Entity<OperatedComponent> entity)
     {
         if (!TryComp<BodyComponent>(entity, out var body) || body.Organs == null)
             return;

@@ -16,3 +16,19 @@
     count: 2
     lock: true
   productComponents: ChangelingThermalVisionDummy
+
+- type: listing
+  id: ChangelingOrganRegeneration
+  name: changeling-catalog-organ-regeneration-name
+  description: changeling-catalog-organ-regeneration-desc
+  icon: { sprite: _Wega/Interface/Actions/action_changeling.rsi, state: organ_regeneration }
+  applyToMob: true
+  cost:
+    ChangelingDNA: 0
+  categories:
+  - ChangelingStoreUtility
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  productAction: ActionChangelingOrganRegeneration
+
