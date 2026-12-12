@@ -332,12 +332,12 @@
     antags:
     - !type:FixedAntagCount
       proto: MothershipCore
-    - !type:LinearAntagCount
+    - !type:LinearAntagCount # Corvax-Wega-Xenoborgs-Comeback
       proto: Xenoborg
-      playerRatio: 10
+      playerRatio: 10 # Corvax-Wega-Xenoborgs-Comeback-start
       range:
         min: 2
-        max: 4
+        max: 4 # Corvax-Wega-Xenoborgs-Comeback-end
   - type: DynamicRuleCost
     cost: 100
 
@@ -346,7 +346,7 @@
   id: Xenoborgs
   components:
   - type: GameRule
-    minPlayers: 20
+    minPlayers: 20 # Corvax-Wega-Xenoborgs-Comeback
 
 # This rule makes the chosen players unable to get other antag rules, as a way to prevent metagaming job rolls.
 # Put this before antags assigned to station jobs, but after non-job antags (NukeOps/Wiz).
