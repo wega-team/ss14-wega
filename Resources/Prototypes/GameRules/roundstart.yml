@@ -332,9 +332,12 @@
     antags:
     - !type:FixedAntagCount
       proto: MothershipCore
-    - !type:FixedAntagCount
+    - !type:LinearAntagCount
       proto: Xenoborg
-      count: 4
+      playerRatio: 10
+      range:
+        min: 2
+        max: 4
   - type: DynamicRuleCost
     cost: 100
 
@@ -343,7 +346,7 @@
   id: Xenoborgs
   components:
   - type: GameRule
-    minPlayers: 30
+    minPlayers: 20
 
 # This rule makes the chosen players unable to get other antag rules, as a way to prevent metagaming job rolls.
 # Put this before antags assigned to station jobs, but after non-job antags (NukeOps/Wiz).
