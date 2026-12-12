@@ -131,7 +131,7 @@
       collection: WeakHit
     forceSound: true
   - type: StaminaDamageOnCollide
-    damage: 8
+    damage: 20 # Corvax-Wega-Disabler-Rebalance
 
 - type: entity
   parent: BaseBullet
