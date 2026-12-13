@@ -57,6 +57,8 @@ public sealed partial class ServerStationJobsSystem : StationJobsSystem
             _cachedAvailableJobs = GenerateJobsAvailableEvent();
             RaiseNetworkEvent(_cachedAvailableJobs, Filter.Empty().AddPlayers(_player.Sessions));
             _availableJobsDirty = false;
+            var ev = new StationJobsUpdatedEvent();
+            RaiseLocalEvent(ref ev);
         }
     }
 

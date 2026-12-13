@@ -25,6 +25,7 @@ public sealed partial class GeneralStationRecordConsoleBoundUserInterface : Boun
         _window.OnKeySelected += SelectStationRecord;
         _window.OnFiltersChanged += SetStationRecordFilter;
         _window.OnDeleted += id => SendPredictedMessage(new DeleteStationRecord(id));
+        _window.OnJobAdjust += (job, amount) => SendMessage(new AdjustStationJobMsg(job, amount));
 
         Update();
     }
@@ -32,6 +33,8 @@ public sealed partial class GeneralStationRecordConsoleBoundUserInterface : Boun
     public override void Update()
     {
         base.Update();
+
+        UpdateJobs();
 
         if (!EntMan.TryGetComponent(Owner, out GeneralStationRecordConsoleComponent? comp))
             return;
@@ -53,27 +56,10 @@ public sealed partial class GeneralStationRecordConsoleBoundUserInterface : Boun
         _window?.UpdateState(comp.ActiveKey, record, listing, comp.Filter, comp.CanDeleteEntries);
     }
 
-    // Corvax-Wega-Record-start
-    // private void OnJobsAdd(ButtonEventArgs args)
-    // {
-    //     if (args.Button.Parent?.Parent is not JobRow row || row.Job == null)
-    //         return;
-
-    //     var netEntity = _entityManager.GetNetEntity(_playerManager.LocalSession?.AttachedEntity ?? EntityUid.Invalid);
-    //     AdjustStationJobMsg msg = new(netEntity, row.Job, 1);
-    //     SendMessage(msg);
-    // }
-
-    // private void OnJobsSubtract(ButtonEventArgs args)
-    // {
-    //     if (args.Button.Parent?.Parent is not JobRow row || row.Job == null)
-    //         return;
-
-    //     var netEntity = _entityManager.GetNetEntity(_playerManager.LocalSession?.AttachedEntity ?? EntityUid.Invalid);
-    //     AdjustStationJobMsg msg = new(netEntity, row.Job, -1);
-    //     SendMessage(msg);
-    // }
-    // Corvax-Wega-Record-end
+    public void UpdateJobs()
+    {
+        _window?.UpdateJobs(EntMan.TryGetComponent(Owner, out StationRecordsJobSlotsComponent? jobSlots) ? jobSlots.Jobs : null);
+    }
 
     private void SelectStationRecord(uint? key)
     {

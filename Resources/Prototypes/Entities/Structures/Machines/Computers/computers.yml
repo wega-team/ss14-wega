@@ -313,6 +313,7 @@
   description: This can be used to check station records.
   components:
   - type: GeneralStationRecordConsole
+  - type: StationRecordsJobSlots # Corvax-Wega-Records-JobSlots
   - type: UserInterface
     interfaces:
         enum.GeneralStationRecordConsoleKey.Key:
