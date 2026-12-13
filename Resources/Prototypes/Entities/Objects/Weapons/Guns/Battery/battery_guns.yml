@@ -698,7 +698,7 @@
       - Belt
   - type: BatteryAmmoProvider
     proto: BulletDisabler
-    fireCost: 40 # Corvax-Wega-Disabler-Rebalance
+    fireCost: 50 # Corvax-Wega-Disabler-Rebalance
   - type: GuideHelp
     guides:
     - Security
