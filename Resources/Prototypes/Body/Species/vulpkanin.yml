@@ -112,6 +112,7 @@
             sprite: Corvax/Mobs/Species/displacement.rsi
             state: socks
     # Corvax-Wega-Add-end
+    # Corvax-Wega-Displacement-Fix-start
       underwearbottom:
         sizeMaps:
           32:
@@ -122,6 +123,7 @@
           32:
             sprite: Corvax/Mobs/Species/displacement.rsi
             state: jumpsuit-female
+    # Corvax-Wega-Displacement-Fix-end
     displacements:
       jumpsuit:
         sizeMaps:
@@ -191,6 +193,7 @@
           32:
             sprite: Mobs/Species/Vulpkanin/displacement.rsi
             state: belt
+    # Corvax-Wega-Displacement-Fix-start
       mask:
         sizeMaps:
           32:
@@ -206,6 +209,7 @@
           32:
             sprite: Corvax/Mobs/Species/displacement.rsi
             state: jumpsuit
+    # Corvax-Wega-Displacement-Fix-end
 
 - type: entity
   parent:

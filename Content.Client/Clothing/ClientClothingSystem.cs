@@ -392,11 +392,11 @@ public sealed partial class ClientClothingSystem : ClothingSystem
             {
                 case Sex.Male:
                     if (inventory.MaleDisplacements.Count > 0)
-                        displacementData = inventory.MaleDisplacements.GetValueOrDefault(slot) ?? displacementData;
+                        displacementData = inventory.MaleDisplacements.GetValueOrDefault(slot) ?? displacementData; // Corvax-Wega-Displacement-Fix
                     break;
                 case Sex.Female:
                     if (inventory.FemaleDisplacements.Count > 0)
-                        displacementData = inventory.FemaleDisplacements.GetValueOrDefault(slot) ?? displacementData;
+                        displacementData = inventory.FemaleDisplacements.GetValueOrDefault(slot) ?? displacementData; // Corvax-Wega-Displacement-Fix
                     break;
             }
         }
