@@ -236,6 +236,12 @@
     proto: vulpkanin
   - type: Vocal
     emoteSounds: MaleVulpkanin
+  # Corvax-Wega-SecretPhraseSound-start
+  - type: SecretPhraseSound
+    phrases: [ "эш брук" ]
+    sound:
+      path: /Audio/_Wega/Voice/Fulpakin/vulp_barkfart.ogg
+  # Corvax-Wega-SecretPhraseSound-end
   - type: Damageable
     damageModifierSet: Vulpkanin
   - type: MeleeWeapon
