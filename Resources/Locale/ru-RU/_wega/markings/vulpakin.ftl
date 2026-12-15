@@ -23,3 +23,21 @@ marking-VulpCyberFootLeft-l_foot_cyber = Протез, левая ступня
 marking-VulpCyberFootRight-r_foot_cyber = Протез, правая ступня
 marking-VulpCyberFootLeft-l_foot_cyber_claws = Протез, левая ступня когти
 marking-VulpCyberFootRight-r_foot_cyber_claws = Протез, правая ступня когти
+
+marking-PawSocksArmLeft = Носки на лапах (левая рука)
+marking-PawSocksArmRight = Носки на лапах (правая рука)
+marking-PawSocksHandLeft = Носки на лапах (левая ладонь)
+marking-PawSocksHandRight = Носки на лапах (правая ладонь)
+marking-PawSocksLegLeft = Носки на лапах (левая нога)
+marking-PawSocksLegRight = Носки на лапах (правая нога)
+marking-PawSocksFootLeft = Носки на лапах (левая ступня)
+marking-PawSocksFootRight = Носки на лапах (правая ступня)
+
+marking-PawSocksArmLeft-pawsocks-arm-l = Носки на лапах
+marking-PawSocksArmRight-pawsocks-arm-r = Носки на лапах
+marking-PawSocksHandLeft-pawsocks-hand-l = Носки на лапах
+marking-PawSocksHandRight-pawsocks-hand-r = Носки на лапах
+marking-PawSocksLegLeft-pawsocks-leg-l = Носки на лапах
+marking-PawSocksLegRight-pawsocks-leg-r = Носки на лапах
+marking-PawSocksFootLeft-pawsocks-foot-l = Носки на лапах
+marking-PawSocksFootRight-pawsocks-foot-r = Носки на лапах
