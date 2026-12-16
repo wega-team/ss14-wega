@@ -16,9 +16,9 @@
   bodyPart: Tail
   groupWhitelist: [ Vulpkanin ]
   sprites:
-    - sprite: _Wega/Mobs/Customization/Vulpkanin/tail_markings.rsi # Corvax-Wega-Marking-Edit
+    - sprite: Mobs/Customization/Vulpkanin/tail_markings.rsi
       state: fluffy
-    - sprite: _Wega/Mobs/Customization/Vulpkanin/tail_markings.rsi # Corvax-Wega-Marking-Edit
+    - sprite: Mobs/Customization/Vulpkanin/tail_markings.rsi
       state: fluffy-tip
 
 - type: marking
@@ -40,9 +40,9 @@
   bodyPart: Tail
   groupWhitelist: [ Vulpkanin ]
   sprites:
-    - sprite: _Wega/Mobs/Customization/Vulpkanin/tail_markings.rsi # Corvax-Wega-Marking-Edit
+    - sprite: Mobs/Customization/Vulpkanin/tail_markings.rsi
       state: long
-    - sprite: _Wega/Mobs/Customization/Vulpkanin/tail_markings.rsi # Corvax-Wega-Marking-Edit
+    - sprite: Mobs/Customization/Vulpkanin/tail_markings.rsi
       state: long-tip
 
 - type: marking
@@ -51,9 +51,9 @@
   bodyPart: Tail
   groupWhitelist: [ Vulpkanin ]
   sprites:
-    - sprite: _Wega/Mobs/Customization/Vulpkanin/tail_markings.rsi # Corvax-Wega-Marking-Edit
+    - sprite: Mobs/Customization/Vulpkanin/tail_markings.rsi
       state: vulp
-    - sprite: _Wega/Mobs/Customization/Vulpkanin/tail_markings.rsi # Corvax-Wega-Marking-Edit
+    - sprite: Mobs/Customization/Vulpkanin/tail_markings.rsi
       state: vulp-tip
 
 - type: marking
@@ -62,9 +62,9 @@
   bodyPart: Tail
   groupWhitelist: [ Vulpkanin ]
   sprites:
-    - sprite: _Wega/Mobs/Customization/Vulpkanin/tail_markings.rsi # Corvax-Wega-Marking-Edit
+    - sprite: Mobs/Customization/Vulpkanin/tail_markings.rsi
       state: vulp
-    - sprite: _Wega/Mobs/Customization/Vulpkanin/tail_markings.rsi # Corvax-Wega-Marking-Edit
+    - sprite: Mobs/Customization/Vulpkanin/tail_markings.rsi
       state: vulp-fade
 
 - type: marking
@@ -94,9 +94,9 @@
   bodyPart: Tail
   groupWhitelist: []
   sprites:
-  - sprite: _Wega/Mobs/Customization/Vulpkanin/tail_markings.rsi # Corvax-Wega-Marking-Edit
+  - sprite: Mobs/Customization/Vulpkanin/tail_markings.rsi
     state: fluffy-wagging
-  - sprite: _Wega/Mobs/Customization/Vulpkanin/tail_markings.rsi # Corvax-Wega-Marking-Edit
+  - sprite: Mobs/Customization/Vulpkanin/tail_markings.rsi
     state: fluffy-wagging-tip
 
 - type: marking
@@ -118,9 +118,9 @@
   bodyPart: Tail
   groupWhitelist: []
   sprites:
-  - sprite: _Wega/Mobs/Customization/Vulpkanin/tail_markings.rsi # Corvax-Wega-Marking-Edit
+  - sprite: Mobs/Customization/Vulpkanin/tail_markings.rsi
     state: long-wagging
-  - sprite: _Wega/Mobs/Customization/Vulpkanin/tail_markings.rsi # Corvax-Wega-Marking-Edit
+  - sprite: Mobs/Customization/Vulpkanin/tail_markings.rsi
     state: long-wagging-tip
 
 - type: marking
@@ -129,9 +129,9 @@
   bodyPart: Tail
   groupWhitelist: []
   sprites:
-  - sprite: _Wega/Mobs/Customization/Vulpkanin/tail_markings.rsi # Corvax-Wega-Marking-Edit
+  - sprite: Mobs/Customization/Vulpkanin/tail_markings.rsi
     state: vulp-wagging
-  - sprite: _Wega/Mobs/Customization/Vulpkanin/tail_markings.rsi # Corvax-Wega-Marking-Edit
+  - sprite: Mobs/Customization/Vulpkanin/tail_markings.rsi
     state: vulp-wagging-tip
 
 - type: marking
@@ -140,9 +140,9 @@
   bodyPart: Tail
   groupWhitelist: []
   sprites:
-  - sprite: _Wega/Mobs/Customization/Vulpkanin/tail_markings.rsi # Corvax-Wega-Marking-Edit
+  - sprite: Mobs/Customization/Vulpkanin/tail_markings.rsi
     state: vulp-wagging
-  - sprite: _Wega/Mobs/Customization/Vulpkanin/tail_markings.rsi # Corvax-Wega-Marking-Edit
+  - sprite: Mobs/Customization/Vulpkanin/tail_markings.rsi
     state: vulp-wagging-fade
 
 - type: marking
