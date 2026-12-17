@@ -50,7 +50,7 @@
   storage:
     back:
     - Flash
-    - Telescopicbaton #Corvax Wega
+    - Telescopicbaton # Corvax-Wega-Add
     # - StationCharter
 
 - type: chameleonOutfit
