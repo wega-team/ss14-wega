@@ -36,4 +36,5 @@ public abstract partial class ChangelingOrganRegenerationSystem : EntitySystem
 
     protected virtual void RegenerateOrgans(EntityUid uid, OperatedComponent comp) { }
 }
+
 public sealed partial class ChangelingOrganRegenerationActionEvent : InstantActionEvent;

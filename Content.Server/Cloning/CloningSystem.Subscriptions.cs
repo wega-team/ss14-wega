@@ -1,7 +1,7 @@
+using Content.Shared.Body.Components;
 using Content.Server.Atmos.EntitySystems;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Body;
-using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
 using Content.Shared.Cloning.Events;
 using Content.Shared.Clothing.Components;
@@ -57,7 +57,7 @@ public sealed partial class CloningSystem
     {
         base.Initialize();
 
-        SubscriptionsInitialize(); // Wega
+        SubscriptionsInitialize(); // Corvax-Wega-Add
 
         // These are used for <see cref="CopyItem"/>.
         // Anything not copied over here gets reverted to the values the item had in its prototype.
