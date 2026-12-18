@@ -16,9 +16,9 @@
   id: SlimeRNDCubeWrapped
   description: Unwrap this to get a slime cube.
   components:
-  - type: SpawnItemsOnUse
-    items:
-    - id: SlimeRNDCube
+  - type: SpawnTableOnUse
+    table:
+      id: SlimeRNDCube
   - type: Sprite
     state: wrapper
 

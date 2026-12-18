@@ -329,10 +329,11 @@
   components:
   - type: Label
     localizedLabel: pill-label-mutadon-10u
-  - type: StorageFill
-    contents:
-    - id: PillMutadon
-      amount: 5
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: PillMutadon
+        amount: 5
 
 - type: entity
   name: pill canister
@@ -342,10 +343,11 @@
   components:
   - type: Label
     localizedLabel: pill-label-bruizine-10u
-  - type: StorageFill
-    contents:
-    - id: PillBruzin
-      amount: 5
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: PillBruzin
+        amount: 5
 
 - type: entity
   name: pill canister
@@ -355,10 +357,11 @@
   components:
   - type: Label
     localizedLabel: pill-label-lacerinol-10u
-  - type: StorageFill
-    contents:
-    - id: PillLacerinol
-      amount: 5
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: PillLacerinol
+        amount: 5
 
 - type: entity
   name: pill canister
@@ -368,10 +371,11 @@
   components:
   - type: Label
     localizedLabel: pill-label-puncturase-10u
-  - type: StorageFill
-    contents:
-    - id: PillPuncturase
-      amount: 5
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: PillPuncturase
+        amount: 5
 
 - type: entity
   name: pill canister
@@ -381,10 +385,11 @@
   components:
   - type: Label
     localizedLabel: pill-label-insuzine-10u
-  - type: StorageFill
-    contents:
-    - id: PillInsuzine
-      amount: 5
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: PillInsuzine
+        amount: 5
 
 - type: entity
   name: pill canister
@@ -394,10 +399,11 @@
   components:
   - type: Label
     localizedLabel: pill-label-leporazine-10u
-  - type: StorageFill
-    contents:
-    - id: PillLeporazine
-      amount: 5
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: PillLeporazine
+        amount: 5
 
 - type: entity
   name: pill canister
@@ -407,10 +413,11 @@
   components:
   - type: Label
     localizedLabel: pill-label-pyrazine-10u
-  - type: StorageFill
-    contents:
-    - id: PillPyrazine
-      amount: 5
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: PillPyrazine
+        amount: 5
 
 - type: entity
   name: pill canister
@@ -420,10 +427,11 @@
   components:
   - type: Label
     localizedLabel: pill-label-phalanximine-10u
-  - type: StorageFill
-    contents:
-    - id: PillPhalanximine
-      amount: 5
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: PillPhalanximine
+        amount: 5
 
 - type: entity
   name: pill canister
@@ -433,10 +441,11 @@
   components:
   - type: Label
     localizedLabel: pill-label-arithrazine-10u
-  - type: StorageFill
-    contents:
-    - id: PillArithrazine
-      amount: 5
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: PillArithrazine
+        amount: 5
 
 - type: entity
   name: pill canister
@@ -446,10 +455,11 @@
   components:
   - type: Label
     localizedLabel: pill-label-dexalin-plus-10u
-  - type: StorageFill
-    contents:
-    - id: PillDexalinPlus
-      amount: 5
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: PillDexalinPlus
+        amount: 5
 
 - type: entity
   name: pill canister
@@ -459,10 +469,11 @@
   components:
   - type: Label
     localizedLabel: pill-label-saline-10u
-  - type: StorageFill
-    contents:
-    - id: PillSaline
-      amount: 5
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: PillSaline
+        amount: 5
 
 - type: entity
   name: pill canister
@@ -472,10 +483,11 @@
   components:
   - type: Label
     localizedLabel: pill-label-omnizine-10u
-  - type: StorageFill
-    contents:
-    - id: PillOmnizine
-      amount: 3
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: PillOmnizine
+        amount: 3
 
 - type: entity
   name: pill canister
@@ -485,10 +497,11 @@
   components:
   - type: Label
     localizedLabel: pill-label-sigynate-10u
-  - type: StorageFill
-    contents:
-    - id: PillSigynate
-      amount: 5
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: PillSigynate
+        amount: 5
 
 - type: entity
   name: pill canister
@@ -498,10 +511,11 @@
   components:
   - type: Label
     localizedLabel: pill-label-diphenhydramine-10u
-  - type: StorageFill
-    contents:
-    - id: PillDiphenhydramine
-      amount: 4
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: PillDiphenhydramine
+        amount: 4
 
 - type: entity
   name: pill canister
@@ -511,10 +525,11 @@
   components:
   - type: Label
     localizedLabel: pill-label-exmedipen-15u
-  - type: StorageFill
-    contents:
-    - id: PillExMedipen
-      amount: 5
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: PillExMedipen
+        amount: 5
 
 - type: entity
   name: pill canister
@@ -524,10 +539,11 @@
   components:
   - type: Label
     localizedLabel: pill-label-dylomet-15u
-  - type: StorageFill
-    contents:
-    - id: PillDylomet
-      amount: 3
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: PillDylomet
+        amount: 3
 
 - type: entity
   name: pill canister
@@ -537,10 +553,11 @@
   components:
   - type: Label
     localizedLabel: pill-label-fresium-10u
-  - type: StorageFill
-    contents:
-    - id: PillFresium
-      amount: 5
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: PillFresium
+        amount: 5
 
 # Corvax-Wega-Android-start
 - type: entity
@@ -560,7 +577,7 @@
     bloodlossModifier: -20
     modifyBloodLevel: 40
     damageContainers:
-      - Android
+    - Android
     damage:
       types:
         Bloodloss: -5
@@ -617,8 +634,8 @@
     delay: 1.25
     selfHealPenaltyMultiplier: 3
     damageContainers:
-      - Android
-      - Silicon
+    - Android
+    - Silicon
     bloodlossModifier: -10 # Tourniquets stop bleeding
     damage:
       types:

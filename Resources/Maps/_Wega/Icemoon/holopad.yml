@@ -107,11 +107,10 @@ entities:
       accessListsOriginal:
       - - Engineering
     - type: Stealth
-      minVisibility: 0
-      maxVisibility: 2
-      lastVisibility: 2
-    - type: StealthOnMove
-      passiveVisibilityRate: -1
+      data:
+        minVisibility: 0
+        maxVisibility: 2
+        passiveVisibilityRate: -1
 - proto: GasPort
   entities:
   - uid: 13

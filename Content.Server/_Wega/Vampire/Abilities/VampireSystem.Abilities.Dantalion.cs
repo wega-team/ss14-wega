@@ -233,10 +233,11 @@ public sealed partial class VampireSystem
 
         EntityManager.AddComponents(clone.Value, args.EnsurableComponents);
 
-        var stealth = EnsureComp<StealthComponent>(ent);
-        _stealth.SetVisibility(ent, 0f, stealth);
+        EnsureComp<StealthComponent>(ent);
+        _stealth.SetVisibility(ent, 0f);
 
-        Timer.Spawn(args.Time, () =>
+        Timer.Spawn(args.Time,
+            () =>
         {
             RemComp<StealthComponent>(ent);
             Del(clone);

@@ -155028,14 +155028,12 @@ entities:
       rot: -1.5707963267948966 rad
       pos: -92.5,59.5
     - type: Stealth
-    - type: StealthOnMove
   - uid: 24071
     components:
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
       pos: -97.5,65.5
-    - type: StealthOnMove
     - type: Stealth
   - uid: 24072
     components:
@@ -155044,7 +155042,6 @@ entities:
       rot: -1.5707963267948966 rad
       pos: -100.5,53.5
     - type: Stealth
-    - type: StealthOnMove
 - proto: GasMixer
   entities:
   - uid: 16550

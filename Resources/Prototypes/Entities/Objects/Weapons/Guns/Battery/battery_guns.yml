@@ -19,6 +19,10 @@
     - SemiAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/laser.ogg
+      params:
+        variation: 0.075
+    soundEmpty:
+      path: /Audio/Weapons/Guns/Empty/empty_beep.ogg
   - type: Battery
     maxCharge: 1000
     startingCharge: 1000
@@ -66,6 +70,8 @@
     selectedMode: SemiAuto
     availableModes:
     - SemiAuto
+    soundEmpty:
+      path: /Audio/Weapons/Guns/Empty/empty_beep.ogg
   - type: BatteryAmmoProvider
     proto: RedLaser
     fireCost: 62.5
@@ -91,6 +97,10 @@
     - SemiAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/laser.ogg
+      params:
+        variation: 0.075
+    soundEmpty:
+      path: /Audio/Weapons/Guns/Empty/empty_beep.ogg
   - type: BatteryAmmoProvider
     proto: RedLightLaser
     fireCost: 50
@@ -404,6 +414,8 @@
     - SemiAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/laser3.ogg
+      params:
+        variation: 0.075
   - type: BatteryAmmoProvider
     proto: Pulse
     fireCost: 200
@@ -455,6 +467,8 @@
       - FullAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/laser3.ogg
+      params:
+        variation: 0.075
   - type: BatteryAmmoProvider
     proto: Pulse
     fireCost: 200
@@ -503,6 +517,8 @@
       - FullAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/laser3.ogg
+      params:
+        variation: 0.075
   - type: BatteryAmmoProvider
     proto: Pulse
     fireCost: 100
@@ -551,6 +567,8 @@
     fireRate: 1 # Corvax-Wega-Gun
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg
+      params:
+        variation: 0.075
   - type: BatteryAmmoProvider
     proto: RedHeavyLaser
     fireCost: 100
@@ -583,6 +601,7 @@
       soundGunshot:
         path: /Audio/Weapons/emitter.ogg
         params:
+          variation: 0.075
           pitch: 2
     - type: BatteryAmmoProvider
       proto: AntiParticlesProjectile
@@ -622,6 +641,8 @@
   - type: Gun
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/laser3.ogg
+      params:
+        variation: 0.075
   - type: BatteryAmmoProvider
     proto: XrayLaser
     fireCost: 100
@@ -664,6 +685,8 @@
     projectileSpeed: 35 # any higher and this causes issues in lag
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/taser2.ogg
+      params:
+        variation: 0.075
   - type: Battery
     maxCharge: 800
     startingCharge: 800 # Charges in a 20W recharger at 40 seconds
@@ -733,6 +756,8 @@
       - FullAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/taser2.ogg
+      params:
+        variation: 0.075
   - type: BatteryAmmoProvider
     proto: BulletDisablerSmgSlowing
     fireCost: 15.6 # 64 shots, 2 stamcrits, +7 miss buffer per stamcrit (256 stam damage total)
@@ -773,6 +798,8 @@
     fireRate: 0.5
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/taser.ogg
+      params:
+        variation: 0.075
     projectileSpeed: 25
   - type: BatteryAmmoProvider
     proto: BulletTaserExmp # Corvax-Wega-Edit
@@ -796,6 +823,7 @@
     soundGunshot:
       path: /Audio/Effects/tesla_collapse.ogg # The wrath of god...
       params:
+        variation: 0.075
         volume: -6
   - type: BatteryAmmoProvider
     proto: BulletTaserSuper
@@ -820,6 +848,8 @@
   - type: Gun
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg
+      params:
+        variation: 0.075
   - type: BatteryAmmoProvider
     proto: RedMediumLaser
     fireCost: 100
@@ -876,6 +906,8 @@
   - type: Gun
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg
+      params:
+        variation: 0.075
   - type: BatteryAmmoProvider
     proto: RedMediumLaser
     fireCost: 100
@@ -927,6 +959,8 @@
     fireRate: 1.5
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/taser2.ogg
+      params:
+        variation: 0.075
   - type: BatteryAmmoProvider
     proto: AnomalousParticleDeltaStrong
     fireCost: 100
@@ -966,6 +1000,66 @@
       fireCost: 100
 
 - type: entity
+  name: Syndicate C.H.I.M.P. handcannon
+  parent: [WeaponPistolCHIMP, BaseSyndicateContraband]
+  id: WeaponPistolCHIMPSyndicate
+  suffix: Syndicate
+  description: For all your illegal anomaly manipulation needs. Comes with a recharging battery.
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Revolvers/chimp_syndicate.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-unshaded-1
+      visible: false
+      map: [ "enum.GunVisualLayers.MagUnshaded" ]
+      shader: unshaded
+  - type: Gun
+    projectileSpeed: 10
+    fireRate: 0.75
+    soundGunshot:
+      path: /Audio/Effects/gateway_off.ogg
+      params:
+        variation: 0.075
+  - type: BatteryAmmoProvider
+    proto: AnomalousParticleDelta
+    fireCost: 180
+  - type: BatteryWeaponFireModes
+    fireModes:
+    - proto: AnomalousParticleDelta
+      fireCost: 180
+    - proto: AnomalousParticleEpsilon
+      fireCost: 180
+    - proto: AnomalousParticleZeta
+      fireCost: 180
+    - proto: AnomalousParticleSigma
+      fireCost: 180
+  - type: BatterySelfRecharger
+    autoRechargeRate: 15
+  - type: Construction
+    graph: UpgradeWeaponPistolCHIMPSyndicate
+    node: start
+
+- type: entity
+  parent: [WeaponPistolCHIMPSyndicate]
+  id: WeaponPistolCHIMPSyndicateUpgraded
+  suffix: Syndicate
+  components:
+  - type: BatteryWeaponFireModes
+    fireModes:
+    - proto: AnomalousParticleDeltaStrong
+      fireCost: 180
+    - proto: AnomalousParticleEpsilonStrong
+      fireCost: 190
+    - proto: AnomalousParticleOmegaStrong
+      fireCost: 180
+    - proto: AnomalousParticleZetaStrong
+      fireCost: 180
+    - proto: AnomalousParticleSigmaStrong
+      fireCost: 180
+
+- type: entity
   name: eye of a behonker
   parent: BaseWeaponBatterySmall
   id: WeaponBehonkerLaser
@@ -980,6 +1074,8 @@
     fireRate: 1
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/laser_clown.ogg
+      params:
+        variation: 0.075
   - type: BatteryAmmoProvider
     proto: RedMediumLaser
     fireCost: 100
@@ -1022,6 +1118,8 @@
     fireRate: 2
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg
+      params:
+        variation: 0.075
   - type: BatteryAmmoProvider
     proto: BulletLaserSpreadNarrow
     fireCost: 80
@@ -1073,6 +1171,8 @@
   - type: Gun
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg
+      params:
+        variation: 0.075
   - type: BatteryAmmoProvider
     proto: BulletLaserMagnum
     fireCost: 150
@@ -1127,6 +1227,8 @@
     fireRate: 1.5 # Corvax-Wega-gun
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/taser2.ogg
+      params:
+        variation: 0.075
   - type: BatteryAmmoProvider
     proto: BoltTempgunCold
     fireCost: 100
@@ -1202,6 +1304,8 @@
   - type: Gun
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/xenofirebeam.ogg
+      params:
+        variation: 0.075
     selectedMode: Burst
     availableModes:
     - Burst

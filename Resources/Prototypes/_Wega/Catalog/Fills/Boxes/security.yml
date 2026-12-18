@@ -4,41 +4,36 @@
   id: BoxTapeRecorder
   description: A box with colorful cassette tapes and a tape recorder.
   components:
-  - type: StorageFill
-    contents:
-      - id: CassetteTape
-        amount: 1
-      - id: CassetteTape
-        amount: 1
-      - id: CassetteTapeLong
-        amount: 1
-      - id: CassetteTapeLong
-        amount: 1
-      - id: TapeRecorder
-        amount: 1
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: CassetteTape
+          amount: 2
+        - id: CassetteTapeLong
+          amount: 2
+        - id: TapeRecorder
   - type: Sprite
     layers:
-      - state: box_security
-      - state: recorder
+    - state: box_security
+    - state: recorder
 
-# - type: entity
-  # id: ServerWiretappingKit
-  # parent: BoxCardboard
-  # name: server wiretapping kit
-  # components:
-    # - type: Sprite
-      # layers:
-      # - state: box_security # Corvax-Resprite
-    # - type: StorageFill
-      # contents:
-        # - id: WiretappingServerAlpha
-          # amount: 1
-        # - id: WiretappingServerBeta
-          # amount: 1
-        # - id: WiretappingServerCharlie
-          # amount: 1
-        # - id: WiretappingServerDelta
-          # amount: 1
+#- type: entity
+#  id: ServerWiretappingKit
+#  parent: BoxCardboard
+#  name: server wiretapping kit
+#  components:
+#  - type: Sprite
+#    layers:
+#    - state: box_security # Corvax-Resprite
+#  - type: EntityTableContainerFill
+#    containers:
+#      storagebase: !type:AllSelector
+#        children:
+#        - id: WiretappingServerAlpha
+#        - id: WiretappingServerBeta
+#        - id: WiretappingServerCharlie
+#        - id: WiretappingServerDelta
 
 - type: entity
   name: box with bodycam
@@ -48,11 +43,13 @@
   components:
   - type: Sprite
     layers:
-      - state: box_of_doom
-  - type: StorageFill
-    contents:
-      - id: WiretappingCameraAlphaOff
-        amount: 9
+    - state: box_of_doom
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: WiretappingCameraAlphaOff
+          amount: 9
 
 - type: entity
   name: box with holly grenade
@@ -62,9 +59,11 @@
   components:
   - type: Sprite
     layers:
-      - state: box_medical
-      - state: flashbang
-  - type: StorageFill
-    contents:
-      - id: HolyWaterGrenade
-        amount: 4
+    - state: box_medical
+    - state: flashbang
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: HolyWaterGrenade
+          amount: 4
