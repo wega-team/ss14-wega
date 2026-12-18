@@ -28,28 +28,28 @@
       required: true
       default: [ FoxTail ] # Corvax-Vulp_Port VulpTailVulp
     enum.HumanoidVisualLayers.LArm:
-      limit: 2
+      limit: 3 # Corvax-Wega-Marking-Edit
       required: false
     enum.HumanoidVisualLayers.RArm:
-      limit: 2
+      limit: 3 # Corvax-Wega-Marking-Edit
       required: false
     enum.HumanoidVisualLayers.LHand:
-      limit: 2
+      limit: 3 # Corvax-Wega-Marking-Edit
       required: false
     enum.HumanoidVisualLayers.RHand:
-      limit: 2
+      limit: 3 # Corvax-Wega-Marking-Edit
       required: false
     enum.HumanoidVisualLayers.LLeg:
-      limit: 2
+      limit: 3 # Corvax-Wega-Marking-Edit
       required: false
     enum.HumanoidVisualLayers.RLeg:
-      limit: 2
+      limit: 3 # Corvax-Wega-Marking-Edit
       required: false
     enum.HumanoidVisualLayers.LFoot:
-      limit: 2
+      limit: 3 # Corvax-Wega-Marking-Edit
       required: false
     enum.HumanoidVisualLayers.RFoot:
-      limit: 2
+      limit: 3 # Corvax-Wega-Marking-Edit
       required: false
     enum.HumanoidVisualLayers.UndergarmentTop:
       limit: 1
@@ -112,6 +112,18 @@
             sprite: Corvax/Mobs/Species/displacement.rsi
             state: socks
     # Corvax-Wega-Add-end
+    # Corvax-Wega-Displacement-Fix-start
+      underwearbottom:
+        sizeMaps:
+          32:
+            sprite: Corvax/Mobs/Species/displacement.rsi
+            state: jumpsuit-female
+      underweartop:
+        sizeMaps:
+          32:
+            sprite: Corvax/Mobs/Species/displacement.rsi
+            state: jumpsuit-female
+    # Corvax-Wega-Displacement-Fix-end
     displacements:
       jumpsuit:
         sizeMaps:
@@ -169,7 +181,7 @@
       neck:
         sizeMaps:
           32:
-            sprite: Mobs/Species/Vulpkanin/displacement.rsi
+            sprite: _Wega/Mobs/Species/Vulpkanin/displacement.rsi # Corvax-Wega-Displacement-Fix
             state: neck
       eyes:
         sizeMaps:
@@ -181,6 +193,23 @@
           32:
             sprite: Mobs/Species/Vulpkanin/displacement.rsi
             state: belt
+    # Corvax-Wega-Displacement-Fix-start
+      mask:
+        sizeMaps:
+          32:
+            sprite: Corvax/Mobs/Species/displacement.rsi
+            state: mask
+      underwearbottom:
+        sizeMaps:
+          32:
+            sprite: Corvax/Mobs/Species/displacement.rsi
+            state: jumpsuit
+      underweartop:
+        sizeMaps:
+          32:
+            sprite: Corvax/Mobs/Species/displacement.rsi
+            state: jumpsuit
+    # Corvax-Wega-Displacement-Fix-end
 
 - type: entity
   parent:
