@@ -19,6 +19,7 @@
   - ChemistryEmptyVial
   - ChemistryEmptyVialSmall
   - Dropper
+  - CandyBowl
 
 - type: latheRecipePack
   parent: BasicChemistryStatic
@@ -28,23 +29,17 @@
   - ChemistryEmptyBottle01
   - ClothingEyesGlassesChemical
 
-- type: latheRecipePack
-  id: SurgeryStatic
-  recipes:
-  - Scalpel
-  - Retractor
-  - Cautery
-  - Drill
-  - Saw
-  - Hemostat
-    # Corvax-Wega-Surgery-start
-  - FixOVein
-  - BoneSetter
-  - BoneGel
-  - ScalpelLaser
-  - Hemrevein
-  - Bonesaw
-    # Corvax-Wega-Surgery-end
+# Corvax-Wega-Edit-start
+# - type: latheRecipePack
+#   id: SurgeryStatic
+#   recipes:
+#   - Scalpel
+#   - Retractor
+#   - Cautery
+#   - Drill
+#   - Saw
+#   - Hemostat
+# Corvax-Wega-Edit-end
 
 - type: latheRecipePack
   id: MedicalStatic
@@ -58,6 +53,7 @@
   - OffsetCane
   - OffsetCaneWood
   - JetInjector
+  - VehicleWheelchairFolded
 
 - type: latheRecipePack
   id: RollerBedsStatic
@@ -65,7 +61,6 @@
   - RollerBedSpawnFolded
   - CheapRollerBedSpawnFolded
   - EmergencyRollerBedSpawnFolded
-  - VehicleWheelchairFolded # Corvax-Wega-Vehicles
 
 - type: latheRecipePack
   id: MedicalClothingStatic

@@ -42,8 +42,8 @@
   - ClothingShoesHeelsBlue
   - ClothingShoesHeelsPurple
   - ClothingShoesBootsLaceup
-  - ClothingShoesWizard
-  - ClothingShoesTourist
+  - ClothingShoesSandalsBrown
+  - ClothingShoesSandalsBlack
   - ClothingShoesLeather
   # Corvax-Wega-Shoes-End
 
@@ -57,6 +57,7 @@
   - EmergencyOxygenMedical
   - LoadoutSpeciesVoxNitrogen
   - EmergencyAndroidMedical # Corvax-Wega-Android
+  - EmergencyAndroidPack # Corvax-Wega-Android
 
 # Chief Medical Officer
 
@@ -125,8 +126,8 @@
   - ClothingShoesHeelsBlue
   - ClothingShoesHeelsPurple
   - ClothingShoesBootsLaceup
-  - ClothingShoesWizard
-  - ClothingShoesTourist
+  - ClothingShoesSandalsBrown
+  - ClothingShoesSandalsBlack
   - ClothingShoesLeather
  # Corvax-Wega-Shoes-End
 
@@ -408,8 +409,8 @@
   - ClothingShoesHeelsBlue
   - ClothingShoesHeelsPurple
   - ClothingShoesBootsLaceup
-  - ClothingShoesWizard
-  - ClothingShoesTourist
+  - ClothingShoesSandalsBrown
+  - ClothingShoesSandalsBlack
   - ClothingShoesLeather
   # Corvax-Wega-Shoes-End
 

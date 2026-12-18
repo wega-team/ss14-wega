@@ -43,7 +43,6 @@ public sealed partial class SurgerySystem : EntitySystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private InventorySystem _inventory = default!;
 
     private static readonly ProtoId<EmotePrototype> Scream = "Scream";
@@ -219,7 +218,7 @@ public sealed partial class SurgerySystem : EntitySystem
         var toRemove = new List<ProtoId<InternalDamagePrototype>>();
         foreach (var (proto, _) in operated.InternalDamages)
         {
-            if (!_proto.TryIndex(proto, out var dmgProto))
+            if (!ProtoMan.TryIndex(proto, out var dmgProto))
                 continue;
             if (dmgProto.Category == DamageCategory.InternalBleeding)
                 toRemove.Add(proto);

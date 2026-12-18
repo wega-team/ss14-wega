@@ -18,11 +18,12 @@
   components:
   - type: Action
     useDelay: 0.5
-    icon:
-      sprite: Objects/Weapons/Throwable/throwing_star.rsi
-      state: icon
     itemIconStyle: NoItem
     priority: -10
+  - type: Sprite
+    sprite: Objects/Weapons/Throwable/throwing_star.rsi
+    layers:
+    - state: icon
   - type: InstantAction
     event: !type:CreateItemEvent {}
   - type: NinjaAbilityBackground
@@ -35,11 +36,12 @@
   components:
   - type: Action
     useDelay: 1
-    icon:
-      sprite: Objects/Weapons/Melee/energykatana.rsi
-      state: icon-green
     itemIconStyle: NoItem
     priority: -11
+  - type: Sprite
+    sprite: Objects/Weapons/Melee/energykatana.rsi
+    layers:
+    - state: icon-green
   - type: InstantAction
     event: !type:RecallKatanaEvent {}
   - type: NinjaAbilityBackground
@@ -51,11 +53,12 @@
   description: Disable any nearby technology with an electro-magnetic pulse. Costs 180 charge.
   components:
   - type: Action
-    icon:
-      sprite: Objects/Weapons/Grenades/empgrenade.rsi
-      state: icon
     itemIconStyle: BigAction
     priority: -13
+  - type: Sprite
+    sprite: Objects/Weapons/Grenades/empgrenade.rsi
+    layers:
+    - state: icon
   - type: InstantAction
     event: !type:NinjaEmpEvent {}
   - type: NinjaAbilityBackground
@@ -81,11 +84,12 @@
   description: "Makes your body more ghostly, allowing you to walk through walls. Drains 6% of max charge per second. Unfortunate if the energy runs out in a closed room, isn't it? Cooldown: 25 seconds."
   components:
   - type: Action
-    icon:
-      sprite: _Wega/Actions/ninja.rsi
-      state: ninja_spirit_form
     itemIconStyle: BigAction
     priority: -15
+  - type: Sprite
+    sprite: _Wega/Actions/ninja.rsi
+    layers:
+    - state: ninja_spirit_form
   - type: InstantAction
     event: !type:ToggleSpiritFormEvent {}
   - type: NinjaAbilityBackground
@@ -98,11 +102,12 @@
   components:
   - type: Action
     useDelay: 10
-    icon:
-      sprite: _Wega/Actions/ninja.rsi
-      state: smoke
     itemIconStyle: NoItem
     priority: -16
+  - type: Sprite
+    sprite: _Wega/Actions/ninja.rsi
+    layers:
+    - state: smoke
   - type: InstantAction
     event: !type:NinjaSmokeScreenEvent {}
   - type: NinjaAbilityBackground
@@ -115,11 +120,12 @@
   components:
   - type: Action
     useDelay: 5
-    icon:
-      sprite: _Wega/Actions/ninja.rsi
-      state: kunai
     itemIconStyle: NoItem
     priority: -14
+  - type: Sprite
+    sprite: _Wega/Actions/ninja.rsi
+    layers:
+    - state: kunai
   - type: TargetAction
     checkCanAccess: false
     range: 0
@@ -135,11 +141,12 @@
   components:
   - type: Action
     useDelay: 1.5
-    icon:
-      sprite: _Wega/Actions/ninja.rsi
-      state: shuriken
     itemIconStyle: NoItem
     priority: -13
+  - type: Sprite
+    sprite: _Wega/Actions/ninja.rsi
+    layers:
+    - state: shuriken
   - type: TargetAction
     checkCanAccess: false
     range: 0
@@ -155,11 +162,12 @@
   components:
   - type: Action
     useDelay: 25
-    icon:
-      sprite: _Wega/Actions/ninja.rsi
-      state: ninja_clones
     itemIconStyle: NoItem
     priority: -17
+  - type: Sprite
+    sprite: _Wega/Actions/ninja.rsi
+    layers:
+    - state: ninja_clones
   - type: InstantAction
     event: !type:NinjaEnergyClonesEvent {}
   - type: NinjaAbilityBackground
@@ -172,11 +180,12 @@
   components:
   - type: Action
     useDelay: 10
-    icon:
-      sprite: _Wega/Actions/ninja.rsi
-      state: adrenal
     itemIconStyle: NoItem
     priority: -19
+  - type: Sprite
+    sprite: _Wega/Actions/ninja.rsi
+    layers:
+    - state: adrenal
   - type: InstantAction
     event: !type:NinjaAdrenalineBurstEvent {}
   - type: NinjaAbilityBackground
@@ -189,11 +198,12 @@
   components:
   - type: Action
     useDelay: 15
-    icon:
-      sprite: _Wega/Actions/ninja.rsi
-      state: chem_injector
     itemIconStyle: NoItem
     priority: -20
+  - type: Sprite
+    sprite: _Wega/Actions/ninja.rsi
+    layers:
+    - state: chem_injector
   - type: InstantAction
     event: !type:NinjaHealingCocktailEvent {}
   - type: NinjaAbilityBackground
@@ -206,11 +216,12 @@
   components:
   - type: Action
     useDelay: 10
-    icon:
-      sprite: _Wega/Actions/ninja.rsi
-      state: emergency_blink
     itemIconStyle: NoItem
     priority: -18
+  - type: Sprite
+    sprite: _Wega/Actions/ninja.rsi
+    layers:
+    - state: emergency_blink
   - type: InstantAction
     event: !type:NinjaEmergencyTeleportEvent {}
   - type: NinjaAbilityBackground
@@ -222,14 +233,16 @@
   description: "Toggle suit thrusters. Drains 10 charge per second while active."
   components:
   - type: Action
-    icon:
-      sprite: Objects/Tanks/Jetpacks/black.rsi
-      state: icon
-    iconOn:
-      sprite: Objects/Tanks/Jetpacks/black.rsi
-      state: icon-on
     itemIconStyle: NoItem
     priority: -17
+  - type: Sprite
+    sprite: Objects/Tanks/Jetpacks/black.rsi
+    layers:
+    - state: icon
+      map: ["enum.ActionVisuals.Icon"]
+    - state: icon-on
+      map: ["enum.ActionVisuals.IconToggled"]
+      visible: false
   - type: InstantAction
     event: !type:ToggleNinjaJetpackEvent {}
   - type: NinjaAbilityBackground
@@ -242,11 +255,12 @@
   components:
   - type: Action
     useDelay: 20
-    icon:
-      sprite: _Wega/Actions/ninja.rsi
-      state: energynet
     itemIconStyle: NoItem
     priority: -15
+  - type: Sprite
+    sprite: _Wega/Actions/ninja.rsi
+    layers:
+    - state: energynet
   - type: TargetAction
     checkCanAccess: false
     range: 0
@@ -261,11 +275,12 @@
   description: "Spawns a biometric scanner. Scan a humanoid to copy their appearance, voice and name, and create a holographic ID card. Small passive drain while active."
   components:
   - type: Action
-    icon:
-      sprite: _Wega/Actions/ninja.rsi
-      state: chameleon
     itemIconStyle: NoItem
     priority: -15
+  - type: Sprite
+    sprite: _Wega/Actions/ninja.rsi
+    layers:
+    - state: chameleon
   - type: InstantAction
     event: !type:NinjaGetChameleonScannerEvent {}
   - type: NinjaAbilityBackground
@@ -277,11 +292,12 @@
   description: "Cycle auto-dust trigger: Disabled → On Death → On Critical. When triggered, turns you to ash."
   components:
   - type: Action
-    icon:
-      sprite: _Wega/Actions/ninja.rsi
-      state: dust
     itemIconStyle: NoItem
     priority: -23
+  - type: Sprite
+    sprite: _Wega/Actions/ninja.rsi
+    layers:
+    - state: dust
   - type: InstantAction
     event: !type:ToggleAutoDustEvent {}
   - type: NinjaAbilityBackground
@@ -294,11 +310,12 @@
   components:
   - type: Action
     useDelay: 5
-    icon:
-      sprite: _Wega/Actions/ninja.rsi
-      state: caltrop
     itemIconStyle: NoItem
     priority: -15
+  - type: Sprite
+    sprite: _Wega/Actions/ninja.rsi
+    layers:
+    - state: caltrop
   - type: InstantAction
     event: !type:NinjaCaltropEvent {}
   - type: NinjaAbilityBackground
@@ -311,18 +328,19 @@
   description: Teleport to anywhere you can see, if your Energy Katana is in your hand.
   components:
   - type: Action
-    # Icon shows the katana's charge count (arrows_0..3); kept in sync by DashAbilitySystem.
-    icon:
-      sprite: _Wega/Actions/ninja.rsi
-      state: arrows_3
     itemIconStyle: NoItem
     sound:
       path: /Audio/Magic/blink.ogg
       params:
         volume: 5
     priority: -12
+  - type: Sprite
+    sprite: _Wega/Actions/ninja.rsi
+    layers:
+    - state: arrows_3
   - type: TargetAction
     checkCanAccess: false
+    checkCanSee: true
     range: 0
   - type: WorldTargetAction
     event: !type:DashEvent

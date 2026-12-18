@@ -26,30 +26,11 @@
 
 - type: entity
   name: handheld crew monitor
-  parent: BaseHandheldComputer
+  parent: HandheldCrewMonitor
+  categories: [ HideSpawnMenu ]
   id: HandheldCrewMonitorBorg
   description: A hand-held crew monitor displaying the status of suit sensors.
   components:
-  - type: Item
-    heldPrefix: scanner
-  - type: Sprite
-    sprite: Objects/Specific/Medical/handheldcrewmonitor.rsi
-    state: scanner
-  - type: ActivatableUI
-    key: enum.CrewMonitoringUIKey.Key
-  - type: UserInterface
-    interfaces:
-      enum.CrewMonitoringUIKey.Key:
-        type: CrewMonitoringBoundUserInterface
-  - type: CrewMonitoringConsole
-  - type: DeviceNetwork
-    deviceNetId: Wireless
-    receiveFrequencyId: CrewMonitor
-  - type: WirelessNetworkConnection
-    range: 500
-  - type: StationLimitedNetwork
-  - type: StaticPrice
-    price: 500
   - type: ItemSlots
     slots:
       cell_slot:
@@ -57,388 +38,98 @@
         startingItem: PowerCellMicroreactor
         disableEject: true
         swap: false
+  - type: EmpResistance
+    strengthMultiplier: 0
+    durationMultiplier: 0
 
 - type: entity
-  parent: BorgHypoTricordrazine
-  suffix: tricordrazine
-  id: BorgHypoTricordrazineBase
-  components:
-  - type: ItemSelector
-    items:
-    - BorgHypoTricordrazineBase
-    - BorgHypoEpinephrineBase
-
-- type: entity
-  parent: BorgHypoEpinephrine
-  suffix: epinephrine
-  id: BorgHypoEpinephrineBase
-  components:
-  - type: ItemSelector
-    items:
-    - BorgHypoTricordrazineBase
-    - BorgHypoEpinephrineBase
-
-- type: entity
-  parent: Syringe
-  id: BorgSyringe
-  suffix: Cyborg
-  components:
-  - type: Unremoveable
-  - type: ItemSelector
-    items:
-    - BorgSyringe
-    - BorgAdvancedJetInjector
-  - type: ActivatableUI
-    key: enum.ItemSelectorUiKey.Key
-  - type: UserInterface
-    interfaces:
-      enum.ItemSelectorUiKey.Key:
-        type: ItemSelectorBoundUserInterface
-  - type: Tag
-    tags:
-    - Syringe
-    - Trash
-    - Itemborg
-
-- type: entity
-  parent: AdvancedJetInjector
-  id: BorgAdvancedJetInjector
-  suffix: Cyborg
-  components:
-  - type: Unremoveable
-  - type: ItemSelector
-    items:
-    - BorgSyringe
-    - BorgAdvancedJetInjector
-  - type: ActivatableUI
-    key: enum.ItemSelectorUiKey.Key
-  - type: UserInterface
-    interfaces:
-      enum.ItemSelectorUiKey.Key:
-        type: ItemSelectorBoundUserInterface
-  - type: Tag
-    tags:
-    - Itemborg
-
-## Doctor rare
-- type: entity
-  parent: BorgHypo
-  suffix: tricordrazine
-  id: BorgHypoTricordrazine
+  parent: [BorgHypo,SolutionHyposprayTiny]
+  id: BaseBorgHypoGenerated
+  abstract: true
   components:
   - type: Sprite
-    sprite: /Textures/_Wega/Objects/Specific/Medical/hyno.rsi
+    sprite: _Wega/Objects/Specific/Medical/hyno.rsi
     layers:
     - state: borghypo
-    - state: borghypo_trico
+      map: [ "enum.SolutionContainerLayers.Base" ]
+    - state: borghypo_fill1
+      map: [ "enum.SolutionContainerLayers.Fill" ]
+      visible: false
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    fillBaseName: borghypo_fill
+    solutionName: hypospray
   - type: Item
-    sprite: /Textures/_Wega/Objects/Specific/Medical/hyno.rsi
-  - type: Label
-    currentLabel: reagent-name-tricordrazine
-  - type: SolutionContainerManager
-    solutions:
-      hypospray:
-        maxVol: 10
-        reagents:
-        - ReagentId: Tricordrazine
-          Quantity: 0
+    sprite: _Wega/Objects/Specific/Medical/hyno.rsi
+  - type: Injector
+    currentTransferAmount: null
+    activeModeProtoId: HyposprayInjectMode
+    allowedModes:
+    - HyposprayInjectMode
+  - type: Unremoveable
+  - type: Tag
+    tags:
+    - Itemborg
+
+- type: entity
+  parent: BaseBorgHypoGenerated
+  id: BorgHypoGeneratedGeneral
+  components:
+  - type: Solution
+    solution:
+      maxVol: 10
   - type: SolutionRegeneration
     generated:
       reagents:
+      - ReagentId: Nothing
+        Quantity: 0
+  - type: ChangeableReagent
+    reagents:
+    - reagent:
+      - ReagentId: Epinephrine
+        Quantity: 1
+    - reagent:
+      - ReagentId: Nothing
+        Quantity: 0
+    - reagent:
       - ReagentId: Tricordrazine
-        Quantity: 0.5
-  - type: Unremoveable
-  - type: ItemSelector
-    items:
-    - BorgHypoTricordrazine
-    - BorgHypoBicaridine
-    - BorgHypoDermaline
-    - BorgHypoDylovene
-    - BorgHypoHyronalin
-    - BorgHypoDexalin
-    - BorgHypoEpinephrine
-  - type: ActivatableUI
-    key: enum.ItemSelectorUiKey.Key
-  - type: UserInterface
-    interfaces:
-      enum.ItemSelectorUiKey.Key:
-        type: ItemSelectorBoundUserInterface
-  - type: Tag
-    tags:
-    - Itemborg
+        Quantity: 1
 
 - type: entity
-  parent: BorgHypo
-  suffix: bicaridine
-  id: BorgHypoBicaridine
+  parent: BaseBorgHypoGenerated
+  id: BorgHypoGeneratedAdvensed
   components:
-  - type: Sprite
-    sprite: /Textures/_Wega/Objects/Specific/Medical/hyno.rsi
-    layers:
-    - state: borghypo
-    - state: borghypo_bicka
-  - type: Item
-    sprite: /Textures/_Wega/Objects/Specific/Medical/hyno.rsi
-  - type: Label
-    currentLabel: reagent-name-bicaridine
-  - type: SolutionContainerManager
-    solutions:
-      hypospray:
-        maxVol: 10
-        reagents:
-        - ReagentId: Bicaridine
-          Quantity: 0
+  - type: Solution
+    solution:
+      maxVol: 15
   - type: SolutionRegeneration
     generated:
       reagents:
       - ReagentId: Bicaridine
-        Quantity: 0.5
-  - type: Unremoveable
-  - type: ItemSelector
-    items:
-    - BorgHypoTricordrazine
-    - BorgHypoBicaridine
-    - BorgHypoDermaline
-    - BorgHypoDylovene
-    - BorgHypoHyronalin
-    - BorgHypoDexalin
-    - BorgHypoEpinephrine
-  - type: ActivatableUI
-    key: enum.ItemSelectorUiKey.Key
-  - type: UserInterface
-    interfaces:
-      enum.ItemSelectorUiKey.Key:
-        type: ItemSelectorBoundUserInterface
-  - type: Tag
-    tags:
-    - Itemborg
-
-- type: entity
-  parent: BorgHypo
-  suffix: dermaline
-  id: BorgHypoDermaline
-  components:
-  - type: Sprite
-    sprite: /Textures/_Wega/Objects/Specific/Medical/hyno.rsi
-    layers:
-    - state: borghypo
-    - state: borghypo_derma
-  - type: Item
-    sprite: /Textures/_Wega/Objects/Specific/Medical/hyno.rsi
-  - type: Label
-    currentLabel: reagent-name-dermaline
-  - type: SolutionContainerManager
-    solutions:
-      hypospray:
-        maxVol: 10
-        reagents:
-        - ReagentId: Dermaline
-          Quantity: 0
-  - type: SolutionRegeneration
-    generated:
-      reagents:
-      - ReagentId: Dermaline
-        Quantity: 0.5
-  - type: Unremoveable
-  - type: ItemSelector
-    items:
-    - BorgHypoTricordrazine
-    - BorgHypoBicaridine
-    - BorgHypoDermaline
-    - BorgHypoDylovene
-    - BorgHypoHyronalin
-    - BorgHypoDexalin
-    - BorgHypoEpinephrine
-  - type: ActivatableUI
-    key: enum.ItemSelectorUiKey.Key
-  - type: UserInterface
-    interfaces:
-      enum.ItemSelectorUiKey.Key:
-        type: ItemSelectorBoundUserInterface
-  - type: Tag
-    tags:
-    - Itemborg
-
-- type: entity
-  parent: BorgHypo
-  suffix: dylovene
-  id: BorgHypoDylovene
-  components:
-  - type: Sprite
-    sprite: /Textures/_Wega/Objects/Specific/Medical/hyno.rsi
-    layers:
-    - state: borghypo
-    - state: borghypo_dylov
-  - type: Item
-    sprite: /Textures/_Wega/Objects/Specific/Medical/hyno.rsi
-  - type: Label
-    currentLabel: reagent-name-dylovene
-  - type: SolutionContainerManager
-    solutions:
-      hypospray:
-        maxVol: 10
-        reagents:
-        - ReagentId: Dylovene
-          Quantity: 0
-  - type: SolutionRegeneration
-    generated:
-      reagents:
-      - ReagentId: Dylovene
-        Quantity: 0.5
-  - type: Unremoveable
-  - type: ItemSelector
-    items:
-    - BorgHypoTricordrazine
-    - BorgHypoBicaridine
-    - BorgHypoDermaline
-    - BorgHypoDylovene
-    - BorgHypoHyronalin
-    - BorgHypoDexalin
-    - BorgHypoEpinephrine
-  - type: ActivatableUI
-    key: enum.ItemSelectorUiKey.Key
-  - type: UserInterface
-    interfaces:
-      enum.ItemSelectorUiKey.Key:
-        type: ItemSelectorBoundUserInterface
-  - type: Tag
-    tags:
-    - Itemborg
-
-- type: entity
-  parent: BorgHypo
-  suffix: hyronalin
-  id: BorgHypoHyronalin
-  components:
-  - type: Sprite
-    sprite: /Textures/_Wega/Objects/Specific/Medical/hyno.rsi
-    layers:
-    - state: borghypo
-    - state: borghypo_hyro
-  - type: Item
-    sprite: /Textures/_Wega/Objects/Specific/Medical/hyno.rsi
-  - type: Label
-    currentLabel: reagent-name-hyronalin
-  - type: SolutionContainerManager
-    solutions:
-      hypospray:
-        maxVol: 10
-        reagents:
-        - ReagentId: Hyronalin
-          Quantity: 0
-  - type: SolutionRegeneration
-    generated:
-      reagents:
-      - ReagentId: Hyronalin
-        Quantity: 0.5
-  - type: Unremoveable
-  - type: ItemSelector
-    items:
-    - BorgHypoTricordrazine
-    - BorgHypoBicaridine
-    - BorgHypoDermaline
-    - BorgHypoDylovene
-    - BorgHypoHyronalin
-    - BorgHypoDexalin
-    - BorgHypoEpinephrine
-  - type: ActivatableUI
-    key: enum.ItemSelectorUiKey.Key
-  - type: UserInterface
-    interfaces:
-      enum.ItemSelectorUiKey.Key:
-        type: ItemSelectorBoundUserInterface
-  - type: Tag
-    tags:
-    - Itemborg
-
-- type: entity
-  parent: BorgHypo
-  suffix: dexalin
-  id: BorgHypoDexalin
-  components:
-  - type: Sprite
-    sprite: /Textures/_Wega/Objects/Specific/Medical/hyno.rsi
-    layers:
-    - state: borghypo
-    - state: borghypo_dexal
-  - type: Item
-    sprite: /Textures/_Wega/Objects/Specific/Medical/hyno.rsi
-  - type: Label
-    currentLabel: reagent-name-dexalin
-  - type: SolutionContainerManager
-    solutions:
-      hypospray:
-        maxVol: 10
-        reagents:
-        - ReagentId: Dexalin
-          Quantity: 0
-  - type: SolutionRegeneration
-    generated:
-      reagents:
+        Quantity: 0
+  - type: ChangeableReagent
+    reagents:
+    - reagent:
+      - ReagentId: Bicaridine
+        Quantity: 1
+    - reagent:
       - ReagentId: Dexalin
-        Quantity: 0.5
-  - type: Unremoveable
-  - type: ItemSelector
-    items:
-    - BorgHypoTricordrazine
-    - BorgHypoBicaridine
-    - BorgHypoDermaline
-    - BorgHypoDylovene
-    - BorgHypoHyronalin
-    - BorgHypoDexalin
-    - BorgHypoEpinephrine
-  - type: ActivatableUI
-    key: enum.ItemSelectorUiKey.Key
-  - type: UserInterface
-    interfaces:
-      enum.ItemSelectorUiKey.Key:
-        type: ItemSelectorBoundUserInterface
-  - type: Tag
-    tags:
-    - Itemborg
-
-- type: entity
-  parent: BorgHypo
-  suffix: epinephrine
-  id: BorgHypoEpinephrine
-  components:
-  - type: Sprite
-    sprite: /Textures/_Wega/Objects/Specific/Medical/hyno.rsi
-    layers:
-    - state: borghypo
-    - state: borghypo_epi
-  - type: Item
-    sprite: /Textures/_Wega/Objects/Specific/Medical/hyno.rsi
-  - type: Label
-    currentLabel: reagent-name-epinephrine
-  - type: SolutionContainerManager
-    solutions:
-      hypospray:
-        maxVol: 10
-        reagents:
-        - ReagentId: Epinephrine
-          Quantity: 0
-  - type: SolutionRegeneration
-    generated:
-      reagents:
+        Quantity: 1
+    - reagent:
+      - ReagentId: Dermaline
+        Quantity: 1
+    - reagent:
+      - ReagentId: Dylovene
+        Quantity: 1
+    - reagent:
+      - ReagentId: Nothing
+        Quantity: 0
+    - reagent:
+      - ReagentId: Tricordrazine
+        Quantity: 1
+    - reagent:
+      - ReagentId: Hyronalin
+        Quantity: 1
+    - reagent:
       - ReagentId: Epinephrine
-        Quantity: 0.5
-  - type: Unremoveable
-  - type: ItemSelector
-    items:
-    - BorgHypoTricordrazine
-    - BorgHypoBicaridine
-    - BorgHypoDermaline
-    - BorgHypoDylovene
-    - BorgHypoHyronalin
-    - BorgHypoDexalin
-    - BorgHypoEpinephrine
-  - type: ActivatableUI
-    key: enum.ItemSelectorUiKey.Key
-  - type: UserInterface
-    interfaces:
-      enum.ItemSelectorUiKey.Key:
-        type: ItemSelectorBoundUserInterface
-  - type: Tag
-    tags:
-    - Itemborg
+        Quantity: 1

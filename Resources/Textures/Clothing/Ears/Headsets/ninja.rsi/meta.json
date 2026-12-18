@@ -61,6 +61,13 @@
     {
       "name": "equipped_classic-EARS",
       "directions": 4
+    },
+    {
+      "name": "icon"
+    },
+    {
+      "name": "equipped-EARS",
+      "directions": 4
     }
   ]
 }

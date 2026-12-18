@@ -66,8 +66,8 @@ public sealed partial class SurgerySystem
         if (args.Cancelled || args.Handled || comp.GraphId == null)
             return;
 
-        var graph = _proto.Index(comp.GraphId.Value);
-        var currentNodeProto = _proto.Index(comp.CurrentNode);
+        var graph = ProtoMan.Index(comp.GraphId.Value);
+        var currentNodeProto = ProtoMan.Index(comp.CurrentNode);
         if (currentNodeProto == null)
             return;
 
@@ -250,7 +250,7 @@ public sealed partial class SurgerySystem
         var transitions = new List<SurgeryTransition>();
         foreach (var transitionId in proto.AllTransitions)
         {
-            if (_proto.TryIndex(transitionId, out SurgeryTransitionPrototype? transitionProto))
+            if (ProtoMan.TryIndex(transitionId, out SurgeryTransitionPrototype? transitionProto))
             {
                 transitions.Add(new SurgeryTransition
                 {
@@ -294,10 +294,10 @@ public sealed partial class SurgerySystem
         if (comp.GraphId == null || targetNode == null)
             return;
 
-        var graph = _proto.Index(comp.GraphId.Value);
+        var graph = ProtoMan.Index(comp.GraphId.Value);
         SurgeryNodePrototype? currentNodeProto = comp.CurrentNode == "Default"
             ? graph.GetStartNodes().FirstOrDefault(n => HasTransitionToTarget(n, targetNode.Value))
-            : _proto.Index(comp.CurrentNode);
+            : ProtoMan.Index(comp.CurrentNode);
 
         if (currentNodeProto == null)
             return;
@@ -392,7 +392,16 @@ public sealed partial class SurgerySystem
         bool toolValid = !hasTool || step.Action == SurgeryActionType.StoreItem || step.Tool!.Any(tool => _tool.HasQuality(item.Value, tool));
         bool tagValid = !hasTag || step.Action == SurgeryActionType.StoreItem || step.Tag!.Any(tag => _tag.HasTag(item.Value, tag));
 
-        if (hasTool && !toolValid && hasTag && !tagValid)
+        bool valid = false;
+
+        if (hasTool)
+            valid = toolValid || tagValid;
+        else if (hasTag)
+            valid = tagValid;
+        else
+            valid = true;
+
+        if (!valid)
         {
             _popup.PopupEntity(Loc.GetString("surgery-missing-tool"), user, user);
             return;
@@ -489,7 +498,7 @@ public sealed partial class SurgerySystem
     {
         foreach (var transitionId in node.AllTransitions)
         {
-            if (_proto.TryIndex(transitionId, out SurgeryTransitionPrototype? transitionProto) &&
+            if (ProtoMan.TryIndex(transitionId, out SurgeryTransitionPrototype? transitionProto) &&
                 transitionProto.Target == targetNode)
             {
                 return new SurgeryTransition
@@ -513,7 +522,7 @@ public sealed partial class SurgerySystem
     {
         foreach (var transitionId in node.AllTransitions)
         {
-            if (_proto.TryIndex(transitionId, out SurgeryTransitionPrototype? transition) &&
+            if (ProtoMan.TryIndex(transitionId, out SurgeryTransitionPrototype? transition) &&
                 transition.Target == target)
             {
                 return true;

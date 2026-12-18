@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared.DisplacementMap;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid;
 using Robust.Shared.Containers;
@@ -12,7 +13,6 @@ namespace Content.Shared.Body;
 /// </summary>
 public abstract partial class SharedVisualBodySystem : EntitySystem
 {
-    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private MarkingManager _marking = default!;
     [Dependency] private SharedContainerSystem _container = default!;
 
@@ -31,8 +31,9 @@ public abstract partial class SharedVisualBodySystem : EntitySystem
 
     private List<Marking> ResolveMarkings(List<Marking> markings, Color? skinColor, Color? eyeColor, Dictionary<Enum, MarkingsAppearance> appearances)
     {
-        var ret = new List<Marking>();
+        var resolved = new List<Marking>();
         var forcedColors = new List<(Marking, MarkingPrototype)>();
+        var forcedLayers = new List<(Marking, MarkingPrototype)>();
 
         // This method uses two loops since some marking with constrained colors care about the colors of previous markings.
         // As such we want to ensure we can apply the markings they rely on first.
@@ -41,32 +42,83 @@ public abstract partial class SharedVisualBodySystem : EntitySystem
             if (!_marking.TryGetMarking(marking, out var proto))
                 continue;
 
-            if (!proto.ForcedColoring && appearances.GetValueOrDefault(proto.BodyPart)?.MatchSkin != true)
-                ret.Add(marking);
-            else
+            if (proto.ForcedColoring || appearances.GetValueOrDefault(proto.BodyPart)?.MatchSkin == true)
                 forcedColors.Add((marking, proto));
+            else if (proto.HasForcedColorLayer())
+                forcedLayers.Add((marking, proto));
+            else
+                resolved.Add(marking);
         }
 
         foreach (var (marking, prototype) in forcedColors)
         {
+            // Corvax-Wega-Customize-start
+            var isGradient = prototype.Sprites.Count > 1;
+            var originalColors = marking.MarkingColors.ToList();
+            // Corvax-Wega-Customize-end
+
             var colors = MarkingColoring.GetMarkingLayerColors(
                 prototype,
                 skinColor,
                 eyeColor,
-                ret);
+                resolved);
 
             var markingWithColor = new Marking(marking.MarkingId, colors)
             {
                 Forced = marking.Forced,
             };
+
+            // Corvax-Wega-Customize-Edit-start
             if (appearances.GetValueOrDefault(prototype.BodyPart) is { MatchSkin: true } appearance && skinColor is { } color)
             {
-                markingWithColor = markingWithColor.WithColor(color.WithAlpha(appearance.LayerAlpha));
+                if (isGradient)
+                {
+                    var newColors = new List<Color>();
+                    newColors.Add(color.WithAlpha(appearance.LayerAlpha));
+
+                    for (int i = 1; i < markingWithColor.MarkingColors.Count; i++)
+                    {
+                        var layerColor = i < originalColors.Count ? originalColors[i] : markingWithColor.MarkingColors[i];
+                        newColors.Add(layerColor.WithAlpha(appearance.LayerAlpha));
+                    }
+
+                    markingWithColor = new Marking(marking.MarkingId, newColors)
+                    {
+                        Forced = marking.Forced,
+                    };
+                }
+                else
+                {
+                    markingWithColor = markingWithColor.WithColor(color.WithAlpha(appearance.LayerAlpha));
+                }
             }
-            ret.Add(markingWithColor);
+            // Corvax-Wega-Customize-Edit-end
+            resolved.Add(markingWithColor);
         }
 
-        return ret;
+        // Correct markings with forced per-layer coloring.
+        foreach (var (marking, prototype) in forcedLayers)
+        {
+            var colors = MarkingColoring.GetMarkingLayerColors(
+                prototype,
+                skinColor,
+                eyeColor,
+                resolved);
+
+            var newColors = new List<Color>(marking.MarkingColors);
+            DebugTools.Assert(prototype.GetColorCount() == prototype.Sprites.Count);
+            for (var i = 0; i < prototype.GetColorCount(); i++)
+            {
+                var layer = prototype.Sprites[i];
+                if (layer.ForcedColoring)
+                    newColors[i] = colors[i];
+            }
+
+            var markingWithColors = new Marking(marking.MarkingId, newColors);
+            resolved.Add(markingWithColors);
+        }
+
+        return resolved;
     }
 
     protected virtual void SetOrganColor(Entity<VisualOrganComponent> ent, Color color)
@@ -75,14 +127,10 @@ public abstract partial class SharedVisualBodySystem : EntitySystem
         Dirty(ent);
     }
 
-    protected virtual void SetOrganAppearance(Entity<VisualOrganComponent> ent, PrototypeLayerData data)
+    protected virtual void SetOrganAppearance(Entity<VisualOrganComponent> ent, PrototypeLayerData data, ProtoId<DisplacementDataPrototype>? displacement)
     {
-        // Store a clone, never the passed reference. PrototypeLayerData is a reference type, and
-        // SetOrganColor / OnVisualOrganApplyProfile mutate Data in place. If we kept the source
-        // reference (e.g. when copying one body's appearance onto another), those later mutations
-        // would bleed across entities — e.g. a ninja's chameleon disguise altering the target's
-        // real skin colour. Cloning keeps each organ's Data fully independent.
         ent.Comp.Data = ClonePrototypeLayerData(data);
+        ent.Comp.Displacement = displacement;
         Dirty(ent);
     }
 
@@ -107,9 +155,16 @@ public abstract partial class SharedVisualBodySystem : EntitySystem
         };
     }
 
-    protected virtual void SetOrganMarkings(Entity<VisualOrganMarkingsComponent> ent, Dictionary<HumanoidVisualLayers, List<Marking>> markings)
+    protected virtual void SetOrganMarkings(Entity<VisualOrganMarkingsComponent> ent, Dictionary<HumanoidVisualLayers, List<Marking>> markings, Dictionary<HumanoidVisualLayers, DisplacementData> displacement)
+    {
+        SetOrganMarkings(ent, markings, displacement, ent.Comp.HideableLayers);
+    }
+
+    protected virtual void SetOrganMarkings(Entity<VisualOrganMarkingsComponent> ent, Dictionary<HumanoidVisualLayers, List<Marking>> markings, Dictionary<HumanoidVisualLayers, DisplacementData> displacement, HashSet<Enum> hideability)
     {
         ent.Comp.Markings = markings;
+        ent.Comp.MarkingsDisplacement = displacement.ShallowClone();
+        ent.Comp.HideableLayers = hideability;
         Dirty(ent);
     }
 
@@ -121,7 +176,7 @@ public abstract partial class SharedVisualBodySystem : EntitySystem
         if (!other.Layer.Equals(ent.Comp.Layer))
             return;
 
-        SetOrganAppearance(ent, other.Data);
+        SetOrganAppearance(ent, other.Data, other.Displacement);
     }
 
     private void OnMarkingsOrganCopyAppearance(Entity<VisualOrganMarkingsComponent> ent, ref BodyRelayedEvent<OrganCopyAppearanceEvent> args)
@@ -132,7 +187,7 @@ public abstract partial class SharedVisualBodySystem : EntitySystem
         if (!other.MarkingData.Layers.SetEquals(ent.Comp.MarkingData.Layers))
             return;
 
-        SetOrganMarkings(ent, other.Markings);
+        SetOrganMarkings(ent, other.Markings, other.MarkingsDisplacement, other.HideableLayers);
     }
 
     private void OnVisualOrganApplyProfile(Entity<VisualOrganComponent> ent, ref BodyRelayedEvent<ApplyOrganProfileDataEvent> args)
@@ -157,7 +212,7 @@ public abstract partial class SharedVisualBodySystem : EntitySystem
         if (ent.Comp.SexStateOverrides is { } overrides && overrides.TryGetValue(data.Sex, out var state))
         {
             ent.Comp.Data.State = state;
-            SetOrganAppearance(ent, ent.Comp.Data);
+            SetOrganAppearance(ent, ent.Comp.Data, ent.Comp.Displacement);
         }
     }
 
@@ -169,7 +224,7 @@ public abstract partial class SharedVisualBodySystem : EntitySystem
         if (!args.Args.Markings.TryGetValue(category, out var markingSet))
             return;
 
-        var groupProto = _prototype.Index(ent.Comp.MarkingData.Group);
+        var groupProto = ProtoMan.Index(ent.Comp.MarkingData.Group);
         var organMarkings = ent.Comp.Markings.ShallowClone();
 
         foreach (var layer in ent.Comp.MarkingData.Layers)
@@ -195,7 +250,7 @@ public abstract partial class SharedVisualBodySystem : EntitySystem
             kvp => kvp.Key,
             kvp => ResolveMarkings(kvp.Value, profile.SkinColor, profile.EyeColor, groupProto.Appearances));
 
-        SetOrganMarkings(ent, resolved);
+        SetOrganMarkings(ent, resolved, ent.Comp.MarkingsDisplacement);
     }
 }
 

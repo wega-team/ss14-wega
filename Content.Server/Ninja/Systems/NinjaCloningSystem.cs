@@ -16,7 +16,7 @@ using Content.Shared.NPC.Systems;
 using Content.Shared.Ninja.Components;
 using Content.Shared.Preferences;
 using Content.Shared.Roles;
-using Content.Shared.Station;
+using Content.Shared.Station.Systems;
 using Robust.Server.Containers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Containers;
@@ -54,7 +54,7 @@ public sealed partial class NinjaCloningSystem : EntitySystem
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private NinjaSuitSystem _ninjaSuit = default!;
     [Dependency] private NpcFactionSystem _factions = default!;
-    [Dependency] private SharedStationSpawningSystem _spawning = default!;
+    [Dependency] private StationSpawningSystem _spawning = default!;
     [Dependency] private SharedVisualBodySystem _visualBody = default!;
     [Dependency] private SpiderOSSystem _spiderOS = default!;
 

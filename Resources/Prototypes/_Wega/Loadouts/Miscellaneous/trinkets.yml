@@ -49,10 +49,10 @@
   groupBy: "wegatoyload"
 
 - type: loadout
-  id: PlushieArachind
+  id: PlushieArachnid
   storage:
     back:
-    - PlushieArachind
+    - PlushieArachnid
   groupBy: "wegatoyload"
 
 - type: loadout
@@ -164,6 +164,13 @@
   storage:
     back:
     - ChoeckerSelector
+  groupBy: "wegaSelector"
+
+- type: loadout
+  id: GlovesSelector
+  storage:
+    back:
+    - GlovesSelector
   groupBy: "wegaSelector"
 
 - type: loadout

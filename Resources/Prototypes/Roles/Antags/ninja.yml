@@ -14,6 +14,9 @@
   - !type:DepartmentTimeRequirement
     department: Science
     time: 5h
+  tags:
+  - OffStation
+  - Midround
 
 - type: antagSpecifier
   parent: RestrictedAntag

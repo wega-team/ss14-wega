@@ -222,7 +222,6 @@
       borg_module:
       - BorgModuleClowning
       - BorgModuleAdvancedClowning
-      - BorgModuleGardening
       - BorgModuleServiceRare
 
 - type: entity
@@ -295,9 +294,11 @@
       - BorgModuleNightVisoXenoborg
       - XenoborgModuleTileGun
       - ModuleXenoborgModule
+      - XenoborgModuleNaniteGun
+      - XenoborgModuleBurstFireLaser
+      - XenoborgModuleLexorinHypo
   - type: ItemSlots
     slots:
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellMicroreactor
-

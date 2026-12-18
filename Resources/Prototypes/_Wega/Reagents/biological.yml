@@ -13,7 +13,8 @@
   metabolisms:
     Digestion:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: 4
       - !type:AdjustReagent
         reagent: UncookedAnimalProteins
@@ -60,7 +61,8 @@
   metabolisms:
     Digestion:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: 1.0
     Bloodstream:
       effects:
@@ -72,6 +74,20 @@
     collection: FootstepBlood
     params:
       volume: 6
+
+- type: reagent
+  parent: Blood
+  id: ShadekinBlood
+  name: reagent-name-shadekin-blood
+  group: Biological
+  desc: reagent-desc-shadekin-blood
+  flavor: metallic
+  color: "#1c1624"
+  recognizable: true
+  physicalDesc: reagent-physical-desc-inky
+  standsout: true
+
+#region Xenobio
 
 - type: reagent
   id: SlimeExtractGray
@@ -270,3 +286,5 @@
   color: "#FFFFFF"
   physicalDesc: reagent-physical-desc-sweet
   flavor: chaotic
+
+#endregion

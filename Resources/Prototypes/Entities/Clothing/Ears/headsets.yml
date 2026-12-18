@@ -328,7 +328,7 @@
       sprite: Clothing/Ears/Headsets/wizard.rsi
 
 - type: entity
-  parent: [ClothingHeadset, BaseMajorContraband]
+  parent: [ClothingHeadset, BaseHighlyIllegalContraband]
   id: ClothingHeadsetNinja
   name: ninja headset
   description: Who could refuse to wear this stylish black and green headset?
@@ -337,15 +337,15 @@
     sprite: Clothing/Ears/Headsets/ninja.rsi
     layers:
     - state: icon_classic
-      map: ["enum.Content.Shared.Ninja.NinjaColorLayer.HeadsetBase"]
+      map: ["enum.NinjaColorLayer.HeadsetBase"]
   - type: Clothing
     sprite: Clothing/Ears/Headsets/ninja.rsi
     equippedState: equipped_classic-EARS
   - type: Appearance
   - type: GenericVisualizer
     visuals:
-      enum.Content.Shared.Ninja.NinjaColorVisuals.HeadsetVariant:
-        enum.Content.Shared.Ninja.NinjaColorLayer.HeadsetBase:
+      enum.NinjaColorVisuals.HeadsetVariant:
+        enum.NinjaColorLayer.HeadsetBase:
           0: {state: icon_classic}
           1: {state: icon_classic}
           2: {state: icon_classic}
@@ -364,3 +364,16 @@
     containers:
       key_slots:
       - EncryptionKeyNinja
+
+
+- type: entity
+  parent: ClothingHeadsetGrey
+  id: ClothingHeadsetSyndicateCovert
+  name: passenger headset
+  suffix: Syndicate
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeySyndie
+

@@ -95,7 +95,7 @@
   id: UplinkClothingHandsKnuckleDustersStun
   name: uplink-clothing-hands-knuckle-dusters-stun-name
   description: clothing-hands-knuckle-dusters-stun-desc
-  icon: { sprite: Clothing/Hands/Gloves/KnuckleDusters/electricknuckleduster.rsi, state: knuckleduster_nocell }
+  icon: { sprite: Clothing/Hands/Gloves/KnuckleDusters/electricknuckleduster.rsi, state: knuckleduster_off }
   productEntity: ClothingHandsKnuckleDustersStun
   discountCategory: usualDiscounts
   discountDownTo:
@@ -104,6 +104,11 @@
     Telecrystal: 4
   categories:
   - UplinkWeaponry
+  conditions:
+    - !type:StoreWhitelistCondition
+      blacklist:
+        tags:
+          - NukeOpsUplink
 
 - type: listing
   id: UplinkAdvancedHristov
@@ -214,7 +219,7 @@
   name: uplink-syndicate-rapier-name
   description: uplink-syndicate-rapier-desc
   icon: { sprite: _Wega/Objects/Weapons/Melee/syndicate_rapier.rsi, state: icon }
-  productEntity: BeltSheathSyndieFilledBox
+  productEntity: ClothingBeltSheathSyndicateFilled
   cost:
     Telecrystal: 8
   categories:
@@ -281,7 +286,7 @@
     whitelist:
       tags:
       - NukeOpsUplink
-      
+
 - type: listing
   id: UplinkDesertEagleAgent
   name: uplink-desert-eagle-name
@@ -308,7 +313,6 @@
     Telecrystal: 1
   categories:
   - UplinkAmmo
-  conditions:
 
 - type: listing
   id: UplinkMagazineEagleAP
@@ -444,7 +448,7 @@
     whitelist:
       tags:
       - NukeOpsUplink
-      
+
 - type: listing
   id: UplinkNightVision
   name: uplink-nightvision-name
@@ -462,7 +466,7 @@
   id: UplinkLoyaltyImplant
   name: uplink-loyalty-implant-name
   description: uplink-loyalty-implant-desc
-  icon: { sprite: Objects/Specific/Medical/syndi_implanter.rsi, state: implanter1 }
+  icon: { sprite: _Wega/Clothing/Neck/Misc/chokers.rsi, state: spike }
   productEntity: LoyaltyImplanter
   categories:
   - UplinkImplants
@@ -470,7 +474,12 @@
     Telecrystal: 3
   cost:
     Telecrystal: 5
-    
+  conditions:
+  - !type:StoreWhitelistCondition
+    blacklist:
+      tags:
+      - NukeOpsUplink
+
 - type: listing
   id: UplinkSmokeImplant
   name: uplink-smoke-implant-name
@@ -497,7 +506,7 @@
     Telecrystal: 5
   categories:
     - UplinkWeaponry
-    
+
 - type: listing
   id: UplinkContractorBaton
   name: uplink-contractor-baton-name
@@ -515,7 +524,7 @@
     blacklist:
       tags:
       - NukeOpsUplink
-     
+
 - type: listing
   id: UplinkHypopenAgent
   name: uplink-hypopen-name
@@ -529,42 +538,6 @@
     Telecrystal: 4
   categories:
   - UplinkChemicals
-  conditions:
-  - !type:StoreWhitelistCondition
-    blacklist:
-      tags:
-      - NukeOpsUplink
-      
-- type: listing
-  id: UplinkClothingOuterVestWebAgent
-  name: uplink-clothing-outer-vest-web-name
-  description: uplink-clothing-outer-vest-web-desc
-  productEntity: ClothingOuterVestWeb
-  discountCategory: usualDiscounts
-  discountDownTo:
-    Telecrystal: 2
-  cost:
-    Telecrystal: 3
-  categories:
-  - UplinkWearables
-  conditions:
-  - !type:StoreWhitelistCondition
-    blacklist:
-      tags:
-      - NukeOpsUplink
-
-- type: listing
-  id: UplinkClothingOuterVestWebEliteAgent
-  name: uplink-clothing-outer-vest-web-elite-name
-  description: uplink-clothing-outer-vest-web-elite-desc
-  productEntity: ClothingOuterVestWebElite
-  discountCategory: usualDiscounts
-  discountDownTo:
-    Telecrystal: 2
-  cost:
-    Telecrystal: 3
-  categories:
-  - UplinkWearables
   conditions:
   - !type:StoreWhitelistCondition
     blacklist:
@@ -589,7 +562,7 @@
     blacklist:
       tags:
       - NukeOpsUplink
-      
+
 - type: listing
   id: UplinkPressureUpgrade
   name: uplink-pressure-upgrade-name
@@ -597,9 +570,9 @@
   productEntity: PKAUpgradePressure
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 4
+    Telecrystal: 8
   cost:
-    Telecrystal: 5
+    Telecrystal: 10
   categories:
   - UplinkJob
   conditions:
@@ -607,7 +580,34 @@
     whitelist:
     - ShaftMiner
     - SalvageSpecialist
-    
+
+- type: listing
+  id: UplinkThermalVisionGlasses
+  name: uplink-thermal-vision-glasses-name
+  description: uplink-thermal-vision-glasses-desc
+  icon: { sprite: Clothing/Eyes/Glasses/meson.rsi, state: icon }
+  productEntity: ClothingEyesGlassesThermalVision
+  cost:
+    Telecrystal: 4
+  categories:
+    - UplinkWearables
+
+- type: listing
+  id: UplinkThermalVisionImplanter
+  name: uplink-thermal-vision-implanter-name
+  description: uplink-thermal-vision-implanter-desc
+  icon: { sprite: /Textures/Clothing/Eyes/Glasses/thermal.rsi, state: icon }
+  productEntity: ThermalVisionImplanter
+  cost:
+    Telecrystal: 8
+  categories:
+    - UplinkImplants
+  conditions:
+    - !type:StoreWhitelistCondition
+      whitelist:
+        tags:
+          - NukeOpsUplink
+
 - type: listing
   id: UplinkJumpsuitVentCrawler
   name: uplink-jumpsuit-ventcrawler-name
@@ -625,3 +625,133 @@
     blacklist:
       tags:
       - NukeOpsUplink
+
+- type: listing
+  id: UplinkSyndiShaker
+  name: uplink-syndi-shaker-name
+  description: uplink-syndi-shaker-desc
+  productEntity: DrinkShakerSyndi
+  cost:
+    Telecrystal: 1
+  categories:
+    - UplinkChemicals
+
+- type: listing
+  id: UplinkSyndiBarmenKit
+  name: uplink-syndi-barmen-name
+  description: uplink-syndi-barmen-desc
+  productEntity: SyndiBarmenKit
+  cost:
+    Telecrystal: 4
+  categories:
+    - UplinkChemicals
+  conditions:
+    - !type:StoreWhitelistCondition
+      whitelist:
+        tags:
+          - NukeOpsUplink
+
+- type: listing
+  id: UplinkSwatHelmet
+  name: uplink-swat-helmet-name
+  description: uplink-swat-helmet-desc
+  productEntity: ClothingHeadHelmetSwatSyndicate
+  cost:
+    Telecrystal: 1
+  categories:
+  - UplinkWearables
+  conditions:
+  - !type:StoreWhitelistCondition
+    blacklist:
+      tags:
+      - NukeOpsUplink
+
+- type: listing
+  id: uplinkCaseBadge
+  name: uplink-casebadge-name
+  description: uplink-casebadge-desc
+  productEntity: BadgeCase
+  categories:
+  - UplinkPointless
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: UplinkExtMagazinePistolSubMachineGun
+  name: uplink-pistol-ext-magazine-c20r-name
+  description: uplink-pistol-ext-magazine-c20r-desc
+  icon: { sprite: /Textures/_Wega/Objects/Weapons/Guns/Ammunition/Magazine/Pistol/smg_mag_ext.rsi, state: red-icon }
+  productEntity: ExtMagazinePistolSubMachineGun
+  cost:
+    Telecrystal: 1
+  categories:
+  - UplinkAmmo
+  conditions:
+    - !type:StoreWhitelistCondition
+      whitelist:
+        tags:
+          - NukeOpsUplink
+
+- type: listing
+  id: UplinkMG90
+  name: uplink-mg90-bundle-name
+  description: uplink-mg90-bundle-desc
+  icon: { sprite: /Textures/_Wega/Objects/Weapons/Guns/Rifles/m-90gl.rsi, state: icon }
+  productEntity: ClothingBackpackDuffelSyndicateFilledMG90
+  cost:
+    Telecrystal: 28
+  categories:
+    - UplinkWeaponry
+  conditions:
+    - !type:StoreWhitelistCondition
+      whitelist:
+        tags:
+          - NukeOpsUplink
+
+- type: listing
+  id: UplinkMagazinePistolSubMachineGunFrozen
+  name: uplink-pistol-magazine-c20r-frozen-name
+  description: uplink-pistol-magazine-c20r-frozen-desc
+  icon: { sprite: /Textures/Objects/Weapons/Guns/Ammunition/Magazine/Pistol/smg_mag.rsi, state: blue-icon }
+  productEntity: MagazinePistolSubMachineGunFrozen
+  cost:
+    Telecrystal: 1
+  categories:
+  - UplinkAmmo
+  conditions:
+    - !type:StoreWhitelistCondition
+      whitelist:
+        tags:
+          - NukeOpsUplink
+
+- type: listing
+  id: UplinkExtMagazineRifleFrozen
+  name: uplink-ext-rifle-magazine-frozen-name
+  description: uplink-ext-rifle-magazine-frozen-desc
+  icon: { sprite: /Textures/_Wega/Objects/Weapons/Guns/Ammunition/Magazine/Rifle/ext_rifle_mag.rsi, state: blue-icon }
+  productEntity: ExtMagazineRifleFrozen
+  cost:
+    Telecrystal: 1
+  categories:
+  - UplinkAmmo
+  conditions:
+    - !type:StoreWhitelistCondition
+      whitelist:
+        tags:
+          - NukeOpsUplink
+
+- type: listing
+  id: UplinkSyndiJetInjector
+  name: uplink-syndi-injector-name
+  description: uplink-syndi-injector-desc
+  productEntity: SyndiJetInjector
+  cost:
+    Telecrystal: 5
+  categories:
+    - UplinkChemicals
+  conditions:
+    - !type:StoreWhitelistCondition
+      whitelist:
+        tags:
+          - NukeOpsUplink

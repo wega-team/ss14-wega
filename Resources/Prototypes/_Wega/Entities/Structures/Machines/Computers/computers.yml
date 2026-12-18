@@ -9,18 +9,9 @@
   - type: DeviceList
   - type: DeviceNetwork
     deviceNetId: Wired
-  - type: Sprite
-    layers:
-    - map: ["computerLayerBody"]
-      state: computer
-    - map: ["computerLayerKeyboard"]
-      state: generic_keyboard
-    - map: ["computerLayerScreen"]
-      state: dna
-    - map: ["computerLayerKeys"]
-      state: rd_key
-    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
-      state: generic_panel_open
+  - type: ComputerVisuals
+    stateScreen: dna
+    stateKeys: rd_key
   - type: ActivatableUI
     singleUser: true
     key: enum.DnaModifierUiKey.Key
@@ -31,14 +22,12 @@
         type: DnaModifierBoundUserInterface
       enum.WiresUiKey.Key:
         type: WiresBoundUserInterface
-  - type: ApcPowerReceiver
-    powerLoad: 250
   - type: Computer
     board: DnaModifierComputerCircuitboard
   - type: DeviceLinkSource
     range: 4
     ports:
-      - MedicalScannerSender
+    - MedicalScannerSender
   - type: AccessReader
     access: [["Research"]]
   - type: ContainerContainer
@@ -70,18 +59,9 @@
   - type: DeviceList
   - type: DeviceNetwork
     deviceNetId: Wired
-  - type: Sprite
-    layers:
-    - map: ["computerLayerBody"]
-      state: computer
-    - map: ["computerLayerKeyboard"]
-      state: generic_keyboard
-    - map: ["computerLayerScreen"]
-      state: mining_screen
-    - map: ["computerLayerKeys"]
-      state: power_key
-    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
-      state: generic_panel_open
+  - type: ComputerVisuals
+    stateScreen: mining_screen
+    stateKeys: power_key
   - type: ActivatableUI
     singleUser: true
     key: enum.MiningConsoleUiKey.Key
@@ -92,8 +72,6 @@
         type: MiningConsoleBoundInterface
       enum.WiresUiKey.Key:
         type: WiresBoundUserInterface
-  - type: ApcPowerReceiver
-    powerLoad: 250
   - type: Computer
     board: MiningMonitoringComputerCircuitboard
   - type: AccessReader
@@ -106,21 +84,12 @@
 - type: entity
   parent: BaseComputerAiAccess
   id: LavalandShuttleConsole
-  name: lavaland shuttle console
+  name: avanpost shuttle console
   description: "Use this terminal to call a shuttle to Lavaland, where the real adventure begins."
   components:
-  - type: Sprite
-    layers:
-    - map: ["computerLayerBody"]
-      state: computer
-    - map: ["computerLayerKeyboard"]
-      state: generic_keyboard
-    - map: ["computerLayerScreen"]
-      state: mining
-    - map: ["computerLayerKeys"]
-      state: mining_key
-    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
-      state: generic_panel_open
+  - type: ComputerVisuals
+    stateScreen: mining
+    stateKeys: mining_key
   - type: LavalandShuttleConsole
   - type: ActivatableUI
     singleUser: true
@@ -132,8 +101,6 @@
         type: LavalandConsoleBoundUserInterface
       enum.WiresUiKey.Key:
         type: WiresBoundUserInterface
-  - type: ApcPowerReceiver
-    powerLoad: 250
   - type: Computer
     board: LavalandShuttleComputerCircuitboard
   - type: AccessReader
@@ -146,21 +113,12 @@
 - type: entity
   parent: BaseComputerAiAccess
   id: PenalServitudeLavalandShuttleConsole
-  name: penal servitude lavaland shuttle console
+  name: penal servitude avanpost shuttle console
   description: "Use this terminal to call a shuttle to Lavaland, where the real adventure begins."
   components:
-  - type: Sprite
-    layers:
-    - map: ["computerLayerBody"]
-      state: computer
-    - map: ["computerLayerKeyboard"]
-      state: generic_keyboard
-    - map: ["computerLayerScreen"]
-      state: security
-    - map: ["computerLayerKeys"]
-      state: security_key
-    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
-      state: generic_panel_open
+  - type: ComputerVisuals
+    stateScreen: security
+    stateKeys: security_key
   - type: PenalServitudeShuttleConsole
   - type: ActivatableUI
     singleUser: true
@@ -172,8 +130,6 @@
         type: LavalandPenalServitudeConsoleBoundUserInterface
       enum.WiresUiKey.Key:
         type: WiresBoundUserInterface
-  - type: ApcPowerReceiver
-    powerLoad: 250
   - type: Computer
     board: LavalandPenalServitudeShuttleComputerCircuitboard
   - type: AccessReader

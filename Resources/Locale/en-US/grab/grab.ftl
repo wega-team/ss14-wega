@@ -10,3 +10,5 @@ grab-max-phase = Your grip is already at maximum strength.
 grab-escaped-grabber = Your target broke free from your grip!
 grab-escaped-victim = You break free from the grab!
 grab-escape-failed = You struggle but cannot break free!
+grab-throw-victim = You are thrown!
+grab-throw-wall-hit = You slam into the wall!

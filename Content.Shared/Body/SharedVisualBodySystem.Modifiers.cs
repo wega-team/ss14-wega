@@ -2,6 +2,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Shared.Administration.Managers;
 using Content.Shared.Administration;
+using Content.Shared.DisplacementMap;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Preferences;
@@ -12,6 +13,13 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
 namespace Content.Shared.Body;
+
+public readonly record struct OrganAppearanceSnapshot(PrototypeLayerData Data, ProtoId<DisplacementDataPrototype>? Displacement);
+
+public readonly record struct OrganMarkingSnapshot(
+    Dictionary<HumanoidVisualLayers, List<Marking>> Markings,
+    Dictionary<HumanoidVisualLayers, DisplacementData> Displacement,
+    HashSet<Enum> HideableLayers);
 
 public abstract partial class SharedVisualBodySystem
 {
@@ -185,6 +193,20 @@ public abstract partial class SharedVisualBodySystem
         RaiseLocalEvent(ent, ref profileEvt);
     }
 
+    // Corvax-Wega-Shadekin-start
+    [PublicAPI]
+    public void SetVisualOrganColor(Entity<VisualOrganComponent> ent, Color color)
+    {
+        SetOrganColor(ent, color);
+    }
+
+    [PublicAPI]
+    public bool IsOrganLayer(Entity<VisualOrganComponent> ent, Enum layer) => ent.Comp.Layer.Equals(layer);
+
+    [PublicAPI]
+    public Color GetOrganColor(Entity<VisualOrganComponent> ent) => ent.Comp.Data.Color ?? Color.White;
+    // Corvax-Wega-Shadekin-end
+
     /// <summary>
     /// Applies profile data to the specified visual organs within the body.
     /// Organs not specified are left unchanged.
@@ -213,7 +235,7 @@ public abstract partial class SharedVisualBodySystem
         foreach (var organ in organContainer.ContainedEntities)
         {
             if (TryComp<VisualOrganMarkingsComponent>(organ, out var markingsComp))
-                SetOrganMarkings((organ, markingsComp), new Dictionary<HumanoidVisualLayers, List<Marking>>());
+                SetOrganMarkings((organ, markingsComp), [], []);
         }
     }
 
@@ -224,9 +246,9 @@ public abstract partial class SharedVisualBodySystem
     /// RSI / state changes that <c>CopyAppearanceFrom</c> applies during a disguise.
     /// </summary>
     [PublicAPI]
-    public Dictionary<EntityUid, PrototypeLayerData> SaveOrganAppearances(Entity<VisualBodyComponent?> ent)
+    public Dictionary<EntityUid, OrganAppearanceSnapshot> SaveOrganAppearances(Entity<VisualBodyComponent?> ent)
     {
-        var saved = new Dictionary<EntityUid, PrototypeLayerData>();
+        var saved = new Dictionary<EntityUid, OrganAppearanceSnapshot>();
         if (!Resolve(ent, ref ent.Comp, false))
             return saved;
 
@@ -234,7 +256,7 @@ public abstract partial class SharedVisualBodySystem
         foreach (var organ in organContainer.ContainedEntities)
         {
             if (TryComp<VisualOrganComponent>(organ, out var visualOrgan))
-                saved[organ] = visualOrgan.Data;
+                saved[organ] = new(ClonePrototypeLayerData(visualOrgan.Data), visualOrgan.Displacement);
         }
 
         return saved;
@@ -247,12 +269,12 @@ public abstract partial class SharedVisualBodySystem
     /// <c>SexStateOverrides</c> are resolved against the correct species RSI.
     /// </summary>
     [PublicAPI]
-    public void RestoreOrganAppearances(Dictionary<EntityUid, PrototypeLayerData> saved)
+    public void RestoreOrganAppearances(Dictionary<EntityUid, OrganAppearanceSnapshot> saved)
     {
         foreach (var (organ, data) in saved)
         {
             if (TryComp<VisualOrganComponent>(organ, out var visualOrgan))
-                SetOrganAppearance((organ, visualOrgan), data);
+                SetOrganAppearance((organ, visualOrgan), data.Data, data.Displacement);
         }
     }
 
@@ -261,9 +283,9 @@ public abstract partial class SharedVisualBodySystem
     /// Pass the result to <see cref="RestoreOrganMarkings"/> to undo markings copied by a disguise.
     /// </summary>
     [PublicAPI]
-    public Dictionary<EntityUid, Dictionary<HumanoidVisualLayers, List<Marking>>> SaveOrganMarkings(Entity<VisualBodyComponent?> ent)
+    public Dictionary<EntityUid, OrganMarkingSnapshot> SaveOrganMarkings(Entity<VisualBodyComponent?> ent)
     {
-        var saved = new Dictionary<EntityUid, Dictionary<HumanoidVisualLayers, List<Marking>>>();
+        var saved = new Dictionary<EntityUid, OrganMarkingSnapshot>();
         if (!Resolve(ent, ref ent.Comp, false))
             return saved;
 
@@ -276,7 +298,7 @@ public abstract partial class SharedVisualBodySystem
             var copy = new Dictionary<HumanoidVisualLayers, List<Marking>>();
             foreach (var (layer, marks) in markingsComp.Markings)
                 copy[layer] = new List<Marking>(marks);
-            saved[organ] = copy;
+            saved[organ] = new(copy, new(markingsComp.MarkingsDisplacement), new(markingsComp.HideableLayers));
         }
         return saved;
     }
@@ -286,7 +308,7 @@ public abstract partial class SharedVisualBodySystem
     /// Organs not present in <paramref name="saved"/> are cleared.
     /// </summary>
     [PublicAPI]
-    public void RestoreOrganMarkings(Entity<VisualBodyComponent?> ent, Dictionary<EntityUid, Dictionary<HumanoidVisualLayers, List<Marking>>> saved)
+    public void RestoreOrganMarkings(Entity<VisualBodyComponent?> ent, Dictionary<EntityUid, OrganMarkingSnapshot> saved)
     {
         if (!Resolve(ent, ref ent.Comp, false))
             return;
@@ -297,10 +319,10 @@ public abstract partial class SharedVisualBodySystem
             if (!TryComp<VisualOrganMarkingsComponent>(organ, out var markingsComp))
                 continue;
 
-            var markings = saved.TryGetValue(organ, out var data)
-                ? data
-                : new Dictionary<HumanoidVisualLayers, List<Marking>>();
-            SetOrganMarkings((organ, markingsComp), markings);
+            if (saved.TryGetValue(organ, out var data))
+                SetOrganMarkings((organ, markingsComp), data.Markings, data.Displacement, data.HideableLayers);
+            else
+                SetOrganMarkings((organ, markingsComp), [], []);
         }
     }
 

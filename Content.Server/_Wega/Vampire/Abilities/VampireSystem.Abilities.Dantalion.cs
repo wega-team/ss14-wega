@@ -1,10 +1,10 @@
 using System.Linq;
 using Content.Shared._Wega.Ninja;
 using Content.Server.Administration;
-using Content.Server.Bible.Components;
 using Content.Server.Cloning;
 using Content.Server.Hallucinations;
 using Content.Server.Prayer;
+using Content.Shared.Bible.Components;
 using Content.Shared.Body;
 using Content.Shared.CombatMode.Pacification;
 using Content.Shared.DoAfter;
@@ -21,6 +21,7 @@ using Content.Shared.Vampire.Components;
 using Robust.Shared.Audio;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
+using Robust.Shared.Utility;
 
 namespace Content.Server.Vampire;
 
@@ -28,7 +29,7 @@ public sealed partial class VampireSystem
 {
     [Dependency] private CloningSystem _cloning = default!;
     [Dependency] private HallucinationsSystem _hallucinations = default!;
-    [Dependency] private PrayerSystem _prayerSystem = default!;
+    [Dependency] private ServerPrayerSystem _prayerSystem = default!;
     [Dependency] private QuickDialogSystem _quickDialog = default!;
 
     private void InitializeDantalion()
@@ -140,7 +141,7 @@ public sealed partial class VampireSystem
             {
                 var finalMessage = string.IsNullOrWhiteSpace(message)
                     ? Loc.GetString("vampire-commune-default-message")
-                    : message;
+                    : FormattedMessage.EscapeText(message);
 
                 foreach (var thrallUid in thrallOwner.ThrallOwned)
                 {
@@ -214,7 +215,7 @@ public sealed partial class VampireSystem
         _transform.SetCoordinates(target, currentCoords);
 
         _movementMod.TryUpdateMovementSpeedModDuration(target, MovementModStatusSystem.Slowdown, TimeSpan.FromSeconds(4f), 0.5f);
-        _hallucinations.StartHallucinations(target, "Hallucinations", TimeSpan.FromSeconds(15f), true, "MindBreaker");
+        _hallucinations.StartHallucinations(target, "Hallucinations", TimeSpan.FromSeconds(15f), true, "Vampire");
 
         SubtractBloodEssence(ent.Owner, args.BloodCost);
         args.Handled = true;
@@ -376,7 +377,7 @@ public sealed partial class VampireSystem
                 continue;
 
             _flash.Flash(victimEntity, ent, null, TimeSpan.FromSeconds(4f), 0.5f);
-            _hallucinations.StartHallucinations(victimEntity, "Hallucinations", TimeSpan.FromSeconds(30f), true, "MindBreaker");
+            _hallucinations.StartHallucinations(victimEntity, "Hallucinations", TimeSpan.FromSeconds(30f), true, "VampireUlt");
         }
 
         SubtractBloodEssence(ent.Owner, args.BloodCost);

@@ -1,6 +1,6 @@
 using Content.Server.Ninja.Components;
 using Content.Server.Speech;
-using Content.Server.Speech.EntitySystems;
+using Content.Shared.Speech.EntitySystems;
 using Content.Shared.Chat.TypingIndicator;
 using Content.Shared.Corvax.TTS;
 using Content.Shared.FixedPoint;
@@ -326,7 +326,7 @@ public sealed partial class NinjaChameleonSystem : EntitySystem
         // ── Emote sounds (racial) ─────────────────────────────────────────────
         if (TryComp<VocalComponent>(ninja, out var ninjaVocal))
         {
-            chameleon.OriginalVocalSounds ??= ninjaVocal.Sounds;
+            chameleon.OriginalVocalSounds ??= ninjaVocal.EmoteSounds;
             chameleon.OriginalScreamId ??= ninjaVocal.ScreamId;
         }
         _vocal.CopyComponent(target, ninja);
@@ -426,14 +426,8 @@ public sealed partial class NinjaChameleonSystem : EntitySystem
         chameleon.OriginalTTSVoice = null;
 
         // ── Restore emote sounds ──────────────────────────────────────────────
-        if (TryComp<VocalComponent>(ninja, out var ninjaVocal))
-        {
-            ninjaVocal.Sounds = chameleon.OriginalVocalSounds;
-            if (chameleon.OriginalScreamId != null)
-                ninjaVocal.ScreamId = chameleon.OriginalScreamId;
-            // Re-resolve the actually-played EmoteSounds from the restored Sounds + sex.
-            _vocal.ReloadEmoteSounds(ninja, ninjaVocal);
-        }
+        if (chameleon.OriginalScreamId is { } scream && TryComp<VocalComponent>(ninja, out var ninjaVocal))
+            _vocal.SetEmoteSounds((ninja, ninjaVocal), chameleon.OriginalVocalSounds, scream);
         chameleon.OriginalVocalSounds = null;
         chameleon.OriginalScreamId = null;
 
@@ -978,7 +972,7 @@ public sealed partial class NinjaChameleonSystem : EntitySystem
             return;
 
         var targetAccent = new AccentGetEvent(target, args.Message);
-        RaiseLocalEvent(target, targetAccent, true);
+        RaiseLocalEvent(target, ref targetAccent, true);
         args.Message = targetAccent.Message;
     }
 }

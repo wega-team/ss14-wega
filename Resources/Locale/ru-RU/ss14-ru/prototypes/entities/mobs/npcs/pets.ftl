@@ -1,3 +1,5 @@
+ent-BaseUniquePet = { "" }
+    .desc = { "" }
 ent-MobCorgiIan = Иан
     .desc = Любимое домашнее животное — корги.
     .suffix = { ent-MobCorgi.suffix }
@@ -63,7 +65,7 @@ ent-MobHamsterHamletSlippery = { ent-MobHamsterHamlet }
     .suffix = Скользкий
 ent-MobSpiderShiva = Шива
     .desc = Первый защитник станции.
-    .suffix = { ent-MobGiantSpider.suffix }
+    .suffix = { ent-MobSpiderBase.suffix }
 ent-MobKangarooWillow = Уиллоу
     .desc = Уиллоу, кенгуру-боксёр.
     .suffix = { ent-MobKangaroo.suffix }

@@ -2,9 +2,7 @@ using System.Numerics;
 using Content.Client.Actions;
 using Content.Client.Actions.UI;
 using Content.Client.Cooldown;
-using Content.Client.Stylesheets;
 using Content.Shared.Actions.Components;
-using Content.Shared.Charges.Systems;
 using Content.Shared.Examine;
 using Content.Shared.Ninja.Components;
 using Robust.Client.GameObjects;
@@ -17,7 +15,6 @@ using Robust.Shared.Input;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using static Robust.Client.UserInterface.Controls.BoxContainer;
-using static Robust.Client.UserInterface.Controls.TextureRect;
 using Direction = Robust.Shared.Maths.Direction;
 
 namespace Content.Client.UserInterface.Systems.Actions.Controls;
@@ -30,10 +27,12 @@ public sealed class ActionButton : Control, IEntityControl
     private IPlayerManager _player;
     private IGameTiming _gameTiming;
     private SpriteSystem? _spriteSys;
+    private ActionsSystem? _actionsSys;
     private ActionUIController? _controller;
     private bool _beingHovered;
     private bool _depressed;
     private bool _toggled;
+    private Texture? _slotBackground;
 
     public BoundKeyFunction? KeyBind
     {
@@ -51,8 +50,8 @@ public sealed class ActionButton : Control, IEntityControl
 
     public readonly TextureRect Button;
     public readonly PanelContainer HighlightRect;
-    private readonly TextureRect _bigActionIcon;
-    private readonly TextureRect _smallActionIcon;
+    private readonly SpriteView _bigActionIcon;
+    private readonly SpriteView _smallActionIcon;
     public readonly Label Label;
     public readonly CooldownGraphic Cooldown;
     private readonly SpriteView _smallItemSpriteView;
@@ -75,14 +74,13 @@ public sealed class ActionButton : Control, IEntityControl
     public event Action<GUIBoundKeyEventArgs, ActionButton>? ActionUnpressed;
     public event Action<ActionButton>? ActionFocusExited;
 
-    public ActionButton(IEntityManager entities, SpriteSystem? spriteSys = null, ActionUIController? controller = null)
+    public ActionButton(IEntityManager entities, ActionUIController? controller = null)
     {
         // TODO why is this constructor so slooooow. The rest of the code is fine
 
         _entities = entities;
         _player = IoCManager.Resolve<IPlayerManager>();
         _gameTiming = IoCManager.Resolve<IGameTiming>();
-        _spriteSys = spriteSys;
         _controller = controller;
 
         MouseFilter = MouseFilterMode.Pass;
@@ -97,19 +95,23 @@ public sealed class ActionButton : Control, IEntityControl
             MinSize = new Vector2(32, 32),
             Visible = false
         };
-        _bigActionIcon = new TextureRect
+        _bigActionIcon = new SpriteView
         {
+            Name = "Big Action Icon",
             HorizontalExpand = true,
             VerticalExpand = true,
-            Stretch = StretchMode.Scale,
-            Visible = false
+            Scale = new Vector2(2, 2),
+            SetSize = new Vector2(64, 64),
+            Visible = false,
+            OverrideDirection = Direction.South,
         };
-        _smallActionIcon = new TextureRect
+        _smallActionIcon = new SpriteView
         {
+            Name = "Small Action Icon",
             HorizontalAlignment = HAlignment.Right,
             VerticalAlignment = VAlignment.Bottom,
-            Stretch = StretchMode.Scale,
-            Visible = false
+            Visible = false,
+            OverrideDirection = Direction.South,
         };
         Label = new Label
         {
@@ -179,8 +181,9 @@ public sealed class ActionButton : Control, IEntityControl
     protected override void OnThemeUpdated()
     {
         base.OnThemeUpdated();
-        _buttonBackgroundTexture = Theme.ResolveTexture("SlotBackground");
         Label.FontColorOverride = Theme.ResolveColorOrSpecified("whiteText");
+        _slotBackground = Theme.ResolveTexture("SlotBackground");
+        UpdateBackground();
     }
 
     private void OnPressed(GUIBoundKeyEventArgs args)
@@ -265,111 +268,47 @@ public sealed class ActionButton : Control, IEntityControl
         }
     }
 
-    private void SetActionIcon(Texture? texture)
+    private void UpdateActionIcon()
     {
-        if (Action?.Comp is not {} action || texture == null)
+        if (Action?.Comp is not {} action || !_entities.HasComponent<SpriteComponent>(Action.Value.Owner))
         {
-            _bigActionIcon.Texture = null;
             _bigActionIcon.Visible = false;
-            _smallActionIcon.Texture = null;
+            _bigActionIcon.SetEntity(null);
             _smallActionIcon.Visible = false;
+            _smallActionIcon.SetEntity(null);
         }
         else if (action.EntityIcon != null && action.ItemIconStyle == ItemActionIconStyle.BigItem)
         {
-            _smallActionIcon.Texture = texture;
-            _smallActionIcon.Modulate = action.IconColor;
             _smallActionIcon.Visible = true;
-            _bigActionIcon.Texture = null;
+            _smallActionIcon.SetEntity(Action.Value.Owner);
             _bigActionIcon.Visible = false;
+            _bigActionIcon.SetEntity(null);
         }
         else
         {
-            _bigActionIcon.Texture = texture;
-            _bigActionIcon.Modulate = action.IconColor;
             _bigActionIcon.Visible = true;
-            _smallActionIcon.Texture = null;
+            _bigActionIcon.SetEntity(Action.Value.Owner);
             _smallActionIcon.Visible = false;
+            _smallActionIcon.SetEntity(null);
         }
     }
 
     public void UpdateIcons()
     {
         UpdateItemIcon();
+        UpdateActionIcon();
+        _buttonBackgroundTexture = null;
+        _ninjaLastColor = -1;
         UpdateBackground();
-
-        if (Action is not {} action)
-        {
-            SetActionIcon(null);
-            _bgReadyState = null;
-            _ninjaBgStaticState = null;
-            _ninjaLastColor = -1;
-            return;
-        }
-
-        _controller ??= UserInterfaceManager.GetUIController<ActionUIController>();
-        _spriteSys ??= _entities.System<SpriteSystem>();
-        var icon = action.Comp.Icon;
-        if (_controller.SelectingTargetFor == action || action.Comp.Toggled)
-        {
-            _bgReadyState = null;
-
-            if (action.Comp.IconOn is {} iconOn)
-                icon = iconOn;
-
-            // For ninja actions keep the last animated frame during target selection
-            if (!_entities.HasComponent<NinjaAbilityBackgroundComponent>(action.Owner))
-            {
-                if (action.Comp.BackgroundOn is {} bgOn)
-                    _buttonBackgroundTexture = _spriteSys.Frame0(bgOn);
-                else if (action.Comp.Background is {} bg)
-                    _buttonBackgroundTexture = _spriteSys.Frame0(bg);
-                else
-                    _buttonBackgroundTexture = Theme.ResolveTexture("SlotBackground");
-            }
-        }
-        else
-        {
-            if (_entities.HasComponent<NinjaAbilityBackgroundComponent>(action.Owner))
-            {
-                // Ninja dynamic color: TickBackgroundAnimation handles RSI init and updates each frame
-                _bgReadyState = null;
-                _ninjaBgStaticState = null;
-                _ninjaLastColor = -1;
-                _buttonBackgroundTexture = Theme.ResolveTexture("SlotBackground");
-            }
-            else
-            {
-                // Cache the ready-state RSI for per-frame animation
-                _bgReadyState = action.Comp.BackgroundReady != null
-                    ? _spriteSys.RsiStateLike(action.Comp.BackgroundReady)
-                    : null;
-                if (_bgReadyState?.IsAnimated == true)
-                {
-                    _bgReadyCurFrame = 0;
-                    _bgReadyCurFrameTime = _bgReadyState.GetDelay(0);
-                }
-
-                // Initial background — FrameUpdate will keep it current each tick
-                var isReady = action.Comp.Cooldown == null;
-                if (isReady && _bgReadyState != null)
-                    _buttonBackgroundTexture = _bgReadyState.GetFrame(RsiDirection.South, 0);
-                else if (action.Comp.Background is {} bg)
-                    _buttonBackgroundTexture = _spriteSys.Frame0(bg);
-                else
-                    _buttonBackgroundTexture = Theme.ResolveTexture("SlotBackground");
-            }
-        }
-
-        SetActionIcon(icon != null ? _spriteSys.Frame0(icon) : null);
     }
 
     public void UpdateBackground()
     {
         _controller ??= UserInterfaceManager.GetUIController<ActionUIController>();
-        if (Action != null ||
-            _controller.IsDragging && GetPositionInParent() == Parent?.ChildCount - 1)
+        if (Action != null
+            || _controller.IsDragging && (Parent == null || GetPositionInParent() == Parent?.ChildCount - 1))
         {
-            Button.Texture = _buttonBackgroundTexture;
+            Button.Texture = _buttonBackgroundTexture ?? _slotBackground;
         }
         else
         {
@@ -407,16 +346,11 @@ public sealed class ActionButton : Control, IEntityControl
     {
         base.FrameUpdate(args);
 
-        // Advance background animation before UpdateBackground reads _buttonBackgroundTexture
-        _controller ??= UserInterfaceManager.GetUIController<ActionUIController>();
-        if (Action?.Comp is {} frameAction &&
-            !frameAction.Toggled &&
-            _controller.SelectingTargetFor != Action?.Owner)
+        if (Action is { } current && _entities.HasComponent<NinjaAbilityBackgroundComponent>(current.Owner))
         {
-            TickBackgroundAnimation(frameAction, args.DeltaSeconds);
+            TickBackgroundAnimation(current.Comp, args.DeltaSeconds);
+            UpdateBackground();
         }
-
-        UpdateBackground();
 
         Cooldown.Visible = Action?.Comp.Cooldown != null;
         if (Action?.Comp is not {} action)
@@ -433,66 +367,37 @@ public sealed class ActionButton : Control, IEntityControl
     {
         _spriteSys ??= _entities.System<SpriteSystem>();
 
-        // Dynamic ninja suit color: NinjaAbilityBackgroundComponent marker present
-        if (Action.HasValue && _entities.HasComponent<NinjaAbilityBackgroundComponent>(Action.Value.Owner))
+        var color = -1;
+        if (_entities.TryGetComponent(action.AttachedEntity, out SpaceNinjaComponent? ninja) &&
+            ninja.Suit.HasValue &&
+            _entities.TryGetComponent(ninja.Suit.Value, out SpiderOSComponent? spiderOS))
         {
-            var color = -1;
-            if (_entities.TryGetComponent(action.AttachedEntity, out SpaceNinjaComponent? ninja) &&
-                ninja.Suit.HasValue &&
-                _entities.TryGetComponent(ninja.Suit.Value, out SpiderOSComponent? spiderOS))
-            {
-                color = spiderOS.SuitColor;
-            }
+            color = spiderOS.SuitColor;
+        }
 
-            if (color == -1)
-            {
-                _buttonBackgroundTexture = Theme.ResolveTexture("SlotBackground");
-                return;
-            }
-
-            if (color != _ninjaLastColor)
-            {
-                _ninjaLastColor = color;
-                var colorStr = color switch { 0 => "red", 1 => "blue", _ => "green" };
-                var bgSpec      = new SpriteSpecifier.Rsi(new ResPath("_Wega/Actions/ninja.rsi"), $"background_{colorStr}");
-                var bgReadySpec = new SpriteSpecifier.Rsi(new ResPath("_Wega/Actions/ninja.rsi"), $"background_{colorStr}_active");
-                _ninjaBgStaticState = _spriteSys.RsiStateLike(bgSpec);
-                _bgReadyState       = _spriteSys.RsiStateLike(bgReadySpec);
-                if (_bgReadyState.IsAnimated)
-                {
-                    _bgReadyCurFrame = 0;
-                    _bgReadyCurFrameTime = _bgReadyState.GetDelay(0);
-                }
-            }
-
-            var isReadyNinja = action.Cooldown == null || _gameTiming.CurTime >= action.Cooldown.Value.End;
-            if (isReadyNinja && _bgReadyState != null)
-            {
-                if (_bgReadyState.IsAnimated)
-                {
-                    _bgReadyCurFrameTime -= deltaSeconds;
-                    while (_bgReadyCurFrameTime <= 0)
-                    {
-                        _bgReadyCurFrame = (_bgReadyCurFrame + 1) % _bgReadyState.AnimationFrameCount;
-                        _bgReadyCurFrameTime += _bgReadyState.GetDelay(_bgReadyCurFrame);
-                    }
-                }
-                _buttonBackgroundTexture = _bgReadyState.GetFrame(RsiDirection.South, _bgReadyCurFrame);
-            }
-            else if (_ninjaBgStaticState != null)
-            {
-                _buttonBackgroundTexture = _ninjaBgStaticState.GetFrame(RsiDirection.South, 0);
-            }
+        if (color == -1)
+        {
+            _buttonBackgroundTexture = Theme.ResolveTexture("SlotBackground");
             return;
         }
 
-        // Generic static background from ActionComponent
-        if (action.Background == null && action.BackgroundReady == null)
-            return;
+        if (color != _ninjaLastColor)
+        {
+            _ninjaLastColor = color;
+            var colorStr = color switch { 0 => "red", 1 => "blue", _ => "green" };
+            var bgSpec      = new SpriteSpecifier.Rsi(new ResPath("_Wega/Actions/ninja.rsi"), $"background_{colorStr}");
+            var bgReadySpec = new SpriteSpecifier.Rsi(new ResPath("_Wega/Actions/ninja.rsi"), $"background_{colorStr}_active");
+            _ninjaBgStaticState = _spriteSys.RsiStateLike(bgSpec);
+            _bgReadyState       = _spriteSys.RsiStateLike(bgReadySpec);
+            if (_bgReadyState.IsAnimated)
+            {
+                _bgReadyCurFrame = 0;
+                _bgReadyCurFrameTime = _bgReadyState.GetDelay(0);
+            }
+        }
 
-        var isReady = action.Cooldown == null || _gameTiming.CurTime >= action.Cooldown.Value.End;
-
-        if (isReady && _bgReadyState != null)
+        var isReadyNinja = action.Cooldown == null || _gameTiming.CurTime >= action.Cooldown.Value.End;
+        if (isReadyNinja && _bgReadyState != null)
         {
             if (_bgReadyState.IsAnimated)
             {
@@ -505,13 +410,9 @@ public sealed class ActionButton : Control, IEntityControl
             }
             _buttonBackgroundTexture = _bgReadyState.GetFrame(RsiDirection.South, _bgReadyCurFrame);
         }
-        else if (action.Background is {} bg)
+        else if (_ninjaBgStaticState != null)
         {
-            _buttonBackgroundTexture = _spriteSys.Frame0(bg);
-        }
-        else
-        {
-            _buttonBackgroundTexture = Theme.ResolveTexture("SlotBackground");
+            _buttonBackgroundTexture = _ninjaBgStaticState.GetFrame(RsiDirection.South, 0);
         }
     }
 
@@ -577,7 +478,8 @@ public sealed class ActionButton : Control, IEntityControl
         if (action.Toggled || _controller.SelectingTargetFor == Action?.Owner)
         {
             // when there's a toggle sprite, we're showing that sprite instead of highlighting this slot
-            SetOnlyStylePseudoClass(action.IconOn != null
+            _actionsSys ??= _entities.System<ActionsSystem>();
+            SetOnlyStylePseudoClass(_actionsSys.HasToggleIcon(Action?.Owner)
                 ? ContainerButton.StylePseudoClassNormal
                 : ContainerButton.StylePseudoClassPressed);
             return;

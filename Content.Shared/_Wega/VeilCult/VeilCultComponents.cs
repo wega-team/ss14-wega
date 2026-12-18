@@ -1,3 +1,4 @@
+using Content.Shared.Audio;
 using Content.Shared.Mind;
 using Content.Shared.StatusIcon;
 using Content.Shared.Teleportation.Components;
@@ -13,7 +14,7 @@ public sealed partial class VeilCultistComponent : Component
     public static readonly EntProtoId MidasTouch = "ActionMidasTouch";
 
     [DataField]
-    public ProtoId<FactionIconPrototype> StatusIcon { get; set; } = "VeilCultistFaction";
+    public ProtoId<StatusIconPrototype> StatusIcon { get; set; } = "VeilCultistFaction";
 
     [DataField]
     public ProtoId<MindChannelPrototype> CultMindChannel { get; set; } = "MindVeilCult";
@@ -61,6 +62,8 @@ public sealed partial class InteractionCogInfectedComponent : Component
     public SoundSpecifier Sound = new SoundPathSpecifier("/Audio/_Wega/Effects/interaction_cog_drain.ogg");
 
     public float NextTimeTick { get; set; } = 5;
+
+    public float NextSoundTick { get; set; } = 30;
 }
 
 [RegisterComponent]
@@ -81,7 +84,7 @@ public sealed partial class VeilCultPortalComponent : Component
 {
     public float NextTimeTick { get; set; }
 
-    [DataField]
+    [DataField, AllowStereo]
     public SoundSpecifier RitualMusic = new SoundCollectionSpecifier("BloodCultMusic");
 
     public bool SoundPlayed;
@@ -125,7 +128,7 @@ public sealed partial class StunEnchantComponent : Component
 {
     [DataField]
     public bool Knockout = false;
-    
+
     [DataField]
     public TimeSpan StunTime = TimeSpan.FromSeconds(5);
 

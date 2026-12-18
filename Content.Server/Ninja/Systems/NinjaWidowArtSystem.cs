@@ -21,8 +21,7 @@ using Content.Shared.Ninja.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Projectiles;
 using Content.Shared.Standing;
-using Content.Shared.Speech.Muting;
-using Content.Shared.StatusEffect;
+using Content.Shared.StatusEffectNew;
 using Content.Shared.Stunnable;
 using Content.Shared.Throwing;
 using Content.Shared.Weapons.Melee.Events;
@@ -195,7 +194,7 @@ public sealed partial class NinjaWidowArtSystem : EntitySystem
         // Unarmed: the ninja entity is both user and weapon; only fire for actual hits
         if (attacker.Owner != args.User || !args.IsHit || args.HitEntities.Count == 0)
             return;
-        RecordInput(attacker.Owner, args.HitEntities[0], WidowInput.Harm);
+        RecordInput(attacker.Owner, args.HitEntities.First(), WidowInput.Harm);
     }
 
     private void OnTargetDisarmed(Entity<BodyComponent> target, ref DisarmAttemptEvent args)
@@ -420,7 +419,7 @@ public sealed partial class NinjaWidowArtSystem : EntitySystem
             return;
 
         // 15 s mute + asphyxiation/blunt damage
-        _statusEffect.TryAddStatusEffect<MutedComponent>(args.Victim, "Muted", TimeSpan.FromSeconds(15f), true);
+        _statusEffect.TryAddStatusEffectDuration(args.Victim, "StatusEffectMuted", TimeSpan.FromSeconds(15));
         var strikeDamage = new DamageSpecifier { DamageDict = { { "Asphyxiation", 20 }, { "Blunt", 5 } } };
         _damage.TryChangeDamage(args.Victim, strikeDamage, true);
 

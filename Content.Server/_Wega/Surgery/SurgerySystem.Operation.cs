@@ -1,8 +1,8 @@
 using System.Linq;
-using Content.Server.Body.Systems;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Body;
 using Content.Shared.Body.Components;
+using Content.Shared.Body.Systems;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
@@ -14,7 +14,6 @@ using Content.Shared.Implants;
 using Content.Shared.Implants.Components;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
-using Content.Shared.Random.Helpers;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Surgery;
 using Content.Shared.Surgery.Components;
@@ -22,6 +21,9 @@ using Content.Shared.Traits.Assorted;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Content.Shared.Veil.Cult;
+using Content.Shared.Veil.Cult.Components;
+using Content.Shared.Medical.Healing;
 
 namespace Content.Server.Surgery;
 
@@ -31,6 +33,7 @@ public sealed partial class SurgerySystem
     [Dependency] private SharedDirtSystem _dirt = default!;
     [Dependency] private SharedSubdermalImplantSystem _implant = default!;
     [Dependency] private SharedInternalStorageSystem _internal = default!;
+    [Dependency] private SharedVeilCultSystem _veilCult = default!;
 
     private void PerformSurgeryEffect(SurgeryActionType action, string? requiredPart, ProtoId<InternalDamagePrototype>? damageType, float successChance,
         List<SurgeryFailedType>? failureEffect, EntityUid patient, EntityUid? item)
@@ -84,6 +87,13 @@ public sealed partial class SurgerySystem
             case SurgeryActionType.RetrieveItems:
                 PerformRetrieveItems((patient, comp), requiredPart, successChance, failureEffect);
                 break;
+
+            case SurgeryActionType.VeilCultistDeconvertation:
+                PerformVeilCultistDeconvertation((patient, comp), successChance, failureEffect);
+                break;
+            case SurgeryActionType.SurgicalHeal:
+                PerformSurgicalHeal((patient, comp), successChance, failureEffect, item);
+                break;
             // Organic End
 
             // Synthetic Start
@@ -136,7 +146,7 @@ public sealed partial class SurgerySystem
         // Any action without anesthesia will cause pain.
         if (!HasComp<SleepingComponent>(patient) && !HasComp<PainNumbnessStatusEffectComponent>(patient) && !comp.OperatedPart
             && !_mobState.IsDead(patient) && !HasComp<SyntheticOperatedComponent>(patient))
-            _chat.TryEmoteWithoutChat(patient, _proto.Index(Scream), true);
+            _chat.TryEmoteWithoutChat(patient, ProtoMan.Index(Scream), true);
     }
 
     #region Organic
@@ -348,6 +358,34 @@ public sealed partial class SurgerySystem
                 $"{ToPrettyString(patient.Comp.Surgeon.Value):user} retrieved items from {requiredPart} of {ToPrettyString(patient):target}");
     }
 
+    private void PerformVeilCultistDeconvertation(Entity<OperatedComponent> patient, float successChance, List<SurgeryFailedType>? failureEffect)
+    {
+        if (patient.Comp.Surgeon == null || !HasComp<VeilCultistComponent>(patient))
+            return;
+
+        if (!RollSuccess(patient, patient.Comp.Surgeon.Value, successChance))
+            HandleFailure(patient, failureEffect);
+
+        if (HasComp<VeilCultistComponent>(patient))
+            _veilCult.CultistDeconvertation(patient);
+    }
+
+    private void PerformSurgicalHeal(Entity<OperatedComponent> patient, float successChance, List<SurgeryFailedType>? failureEffect, EntityUid? item)
+    {
+        if (patient.Comp.Surgeon == null)
+            return;
+
+        if (!RollSuccess(patient, patient.Comp.Surgeon.Value, successChance))
+            HandleFailure(patient, failureEffect);
+
+        if (!TryComp<HealingComponent>(item, out var healing))
+            return;
+
+        var healAmount = healing.Damage * 10;
+
+        _damage.TryChangeDamage(patient.Owner, healAmount, true, false);
+    }
+
     #endregion Organic
 
     #region Synthetic
@@ -488,7 +526,7 @@ public sealed partial class SurgerySystem
             {
                 if (!HasComp<SleepingComponent>(patient) && !HasComp<PainNumbnessStatusEffectComponent>(patient)
                     && !patient.Comp.OperatedPart && !_mobState.IsDead(patient) && !HasComp<SyntheticOperatedComponent>(patient))
-                    _chat.TryEmoteWithoutChat(patient, _proto.Index(Scream), true);
+                    _chat.TryEmoteWithoutChat(patient, ProtoMan.Index(Scream), true);
 
                 _jittering.DoJitter(patient, TimeSpan.FromSeconds(4), true);
             }
@@ -507,7 +545,7 @@ public sealed partial class SurgerySystem
         {
             if (!HasComp<SleepingComponent>(patient) && !HasComp<PainNumbnessStatusEffectComponent>(patient)
                 && !patient.Comp.OperatedPart && !_mobState.IsDead(patient) && !HasComp<SyntheticOperatedComponent>(patient))
-                _chat.TryEmoteWithoutChat(patient, _proto.Index(Scream), true);
+                _chat.TryEmoteWithoutChat(patient, ProtoMan.Index(Scream), true);
 
             _jittering.DoJitter(patient, TimeSpan.FromSeconds(6), true);
         }
@@ -563,7 +601,7 @@ public sealed partial class SurgerySystem
                 {
                     if (!HasComp<SleepingComponent>(patient) && !HasComp<PainNumbnessStatusEffectComponent>(patient) && !patient.Comp.OperatedPart
                         && !_mobState.IsDead(patient) && !HasComp<SyntheticOperatedComponent>(patient))
-                        _chat.TryEmoteWithoutChat(patient, _proto.Index(Scream), true);
+                        _chat.TryEmoteWithoutChat(patient, ProtoMan.Index(Scream), true);
 
                     _jittering.DoJitter(patient, TimeSpan.FromSeconds(5), true);
                     break;
@@ -571,8 +609,8 @@ public sealed partial class SurgerySystem
         }
 
         if (effect != SurgeryFailedType.Empty && !_mobState.IsDead(patient))
-            _popup.PopupPredicted(Loc.GetString($"surgery-handle-failed-{effect.ToString().ToLower()}", ("patient", Identity.Entity(patient, EntityManager))),
-                patient, null, PopupType.MediumCaution);
+            _popup.PopupEntity(Loc.GetString($"surgery-handle-failed-{effect.ToString().ToLower()}", ("patient", Identity.Entity(patient, EntityManager))),
+                patient, PopupType.MediumCaution);
     }
 
     #endregion

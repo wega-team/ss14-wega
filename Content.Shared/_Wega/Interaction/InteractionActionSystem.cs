@@ -2,13 +2,12 @@ using System.Linq;
 using Content.Shared.Chat;
 using Content.Shared.Database;
 using Content.Shared.DoAfter;
-using Content.Shared.Ghost;
+using Content.Shared.Ghost.Components;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Popups;
 using Content.Shared.Verbs;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Shared.Interaction;
@@ -17,7 +16,6 @@ public sealed partial class InteractionActionSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private INetManager _net = default!;
-    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private SharedChatSystem _chat = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
@@ -53,7 +51,7 @@ public sealed partial class InteractionActionSystem : EntitySystem
         if (args.Cancelled || args.Handled)
             return;
 
-        if (!_prototype.TryIndex(args.ActionId, out var actionProto))
+        if (!ProtoMan.TryIndex(args.ActionId, out var actionProto))
             return;
 
         args.Handled = true;
@@ -68,7 +66,7 @@ public sealed partial class InteractionActionSystem : EntitySystem
         var available = new List<InteractionActionPrototype>();
         var cooldowns = target.Comp.Cooldowns;
 
-        var actions = _prototype.EnumeratePrototypes<InteractionActionPrototype>().Where(a => !a.Abstract);
+        var actions = ProtoMan.EnumeratePrototypes<InteractionActionPrototype>().Where(a => !a.Abstract);
         foreach (var actionProto in actions)
         {
             if (actionProto.OnlyInteractSelf && user != target.Owner)
@@ -111,6 +109,9 @@ public sealed partial class InteractionActionSystem : EntitySystem
         if (!_net.IsServer)
             return;
 
+        if (!CheckConditions(action, user, target))
+            return;
+
         if (action.Delay > 0)
         {
             if (!string.IsNullOrWhiteSpace(action.DelayStartUserMessage))
@@ -135,7 +136,8 @@ public sealed partial class InteractionActionSystem : EntitySystem
 
             if (!string.IsNullOrWhiteSpace(action.DelayStartOtherMessage))
             {
-                var filter = Filter.Local().AddAllPlayers().RemoveWhereAttachedEntity(uid => uid == user)
+                var filter = Filter.Pvs(target, entityManager: EntityManager)
+                    .RemoveWhereAttachedEntity(uid => uid == user)
                     .RemoveWhereAttachedEntity(uid => uid == target);
 
                 var popupType = action.DelayStartColorMessage == Color.Red ? PopupType.SmallCaution : PopupType.Small;

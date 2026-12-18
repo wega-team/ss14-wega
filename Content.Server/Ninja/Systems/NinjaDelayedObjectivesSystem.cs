@@ -1,7 +1,6 @@
-using Content.Server.Antag;
-using Content.Server.Antag.Components;
-using Content.Server.GameTicking;
-using Content.Server.GameTicking.Rules;
+using Content.Shared.Antag.Components;
+using Content.Shared.GameTicking;
+using Content.Shared.GameTicking.Rules;
 using Content.Server.Ninja.Components;
 using Content.Server.Objectives;
 using Content.Shared.Mind;
@@ -30,7 +29,7 @@ public sealed partial class NinjaDelayedObjectivesSystem : GameRuleSystem<NinjaD
     private void OnJobsAssigned(RulePlayerJobsAssignedEvent args)
     {
         var query = QueryActiveRules();
-        while (query.MoveNext(out var uid, out _, out var delayed, out _))
+        while (query.MoveNext(out var uid, out var delayed, out _, out _))
         {
             if (!TryComp<AntagSelectionComponent>(uid, out var selection))
                 continue;

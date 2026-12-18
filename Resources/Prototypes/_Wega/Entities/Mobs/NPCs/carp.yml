@@ -1,80 +1,73 @@
 - type: entity
-  id: MobSharkDragon
-  suffix: DragonBrood
-  parent: MobShark
-  components:
-    - type: GhostRole
-      allowMovement: true
-      allowSpeech: true
-      makeSentient: true
-      name: ghost-role-information-sentient-carp-name
-      description: ghost-role-information-sentient-carp-description
-      rules: ghost-role-information-space-dragon-summoned-carp-rules
-      mindRoles:
-      - MindRoleGhostRoleTeamAntagonistFlock
-    - type: GhostTakeoverAvailable
-    - type: HTN
-      rootTask:
-        task: DragonCarpCompound
-    - type: Flammable
-      damage:
-       types: {}
-    - type: Temperature
-    - type: TemperatureDamage
-      heatDamageThreshold: 1200
-    - type: FriendlyFaction # Corvax-Wega-Friendly
-      faction: Dragon # Corvax-Wega-Friendly
-      
-- type: entity
   id: MobCarpRainbowDragon
   suffix: DragonBrood
-  parent: MobCarpRainbow
+  parent: [MobCarpRainbow, MobDragonBrood]
   components:
     - type: GhostRole
       allowMovement: true
       allowSpeech: true
       makeSentient: true
-      name: ghost-role-information-sentient-carp-name
+      name: ghost-role-information-sentient-rainbowcarp-name
       description: ghost-role-information-sentient-carp-description
       rules: ghost-role-information-space-dragon-summoned-carp-rules
       mindRoles:
       - MindRoleGhostRoleTeamAntagonistFlock
-    - type: GhostTakeoverAvailable
-    - type: HTN
-      rootTask:
-        task: DragonCarpCompound
-    - type: Flammable
+    - type: MeleeWeapon
       damage:
-       types: {}
-    - type: Temperature
-    - type: TemperatureDamage
-      heatDamageThreshold: 1200
-    - type: FriendlyFaction # Corvax-Wega-Friendly
-      faction: Dragon # Corvax-Wega-Friendly
-      
+        types:
+          Blunt: 8
+          Slash: 12
+    - type: MobThresholds
+      thresholds:
+        0: Alive
+        80: Dead
+    - type: LeechMeleeWeapon
+      heal:
+        types:
+          Heat: -20
+          Blunt: -20
+          Slash: -20
+          Piercing: -20
+    - type: Tag
+      tags:
+      - Carp
+      - DoorBumpOpener
+      - CannotSuicide
+      - RiftHealAura
+
 - type: entity
   id: MobCarpHoloDragon
   suffix: DragonBrood
-  parent: MobCarpHolo
+  parent: [MobCarpHolo, MobDragonBrood]
   components:
     - type: GhostRole
       allowMovement: true
       allowSpeech: true
       makeSentient: true
-      name: ghost-role-information-sentient-carp-name
+      name: ghost-role-information-sentient-golocarp-name
       description: ghost-role-information-sentient-carp-description
       rules: ghost-role-information-space-dragon-summoned-carp-rules
       mindRoles:
       - MindRoleGhostRoleTeamAntagonistFlock
-    - type: GhostTakeoverAvailable
-    - type: HTN
-      rootTask:
-        task: DragonCarpCompound
-    - type: Flammable
+    - type: MobThresholds
+      thresholds:
+        0: Alive
+        60: Dead
+    - type: LeechMeleeWeapon
+      heal:
+        types:
+          Heat: -5
+          Blunt: -5
+          Slash: -5
+          Piercing: -5
+    - type: MeleeWeapon
       damage:
-       types: {}
-    - type: Temperature
-    - type: TemperatureDamage
-      heatDamageThreshold: 1200
-    - type: FriendlyFaction # Corvax-Wega-Friendly
-      faction: Dragon # Corvax-Wega-Friendly
+        types:
+          Blunt: 5
+          Slash: 10
+    - type: Tag
+      tags:
+      - Carp
+      - DoorBumpOpener
+      - CannotSuicide
+      - RiftHealAura

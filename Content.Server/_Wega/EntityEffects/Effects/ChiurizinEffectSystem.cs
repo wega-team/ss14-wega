@@ -42,7 +42,7 @@ public sealed partial class ChiurizinEffectSystem : EntityEffectSystem<MetaDataC
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private AdminFrozenSystem _adminFrozen = default!;
     [Dependency] private SharedStealthSystem _stealth = default!;
-    [Dependency] private SharedBloodstreamSystem _bloodstream = default!;
+    [Dependency] private BloodstreamSystem _bloodstream = default!;
     [Dependency] private SurgerySystem _surgery = default!;
 
     private static readonly DamageSpecifier HealingDamage = new()

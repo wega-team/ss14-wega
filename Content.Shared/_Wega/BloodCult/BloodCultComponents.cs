@@ -1,3 +1,4 @@
+using Content.Shared.Audio;
 using Content.Shared.Mind;
 using Content.Shared.StatusIcon;
 using Robust.Shared.Audio;
@@ -30,7 +31,7 @@ public sealed partial class BloodCultistComponent : Component
     public static readonly EntProtoId RecallBloodSpear = "RecallBloodCultSpear";
 
     [DataField("cultistStatusIcon")]
-    public ProtoId<FactionIconPrototype> StatusIcon { get; set; } = "BloodCultistFaction";
+    public ProtoId<StatusIconPrototype> StatusIcon { get; set; } = "BloodCultistFaction";
 
     public ProtoId<MindChannelPrototype> CultMindChannel { get; set; } = "MindBloodCult";
 }
@@ -51,7 +52,6 @@ public sealed partial class CultWeaponComponent : Component
     public CultType Cult = default!;
 }
 
- // Чтобы культисты могли использовать то, что по сути им можно использовать и на геймплей в ПВП особо не влияет.
 [RegisterComponent]
 public sealed partial class CultAllowedGunComponent : Component;
 
@@ -106,7 +106,7 @@ public sealed partial class BloodRitualDimensionalRendingComponent : Component
 
     public float NextTimeTick { get; set; }
 
-    [DataField("ritualMusic")]
+    [DataField, AllowStereo]
     public SoundSpecifier RitualMusic = new SoundCollectionSpecifier("BloodCultMusic");
 
     public bool SoundPlayed;
@@ -151,6 +151,8 @@ public sealed partial class BloodOrbComponent : Component
 [RegisterComponent]
 public sealed partial class StoneSoulComponent : Component
 {
+    public const string SoulContainerId = "soul_container";
+
     [DataField("soulProto", required: true)]
     public EntProtoId SoulProto { get; set; } = default!;
 
@@ -188,7 +190,11 @@ public sealed partial class BloodSharpenerComponent : Component;
 /// Заглушка для логики
 /// </summary>
 [RegisterComponent]
-public sealed partial class BloodCultistEyesComponent : Component;
+public sealed partial class BloodCultistEyesComponent : Component
+{
+    [DataField]
+    public Color? OriginalEyeColor;
+}
 
 [RegisterComponent, NetworkedComponent]
 public sealed partial class BloodPentagramDisplayComponent : Component;

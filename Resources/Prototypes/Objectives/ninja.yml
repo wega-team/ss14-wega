@@ -6,7 +6,7 @@
   - type: Objective
     # difficulty isn't used since all objectives are picked
     difficulty: 1.5
-    issuer: objective-issuer-spiderclan
+    issuer: SpiderClan
   - type: RoleRequirement
     roles:
     - NinjaRole
@@ -51,10 +51,12 @@
       sprite: Objects/Weapons/Bombs/spidercharge.rsi
       state: icon
   - type: SpiderChargeCondition
+    whitelist:
+      tags:
+      - NinjaBombingTarget
     blacklist:
       tags:
-      - GhostOnlyWarp
-      - NinjaBombingTargetBlocker
+      - NinjaBombingTargetBlacklist
 
 - type: entity
   parent: [BaseNinjaObjective, BaseSurviveObjective]
@@ -117,10 +119,15 @@
   - type: TargetObjective
     title: objective-condition-ninja-frame-title
   - type: PickRandomPerson
-    filters:
-    - !type:NoMindShieldMindFilter {}
-    # Only real station crew can be framed — excludes operatives, wizards, survivors, ghost roles.
-    - !type:HasJobMindFilter {}
+    conditions:
+    - !type:BodyWhitelistCondition
+      blacklist:
+        components:
+        - MindShield
+    - !type:RoleCondition
+      whitelist:
+        components:
+        - JobRole
   - type: NinjaFrameCondition
 
 - type: entity
@@ -313,9 +320,10 @@
   - type: TargetObjective
     title: objective-condition-maroon-person-title
   - type: PickRandomPerson
-    filters:
-    - !type:TargetObjectiveMindFilter
-      blacklist:
+    conditions:
+    - !type:ObjectiveTargetCondition
+      inverted: true
+      whitelist:
         components:
         - KillPersonCondition
   - type: KillPersonCondition

@@ -100,11 +100,11 @@ public sealed partial class NinjaChameleonComponent : Component
     /// <summary>Ninja's original TTS voice id.</summary>
     public string? OriginalTTSVoice;
 
-    /// <summary>Ninja's original emote sounds per sex, from VocalComponent.</summary>
-    public Dictionary<Sex, ProtoId<EmoteSoundsPrototype>>? OriginalVocalSounds;
+    /// <summary>Ninja's original emote sounds.</summary>
+    public ProtoId<EmoteSoundsPrototype>? OriginalVocalSounds;
 
     /// <summary>Ninja's original scream emote id.</summary>
-    public string? OriginalScreamId;
+    public ProtoId<EmotePrototype>? OriginalScreamId;
 
     /// <summary>Ninja's original typing indicator prototype (the typing bubble).</summary>
     public ProtoId<TypingIndicatorPrototype>? OriginalTypingIndicator;
@@ -115,13 +115,13 @@ public sealed partial class NinjaChameleonComponent : Component
     // ── Body visual snapshot (server-side, for PVS-safe revert) ───────────────
 
     /// <summary>Per-organ sprite (RSI) data captured before the first disguise.</summary>
-    public Dictionary<EntityUid, PrototypeLayerData>? OriginalOrganAppearances;
+    public Dictionary<EntityUid, OrganAppearanceSnapshot>? OriginalOrganAppearances;
 
     /// <summary>Per-organ profile (skin/eye colour, sex) captured before the first disguise.</summary>
     public Dictionary<EntityUid, OrganProfileData>? OriginalOrganProfiles;
 
     /// <summary>Per-organ markings captured before the first disguise.</summary>
-    public Dictionary<EntityUid, Dictionary<HumanoidVisualLayers, List<Marking>>>? OriginalOrganMarkings;
+    public Dictionary<EntityUid, OrganMarkingSnapshot>? OriginalOrganMarkings;
 
     // ── Clothing disguise (server-side) ───────────────────────────────────────
 

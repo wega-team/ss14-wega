@@ -27,8 +27,6 @@
     - Ipc
   components:
   - type: BloodCultist
-  - type: MindLink
-    channels: ["MindBloodCult"]
   - type: NpcFactionMember
     factions:
     - BloodCult
@@ -95,4 +93,3 @@
   id: HellDaggerGear
   inhand:
     - WeaponHellDagger
-

@@ -107,6 +107,13 @@
     {
       "name": "inhand-right",
       "directions": 4
+    },
+    {
+      "name": "icon"
+    },
+    {
+      "name": "equipped-OUTERCLOTHING",
+      "directions": 4
     }
   ]
 }

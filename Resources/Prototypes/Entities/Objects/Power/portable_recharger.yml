@@ -5,7 +5,7 @@
   description: High-tech recharger adapted for portability.
   components:
   - type: Item
-    size: Ginormous
+    size: Huge
   - type: Sprite
     sprite: Objects/Power/portable_recharger.rsi
     layers:
@@ -18,7 +18,8 @@
     equippedPrefix: charging
     quickEquip: false
     slots:
-    - suitStorage
+    - suitStorage # Corvax-Wega-Edit
+    - belt # Corvax-Wega-Edit
   - type: Charger
     slotId: charger_slot
     portable: true
@@ -31,9 +32,11 @@
     containers:
       charger_slot: !type:ContainerSlot
   - type: ItemSlots
+    allowSmartEquip: true
     slots:
       charger_slot:
         # ejectOnInteract: true
         whitelist:
           components:
           - BatteryAmmoProvider
+          - PowerCell # Corvax-Wega-Edit

@@ -24,6 +24,7 @@ using Content.Shared.Pulling.Events;
 using Content.Shared.Speech.EntitySystems;
 using Content.Shared.Standing;
 using Content.Shared.Stunnable;
+using Content.Shared.StatusEffectNew;
 using Content.Shared.Throwing;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
@@ -71,7 +72,8 @@ public sealed partial class GrabSystem : EntitySystem
     [Dependency] private SharedColorFlashEffectSystem  _color       = default!;
     [Dependency] private VirtualItemSystem             _virtualItem = default!;
     [Dependency] private AlertsSystem                  _alerts      = default!;
-    [Dependency] private SharedStutteringSystem        _stuttering    = default!;
+    [Dependency] private StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private StutteringSystem        _stuttering    = default!;
     [Dependency] private MovementSpeedModifierSystem _movementSpeed = default!;
     [Dependency] private SharedPhysicsSystem         _physics       = default!;
     [Dependency] private SharedStunSystem            _stun          = default!;
@@ -458,7 +460,7 @@ public sealed partial class GrabSystem : EntitySystem
             {
                 _alerts.ClearAlert(victim, "StrangledAlert");
                 _combatMode.SetDisarmFailChance(victim, 0.75f);
-                _stuttering.DoRemoveStutterTime(victim, TimeSpan.FromSeconds(5));
+                _statusEffects.TryRemoveTime(victim, StutteringSystem.StutterEffect, TimeSpan.FromSeconds(5));
             }
         }
 

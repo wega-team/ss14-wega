@@ -6,8 +6,10 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
-    icon: Interface/Actions/eyeopen.png
     priority: -4
+  - type: Sprite
+    layers:
+    - texture: Interface/Actions/eyeopen.png
   - type: InstantAction
     event: !type:CycleNinjaVisorEvent
   - type: NinjaAbilityBackground

@@ -14,6 +14,7 @@ using Content.Shared.Physics;
 using Content.Shared.Popups;
 using Content.Shared.Random.Helpers;
 using Content.Shared.Roles;
+using Content.Shared.Damage;
 using Content.Shared.Standing;
 using Content.Shared.Surgery.Components;
 using Content.Shared.Vampire;
@@ -59,13 +60,15 @@ public sealed partial class VampireSystem
             if (!HasComp<BloodstreamComponent>(hitEnt))
                 continue;
 
-            var groupsHeal = _damage.CreateWeightedHealFromGroups(args.User, ent.Comp.HealGroups);
-
-            _damage.TryChangeDamage(ent.Owner, groupsHeal, true, false, origin: ent);
+            _damage.TryChangeDamage(args.User, ent.Comp.Damage, true, false, origin: ent);
             _stamina.TakeStaminaDamage(ent, ent.Comp.StaminaMod, visual: false);
+            _blood.TryModifyBloodLevel(args.User, ent.Comp.ModifyBloodLevel);
+            _blood.TryModifyBleedAmount(args.User, ent.Comp.BloodlossModifier);
 
-            AddBloodEssence(args.User, ent.Comp.BloodStealAmount);
-            _blood.TryModifyBleedAmount(hitEnt, -ent.Comp.BloodStealAmount.Float() * 2);
+			if (!_mobState.IsDead(hitEnt))
+			{
+				AddBloodEssence(args.User, ent.Comp.BloodStealAmount);
+			}
         }
     }
 
@@ -174,6 +177,9 @@ public sealed partial class VampireSystem
         if (polymorphedEntity == null)
             return;
 
+        var damage = new DamageSpecifier { DamageDict = { { "Bloodloss", 10 } } };
+        _blood.TryModifyBloodLevel(ent.Owner, -100.0f);
+        _damage.TryChangeDamage(ent.Owner, damage);
         SubtractBloodEssence(ent.Owner, args.BloodCost);
         args.Handled = true;
     }
@@ -225,12 +231,14 @@ public sealed partial class VampireSystem
         }
 
         var puddlesInRange = _entityLookup.GetEntitiesInRange<PuddleComponent>(Transform(ent).Coordinates, 4f)
-            .Where(puddle => TryComp(puddle.Owner, out ContainerManagerComponent? containerManager)
-                && containerManager.Containers.TryGetValue("solution@puddle", out var container)
-                && container.ContainedEntities.Any(containedEntity =>
-                    TryComp(containedEntity, out SolutionComponent? solutionComponent)
-                    && solutionComponent.Solution.Contents.Any(r =>
-                        BloodProto.Contains(r.Reagent.Prototype))))
+            .Where(puddle =>
+            {
+                if (TryComp<SolutionComponent>(puddle.Owner, out var solutionComp))
+                {
+                    return solutionComp.Solution.Contents.Any(r => BloodProto.Contains(r.Reagent.Prototype));
+                }
+                return false;
+            })
             .ToList();
 
         foreach (var puddleEntity in puddlesInRange)
@@ -322,6 +330,9 @@ public sealed partial class VampireSystem
 
             foreach (var entity in nearbyEntities)
             {
+                if (HasComp<VampireComponent>(entity.Owner))
+                    continue;
+
                 if (HasComp<NullRodOwnerComponent>(entity.Owner) && !HasTruePower(ent))
                     continue;
 

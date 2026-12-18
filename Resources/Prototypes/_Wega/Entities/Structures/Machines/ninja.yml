@@ -13,7 +13,7 @@
     bodyType: Static
   - type: GenericVisualizer
     visuals:
-      enum.Content.Shared._Wega.Ninja.MindScanMachineVisuals.Status:
+      enum.MindScanMachineVisuals.Status:
         ScannerStatus:
           Open: { state: ninja_sleeper_open }
           Occupied: { state: ninja_sleeper }
@@ -95,7 +95,7 @@
   - type: Appearance
   - type: GenericVisualizer
     visuals:
-      enum.Content.Shared._Wega.Ninja.BloodScanMachineVisuals.State:
+      enum.BloodScanMachineVisuals.State:
         BloodScanState:
           Idle0: { state: bsm_0 }
           Idle1: { state: bsm_1 }
@@ -149,7 +149,7 @@
   - type: Appearance
   - type: GenericVisualizer
     visuals:
-      enum.Content.Shared.Ninja.Components.NinjaCloningCapsuleVisuals.Active:
+      enum.NinjaCloningCapsuleVisuals.Active:
         CapsuleStatus:
           True: { state: ninja_cloning_on }
           False: { state: ninja_cloning_off }

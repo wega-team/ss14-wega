@@ -596,6 +596,7 @@
     corvax-chatsan-word-123: corvax-chatsan-replacement-123
     corvax-chatsan-word-124: corvax-chatsan-replacement-124
     corvax-chatsan-word-125: corvax-chatsan-replacement-125
+    corvax-chatsan-word-126: corvax-chatsan-replacement-126
 # Corvax-ChatSanitize-End
 
 - type: accent
@@ -812,3 +813,7 @@
     accent-skeleton-words-7: accent-skeleton-words-replace-7
     accent-skeleton-words-8: accent-skeleton-words-replace-8
     accent-skeleton-words-9: accent-skeleton-words-replace-9
+
+# used to give speech back to caks
+- type: accent
+  id: noreplacement

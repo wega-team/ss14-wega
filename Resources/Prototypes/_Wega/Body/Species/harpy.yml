@@ -95,10 +95,7 @@
     speechSounds: Alto
     allowedEmotes: ['CatHisses', 'CatMeow', 'Growl', 'Purr', 'Beep', 'Click']
   - type: Vocal
-    sounds:
-      Male: MaleHarpy
-      Female: FemaleHarpy
-      Unsexed: MaleHarpy
+    emoteSounds: MaleHarpy
   - type: UserInterface
     interfaces:
       enum.HumanoidMarkingModifierKey.Key:
@@ -222,6 +219,9 @@
     data:
       sprite: Mobs/Customization/eyes.rsi
       state: eyes
+  - type: EyeBlinking
+    eyelidsSprite: /Textures/Mobs/Species/Human/parts.rsi
+  - type: Appearance
 
 - type: entity
   parent: [ OrganBaseTongue, OrganHarpyInternal ]

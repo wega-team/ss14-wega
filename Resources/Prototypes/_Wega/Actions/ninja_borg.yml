@@ -7,8 +7,9 @@
   - type: Action
     useDelay: 2
     itemIconStyle: BigAction
-    icon:
-      sprite: _Wega/Actions/ninja.rsi
-      state: chameleon
+  - type: Sprite
+    sprite: _Wega/Actions/ninja.rsi
+    layers:
+    - state: chameleon
   - type: InstantAction
     event: !type:NinjaBorgToggleChameleonEvent {}

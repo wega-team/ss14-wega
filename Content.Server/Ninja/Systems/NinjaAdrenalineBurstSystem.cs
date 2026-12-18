@@ -1,4 +1,4 @@
-using Content.Server.Body.Systems;
+using Content.Shared.Body.Systems;
 using Content.Server.Ninja.Components;
 using Content.Server.Stack;
 using Content.Shared.Chemistry.Components;
@@ -8,7 +8,8 @@ using Content.Shared.Materials;
 using Content.Shared.Ninja.Components;
 using Content.Shared.Popups;
 using Content.Shared.Stacks;
-using Content.Shared.Timing;
+using Content.Shared.Timing.Components;
+using Content.Shared.Timing.Systems;
 
 namespace Content.Server.Ninja.Systems;
 

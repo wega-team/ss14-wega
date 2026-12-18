@@ -1,14 +1,16 @@
 using System.Linq;
-using System.Numerics;
-using Content.Shared.Ghost;
+using Content.Shared.Mobs.Components;   // Corvax-Wega
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Movement.Pulling.Systems;
+using Content.Shared.PAI;   // Corvax-Wega
 using Content.Shared.Popups;
 using Content.Shared.Projectiles;
+using Content.Shared.Tag;
 using Content.Shared.Teleportation.Components;
 using Content.Shared.Weapons.Misc;
 using Content.Shared.Verbs;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Containers; // Corvax-Wega
 using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Physics.Dynamics;
@@ -16,7 +18,10 @@ using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
+using Content.Shared.Silicons.Borgs.Components;   // Corvax-Wega
 using Robust.Shared.Utility;
+using Robust.Shared.Prototypes;
+using Content.Shared.Whitelist; // Corvax-Wega
 
 namespace Content.Shared.Teleportation.Systems;
 
@@ -27,17 +32,22 @@ namespace Content.Shared.Teleportation.Systems;
 /// <seealso cref="PortalComponent"/>
 public abstract partial class SharedPortalSystem : EntitySystem
 {
-    [Dependency] private IRobustRandom _random = default!;
     [Dependency] private INetManager _netMan = default!;
+    [Dependency] private IRobustRandom _random = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
-    [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private PullingSystem _pulling = default!;
-    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedJointSystem _joints = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private TagSystem _tag = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;   // Corvax-Wega
+    [Dependency] private SharedContainerSystem _container = default!;   // Corvax-Wega
 
     private const string PortalFixture = "portalFixture";
     private const string ProjectileFixture = "projectile";
+    private static readonly ProtoId<TagPrototype> ShowTraverseVerbTag = "AllowPortalTraversal";
+    private static readonly ProtoId<TagPrototype> PreventCollisionTag = "PreventPortalCollision";
 
     private const int MaxRandomTeleportAttempts = 20;
 
@@ -53,7 +63,7 @@ public abstract partial class SharedPortalSystem : EntitySystem
     private void OnGetVerbs(Entity<PortalComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
         // Traversal altverb for ghosts to use that bypasses normal functionality
-        if (!args.CanAccess || !HasComp<GhostComponent>(args.User))
+        if (!args.CanAccess || !_tag.HasTag(args.User, ShowTraverseVerbTag))
             return;
 
         // Don't use the verb with unlinked or with multi-output portals
@@ -93,6 +103,17 @@ public abstract partial class SharedPortalSystem : EntitySystem
 
         var subject = args.OtherEntity;
 
+        if (_tag.HasTag(args.OtherEntity, PreventCollisionTag))
+            return;
+
+        // Corvax-Wega-Shadekin-start
+        if (ent.Comp.RequiredCollisionTag != null && !_tag.HasTag(subject, ent.Comp.RequiredCollisionTag.Value))
+            return;
+
+        if (_whitelist.IsWhitelistPass(ent.Comp.CollisionBlacklist, subject))
+            return;
+        // Corvax-Wega-Shadekin-end
+
         // best not.
         if (Transform(subject).Anchored)
             return;
@@ -118,17 +139,22 @@ public abstract partial class SharedPortalSystem : EntitySystem
             return;
         }
 
-        if (TryComp<LinkedEntityComponent>(ent, out var link))
+        if (TryComp<LinkedEntityComponent>(ent, out var link) && link.LinkedEntities.Count != 0)
         {
-            if (link.LinkedEntities.Count == 0)
-                return;
-
             // check prediction
             if (_netMan.IsClient && !CanPredictTeleport((ent, link)))
                 return;
 
             // pick a target and teleport there
             var target = _random.Pick(link.LinkedEntities);
+
+            // Corvax-Wega-start
+            if (ent.Comp.BlockCarriedMobs && ContainsMob(subject))
+            {
+                _popup.PopupEntity(Loc.GetString(ent.Comp.BlockedByCarriedMobMessage), subject, subject);
+                return;
+            }
+            // Corvax-Wega-end
 
             if (HasComp<PortalComponent>(target))
             {
@@ -139,6 +165,7 @@ public abstract partial class SharedPortalSystem : EntitySystem
             }
 
             TeleportEntity(ent, subject, Transform(target).Coordinates, target);
+            RaiseLocalEvent(subject, new EntityTeleportedFromPortalEvent(ent)); // Corvax-Wega-Shadekin
             return;
         }
 
@@ -147,7 +174,16 @@ public abstract partial class SharedPortalSystem : EntitySystem
 
         // no linked entity--teleport randomly
         if (ent.Comp.RandomTeleport)
+        {
+            // Corvax-Wega-start
+            if (ent.Comp.BlockCarriedMobs && ContainsMob(subject))
+            {
+                _popup.PopupEntity(Loc.GetString(ent.Comp.BlockedByCarriedMobMessage), subject, subject);
+                return;
+            }
+            // Corvax-Wega-end
             TeleportRandomly(ent, subject);
+        }
     }
 
     private void OnEndCollide(Entity<PortalComponent> ent, ref EndCollideEvent args)
@@ -236,14 +272,6 @@ public abstract partial class SharedPortalSystem : EntitySystem
         var arrivalSound = CompOrNull<PortalComponent>(targetEntity)?.ArrivalSound ?? ent.Comp.ArrivalSound;
         var departureSound = ent.Comp.DepartureSound;
 
-        // Some special cased stuff: projectiles should stop ignoring shooter when they enter a portal, to avoid
-        // stacking 500 bullets in between 2 portals and instakilling people--you'll just hit yourself instead
-        // (as expected)
-        if (TryComp<ProjectileComponent>(subject, out var projectile))
-        {
-            projectile.IgnoreShooter = false;
-        }
-
         LogTeleport(ent, subject, Transform(subject).Coordinates, target);
 
         _transform.SetCoordinates(subject, target);
@@ -279,10 +307,44 @@ public abstract partial class SharedPortalSystem : EntitySystem
         }
 
         TeleportEntity(ent, subject, newCoords);
+        RaiseLocalEvent(subject, new EntityTeleportedFromPortalEvent(ent)); // Corvax-Wega-Shadekin
     }
 
     protected virtual void LogTeleport(EntityUid portal, EntityUid subject, EntityCoordinates source,
         EntityCoordinates target)
     {
     }
+
+    // Corvax-Wega-start
+    private bool ContainsMob(EntityUid uid)
+    {
+        if (TryComp<ContainerManagerComponent>(uid, out var manager))
+        {
+            foreach (var container in _container.GetAllContainers(uid, manager))
+            {
+                foreach (var contained in container.ContainedEntities)
+                {
+                    if (HasComp<PAIComponent>(contained) || HasComp<BorgBrainComponent>(contained))
+                        continue;
+
+                    if (HasComp<MobStateComponent>(contained) || ContainsMob(contained))
+                        return true;
+                }
+            }
+        }
+
+        var children = Transform(uid).ChildEnumerator;
+        while (children.MoveNext(out var child))
+        {
+            if (HasComp<PAIComponent>(child) || HasComp<BorgBrainComponent>(child))
+                continue;
+
+            if (HasComp<MobStateComponent>(child) || ContainsMob(child))
+                return true;
+        }
+
+        return false;
+    }
+    // Corvax-Wega-end
+
 }

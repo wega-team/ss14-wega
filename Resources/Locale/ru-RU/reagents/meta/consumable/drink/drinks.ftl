@@ -43,6 +43,9 @@ reagent-desc-milk = Непрозрачная белая жидкость, выр
 reagent-name-milk-goat = козье молоко
 reagent-desc-milk-goat = Непрозрачная белая жидкость, производимая козами. Высокая концентрация обезжиренных сливок.
 
+reagent-name-milk-sheep = овечье молоко
+reagent-desc-milk-sheep = Непрозрачная белая жидкость, производимая овцами. Содержит много жира.
+
 reagent-name-milk-oat = овсяное молоко
 reagent-desc-milk-oat = На удивление вкусное.
 
@@ -96,3 +99,16 @@ reagent-desc-mopwata = Грязная, застоявшаяся вода из-п
 
 reagent-name-orange-lime-soda = цитрусовый трёп
 reagent-desc-orange-lime-soda = Газировка должна быть апельсиновая! Нет, она должна быть лимон-лайм!
+
+
+reagent-name-shake-blue = синий молочный коктейль
+reagent-desc-shakeblue = Молочный коктейль, но синий.
+
+reagent-name-shake-meat = мясной коктейль
+reagent-desc-shakemeat = Молочный коктейль из измельчённых кусочков того, что когда-то было живым существом.
+
+reagent-name-shake-robo = робо-коктейль
+reagent-desc-shakerobo = Стёртый в порошок робот, растворённый в молоке и сливках с сахаром.
+
+reagent-name-shake-white = белый коктейль
+reagent-desc-shakewhite = Этот коктейль белый, а не ванильный.

@@ -3,8 +3,6 @@ using Content.Server.Actions;
 using Content.Server.Administration.Logs;
 using Content.Server.Antag;
 using Content.Server.Bed.Cryostorage;
-using Content.Server.Body.Components;
-using Content.Server.Body.Systems;
 using Content.Server.GameTicking.Rules.Components;
 using Content.Server.Mind;
 using Content.Server.Objectives;
@@ -13,14 +11,16 @@ using Content.Server.Objectives.Systems;
 using Content.Server.Roles;
 using Content.Server.RoundEnd;
 using Content.Shared.Achievements;
+using Content.Shared.Antag;
 using Content.Shared.Blood.Cult;
 using Content.Shared.Blood.Cult.Components;
 using Content.Shared.Body;
 using Content.Shared.Body.Components;
-using Content.Shared.Clumsy;
 using Content.Shared.CombatMode.Pacification;
 using Content.Shared.Database;
+using Content.Shared.GameTicking;
 using Content.Shared.GameTicking.Components;
+using Content.Shared.GameTicking.Rules;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Humanoid;
 using Content.Shared.Metabolism;
@@ -31,6 +31,12 @@ using Content.Shared.NPC.Prototypes;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Zombies;
+using Content.Shared.Roles.Jobs;
+using Content.Shared.Surgery.Components;
+using Content.Shared.Teleportation.Components;
+using Content.Shared.Mind.Components;
+using Content.Shared.RoundEnd;
+using Content.Shared.StatusEffectNew;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Player;
@@ -43,12 +49,13 @@ namespace Content.Server.GameTicking.Rules
     {
         [Dependency] private SharedAchievementsSystem _achievement = default!;
         [Dependency] private ActionsSystem _action = default!;
-        [Dependency] private AntagSelectionSystem _antag = default!;
+        [Dependency] private ServerAntagSelectionSystem _antag = default!;
         [Dependency] private IEntityManager _entityManager = default!;
         [Dependency] private ISharedPlayerManager _player = default!;
         [Dependency] private IAdminLogManager _adminLogManager = default!;
         [Dependency] private MetabolizerSystem _metabolism = default!;
         [Dependency] private MindSystem _mind = default!;
+        [Dependency] private MindLinkSystem _mindLink = default!;
         [Dependency] private NpcFactionSystem _npcFaction = default!;
         [Dependency] private RoleSystem _role = default!;
         [Dependency] private SharedHandsSystem _hands = default!;
@@ -60,14 +67,16 @@ namespace Content.Server.GameTicking.Rules
         [Dependency] private ObjectivesSystem _objectives = default!;
         [Dependency] private TargetObjectiveSystem _target = default!;
         [Dependency] private MetaDataSystem _meta = default!;
+        [Dependency] private SharedJobSystem _job = default!;
+        [Dependency] private StatusEffectsSystem _effects = default!;
 
-        public readonly ProtoId<NpcFactionPrototype> BloodCultNpcFaction = "BloodCult";
+        private static readonly ProtoId<NpcFactionPrototype> Faction = "BloodCult";
+        private static readonly EntProtoId Clumsy = "StatusEffectClumsyClown";
 
         public override void Initialize()
         {
             base.Initialize();
 
-            SubscribeLocalEvent<BloodCultRuleComponent, ComponentStartup>(OnRuleStartup);
             SubscribeLocalEvent<BloodCultRuleComponent, AfterAntagEntitySelectedEvent>(OnCultistSelected);
 
             SubscribeLocalEvent<BloodCultistComponent, ComponentStartup>((_, _, _) => CheckStage());
@@ -80,12 +89,15 @@ namespace Content.Server.GameTicking.Rules
 
             SubscribeLocalEvent<AutoCultistComponent, ComponentStartup>(OnAutoCultistAdded);
             SubscribeLocalEvent<BloodCultistComponent, ComponentRemove>(OnComponentRemove);
+            SubscribeLocalEvent<BloodCultistEyesComponent, ComponentRemove>(OnCultistEyesRemove);
             SubscribeLocalEvent<BloodCultistComponent, MobStateChangedEvent>(OnMobStateChanged);
             SubscribeLocalEvent<BloodCultistComponent, EntityZombifiedEvent>(OnCultistZombified);
         }
 
-        private void OnRuleStartup(EntityUid uid, BloodCultRuleComponent component, ComponentStartup args)
+        protected override void Started(EntityUid uid, BloodCultRuleComponent component,
+            GameRuleComponent gameRule, GameRuleStartedEvent args)
         {
+            base.Started(uid, component, gameRule, args);
             component.SelectedGod = (BloodCultGod)_random.Next(0, 3);
         }
 
@@ -129,9 +141,20 @@ namespace Content.Server.GameTicking.Rules
             cult.SelectedTargets.Clear();
 
             var mindShieldCandidates = new List<EntityUid>();
-            var enumerator = EntityQueryEnumerator<MindShieldComponent>();
-            while (enumerator.MoveNext(out var uid, out _))
+            var enumerator = EntityQueryEnumerator<HumanoidProfileComponent, MindShieldStatusComponent>();
+            while (enumerator.MoveNext(out var uid, out _, out var status))
+            {
+                if (!status.IsMindshielded)
+                    continue;
+
+                if (HasComp<SyntheticOperatedComponent>(uid))
+                    continue;
+
+                if (HasComp<BloodCultistComponent>(uid))
+                    continue;
+
                 mindShieldCandidates.Add(uid);
+            }
 
             if (mindShieldCandidates.Count >= 2)
             {
@@ -179,23 +202,51 @@ namespace Content.Server.GameTicking.Rules
 
         private EntityUid? FindNewRandomTarget(BloodCultRuleComponent cult, EntityUid excludedTarget)
         {
-            var candidates = new List<EntityUid>();
-            var query = EntityQueryEnumerator<HumanoidProfileComponent, ActorComponent>();
-            while (query.MoveNext(out var uid, out _, out _))
+            var mindShieldCandidates = new List<EntityUid>();
+
+            var mindShieldQuery = EntityQueryEnumerator<
+                HumanoidProfileComponent,
+                ActorComponent,
+                MindShieldStatusComponent>();
+
+            while (mindShieldQuery.MoveNext(out var uid, out _, out _, out var status))
             {
-                if (uid == excludedTarget || cult.SelectedTargets.Contains(uid)
+                if (!status.IsMindshielded
+                    || uid == excludedTarget
+                    || cult.SelectedTargets.Contains(uid)
                     || HasComp<BloodCultistComponent>(uid)
                     || HasComp<BloodCultObjectComponent>(uid))
                     continue;
 
-                candidates.Add(uid);
+                mindShieldCandidates.Add(uid);
             }
 
-            if (candidates.Count == 0)
+            if (mindShieldCandidates.Count > 0)
+            {
+                var index = _random.Next(0, mindShieldCandidates.Count);
+                return mindShieldCandidates[index];
+            }
+
+            var globalCandidates = new List<EntityUid>();
+
+            var globalQuery = EntityQueryEnumerator<HumanoidProfileComponent, ActorComponent>();
+
+            while (globalQuery.MoveNext(out var uid, out _, out _))
+            {
+                if (uid == excludedTarget
+                    || cult.SelectedTargets.Contains(uid)
+                    || HasComp<BloodCultistComponent>(uid)
+                    || HasComp<BloodCultObjectComponent>(uid))
+                    continue;
+
+                globalCandidates.Add(uid);
+            }
+
+            if (globalCandidates.Count == 0)
                 return null;
 
-            var index = _random.Next(0, candidates.Count);
-            return candidates[index];
+            var globalIndex = _random.Next(0, globalCandidates.Count);
+            return globalCandidates[globalIndex];
         }
 
         private void ReplaceTargetForAllCultists(EntityUid oldTarget, EntityUid newTarget)
@@ -213,13 +264,24 @@ namespace Content.Server.GameTicking.Rules
             foreach (var objectiveUid in replacedObjectives)
             {
                 _target.SetTarget(objectiveUid, newTarget);
-                _meta.SetEntityName(objectiveUid, Loc.GetString("objective-condition-blood-ritual-person-title",
-                    ("targetName", Name(newTarget))));
+                var jobName = Loc.GetString("generic-unknown-title");
+
+                if (TryComp<MindContainerComponent>(newTarget, out var mindContainer)
+                    && mindContainer.Mind is { } targetMindId)
+                {
+                    jobName = _job.MindTryGetJobName(targetMindId);
+                }
+
+                _meta.SetEntityName(objectiveUid, Loc.GetString(
+                    "objective-condition-blood-ritual-person-title",
+                    ("targetName", Name(newTarget)),
+                    ("job", jobName)));
             }
         }
 
         private void MakeCultist(EntityUid ent)
         {
+            var cultist = EnsureComp<BloodCultistComponent>(ent);
             var actionPrototypes = new[]
             {
                 BloodCultistComponent.BloodMagic,
@@ -231,12 +293,14 @@ namespace Content.Server.GameTicking.Rules
 
             var componentsToRemove = new[]
             {
-                typeof(PacifiedComponent),
-                typeof(ClumsyComponent)
+                typeof(PacifiedComponent)
             };
 
             foreach (var compType in componentsToRemove)
                 RemComp(ent, compType);
+
+            _effects.TryRemoveStatusEffect(ent, Clumsy);
+            _mindLink.AddChannel(ent, cultist.CultMindChannel);
 
             HandleMetabolism(ent);
             CreateObjectivesForCultist(ent);
@@ -261,8 +325,19 @@ namespace Content.Server.GameTicking.Rules
                     continue;
 
                 _target.SetTarget(objective.Value, target);
-                _meta.SetEntityName(objective.Value, Loc.GetString("objective-condition-blood-ritual-person-title",
-                    ("targetName", Name(target)))); // <see cref="ObjectiveAssignedEvent"/> here doesn't worked, or i'm stupid
+                var jobName = Loc.GetString("generic-unknown-title");
+
+                if (TryComp<MindContainerComponent>(target, out var mindContainer)
+                    && mindContainer.Mind is { } targetMindId)
+                {
+                    jobName = _job.MindTryGetJobName(targetMindId);
+                }
+
+                _meta.SetEntityName(objective.Value, Loc.GetString(
+                    "objective-condition-blood-ritual-person-title",
+                    ("targetName", Name(target)),
+                    ("job", jobName)));
+
                 _mind.AddObjective(mindId, mind, objective.Value);
             }
         }
@@ -278,7 +353,7 @@ namespace Content.Server.GameTicking.Rules
                         if (TryComp<StomachComponent>(organ, out _))
                             _metabolism.ClearMetabolizerTypes(metabolizer);
 
-                        _metabolism.TryAddMetabolizerType(metabolizer, "BloodCultist");
+                        _metabolism.TryAddMetabolizerType(organ, "BloodCultist");
                     }
                 }
             }
@@ -288,7 +363,8 @@ namespace Content.Server.GameTicking.Rules
         {
             string selectedGod = "";
             var query = QueryActiveRules();
-            while (query.MoveNext(out _, out _, out var cult, out _))
+
+            while (query.MoveNext(out _, out var cult, out _, out _))
             {
                 selectedGod = cult.SelectedGod switch
                 {
@@ -316,7 +392,7 @@ namespace Content.Server.GameTicking.Rules
                 return;
             }
 
-            _npcFaction.AddFaction(uid, BloodCultNpcFaction);
+            _npcFaction.AddFaction(uid, Faction);
             var culsistComp = EnsureComp<BloodCultistComponent>(uid);
             _adminLogManager.Add(LogType.Mind, LogImpact.Medium, $"{ToPrettyString(uid)} converted into a Blood Cult");
             if (mindId == default || !_role.MindHasRole<BloodCultistComponent>(mindId))
@@ -325,12 +401,9 @@ namespace Content.Server.GameTicking.Rules
                 _antag.SendBriefing(session, MakeBriefing(uid), Color.Red, new SoundPathSpecifier("/Audio/_Wega/Ambience/Antag/bloodcult_start.ogg"));
             RemComp<AutoCultistComponent>(uid);
 
-            var mindLink = EnsureComp<MindLinkComponent>(uid);
-            mindLink.Channels.Add(culsistComp.CultMindChannel);
-
             MakeCultist(uid);
             var query = QueryActiveRules();
-            while (query.MoveNext(out _, out _, out var cult, out _))
+            while (query.MoveNext(out _, out var cult, out _, out _))
             {
                 EntProtoId selectedDagger = cult.SelectedGod switch
                 {
@@ -391,11 +464,9 @@ namespace Content.Server.GameTicking.Rules
             {
                 foreach (var cultist in GetAllCultists())
                 {
-                    if (!HasComp<BloodCultistEyesComponent>(cultist))
-                    {
+                    EnsureComp<BloodCultistEyesComponent>(cultist);
+                    if (TryComp<BloodCultistEyesComponent>(cultist, out var eyes) && eyes.OriginalEyeColor == null)
                         UpdateCultistEyes(cultist);
-                        AddComp<BloodCultistEyesComponent>(cultist);
-                    }
                 }
 
                 if (!cult.FirstTriggered)
@@ -443,11 +514,36 @@ namespace Content.Server.GameTicking.Rules
             {
                 var cultistEyeColor = Color.FromHex("#E22218FF");
 
+                var eyes = EnsureComp<BloodCultistEyesComponent>(cultist);
+                eyes.OriginalEyeColor ??= profiles.Values.First().EyeColor;
+
                 var updatedProfiles = profiles.ToDictionary(
                     pair => pair.Key,
                     pair => pair.Value with { EyeColor = cultistEyeColor });
 
                 _visualBody.ApplyProfiles(cultist, updatedProfiles);
+            }
+        }
+
+        private void OnCultistEyesRemove(EntityUid uid, BloodCultistEyesComponent comp, ComponentRemove args)
+        {
+            if (comp.OriginalEyeColor == null)
+                return;
+
+            if (!_visualBody.TryGatherMarkingsData(uid, null, out var profiles, out _, out _))
+                return;
+
+            var updatedProfiles = profiles.ToDictionary(
+                pair => pair.Key,
+                pair => pair.Value with { EyeColor = comp.OriginalEyeColor.Value });
+
+            _visualBody.ApplyProfiles(uid, updatedProfiles);
+
+            var coreQuery = EntityQueryEnumerator<ShadekinCoreComponent>();
+            while (coreQuery.MoveNext(out var coreUid, out var core))
+            {
+                if (core.OwnerBody == uid)
+                    Dirty(coreUid, core);
             }
         }
 
@@ -490,23 +586,36 @@ namespace Content.Server.GameTicking.Rules
 
         #endregion
 
-        protected override void AppendRoundEndText(EntityUid uid,
-            BloodCultRuleComponent component,
-            GameRuleComponent gameRule,
+        protected override void AppendRoundEndText(Entity<BloodCultRuleComponent> rule,
             ref RoundEndTextAppendEvent args)
         {
-            var winText = Loc.GetString($"blood-cult-{component.WinType.ToString().ToLower()}");
+            string selectedGod = "";
+            var query = QueryActiveRules();
+
+            var winText = Loc.GetString($"blood-cult-{rule.Comp.WinType.ToString().ToLower()}");
             args.AddLine(winText);
 
-            foreach (var cond in component.BloodCultWinCondition)
+            foreach (var cond in rule.Comp.BloodCultWinCondition)
             {
                 var text = Loc.GetString($"blood-cult-cond-{cond.ToString().ToLower()}");
                 args.AddLine(text);
             }
 
-            args.AddLine(Loc.GetString("blood-cultist-list-start"));
+            while (query.MoveNext(out _, out var cult, out _, out _))
+            {
+                selectedGod = cult.SelectedGod switch
+                {
+                    BloodCultGod.NarSi => Loc.GetString("current-god-narsie"),
+                    BloodCultGod.Reaper => Loc.GetString("current-god-reaper-list"),
+                    BloodCultGod.Kharin => Loc.GetString("current-god-kharin-list"),
+                    _ => Loc.GetString("current-god-narsie")
+                };
+                break;
+            }
 
-            var antags = _antag.GetAntagIdentifiers(uid);
+            args.AddLine(Loc.GetString("blood-cultist-list-start", ("god", selectedGod)));
+
+            var antags = _antag.GetAntagIdentifiers(rule.Owner);
             foreach (var (_, sessionData, name) in antags)
             {
                 args.AddLine(Loc.GetString("blood-cultist-list-name-user", ("name", name), ("user", sessionData.UserName)));
@@ -516,7 +625,7 @@ namespace Content.Server.GameTicking.Rules
         public BloodCultRuleComponent? GetActiveRule()
         {
             var query = QueryActiveRules();
-            while (query.MoveNext(out _, out _, out var cult, out _))
+            while (query.MoveNext(out _, out var cult, out _, out _))
             {
                 return cult;
             }

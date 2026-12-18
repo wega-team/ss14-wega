@@ -1,6 +1,6 @@
 using Content.Server.Chat.Systems;
 using Content.Server.Stack;
-using Content.Server.Station.Systems;
+using Content.Shared.Station.Systems;
 using Content.Shared.Cargo;
 using Content.Shared.Cargo.Prototypes;
 using Content.Shared.Stacks;

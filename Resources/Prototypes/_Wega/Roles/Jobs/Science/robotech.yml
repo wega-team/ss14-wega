@@ -9,7 +9,7 @@
     jumpsuit: ClothingUniformJumpsuitRoboticist
     belt: ClothingBeltUtilityFilled
     pocket1: BorgModuleCleanerRare
-    
+
 - type: startingGear
   id: RobotechGearGun
   equipment:
@@ -21,7 +21,7 @@
     jumpsuit: ClothingUniformJumpsuitRoboticist
     belt: ClothingBeltUtilityFilled
     pocket1: BorgModuleSecRare
-    
+
 - type: startingGear
   id: RobotechGearEng
   equipment:
@@ -57,7 +57,7 @@
     jumpsuit: ClothingUniformJumpsuitRoboticist
     belt: ClothingBeltUtilityFilled
     pocket1: BorgModuleMedicalRare
-    
+
 - type: startingGear
   id: RobotechGearCargo
   equipment:
@@ -69,7 +69,7 @@
     jumpsuit: ClothingUniformJumpsuitRoboticist
     belt: ClothingBeltUtilityFilled
     pocket1: BorgModuleCargoRare
-    
+
 - type: startingGear
   id: RobotechGearService
   equipment:

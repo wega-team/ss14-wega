@@ -10,3 +10,5 @@ grab-max-phase = Ваша хватка уже на максимальной си
 grab-escaped-grabber = Цель вырвалась из вашего захвата!
 grab-escaped-victim = Вы вырвались из захвата!
 grab-escape-failed = Вы сопротивляетесь, но не можете вырваться!
+grab-throw-victim = Вас швырнули!
+grab-throw-wall-hit = Вы врезались в стену!

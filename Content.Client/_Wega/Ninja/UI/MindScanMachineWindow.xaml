@@ -1,7 +1,6 @@
 <controls:FancyWindow
     xmlns="https://spacestation14.io"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-    xmlns:customControls="clr-namespace:Content.Client.Administration.UI.CustomControls"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Title="{Loc 'mind-scan-machine-window-title'}"
     MinSize="420 380">
@@ -35,7 +34,7 @@
             </BoxContainer>
         </BoxContainer>
 
-        <customControls:HSeparator StyleClasses="LowDivider" Margin="0 0 0 8"/>
+        <controls:Separator StyleClasses="LowDivider" Margin="0 0 0 8"/>
 
         <!-- Action buttons -->
         <BoxContainer Orientation="Vertical" Margin="0 0 0 8" VerticalExpand="False">
@@ -56,7 +55,7 @@
                     Disabled="True" />
         </BoxContainer>
 
-        <customControls:HSeparator StyleClasses="LowDivider" Margin="0 0 0 8"/>
+        <controls:Separator StyleClasses="LowDivider" Margin="0 0 0 8"/>
 
         <!-- Scanned list -->
         <Label Text="{Loc 'mind-scan-machine-scanned-header'}" StyleClasses="LabelBig" Margin="0 0 0 4"/>

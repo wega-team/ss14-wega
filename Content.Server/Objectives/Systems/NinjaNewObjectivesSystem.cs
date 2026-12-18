@@ -1,5 +1,5 @@
 using Content.Server.Objectives.Components;
-using Content.Server.StationRecords.Systems;
+using Content.Shared.StationRecords.Systems;
 using Content.Shared.CriminalRecords;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Mind;
@@ -7,6 +7,7 @@ using Content.Shared.Objectives.Components;
 using Content.Shared.Roles.Jobs;
 using Content.Shared.Security;
 using Content.Shared.StationRecords;
+using Content.Shared.StationRecords.Components;
 using Robust.Shared.Random;
 
 namespace Content.Server.Objectives.Systems;
@@ -52,7 +53,7 @@ public sealed partial class NinjaNewObjectivesSystem : EntitySystem
         var query = EntityQueryEnumerator<StationRecordsComponent>();
         while (query.MoveNext(out var station, out var records))
         {
-            var recordId = _stationRecords.GetRecordByName(station, targetName, records);
+            var recordId = _stationRecords.GetRecordByName((station, records), targetName);
             if (recordId == null)
                 continue;
 

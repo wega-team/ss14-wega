@@ -1,14 +1,23 @@
 - type: entity
   id: XenoborgWindow
   parent: PlastitaniumWindow
-  name: xenoborg window
+  name: mechadermis window
   components:
   - type: Sprite
     drawdepth: WallTops
-    sprite: Structures/Windows/xenoborg.rsi
+    sprite: _Wega/Structures/Windows/exo-resin-borg.rsi # Corvax-Wega-Stylish-Edit
   - type: Icon
-    sprite: Structures/Windows/xenoborg.rsi
+    sprite: _Wega/Structures/Windows/exo-resin-borg.rsi # Corvax-Wega-Stylish-Edit
     state: full
   - type: IconSmooth
-    key: windows
-    base: xenoborg
+    key: windows-exo-borg
+    states:
+    # Corvax-Wega-Stylish-Edit-start
+    - !type:CornerSpriteSmoothing
+      mask:
+      - windows-exo-borg
+    # Corvax-Wega-Stylish-Edit-end
+      - walls-exo-borg
+      - grilles
+      - doors
+      base: window

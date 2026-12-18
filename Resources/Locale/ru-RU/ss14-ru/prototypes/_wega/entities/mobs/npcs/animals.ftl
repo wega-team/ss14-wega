@@ -28,3 +28,19 @@ ent-MobBats = летучие мыши
 
 ent-MobHellHound = гончая
     .desc = Ужасающий пёс из преисподней, вызванный вампиром. Его когти и зубы способны разорвать даже сталь.
+
+ent-MobKoi1 = космический кои
+    .desc = Безобидный кои, свободно парящий в космосе.
+
+ent-MobKoi2 = космический кои
+    .desc = Безобидный кои, свободно парящий в космосе.
+
+ent-MobKoi3 = космический кои
+    .desc = Безобидный кои, свободно парящий в космосе.
+
+ent-MobZillaGhost = { ent-MobZilla }
+    .desc = { ent-MobZilla.desc }
+    .suffix = ГостРоль
+ent-MobHulkGhost = { ent-MobHulk }
+    .desc = { ent-MobHulk.desc }
+    .suffix = ГостРоль
