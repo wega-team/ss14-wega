@@ -307,7 +307,7 @@ namespace Content.Server.Voting.Managers
 
             foreach (var map in maps)
             {
-                options.Options.Add((map.MapName, map));
+                options.Options.Add((map.Key.MapName, map)); // Corvax-Wega-Vote-Edit
             }
 
             WirePresetVoteInitiator(options, initiator);

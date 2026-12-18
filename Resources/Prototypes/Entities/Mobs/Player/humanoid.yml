@@ -322,7 +322,6 @@
 - type: randomHumanoidSettings
   parent: EventHumanoidCentcomm
   id: ERTSecurity
-  parent: ERTLeader
   # Corvax-Wega-ERT-start
   speciesBlacklist:
   - Diona

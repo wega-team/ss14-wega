@@ -1,12 +1,7 @@
 using Content.Shared.Actions;
 using Content.Shared.Actions.Components;
-using Content.Shared.Examine;
-using Content.Shared.Mobs;
-using Content.Shared.Mobs.Systems;
 using Content.Shared.Stealth.Components;
-using Content.Shared.Stealth;
 using Content.Shared.Cloning.Events;
-using Robust.Shared.GameStates;
 using Robust.Shared.Timing;
 
 namespace Content.Shared.Stealth;
@@ -14,7 +9,7 @@ namespace Content.Shared.Stealth;
 public sealed partial class SharedStealthAbilitySystem : EntitySystem
 {
     [Dependency] private SharedActionsSystem _actions = default!;
-    [Dependency] private SharedStealthSystem _stealth = default!;
+    [Dependency] private StealthSystem _stealth = default!;
 
     public override void Initialize()
     {
@@ -33,7 +28,7 @@ public sealed partial class SharedStealthAbilitySystem : EntitySystem
         if (!HasComp<StealthComponent>(entity))
         {
             var stealth = EnsureComp<StealthComponent>(entity);
-            _stealth.SetVisibility(entity, entity.Comp.StealthСoefficient, stealth);
+            _stealth.SetVisibility(entity, entity.Comp.StealthСoefficient);
             _stealth.SetEnabled(entity, false, stealth);
         }
 

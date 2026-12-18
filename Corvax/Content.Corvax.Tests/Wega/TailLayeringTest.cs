@@ -1,5 +1,4 @@
 #nullable enable
-using System.Collections.Generic;
 using System.Linq;
 using Content.Client.Body;
 using Content.IntegrationTests.Fixtures.Attributes;
@@ -12,7 +11,7 @@ using Robust.Shared.GameObjects;
 using Robust.Shared.Maths;
 using Robust.Shared.Prototypes;
 
-namespace Content.IntegrationTests.Tests.Body;
+namespace Content.Corvax.Tests.Wega;
 
 [TestOf(typeof(TailLayeringSystem))]
 public sealed class TailLayeringTest : InteractionTest

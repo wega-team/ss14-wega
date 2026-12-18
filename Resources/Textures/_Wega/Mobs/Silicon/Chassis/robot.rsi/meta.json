@@ -1,24 +1,12 @@
 {
-  "version": 1,
-  "license": "CC-BY-SA-4.0",
-  "copyright": "Create by 1001081072819388456 krikun12 borg sheild, other from Paradise",
-  "size": {
-    "x": 32,
-    "y": 32
-  },
-  "states": [
-    {
-        "name": "borg_sheild_bullet",
-        "directions": 4
+    "version": 1,
+    "license": "CC-BY-SA-4.0",
+    "copyright": "Taken from Paradise",
+    "size": {
+        "x": 32,
+        "y": 32
     },
-    {
-        "name": "borg_sheild_laser",
-        "directions": 4
-    },
-    {
-        "name": "borg_sheild_riot",
-        "directions": 4
-    },
+    "states": [
         {
             "name": "chefcmo",
             "directions": 4,
@@ -52,10 +40,6 @@
         {
             "name": "cheflava",
             "directions": 4
-        },
-    {
-        "name": "borg_sheild_teleskop",
-        "directions": 4
-    }
-  ]
+        }
+    ]
 }

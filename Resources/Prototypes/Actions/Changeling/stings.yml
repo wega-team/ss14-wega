@@ -14,6 +14,7 @@
     blacklist:
       components:
       - Ipc
+      - Android # Corvax-Wega-Android
     # Corvax-MRP-end
     event: !type:EntityEffectActionEvent
   - type: ActionRequirements

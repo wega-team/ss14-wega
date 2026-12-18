@@ -19,14 +19,6 @@ public sealed partial class FlyAbilitySystem : SharedFlyAbilitySystem
 
     private Entity<ActionComponent> _action;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<FlyAbilityComponent, ComponentInit>(OnCompInit);
-        SubscribeLocalEvent<FlyAbilityComponent, FlyAbilityEvent>(SwitchFly);
-        SubscribeLocalEvent<FlyAbilityComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshMovespeed);
-    }
-
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -47,11 +39,13 @@ public sealed partial class FlyAbilitySystem : SharedFlyAbilitySystem
         }
     }
 
-    private void OnCompInit(Entity<FlyAbilityComponent> ent, ref ComponentInit args)
+    [SubscribeLocalEvent]
+    private void OnMapInit(Entity<FlyAbilityComponent> ent, ref MapInitEvent args)
     {
         _actions.AddAction(ent.Owner, ref ent.Comp.ActionEntity, ent.Comp.Action, ent.Owner);
     }
 
+    [SubscribeLocalEvent]
     private void SwitchFly(Entity<FlyAbilityComponent> ent, ref FlyAbilityEvent args)
     {
         _action = args.Action;
@@ -95,6 +89,7 @@ public sealed partial class FlyAbilitySystem : SharedFlyAbilitySystem
         RaiseLocalEvent(uid, ref ev);
     }
 
+    [SubscribeLocalEvent]
     private void OnRefreshMovespeed(Entity<FlyAbilityComponent> ent, ref RefreshMovementSpeedModifiersEvent args)
     {
         args.ModifySpeed(ent.Comp.SprintSpeedCurrent, ent.Comp.SprintSpeedCurrent);

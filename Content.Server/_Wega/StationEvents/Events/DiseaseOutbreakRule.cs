@@ -7,6 +7,7 @@ using Content.Shared.Mobs.Systems;
 using Robust.Shared.Random;
 using Content.Shared.Disease.Components;
 using Content.Shared.Station.Systems;
+using Content.Shared.StationEvents.Events;
 
 namespace Content.Server.StationEvents.Events;
 /// <summary>

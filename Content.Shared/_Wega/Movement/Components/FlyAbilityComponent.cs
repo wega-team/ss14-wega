@@ -9,15 +9,16 @@ namespace Content.Shared.Movement.Components;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class FlyAbilityComponent : Component
 {
-    [DataField("FlyAction")]
+    [DataField]
     public EntProtoId? Action = "ActionSwitchHarpyFly";
 
-    [DataField("ActionEntity")] public EntityUid? ActionEntity;
+    [DataField]
+    public EntityUid? ActionEntity;
 
     [DataField, AutoNetworkedField]
     public float StaminaDamage = 8f;
 
-    [DataField("sprintSpeedModifier")]
+    [DataField]
     public float SprintSpeedModifier = 0.15f;
     public float SprintSpeedCurrent = 1f;
 
@@ -27,19 +28,19 @@ public sealed partial class FlyAbilityComponent : Component
     [DataField]
     public TimeSpan NextTickTime;
 
-    [DataField("sound"), AutoNetworkedField]
+    [DataField, AutoNetworkedField]
     public SoundSpecifier? Sound = new SoundPathSpecifier("/Audio/_Wega/Effects/wing_flap.ogg");
 
-    [DataField("volume")]
+    [DataField]
     public float SoundVolume = 3;
 
-    [DataField("range")]
+    [DataField]
     public float SoundRange = 6f;
 
     [DataField, AutoNetworkedField, ViewVariables(VVAccess.ReadOnly)]
-    public bool Active = false;
+    public bool Active;
 
-    [DataField("cooldown")]
+    [DataField]
     public double Cooldown = 45.0;
     public TimeSpan CooldownDelay => TimeSpan.FromSeconds(Cooldown);
 }

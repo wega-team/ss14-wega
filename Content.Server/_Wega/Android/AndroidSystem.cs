@@ -1,10 +1,10 @@
 using Content.Server.Actions;
 using Content.Server.DoAfter;
 using Content.Server.Popups;
-using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
 using Content.Server.Stunnable;
 using Content.Shared.Android;
+using Content.Shared.APC;
 using Content.Shared.Body;
 using Content.Shared.DoAfter;
 using Content.Shared.Humanoid;
@@ -50,24 +50,6 @@ public sealed partial class AndroidSystem : SharedAndroidSystem
     [Dependency] private AppearanceSystem _appearance = default!;
     [Dependency] private SharedVisualBodySystem _visualBody = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<AndroidComponent, ComponentStartup>(OnStartup);
-
-        SubscribeLocalEvent<AndroidComponent, MobStateChangedEvent>(OnMobStateChanged);
-        SubscribeLocalEvent<AndroidComponent, PowerCellChangedEvent>(OnPowerCellChanged);
-        SubscribeLocalEvent<AndroidComponent, PowerCellSlotEmptyEvent>(OnPowerCellSlotEmpty);
-        SubscribeLocalEvent<AndroidComponent, ItemToggledEvent>(OnToggled);
-
-        SubscribeLocalEvent<AndroidComponent, ToggleActionEvent>(OnToggleLightAction);
-        SubscribeLocalEvent<AndroidComponent, ToggleLockActionEvent>(OnToggleLockAction);
-
-        SubscribeLocalEvent<ApcComponent, GetVerbsEvent<AlternativeVerb>>(OnGetAlternativeVerbs);
-        SubscribeLocalEvent<AndroidComponent, AndroidChargeDoAfterEvent>(OnChargeDoAfter);
-    }
-
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -81,26 +63,29 @@ public sealed partial class AndroidSystem : SharedAndroidSystem
                 DelayDischargeStun(component);
             }
 
-            UpdatePowerCell(ent, component);
+            UpdatePowerCell((ent, component));
         }
     }
 
-    private void OnStartup(EntityUid uid, AndroidComponent component, ComponentStartup args)
+    [SubscribeLocalEvent]
+    private void OnMapInit(EntityUid uid, AndroidComponent component, MapInitEvent args)
     {
         _actions.AddAction(uid, ref component.ToggleLockActionEntity, component.ToggleLockAction);
         _actions.AddAction(uid, ref component.ToggleLightActionEntity, component.TogglelLightAction);
 
-        if (TryComp<ContainerManagerComponent>(uid, out var containerManager))
+        if (HasComp<ContainerManagerComponent>(uid))
         {
             var lightEntity = Spawn(component.LightEntityPrototype, Transform(uid).Coordinates);
             component.LightEntity = lightEntity;
 
             var container = _container.EnsureContainer<ContainerSlot>(uid, "light");
             container.OccludesLight = false;
+
             _container.Insert(lightEntity, container, null, true);
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnToggleLightAction(EntityUid uid, AndroidComponent component, ToggleActionEvent args)
     {
         if (args.Handled || args.Action != component.ToggleLightActionEntity)
@@ -112,7 +97,7 @@ public sealed partial class AndroidSystem : SharedAndroidSystem
         args.Handled = true;
     }
 
-    public void UpdateLight(EntityUid uid, AndroidComponent component, bool? enabled = null)
+    private void UpdateLight(EntityUid uid, AndroidComponent component, bool? enabled = null)
     {
         if (!component.LightEntity.HasValue)
             return;
@@ -147,27 +132,31 @@ public sealed partial class AndroidSystem : SharedAndroidSystem
 
     #region Battery
 
+    [SubscribeLocalEvent]
     private void OnMobStateChanged(EntityUid uid, AndroidComponent component, ref MobStateChangedEvent args)
     {
         _powerCell.SetDrawEnabled(uid, args.NewMobState == MobState.Alive);
     }
 
+    [SubscribeLocalEvent]
     private void OnPowerCellChanged(EntityUid uid, AndroidComponent component, ref PowerCellChangedEvent args)
     {
-        UpdatePowerCell(uid, component);
+        UpdatePowerCell((uid, component));
     }
 
-    private void UpdatePowerCell(EntityUid uid, AndroidComponent component)
+    private void UpdatePowerCell(Entity<AndroidComponent?> ent)
     {
-        if (_powerCell.HasDrawCharge(uid))
-            _toggle.TryActivate(uid);
+        if (_powerCell.HasDrawCharge(ent.Owner))
+            _toggle.TryActivate(ent.Owner);
     }
 
+    [SubscribeLocalEvent]
     private void OnPowerCellSlotEmpty(EntityUid uid, AndroidComponent component, ref PowerCellSlotEmptyEvent args)
     {
         _toggle.TryDeactivate(uid);
     }
 
+    [SubscribeLocalEvent]
     private void OnToggled(EntityUid uid, AndroidComponent component, ref ItemToggledEvent args)
     {
         var drawing = _mind.TryGetMind(uid, out _, out _) && _mobState.IsAlive(uid);
@@ -186,12 +175,12 @@ public sealed partial class AndroidSystem : SharedAndroidSystem
 
     private void DelayDischargeStun(AndroidComponent component)
     {
-        double multiplier = 1f + (_timing.CurTime - component.DischargeTime).TotalSeconds * 0.03f;
+        var multiplier = 1f + (_timing.CurTime - component.DischargeTime).TotalSeconds * 0.03f;
 
         component.NextDischargeStun = _timing.CurTime + TimeSpan.FromSeconds(Math.Max(5f, _random.NextFloat(60f, 180f) / multiplier));
     }
 
-    public void DoDischargeStun(EntityUid uid, AndroidComponent component)
+    private void DoDischargeStun(EntityUid uid, AndroidComponent component)
     {
         if (TryComp<StandingStateComponent>(uid, out var standingComp) && !standingComp.Standing)
             return;
@@ -202,6 +191,7 @@ public sealed partial class AndroidSystem : SharedAndroidSystem
         _audio.PlayPvs(component.DischargeStunSound, uid);
     }
 
+    [SubscribeLocalEvent]
     private void OnToggleLockAction(EntityUid uid, AndroidComponent component, ToggleLockActionEvent args)
     {
         if (args.Handled)
@@ -240,8 +230,8 @@ public sealed partial class AndroidSystem : SharedAndroidSystem
             return false;
         }
 
-        float needCharge = Math.Max(0f, battery.Value.Comp.MaxCharge * component.ChargeLimit - _battery.GetCharge(battery.Value.Owner).Charge);
-        float transferAmount = Math.Min(Math.Min(component.ChargeSpeed / component.ChargeEfficency,
+        var needCharge = Math.Max(0f, battery.Value.Comp.MaxCharge * component.ChargeLimit - _battery.GetCharge(battery.Value.Owner).Charge);
+        var transferAmount = Math.Min(Math.Min(component.ChargeSpeed / component.ChargeEfficency,
                                       needCharge / component.ChargeEfficency), _battery.GetCharge(source).Charge);
 
         _battery.TryUseCharge(source, transferAmount);
@@ -257,17 +247,19 @@ public sealed partial class AndroidSystem : SharedAndroidSystem
         return true;
     }
 
+    [SubscribeLocalEvent]
     private void OnChargeDoAfter(EntityUid uid, AndroidComponent component, AndroidChargeDoAfterEvent args)
     {
         args.Repeat = DoCharging(uid, component, GetEntity(args.Source));
     }
 
+    [SubscribeLocalEvent]
     private void OnGetAlternativeVerbs(EntityUid uid, ApcComponent component, GetVerbsEvent<AlternativeVerb> args)
     {
         if (!args.CanAccess || !args.CanComplexInteract)
             return;
 
-        if (!TryComp<AndroidComponent>(args.User, out var android))
+        if (!HasComp<AndroidComponent>(args.User))
             return;
 
         AlternativeVerb verb = new()

@@ -39,6 +39,7 @@ using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Robust.Shared.Map.Components;
 using Content.Shared.StatusEffectNew;
+using Content.Shared.Stealth;
 using Content.Shared.Wall;
 
 namespace Content.Server.Veil.Cult;
@@ -52,6 +53,7 @@ public sealed partial class VeilCultSystem
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private ITileDefinitionManager _tileDefinitionManager = default!;
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private StealthSystem _stealth = default!;
 
     private static readonly EntProtoId Muted = "StatusEffectMuted";
 
@@ -218,9 +220,10 @@ public sealed partial class VeilCultSystem
     private void OnActivateCamouflage(EntityUid uid, EnchantedComponent comp, CamouflageEnchantActionEvent args)
     {
         EnsureComp<StealthComponent>(args.Performer, out var stealth);
-        stealth.LastVisibility = 0.15f;
-        Dirty(args.Performer, stealth);
-        Timer.Spawn(TimeSpan.FromSeconds(10), () =>
+        _stealth.SetVisibility(args.Performer, 1.5f);
+
+        Timer.Spawn(TimeSpan.FromSeconds(10),
+            () =>
         {
             RemComp<StealthComponent>(args.Performer);
             RemComp<CamouflageEnchantComponent>(uid);

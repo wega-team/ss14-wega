@@ -220,16 +220,6 @@ public sealed partial class DragonSystem : EntitySystem
     }
     //Corvax-Wega-DragonPushSkill-end
 
-    // TODO: just make this a move speed modifier component???
-    [SubscribeLocalEvent]
-    private void OnDragonMove(EntityUid uid, DragonComponent component, RefreshMovementSpeedModifiersEvent args)
-    {
-        if (component.Weakened)
-        {
-            args.ModifySpeed(0.5f, 0.5f);
-        }
-    }
-
     [SubscribeLocalEvent]
     private void OnMobStateChanged(EntityUid uid, DragonComponent component, MobStateChangedEvent args)
     {
