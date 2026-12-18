@@ -52,11 +52,32 @@
     - Door
     - Firelock
   - type: IconSmooth
-    key: windows
+    key: windows-plastitanium
     states:
+    # Corvax-Wega-Stylish-Edit-start
     - !type:CornerSpriteSmoothing
-      mask: [ walls, windows, grilles, marble, doors ]
-      base: ptwindow
+      mask:
+      - windows-plastitanium
+    # Corvax-Wega-Stylish-Edit-end
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-regal
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-material
+      - walls-marble
+      - walls
+      - grilles
+      - doors
+      base: window
   - type: StylishSprite # Corvax-Wega-Stylish
 
 - type: entity
@@ -67,9 +88,9 @@
   components:
   - type: Sprite
     drawdepth: WallTops
-    sprite: Structures/Windows/window-plastitanium.rsi
+    sprite: _Wega/Structures/Windows/window-plastitanium.rsi # Corvax-Wega-Stylish-Edit
   - type: Icon
-    sprite: Structures/Windows/window-plastitanium.rsi
+    sprite: _Wega/Structures/Windows/window-plastitanium.rsi # Corvax-Wega-Stylish-Edit
     state: full
   - type: Airtight
   - type: Fixtures
@@ -150,7 +171,12 @@
   - type: IconSmooth
     states:
     - !type:DiagonalSpriteSmoothing
-      mask: [ walls, windows, grilles, marble, doors ]
+      mask:
+      - walls
+      - windows
+      - grilles
+      - marble
+      - doors
       base: state
   - type: Fixtures
     fixtures:

@@ -1,41 +1,53 @@
 - type: vendingMachineInventory
   id: PietyVendInventory
-  startingInventory:
-    ClothingUniformJumpsuitChaplain: 2
-    ClothingUniformJumpskirtChaplain: 2
-    ClothingUniformJumpsuitMonasticRobeDark: 1
-    ClothingUniformJumpsuitMonasticRobeLight: 1
-    ClothingNeckStoleChaplain: 1
-    ClothingOuterHoodieChaplain: 1
-    ClothingOuterHoodieBlack: 1
-    ClothingOuterCoatHunter: 1 # Corvax-Wega-Vampire
-    ClothingOuterCoatAshen: 1 # Corvax-Wega-Vampire
-    ClothingHeadHatHoodNunHood: 1
-    ClothingOuterNunRobe: 1
-    ClothingHeadHatFez: 1
-    ClothingHeadHatPlaguedoctor: 1
-    ClothingHeadHatWitch: 1
-    ClothingHeadHatWitch1: 1
-    ClothingOuterPlagueSuit: 1
-    ClothingMaskPlague: 1
-    ClothingHeadsetService: 2
-    ClothingNeckCloakChaplainBlack: 1 # Corvax-Wega-Vampire
-    ClothingNeckCloakChaplainWhite: 1 # Corvax-Wega-Vampire
-    BoxCandle: 2
-    BoxCandleSmall: 2
-    Urn: 5
-    Bible: 1
-    ClothingBeltSheathChaplinFilled: 1 # Corvax-Wega-Vampire
-  contrabandInventory:
-    FoodBakedBunHotX: 2
-    DrinkWineBottleFull: 1
-    ToyFigurineChaplain: 1
-    ClothingNeckScarfStripedBlack: 3
-  emaggedInventory:
-    ClothingOuterRobesCult: 3
-    ClothingHeadHatHoodCulthood: 3
-    ClothingShoesCult: 4
-    BedsheetCult: 4
-    ClothingNeckScarfStripedBlack: 3
-    ClothingHeadHelmetTemplar: 1 # Corvax-Wega-Vampire
-    ClothingOuterArmorTemplar: 1 # Corvax-Wega-Vampire
+  categories:
+  - name: vending-machine-category-uniforms
+    icon: { entity: ClothingUniformJumpsuitChaplain }
+    startingInventory:
+      ClothingUniformJumpsuitChaplain: 2
+      ClothingUniformJumpskirtChaplain: 2
+      ClothingUniformJumpsuitMonasticRobeDark: 1
+      ClothingUniformJumpsuitMonasticRobeLight: 1
+  - name: vending-machine-category-outerwear
+    icon: { entity: ClothingOuterHoodieChaplain }
+    startingInventory:
+      ClothingOuterHoodieChaplain: 1
+      ClothingOuterHoodieBlack: 1
+      ClothingOuterNunRobe: 1
+      ClothingOuterPlagueSuit: 1
+      ClothingOuterCoatHunter: 1 # Corvax-Wega-Vampire
+      ClothingOuterCoatAshen: 1 # Corvax-Wega-Vampire
+    contrabandInventory:
+      ClothingOuterRobesCult: 3
+  - name: vending-machine-category-headwear
+    icon: { entity: ClothingHeadHatHoodNunHood }
+    startingInventory:
+      ClothingHeadHatHoodNunHood: 1
+      ClothingHeadHatFez: 1
+      ClothingHeadHatPlaguedoctor: 1
+      ClothingHeadHatWitch: 1
+      ClothingHeadHatWitch1: 1
+    contrabandInventory:
+      ClothingHeadHatHoodCulthood: 3
+  - name: vending-machine-category-equipment
+    icon: { entity: Bible }
+    startingInventory:
+      BoxCandle: 2
+      BoxCandleSmall: 2
+      Urn: 5
+      Bible: 1
+      ClothingBeltSheathChaplinFilled: 1 # Corvax-Wega-Vampire
+      ClothingNeckStoleChaplain: 1
+      ClothingNeckScarfStripedBlack: 3
+      ClothingNeckCloakChaplainBlack: 1 # Corvax-Wega-Vampire
+      ClothingNeckCloakChaplainWhite: 1 # Corvax-Wega-Vampire
+      ClothingHeadsetService: 2
+      ClothingMaskPlague: 1
+    contrabandInventory:
+      ClothingShoesCult: 4
+      FoodBakedBunHotX: 2
+      DrinkWineBottleFull: 1
+      ToyFigurineChaplain: 1
+      BedsheetCult: 4
+      ClothingHeadHelmetTemplar: 1 # Corvax-Wega-Vampire
+      ClothingOuterArmorTemplar: 1 # Corvax-Wega-Vampire

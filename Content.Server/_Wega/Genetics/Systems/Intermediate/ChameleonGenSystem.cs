@@ -1,39 +1,26 @@
 using Content.Shared.Genetics;
+using Content.Shared.Stealth;
 using Content.Shared.Stealth.Components;
 
 namespace Content.Server.Genetics.System;
 
 public sealed partial class ChameleonGenSystem : EntitySystem
 {
-    public override void Initialize()
-    {
-        base.Initialize();
+    [Dependency] private StealthSystem _stealth = default!;
 
-        SubscribeLocalEvent<ChameleonGenComponent, ComponentInit>(OnInit);
-        SubscribeLocalEvent<ChameleonGenComponent, ComponentShutdown>(OnShutdown);
-    }
-
+    [SubscribeLocalEvent]
     private void OnInit(Entity<ChameleonGenComponent> ent, ref ComponentInit args)
     {
         if (HasComp<CloakOfDarknessGenComponent>(ent))
             return;
 
-        if (!HasComp<StealthComponent>(ent))
-            EnsureComp<StealthComponent>(ent);
-
-        if (!HasComp<StealthOnMoveComponent>(ent))
-        {
-            var stealth = EnsureComp<StealthOnMoveComponent>(ent);
-            stealth.PassiveVisibilityRate = -0.37f;
-            stealth.MovementVisibilityRate = 0.20f;
-        }
+        var stealth = EnsureComp<StealthComponent>(ent);
+        _stealth.SetMovementVisibility(ent, -0.37f, 0.20f, stealth);
     }
 
+    [SubscribeLocalEvent]
     private void OnShutdown(Entity<ChameleonGenComponent> ent, ref ComponentShutdown args)
     {
-        if (HasComp<StealthOnMoveComponent>(ent))
-            RemComp<StealthOnMoveComponent>(ent);
-
         if (!HasComp<CloakOfDarknessGenComponent>(ent) && HasComp<StealthComponent>(ent))
             RemComp<StealthComponent>(ent);
     }

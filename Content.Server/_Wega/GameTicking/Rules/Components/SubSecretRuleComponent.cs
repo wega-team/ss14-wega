@@ -12,7 +12,7 @@ public sealed partial class SubSecretRuleComponent : Component
     /// </summary>
     [DataField("additionalGameRules")]
     public HashSet<EntityUid> AdditionalGameRules = new();
-	
+
     /// <summary>
     /// Weighted random
     /// </summary>

@@ -2,7 +2,7 @@
   parent: BaseItem
   id: SelectorTeleporter
   name: selector teleport tech
-  description: fast tech 
+  description: fast tech
   components:
   - type: Sprite
     sprite: Objects/Misc/teleporter_chips.rsi

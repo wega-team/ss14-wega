@@ -60,7 +60,7 @@ public sealed partial class ModularSuitComponent : Component
     public SoundSpecifier DeploySound = new SoundPathSpecifier("/Audio/Mecha/mechmove03.ogg");
 
     [DataField]
-    public SoundSpecifier UiOpenSound = new SoundPathSpecifier("/Audio/Effects/newplayerping.ogg");
+    public SoundSpecifier UiOpenSound = new SoundPathSpecifier("/Audio/_Wega/Effects/bing.ogg");
 
     [DataField]
     public SoundSpecifier EjectSound = new SoundPathSpecifier("/Audio/Weapons/Guns/MagOut/revolver_magout.ogg");

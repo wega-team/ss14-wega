@@ -1,5 +1,5 @@
 using System.Linq;
-using Content.Server.Atmos.EntitySystems;	
+using Content.Server.Atmos.EntitySystems;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.DoAfter;
@@ -36,7 +36,7 @@ public sealed partial class VampireSystem
         if (!TryComp<StealthComponent>(ent, out var stealth))
         {
             stealth = EnsureComp<StealthComponent>(ent);
-            _stealth.SetVisibility(ent, 0.3f, stealth);
+            _stealth.SetVisibility(ent, 0.3f);
             _stealth.SetEnabled(ent, false, stealth);
         }
 

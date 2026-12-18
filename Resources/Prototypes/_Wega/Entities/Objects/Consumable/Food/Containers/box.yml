@@ -28,10 +28,11 @@
     stateDoorClosed: box
   - type: StaticPrice
     price: 0
-  - type: StorageFill
-    contents:
-    - id: Shrimp
-      amount: 8
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: Shrimp
+        amount: 8
 
 - type: entity
   parent: BoxCardboard
@@ -61,10 +62,11 @@
     stateDoorClosed: box
   - type: StaticPrice
     price: 0
-  - type: StorageFill
-    contents:
-    - id: FoodProduceLollipopMedRandom
-      amount: 12
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: FoodProduceLollipopMedRandom
+        amount: 12
 
 - type: entity
   parent: BoxCardboard
@@ -95,7 +97,8 @@
     stateDoorClosed: box
   - type: StaticPrice
     price: 0
-  - type: StorageFill
-    contents:
-    - id: Nori
-      amount: 8
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: Nori
+        amount: 8

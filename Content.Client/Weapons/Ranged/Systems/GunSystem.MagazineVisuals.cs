@@ -8,12 +8,7 @@ namespace Content.Client.Weapons.Ranged.Systems;
 
 public sealed partial class GunSystem
 {
-    private void InitializeMagazineVisuals()
-    {
-        SubscribeLocalEvent<MagazineVisualsComponent, ComponentInit>(OnMagazineVisualsInit);
-        SubscribeLocalEvent<MagazineVisualsComponent, AppearanceChangeEvent>(OnMagazineVisualsChange);
-    }
-
+    [SubscribeLocalEvent]
     private void OnMagazineVisualsInit(Entity<MagazineVisualsComponent> ent, ref ComponentInit args)
     {
         if (!TryComp<SpriteComponent>(ent, out var sprite)) return;
@@ -31,6 +26,7 @@ public sealed partial class GunSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnMagazineVisualsChange(Entity<MagazineVisualsComponent> ent, ref AppearanceChangeEvent args)
     {
         // tl;dr
@@ -40,6 +36,11 @@ public sealed partial class GunSystem
         var sprite = args.Sprite;
 
         if (sprite == null) return;
+
+		// Corvax-Wega-Start
+		if (args.TryGetData<string>(BatteryWeaponFireModeVisuals.MagState, out var newMagState) && newMagState != "")
+			ent.Comp.MagState = newMagState;
+		// Corvax-Wega-End
 
         if (!args.TryGetData<bool>(AmmoVisuals.MagLoaded, out var magloaded) ||
             magloaded is true)

@@ -22,7 +22,7 @@
   equipment:
     jumpsuit: ClothingUniformJumpskirtWhiteCaptain
   groupBy: "wegaCaW"
-  
+
 #Head
 - type: loadout
   id: ClothingHeadHatBeretCaptainWhite
@@ -46,7 +46,7 @@
   id: ClothingHeadHatBeretSheriff
   equipment:
     head: ClothingHeadHatBeretSheriff
-  groupBy: "wegaCaS" 
+  groupBy: "wegaCaS"
 # Neck
 - type: loadout
   id: ClothingNeckCaptainWide
@@ -59,7 +59,7 @@
   equipment:
     neck: ClothingNeckCloakRoyalCaptain
   groupBy: "wegaCaW"
-  
+
 - type: loadout
   id: ClothingNeckWhiteMantleCaptain
   equipment:
@@ -77,7 +77,7 @@
   equipment:
     gloves: ClothingHandsGlovesSheriff
   groupBy: "wegaCaS"
-  
+
 - type: loadout
   id: ClothingHandsGlovesCaptainWhite
   equipment:

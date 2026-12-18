@@ -50,7 +50,7 @@
 #    bloodReferenceSolution:
 #      reagents:
 #      - ReagentId: Blood
-#        Quantity: 350
+#        Quantity: 700
 #  - type: MobThresholds
 #    thresholds:
 #      0: Alive
@@ -411,7 +411,7 @@
     bloodReferenceSolution:
       reagents:
       - ReagentId: Blood
-        Quantity: 200
+        Quantity: 400
   - type: NpcFactionMember
     factions:
     - SimpleHostile

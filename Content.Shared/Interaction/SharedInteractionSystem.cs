@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Content.Shared._Wega.Interaction.Components; // Corvax-Wega-Add
 using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
 using Content.Shared.CCVar;
@@ -181,7 +182,7 @@ namespace Content.Shared.Interaction
                 return;
 
             // Key shouldn't ever be null.
-            if (!aUiComp.Key.Equals(ev.UiKey))
+            if (!ev.UiKey.Equals(aUiComp.Key))
                 return;
 
             if (aUiComp.SingleUser && aUiComp.CurrentSingleUser != null && aUiComp.CurrentSingleUser != ev.Actor)
@@ -387,10 +388,18 @@ namespace Content.Shared.Interaction
 
             // Only eat input if:
             // - Target isn't an item
-            // - Target doesn't cancel should-interact event
+            // - User or target doesn't cancel should-interact event
             // This is intended to allow items to be picked up in combat mode,
-            // but to also allow items to force attacks anyway (like mobs which are items, e.g. mice)
+            // but to also allow items to be force attacked anyway, like:
+            // - user is not capable of hand interaction, e.g. zombie
+            // - targets like mobs which are items, e.g. mice
             if (!_itemQuery.HasComp(target))
+                return false;
+
+            var combatEvUser = new CombatModeShouldHandInteractUserEvent();
+            RaiseLocalEvent(user, ref combatEvUser);
+
+            if (combatEvUser.Cancelled)
                 return false;
 
             var combatEv = new CombatModeShouldHandInteractEvent();
@@ -398,6 +407,11 @@ namespace Content.Shared.Interaction
 
             if (combatEv.Cancelled)
                 return false;
+
+            //Corvax-Wega-Start
+            if (HasComp<BlockCombatModeInteractComponent>(user))
+                return false;
+            //Corvax-Wega-End
 
             return true;
         }
@@ -1561,7 +1575,15 @@ namespace Content.Shared.Interaction
     };
 
     /// <summary>
-    ///     Raised directed by-ref on an item to determine if hand interactions should go through.
+    ///     Raised directed by-ref on a attacker to determine if hand interactions should go through.
+    ///     Defaults to allowing hand interactions to go through. Cancel to force the user to be attack instead.
+    /// </summary>
+    /// <param name="Cancelled">Whether the hand interaction should be cancelled.</param>
+    [ByRefEvent]
+    public record struct CombatModeShouldHandInteractUserEvent(bool Cancelled = false);
+
+    /// <summary>
+    ///     Raised directed by-ref on a target item to determine if hand interactions should go through.
     ///     Defaults to allowing hand interactions to go through. Cancel to force the item to be attacked instead.
     /// </summary>
     /// <param name="Cancelled">Whether the hand interaction should be cancelled.</param>

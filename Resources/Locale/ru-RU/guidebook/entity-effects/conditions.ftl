@@ -44,7 +44,12 @@ entity-condition-guidebook-reagent-threshold =
     }
 
 entity-condition-guidebook-mob-state-condition =
-    пациент { $state }
+    пациент { $state ->
+        [alive] в сознании
+        [critical] без сознания
+        [dead] мертв
+        *[other] в состоянии: { $state }
+    }
 
 entity-condition-guidebook-job-condition =
     должность цели — { $job }
@@ -104,3 +109,5 @@ entity-condition-guidebook-bloodlevel =
                     *[other] уровень крови у цели в диапазоне {NATURALFIXED($min, 2)}% и {NATURALFIXED($max, 2)}%
                  }
     }
+
+entity-condition-guidebook-is-sleeping-condition = цель спит

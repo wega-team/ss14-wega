@@ -5,9 +5,9 @@
   parent: [BaseDeltaPressureReinforcedGlass, Window]
   components:
   - type: Sprite
-    sprite: Structures/Windows/window-regal.rsi
+    sprite: _Wega/Structures/Windows/window-regal.rsi # Corvax-Wega-Stylish-Edit
   - type: Icon
-    sprite: Structures/Windows/window-regal.rsi
+    sprite: _Wega/Structures/Windows/window-regal.rsi # Corvax-Wega-Stylish-Edit
   - type: Damageable
     damageModifierSet: RGlass
   - type: Injurable
@@ -34,3 +34,30 @@
     trackAllDamage: true
     damageOverlay:
       sprite: Structures/Windows/cracks.rsi
+  - type: IconSmooth
+    key: windows-regal
+    states:
+    # Corvax-Wega-Stylish-Edit-start
+    - !type:CornerSpriteSmoothing
+      mask:
+      - windows-regal
+    # Corvax-Wega-Stylish-Edit-end
+      - windows
+      - windows-reinf
+      - windows-tinted
+      - windows-plasma
+      - windows-plasma-reinf
+      - windows-uranium
+      - windows-uranium-reinf
+      - windows-exo
+      - windows-shuttle
+      - windows-plastitanium
+      - walls-exo
+      - walls-shuttle
+      - walls-plastitanium
+      - walls-material
+      - walls-marble
+      - walls
+      - grilles
+      - doors
+      base: window

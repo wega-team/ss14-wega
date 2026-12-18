@@ -2,8 +2,10 @@
   parent: ClothingBackpackDuffel
   id: ClothingBackpackDuffelVoidThruster
   components:
-    - type: StorageFill
-      contents:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
         - id: ThrusterMachineCircuitboard
           amount: 2
         - id: SheetSteel
@@ -14,8 +16,10 @@
   parent: ClothingBackpackDuffel
   id: ClothingBackpackDuffelVoidGyroscope
   components:
-    - type: StorageFill
-      contents:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
         - id: GyroscopeMachineCircuitboard
         - id: SheetGlass1
           amount: 2
@@ -28,11 +32,13 @@
   name: xC-67 rifle bundle
   description: bundle with a prototype xC-67 assault rifle and two mags.
   components:
-  - type: StorageFill
-    contents:
-      - id: WeaponRifleXC67
-      - id: ExtMagazineRifle
-        amount: 2
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: WeaponRifleXC67
+        - id: ExtMagazineRifle
+          amount: 2
 
 - type: entity
   parent: ClothingBackpackDuffelSyndicateBundle
@@ -40,19 +46,23 @@
   name: Hristov bundle
   description: bundle with hristov and four mags.
   components:
-  - type: StorageFill
-    contents:
-      - id: WeaponSniperHristovAdvanced
-      - id: MagazineHristovAdvanced
-        amount: 4
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: WeaponSniperHristovAdvanced
+        - id: MagazineHristovAdvanced
+          amount: 4
 
 - type: entity
   parent: ClothingBackpackDuffelSalvage
   id: ClothingBackpackDuffelSalvageBaseKit
   suffix: Kit
   components:
-    - type: StorageFill
-      contents:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
         - id: WeaponProtoKineticAccelerator
         - id: SurvivalKnife
         - id: ClothingOuterArmorExplorerSuit
@@ -89,3 +99,19 @@
         children:
         - id: EnergyShieldSuitModule
           amount: 5
+
+- type: entity
+  parent: ClothingBackpackDuffelSyndicateBundle
+  id: ClothingBackpackDuffelSyndicateFilledMG90
+  name: MG90 bundle
+  description: test.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: WeaponSubMachineMG90
+        - id: MagazinePistolSubMachineGunMG90
+          amount: 6
+        - id: GrenadeMiniBoxBlast
+        - id: GrenadeMiniBoxFrag

@@ -13,7 +13,7 @@ public sealed partial class SlimeArmorComponent : Component
 
     [DataField]
     public float Delay = 3.0f;
-	
+
 	[DataField, AutoNetworkedField]
     public DamageModifierSet Modifiers = new();
 }

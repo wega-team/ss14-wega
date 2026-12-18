@@ -27,7 +27,6 @@
   - type: ShowMindShieldIcons
   - type: ShowCriminalRecordIcons
   - type: ShowContrabandDetails
-  - type: FlashImmunity
   - type: UserInterface
     interfaces:
       enum.SiliconLawsUiKey.Key:
@@ -48,6 +47,7 @@
   - type: GeneralStationRecordConsole
 
   # Visual
+  spriteBodyRsi: "_Wega/Mobs/Silicon/Chassis/security.rsi"
   inventoryTemplateId: borgTall
   spriteBodyState: security
   spriteHasMindState: security_e
@@ -57,7 +57,7 @@
   # Pet
   petSuccessString: petting-success-security-cyborg
   petFailureString: petting-failure-security-cyborg
-  
+
   lawset: NTDefaultSec
 
 # science borg
@@ -88,6 +88,7 @@
   - type: SolutionScanner
 
   # Visual
+  spriteBodyRsi: "_Wega/Mobs/Silicon/Chassis/science.rsi"
   inventoryTemplateId: borgShort
   spriteBodyState: science
   spriteHasMindState: science_e

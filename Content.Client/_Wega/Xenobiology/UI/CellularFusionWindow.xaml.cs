@@ -1,4 +1,4 @@
-﻿using Content.Client.UserInterface.Controls;
+using Content.Client.UserInterface.Controls;
 using Content.Shared.Xenobiology;
 using Content.Shared.Xenobiology.Systems;
 using Content.Shared.Xenobiology.UI;

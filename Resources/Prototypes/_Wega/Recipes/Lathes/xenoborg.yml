@@ -20,14 +20,14 @@
   result: BorgModuleNightVisoXenoborg
   materials:
     XenoborgCrystal: 50
-  
+
 - type: latheRecipe
   parent: BaseXenoborgModulesRecipe
   id: XenoborgModuleCommonSpeed
   result: XenoborgModuleCommonSpeed
   materials:
     XenoborgCrystal: 50
-    
+
 - type: latheRecipe
   parent: BaseXenoborgModulesRecipe
   id: XenoborgModuleEMP

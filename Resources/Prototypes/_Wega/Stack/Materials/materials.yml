@@ -18,5 +18,3 @@
   icon: { sprite: _Wega/Objects/Materials/Sheets/metal.rsi, state: chargedbrass }
   spawn: SheetChargedBrass1
   maxCount: 30
-
-

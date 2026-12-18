@@ -1,4 +1,4 @@
-﻿using System.Diagnostics.CodeAnalysis;
+using System.Diagnostics.CodeAnalysis;
 using Content.Shared.Xenobiology.Components.Server;
 
 namespace Content.Shared.Xenobiology.Systems.Machines.Connection;

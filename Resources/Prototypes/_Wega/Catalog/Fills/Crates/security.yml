@@ -4,8 +4,10 @@
   name: segway crate
   description: Wee wee, it's a police!
   components:
-    - type: StorageFill
-      contents:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
         - id: VehicleSecway
         - id: VehicleKeySecway
 
@@ -15,6 +17,7 @@
   name: crate sec reagents
   description: Box with pill of sec damage. Requires Medical access to open.
   components:
-  - type: StorageFill
-    contents:
-      - id: BoxPillCanisterSecurity
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: BoxPillCanisterSecurity

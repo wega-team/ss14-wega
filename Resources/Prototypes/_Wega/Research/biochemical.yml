@@ -158,6 +158,19 @@
   - LauncherSyringe
   - MiniSyringe
 
+- type: technology
+  id: EyesImplants
+  name: research-technology-eyes-implant
+  icon:
+    sprite: _Wega/Objects/Specific/Medical/Surgery/implants.rsi
+    state: empty
+  discipline: Biochemical
+  tier: 2
+  cost: 10000
+  recipeUnlocks:
+  - EyesImplantDiagnosticHud
+  - EyesImplantMedHud
+
 # Tier 3
 
 - type: technology
@@ -177,7 +190,7 @@
   id: BorgModuleT3Biochemical
   name: research-technology-biochemical-chemistry
   icon:
-    sprite: Mobs/Silicon/chassis.rsi
+    sprite: Mobs/Silicon/Chassis/medical.rsi
     state: medical
   discipline: Biochemical
   tier: 3

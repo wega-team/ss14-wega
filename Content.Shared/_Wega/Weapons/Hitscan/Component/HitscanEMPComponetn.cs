@@ -1,4 +1,4 @@
-﻿namespace Content.Shared.Weapons.Hitscan.Components;
+namespace Content.Shared.Weapons.Hitscan.Components;
 
 /// <summary>
 /// Allows for hitscan entities to ignite their targets. This component modifies the ignition chance, as well as how many stacks are added once ignited.
@@ -22,5 +22,5 @@ public sealed partial class HitscanEMPComponent : Component
     /// How long it disables targets.
     /// </summary>
     [DataField, AutoNetworkedField]
-    public TimeSpan DisableDuration = TimeSpan.FromSeconds(10);
+    public TimeSpan DisableDuration = TimeSpan.FromSeconds(60);
 }

@@ -128,6 +128,9 @@ public abstract partial class SharedVisualBodySystem
 
     private void OnSetModifiers(Entity<VisualBodyComponent> ent, ref HumanoidMarkingModifierMarkingSetMessage args)
     {
+        if (!_admin.HasAdminFlag(args.Actor, AdminFlags.Fun))
+            return;
+
         var markingsEvt = new ApplyOrganMarkingsEvent(args.Markings);
         RaiseLocalEvent(ent, ref markingsEvt);
     }
@@ -184,6 +187,20 @@ public abstract partial class SharedVisualBodySystem
         var profileEvt = new ApplyOrganProfileDataEvent(profile, null);
         RaiseLocalEvent(ent, ref profileEvt);
     }
+
+    // Corvax-Wega-Shadekin-start
+    [PublicAPI]
+    public void SetVisualOrganColor(Entity<VisualOrganComponent> ent, Color color)
+    {
+        SetOrganColor(ent, color);
+    }
+
+    [PublicAPI]
+    public bool IsOrganLayer(Entity<VisualOrganComponent> ent, Enum layer) => ent.Comp.Layer.Equals(layer);
+
+    [PublicAPI]
+    public Color GetOrganColor(Entity<VisualOrganComponent> ent) => ent.Comp.Data.Color ?? Color.White;
+    // Corvax-Wega-Shadekin-end
 
     /// <summary>
     /// Applies profile data to the specified visual organs within the body.

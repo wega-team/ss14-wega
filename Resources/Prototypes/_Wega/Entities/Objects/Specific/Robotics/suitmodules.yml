@@ -423,6 +423,8 @@
   name: teleporter suit module
   description: "A module that uses a bluespace core to let the user transport their particles elsewhere."
   components:
+  - type: Item
+    size: Colossal
   - type: Sprite
     state: teleporter
   - type: ModularSuitActionModule
@@ -1184,6 +1186,8 @@
   name: holster suit module
   description: "Based off typical storage compartments, this system allows the suit to holster a standard firearm across its surface and allow for extremely quick retrieval. While some users prefer the chest, others the forearm for quick deployment, some law enforcement prefer the holster to extend from the thigh."
   components:
+  - type: Item
+    size: Colossal
   - type: Sprite
     state: holster
   - type: ModularSuitActionModule
@@ -1216,6 +1220,8 @@
   name: kinetic holster suit module
   description: "A reinforced clamp bolted across the suit's chest, shaped around the frame of a proto-kinetic accelerator. Salvagers used to hauling weight on their backs love carrying their weapon in it."
   components:
+  - type: Item
+    size: Colossal
   - type: Sprite
     state: kinetic_holster
   - type: ModularSuitActionModule
@@ -1808,6 +1814,35 @@
   - type: Tag
     tags:
     - CompressionModuleConflict
+
+- type: entity
+  parent: BaseSuitModule
+  id: AshAccretionSuitModule
+  name: ash accretion suit module
+  description: "A built-in module that coats the suit's plating with a layer of volcanic ash on planetary surfaces, hardening the armor and relieving the strain on the servos. Has no effect off-planet. Requires no power and cannot be removed."
+  components:
+  - type: Sprite
+    state: ash_accretion
+  - type: ModularSuitPermanentInstalled
+  - type: ModularSuitModuleEffect
+    activeComponents:
+    - type: AffectedModuleAshAccretion
+      modifiers:
+        coefficients:
+          Blunt: 0.565
+          Slash: 0.66
+          Heat: 0.565
+          Caustic: 0.34
+      walkModifier: 1.1765
+      sprintModifier: 1.1765
+      explosionCoefficient: 0.857
+  - type: ModularSuitModule
+    modulePart: Torso
+    canBeDisabled: false
+    active: true
+    verbIcon:
+      sprite: *modules-rsi
+      state: ash_accretion
 
 - type: entity
   parent: BaseSuitModule

@@ -23,5 +23,3 @@
       steps:
       - tool: BloodDagger
         doAfter: 10
-
-
