@@ -1902,3 +1902,18 @@ Entries:
   id: 243
   time: '2026-12-17T18:06:29Z'
   url: https://github.com/wega-team/ss14-wega/pull/614
+- author: ddepsadd
+  changes:
+  - type: Fix
+    message: Одежда на самках вульп садится по фигуре.
+  - type: Fix
+    message: Плащи у вульп не накладываются на ботинки.
+  - type: Fix
+    message: Хвосты спереди рисуются за телом, а не поверх ног и одежды.
+  - type: Tweak
+    message: Носки на лапах разделены по конечностям и красятся. Выберите их заново.
+  - type: Add
+    message: Вульпы храпят и стонут.
+  id: 244
+  time: '2026-12-18T15:43:09Z'
+  url: https://github.com/wega-team/ss14-wega/pull/616
