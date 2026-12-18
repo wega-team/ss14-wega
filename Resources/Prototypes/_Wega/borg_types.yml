@@ -27,7 +27,6 @@
   - type: ShowMindShieldIcons
   - type: ShowCriminalRecordIcons
   - type: ShowContrabandDetails
-  - type: FlashImmunity
   - type: UserInterface
     interfaces:
       enum.SiliconLawsUiKey.Key:
@@ -58,6 +57,8 @@
   petSuccessString: petting-success-security-cyborg
   petFailureString: petting-failure-security-cyborg
 
+  lawset: NTDefaultSec
+
 # science borg
 - type: borgType
   id: science
@@ -77,6 +78,7 @@
   - BorgModuleTool
   - BorgModuleArtifact
   - BorgModuleAnomaly
+  - BorgModuleSlime
 
   radioChannels:
   - Science

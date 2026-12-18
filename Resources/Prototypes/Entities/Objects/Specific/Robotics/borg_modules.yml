@@ -505,7 +505,7 @@
           - CableCoil
     - item: Wirecutter
     - item: Crowbar
-    - item: trayScanner
+    - item: TRayScanner
   - type: BorgModuleIcon
     icon: { sprite: Interface/Actions/actions_borg.rsi, state: wire-module }
 
@@ -612,12 +612,12 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.5
-        Slash: 0.5
+        Blunt: 0.8
+        Slash: 0.8
         Heat: 0.8
       flatReductions:
-        Slash: 5
-        Piercing: 5
+        Slash: 2
+        Blunt: 2
   # Corvax-Wega-End
   - type: ItemBorgModule
     hands:
@@ -699,8 +699,8 @@
           - ArtifactFragment
           - MagmiteAlloy
           - Gems
+    - item: OreBagIndastrilBorg
     # Corvax-Wega-Robot-end
-    - item: BorgOreBag
   - type: BorgModuleIcon
     icon: { sprite: Interface/Actions/actions_borg.rsi, state: mining-module }
 
@@ -930,7 +930,9 @@
   - type: ItemBorgModule
     hands:
     - item: LightReplacerFilled
+    - item: BorgTrashBag
     # Corvax-Wega-Robot-Start
+    - item: BorgGeneratorBoxLight
     - hand:
         emptyLabel: borg-slot-box-light-mixed-empty
         emptyRepresentative: BoxLightMixed
@@ -939,8 +941,21 @@
           - LightBulb
           tags:
           - Lightbox
+    - hand:
+        emptyLabel: borg-slot-box-light-mixed-empty
+        emptyRepresentative: BoxLightMixed
+        whitelist:
+          components:
+          - LightBulb
+          tags:
+          - Lightbox
+    - hand:
+        emptyLabel: borg-slot-box-light-empty
+        emptyRepresentative: LightBulbCrystalYellow
+        whitelist:
+          components:
+          - LightBulb
     # Corvax-Wega-Robot-end
-    - item: BorgTrashBag
     - item: Plunger
     - item: SoapNT
       hand:
@@ -993,7 +1008,7 @@
   - type: ItemBorgModule
     hands:
     - item: BorgAdvMopItem # Corvax-Wega-Robot-Edit
-    - item: BorgTrashBag # Corvax-Wega-Robot
+    - item: BorgTrashBagHolding # Corvax-Wega-Robot
     - item: WireBrushElectrical
     - item: BorgMegaSprayBottle
     - item: HoloprojectorBorg
@@ -1044,24 +1059,33 @@
     - item: Gauze
       hand:
         emptyLabel: borg-slot-topicals-empty
-        emptyRepresentative: Gauze
+        emptyRepresentative: MedicalIcon # Corvax-Wega-Add
         whitelist:
           components:
           - Healing
     - item: Brutepack
       hand:
         emptyLabel: borg-slot-topicals-empty
-        emptyRepresentative: Brutepack
+        emptyRepresentative: MedicalIcon # Corvax-Wega-Add
         whitelist:
           components:
           - Healing
     - item: Ointment
       hand:
         emptyLabel: borg-slot-topicals-empty
-        emptyRepresentative: Ointment
+        emptyRepresentative: MedicalIcon # Corvax-Wega-Add
         whitelist:
           components:
           - Healing
+# Corvax-Wega-Start
+    - item: Bloodpack
+      hand:
+        emptyLabel: borg-slot-topicals-empty
+        emptyRepresentative: MedicalIcon
+        whitelist:
+          components:
+          - Healing
+# Corvax-Wega-End
   - type: BorgModuleIcon
     icon: { sprite: Interface/Actions/actions_borg.rsi, state: treatment-module }
 
@@ -1083,6 +1107,7 @@
     - item: BorgFireExtinguisher
     - item: BorgHandheldGPSBasic
     # Corvax-Wega-Robot-Start
+    - item: HandLabeler
     - hand:
         emptyLabel: borg-slot-table-empty
         emptyRepresentative: BorgIconRollerBed
@@ -1400,18 +1425,19 @@
         blacklist:
           components:
           - Clothing
+    - item: BoxFreezer
     # Corvax-Wega-Robot-Edit-end
   - type: BorgModuleIcon
     icon: { sprite: Interface/Actions/actions_borg.rsi, state: service-module }
 
 - type: entity
   id: BorgModuleMusique
-  parent: [ BaseBorgModule, BaseProviderBorgModule ] # Corvax-Wega-Robot-Edit
+  parent: [ BaseBorgModule, BaseProviderBorgModule ]
   name: musique cyborg module
   components:
   - type: Sprite
     layers:
-    - state: service
+    - state: generic
     - state: icon-musique
   - type: ItemBorgModule
     hands:
@@ -1440,19 +1466,42 @@
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: musical-module } # Corvax-Wega-Robot-Edit
 
 - type: entity
-  id: BorgModuleGardening
+  id: BorgModuleCooking
   parent: [ BaseBorgModuleService, BaseProviderBorgModule ]
-  name: gardening cyborg module
+  name: cooking cyborg module
   components:
   - type: Sprite
     layers:
     - state: service
-    - state: icon-gardening
+    - state: icon-cooking
   - type: ItemBorgModule
     hands:
-    - item: HydroponicsToolMiniHoe
-    - item: HydroponicsToolSpade
-    - item: HydroponicsToolClippers
+    # Corvax-Wega-Robot-start
+    - item: PlantAnalyzer
+    - item: BorgHydroponicsToolMiniHoe
+      hand:
+        emptyLabel: borg-slot-hydro-empty
+        emptyRepresentative: BorgHydroponicsToolMiniHoe
+        whitelist:
+          tags:
+          - Itemborg
+    - hand:
+        emptyLabel: borg-slot-hydro-empty
+        emptyRepresentative: BorgHydroponicsToolSpade
+        whitelist:
+          tags:
+          - Itemborg
+    - hand:
+        emptyRepresentative: WheatSeeds
+        emptyLabel: borg-slot-seed-empty
+        whitelist:
+          components:
+          - Seed
+          tags:
+          - Vegetable
+          - Fruit
+    - item: BorgDropper
+    # Corvax-Wega-Robot-end
     - item: Bucket
     # Corvax-Wega-Robot-Start
     - hand:
@@ -1464,33 +1513,89 @@
     - item: PlantBag
     # Corvax-Wega-Robot-End
   - type: BorgModuleIcon
-    icon: { sprite: Interface/Actions/actions_borg.rsi, state: gardening-module }
+    icon: { sprite: Interface/Actions/actions_borg.rsi, state: cooking-module }
 
 - type: entity
-  id: BorgModuleHarvesting
+  id: BorgModuleFoodPlatterPlaceholder
+  parent: BaseItem
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Kitchen/placeholder.rsi
+    state: icon-food-platter
+
+- type: entity
+  id: BorgModuleDinnerwarePlaceholder
+  parent: BaseItem
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Kitchen/placeholder.rsi
+    state: icon-dinnerware
+
+- type: entity
+  id: BorgModuleRawIngredientPlaceholder
+  parent: BaseItem
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Kitchen/placeholder.rsi
+    state: icon-raw-ingredients
+
+- type: entity
+  id: BorgModuleBotany
   parent: [ BaseBorgModuleService, BaseProviderBorgModule ]
-  name: harvesting cyborg module
+  name: botany cyborg module
   components:
   - type: Sprite
     layers:
     - state: service
-    - state: icon-harvesting
+    - state: icon-botany
   - type: ItemBorgModule
     hands:
-    - item: HydroponicsToolScythe
-    - item: HydroponicsToolHatchet
     # Corvax-Wega-Robot-start
-    - hand:
-        emptyRepresentative: FoodCabbage
-        emptyLabel: borg-slot-botany-empty
+    - item: PlantAnalyzer
+    - item: BorgHydroponicsToolMiniHoe
+      hand:
+        emptyLabel: borg-slot-hydro-empty
+        emptyRepresentative: BorgHydroponicsToolMiniHoe
         whitelist:
+          tags:
+          - Itemborg
+    - hand:
+        emptyLabel: borg-slot-hydro-empty
+        emptyRepresentative: BorgHydroponicsToolSpade
+        whitelist:
+          tags:
+          - Itemborg
+    - hand:
+        emptyRepresentative: WheatSeeds
+        emptyLabel: borg-slot-seed-empty
+        whitelist:
+          components:
+          - Seed
           tags:
           - Vegetable
           - Fruit
+    - item: BorgDropper
     # Corvax-Wega-Robot-end
+    - item: Bucket
+    # Corvax-Wega-Robot-Start
+    - hand:
+        emptyRepresentative: DiseaseSwab
+        emptyLabel: borg-slot-swap-only-empty
+        whitelist:
+          components:
+          - DiseaseSwab
     - item: PlantBag
+    # Corvax-Wega-Robot-End
   - type: BorgModuleIcon
-    icon: { sprite: Interface/Actions/actions_borg.rsi, state: harvesting-module }
+    icon: { sprite: Interface/Actions/actions_borg.rsi, state: botany-module }
+
+- type: entity
+  id: BorgModuleSeedProducePlaceholder
+  parent: BaseItem
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/seeds.rsi
+    state: seed-produce-icon
 
 - type: entity
   id: BorgModuleClowning
@@ -1588,7 +1693,6 @@
     hands:
     # Corvax-Wega-Robot-Edit-start
     - item: SyndicateJawsOfLife
-    - item: SyndicateDrill
     - hand:
         emptyRepresentative: NukeDisk
         emptyLabel: borg-slot-nukedisk-empty # Corvax-Wega-Add
@@ -1650,16 +1754,26 @@
   - type: ItemBorgModule
     hands:
     - item: WeaponLightMachineGunL6C
+    - item: CyborgEnergySword # Corvax-Wega-Robot
     - item: PinpointerSyndicateNuclear
     - item: PinpointerUniversal # Corvax-Wega-Robot
   # Corvax-Wega-Robot-start
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.1
-        Slash: 0.1
-        Piercing: 0.1
-        Heat: 0.2
+        Blunt: 0.3
+        Slash: 0.3
+        Piercing: 0.3
+        Heat: 0.3
+  - type: BorgModuleWhitelist
+    moduleBlacklist:
+      tags:
+      - BorgModuleLethalSyndi
+  - type: Tag
+    tags:
+    - BorgModuleSyndicateAssault
+    - BorgModuleLethalSyndi
+# Corvax-Wega-Robot-End
   # Corvax-Wega-Robot-end
   - type: BorgModuleIcon
     icon: { sprite: Interface/Actions/actions_borg.rsi, state: syndicate-l6c-module }
@@ -1852,7 +1966,7 @@
     - item: PowerDrill
     - item: WelderExperimental
     - item: Multitool
-    - item: trayScanner
+    - item: TRayScanner
     - item: RCDRecharging
     - item: SelfRechargingFireExtinguisher
   - type: BorgModuleIcon
@@ -1994,7 +2108,6 @@
   - type: ItemBorgModule
     hands:
     - item: WeaponTileGun
-    - item: WeaponOilGun # Corvax-Wega-Robot
     - item: XenoborgTitleBag # Corvax-Wega-Robot
   - type: BorgModuleIcon
     icon: { sprite: Interface/Actions/actions_borg.rsi, state: xenoborg-tile-module }
@@ -2038,6 +2151,7 @@
   - type: ItemBorgModule
     hands:
     - item: WeaponOilGun
+    - item: XenoborgHoloprojectorForcefield # Corvax-Wega-Robot
   - type: BorgModuleIcon
     icon: { sprite: Interface/Actions/actions_borg.rsi, state: xenoborg-oil-gun-module }
   - type: Tag
@@ -2078,12 +2192,24 @@
     layers:
     - state: xenoborg_heavy
     - state: icon-xenoborg-jammer
+# Corvax-Wega-Start
+  - type: BorgModuleWhitelist
+    moduleBlacklist:
+      tags:
+      - XenoborgModuleHeavyBalance
+# Corvax-Wega-End
   - type: ItemBorgModule
     hands:
     - item: XenoborgRadioJammer
     - item: RepeirModeDeviceXenoborgHeavy # Corvax-Wega-Robot
   - type: BorgModuleIcon
     icon: { sprite: Interface/Actions/actions_borg.rsi, state: xenoborg-jammer-module }
+# Corvax-Wega-Start
+  - type: Tag
+    tags:
+    - XenoborgModuleHeavy
+    - XenoborgModuleHeavyBalance
+# Corvax-Wega-End
 
 - type: entity
   parent: [ BaseXenoborgModuleHeavy, BaseProviderBorgModule, BaseXenoborgContraband ]
@@ -2364,7 +2490,7 @@
   - type: ItemBorgModule
     hands:
     - item: XenoborgBioKnife
-    - item: JetpackXenoborg
+    # - item: JetpackXenoborg # Corvax-Wega-Robot-Edit
   - type: BorgModuleIcon
     icon: { sprite: Interface/Actions/actions_borg.rsi, state: xenoborg-bio-knife }
   - type: Tag
@@ -2405,7 +2531,7 @@
           tags:
           - Handcuffs
     - item: BoxZiptie
-  # Corvax-Wega-Robot-start
+  # Corvax-Wega-Robot-End
   - type: BorgModuleIcon
     icon: { sprite: Interface/Actions/actions_borg.rsi, state: xenoborg-hypo-module }
   - type: Tag
@@ -2430,7 +2556,7 @@
     icon: { sprite: Interface/Actions/actions_borg.rsi, state: xenoborg-projector-module }
 
 - type: entity
-  parent: [ BaseXenoborgModuleStealth, BaseProviderBorgModule, BaseXenoborgContraband ]
+  parent: [ BaseXenoborgModuleStealth, BaseXenoborgContraband ] # Corvax-Wega-Edit
   id: XenoborgModuleCloakDevice
   name: cloaking device xenoborg module
   description: Module with a device that allows xenoborgs to become semi-invisible for some time.
@@ -2443,19 +2569,30 @@
     moduleBlacklist:
       tags:
       - XenoborgModuleInvisibility
-  - type: ItemBorgModule
-    hands:
-    - item: CloakingDevice
-    - item: ChameleonProjectorNoBattery # Corvax-Wega-Robot
-  - type: BorgModuleIcon
-    icon: { sprite: Interface/Actions/actions_borg.rsi, state: xenoborg-eye-module }
+# Corvax-Wega-Start
+  - type: ComponentBorgModule
+    components:
+    - type: StealthAbility
+      action: ActionStealthCyborg
+      time: 110
+      stealthСoefficient: 0.1
+    - type: TelekinesisGen
+      itemPrototype: ChameleonProjectorNoBattery
+      handPos: Left
+  # - type: ItemBorgModule
+    # hands:
+    # - item: CloakingDevice
+    # - item: ChameleonProjectorNoBattery
+  # - type: BorgModuleIcon
+    # icon: { sprite: Interface/Actions/actions_borg.rsi, state: xenoborg-eye-module }
+# Corvax-Wega-End
   - type: Tag
     tags:
     - XenoborgModuleStealth
     - XenoborgModuleInvisibility
 
 - type: entity
-  parent: [ BaseXenoborgModuleStealth, BaseProviderBorgModule, BaseXenoborgContraband ]
+  parent: [ BaseXenoborgModuleStealth, BaseXenoborgContraband ] # Corvax-Wega-Edit
   id: XenoborgModuleSuperCloakDevice
   name: invisibility device xenoborg module
   description: Module with a device that allows xenoborgs to become truly invisible for a short amount of time.
@@ -2468,12 +2605,23 @@
     moduleBlacklist:
       tags:
       - XenoborgModuleInvisibility
-  - type: ItemBorgModule
-    hands:
-    - item: SuperCloakingDevice
-    - item: ChameleonProjectorNoBattery # Corvax-Wega-Robot
-  - type: BorgModuleIcon
-    icon: { sprite: Interface/Actions/actions_borg.rsi, state: xenoborg-eye2-module }
+# Corvax-Wega-Start
+  - type: ComponentBorgModule
+    components:
+    - type: StealthAbility
+      action: ActionStealthCyborgTwo
+      time: 30
+      stealthСoefficient: -1
+    - type: TelekinesisGen
+      itemPrototype: ChameleonProjectorNoBattery
+      handPos: Left
+  # - type: ItemBorgModule
+    # hands:
+    # - item: SuperCloakingDevice
+    # - item: ChameleonProjectorNoBattery # Corvax-Wega-Robot
+  # - type: BorgModuleIcon
+    # icon: { sprite: Interface/Actions/actions_borg.rsi, state: xenoborg-eye2-module }
+# Corvax-Wega-Edit
   - type: Tag
     tags:
     - XenoborgModuleStealth

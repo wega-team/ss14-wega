@@ -1,4 +1,4 @@
-﻿- type: surgeryNode
+- type: surgeryNode
   id: BruteHealingOperation
   description: Лечение механических травм
   transitions:

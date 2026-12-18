@@ -1,0 +1,63 @@
+- type: marking
+  id: PawSocksArmLeft
+  bodyPart: LArm
+  groupWhitelist: [ Vulpkanin ]
+  sprites:
+    - sprite: _Wega/Mobs/Customization/Vulpkanin/pawsocks.rsi
+      state: pawsocks-arm-l
+
+- type: marking
+  id: PawSocksArmRight
+  bodyPart: RArm
+  groupWhitelist: [ Vulpkanin ]
+  sprites:
+    - sprite: _Wega/Mobs/Customization/Vulpkanin/pawsocks.rsi
+      state: pawsocks-arm-r
+
+- type: marking
+  id: PawSocksHandLeft
+  bodyPart: LHand
+  groupWhitelist: [ Vulpkanin ]
+  sprites:
+    - sprite: _Wega/Mobs/Customization/Vulpkanin/pawsocks.rsi
+      state: pawsocks-hand-l
+
+- type: marking
+  id: PawSocksHandRight
+  bodyPart: RHand
+  groupWhitelist: [ Vulpkanin ]
+  sprites:
+    - sprite: _Wega/Mobs/Customization/Vulpkanin/pawsocks.rsi
+      state: pawsocks-hand-r
+
+- type: marking
+  id: PawSocksLegLeft
+  bodyPart: LLeg
+  groupWhitelist: [ Vulpkanin ]
+  sprites:
+    - sprite: _Wega/Mobs/Customization/Vulpkanin/pawsocks.rsi
+      state: pawsocks-leg-l
+
+- type: marking
+  id: PawSocksLegRight
+  bodyPart: RLeg
+  groupWhitelist: [ Vulpkanin ]
+  sprites:
+    - sprite: _Wega/Mobs/Customization/Vulpkanin/pawsocks.rsi
+      state: pawsocks-leg-r
+
+- type: marking
+  id: PawSocksFootLeft
+  bodyPart: LFoot
+  groupWhitelist: [ Vulpkanin ]
+  sprites:
+    - sprite: _Wega/Mobs/Customization/Vulpkanin/pawsocks.rsi
+      state: pawsocks-foot-l
+
+- type: marking
+  id: PawSocksFootRight
+  bodyPart: RFoot
+  groupWhitelist: [ Vulpkanin ]
+  sprites:
+    - sprite: _Wega/Mobs/Customization/Vulpkanin/pawsocks.rsi
+      state: pawsocks-foot-r

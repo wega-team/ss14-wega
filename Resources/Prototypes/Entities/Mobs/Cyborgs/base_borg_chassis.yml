@@ -234,7 +234,9 @@
   - type: OfferGiver # Corvax-Wega-Offer
   - type: SpeechSynthesis # Corvax-Wega-Barks
     voice: BarksCitadelSynthetic2 # Corvax-Wega-Barks
-  - type: StatusIcon # Corvax-Wega-Corvax-Wega <- Саси
+  - type: StatusIcon # Corvax-Wega-Corvax-Wega <- Саси < - Сам саси
+  - type: Blindable # Corvax-Wega
+  - type: EyeProtection # Corvax-Wega
 
 - type: entity
   abstract: true
@@ -325,6 +327,10 @@
   parent: [BaseBorgChassis, BaseBorgTransponder]
   abstract: true
   components:
+ # Corvax-Wega-Start
+  - type: FlashImmunityIgnore
+    flashReduction: 0.5
+ # Corvax-Wega-End
   - type: RandomMetadata
     nameSegments:
     - NamesBorg
@@ -388,6 +394,10 @@
   parent: BaseBorgChassis
   abstract: true
   components:
+ # Corvax-Wega-Start
+  - type: FlashImmunityIgnore
+    flashReduction: 0.5
+ # Corvax-Wega-End
   - type: NpcFactionMember
     factions:
     - NanoTrasen #The seemingly best fit. It was a regular NT cyborg once, after all.
@@ -534,9 +544,9 @@
   - type: Xenoborg
   - type: BypassLock
     bypassDelay: 15 # We don't want people to easily be able to remove xenoborg brains.
-  - type: EmpResistance
-    strengthMultiplier: 0
   # Corvax-Wega-Start
+  # - type: EmpResistance
+    # strengthMultiplier: 0
   - type: MindLink
     channels: ["MindXenoborgs"]
   # Corvax-Wega-End

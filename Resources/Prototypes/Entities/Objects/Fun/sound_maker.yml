@@ -158,11 +158,6 @@
     node: bananiumHorn
   - type: Tool
     useSound: *SoundBananiumHorn
-  # Corvax-Wega-Add-start
-  - type: Tag
-    tags:
-    - BananiumClakson
-  # Corvax-Wega-Add-end
 
 - type: entity
   parent: BaseItem
@@ -266,7 +261,7 @@
 
 - type: entity
   abstract: true
-  parent: [BaseItem, BaseStash]
+  parent: BaseItem
   id: BaseRubberToy
   components:
   - type: Tag
@@ -322,7 +317,7 @@
     - ToyRubberDuck
 
 - type: entity
-  parent: BaseRubberToy
+  parent: [BaseRubberToy, BaseStashPlushie]
   id: RubberChicken
   name: rubber chicken
   description: A stress inducing parody of nature's most delectable avian.

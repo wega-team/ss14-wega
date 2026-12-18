@@ -1,4 +1,4 @@
-﻿- type: entity
+- type: entity
   parent: [ BaseShutter, StructureHealthDoorStrong ]
   id: BlastDoor
   name: blast door
@@ -60,10 +60,14 @@
     interactSuccessSound:
       path: /Audio/Effects/glass_knock.ogg
   - type: IconSmooth
-    key: walls
-    mode: NoSprite
+    key: doors
   - type: PlacementReplacement
     key: blastdoors
+  # Corvax-Wega-SoundInsolation-start
+  - type: SoundInsulation # Corvax-Wega-SoundInsolation
+    absorptionFactor: 0.3
+    blocksTransmission: true
+  # Corvax-Wega-SoundInsolation-end
 
 - type: entity
   parent: BlastDoor
@@ -80,6 +84,8 @@
     airBlocked: false
   - type: RadiationBlocker
     enabled: false
+  - type: SoundInsulation # Corvax-Wega-SoundInsolation
+    isolates: false # Corvax-Wega-SoundInsolation
 
 - type: entity
   parent: [ BaseStructureDynamic, StructureHealthDoor ]
@@ -163,6 +169,8 @@
     airBlocked: false
   - type: RadiationBlocker
     enabled: false
+  - type: SoundInsulation # Corvax-Wega-SoundInsolation
+    isolates: false # Corvax-Wega-SoundInsolation
 
 - type: entity
   parent: BlastDoorFrame
@@ -216,3 +224,5 @@
     airBlocked: false
   - type: RadiationBlocker
     enabled: false
+  - type: SoundInsulation # Corvax-Wega-SoundInsolation
+    isolates: false # Corvax-Wega-SoundInsolation

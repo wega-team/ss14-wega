@@ -1,7 +1,6 @@
 using System.Linq;
 using Content.Server.Audio;
 using Content.Server.GameTicking.Rules;
-using Content.Server.Pinpointer;
 using Content.Shared.Veil.Cult;
 using Content.Shared.Veil.Cult.UI;
 using Content.Shared.Veil.Cult.Components;
@@ -30,12 +29,12 @@ using Content.Shared.Mobs;
 using Content.Shared.Silicons.Borgs.Components;
 using Robust.Server.Audio;
 using Robust.Server.GameObjects;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Robust.Shared.Spawners;
 using Robust.Shared.Utility;
 using Content.Shared.Bible.Components;
+using Content.Shared.Pinpointer;
 
 
 namespace Content.Server.Veil.Cult;
@@ -146,12 +145,17 @@ public sealed partial class VeilCultSystem : SharedVeilCultSystem
                         {
                             cult.EnergyCount += 10;
                         }
-                        _audio.PlayPvs(_audio.ResolveSound(cogComponent.Sound), cog);
-                    }
+						if (cogComponent.NextSoundTick <= 0)
+						{
+							cogComponent.NextSoundTick = 30;
+							_audio.PlayPvs(_audio.ResolveSound(cogComponent.Sound), cog);
+						}
+					}
                 }
             }
 
             cogComponent.NextTimeTick -= frameTime;
+            cogComponent.NextSoundTick -= frameTime;
         }
 
         var ritualQuery = EntityQueryEnumerator<VeilCultPortalComponent>();
@@ -245,7 +249,7 @@ public sealed partial class VeilCultSystem : SharedVeilCultSystem
                     HasComp<NullRodOwnerComponent>(target))
                     continue;
 
-                if (HasComp<MindShieldComponent>(target) || HasComp<BibleUserComponent>(target) || HasComp<BloodCultistComponent>(target))
+                if (IsMindshielded(target) || HasComp<BibleUserComponent>(target) || HasComp<BloodCultistComponent>(target))
                 {
                     if (_mobState.IsDead(target))
                     {
@@ -413,5 +417,11 @@ public sealed partial class VeilCultSystem : SharedVeilCultSystem
                 _mind.TransferTo(mindContainer.Mind.Value, soulStone);
             }
         }
+    }
+
+    private bool IsMindshielded(EntityUid target)
+    {
+        return TryComp<MindShieldStatusComponent>(target, out var shield)
+            && shield.IsMindshielded; // changelings or fake shields
     }
 }

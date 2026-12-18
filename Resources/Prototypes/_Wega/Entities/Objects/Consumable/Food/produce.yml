@@ -31,7 +31,7 @@
     - HEAD
     quickEquip: false
   - type: Sprite
-    sprite: _Wega/Objects/Specific/Hydroponics/sunflower.rsi
+    sprite: Objects/Specific/Hydroponics/sunflower.rsi
     state: produce
   - type: Produce
     plantId: SunflowerPlants
@@ -175,10 +175,9 @@
   - type: ToolRefinable
     refineResult:
     - id: FoodDemonicWatermelonSlice
-      amount: 5
-  - type: Butcherable
-    spawned:
+      amount: 4
     - id: ClothingHeadHatDemonicWatermelon
+      prob: 0.5
     - id: ClothingNeckWingsTail
   - type: Tag
     tags:
@@ -319,6 +318,10 @@
         Quantity: 5
       - ReagentId: Uranium
         Quantity: 5
+  - type: Item
+    size: Normal
+    shape:
+    - 0,0,2,1
   - type: Sprite
     sprite: _Wega/Objects/Specific/Hydroponics/radioactive_berry.rsi
   - type: Produce
@@ -332,7 +335,7 @@
     tags:
     - Fruit
   - type: RadiationSource
-    intensity: 0.3
+    intensity: 0.2
     slope: 0.1
   - type: PointLight
     color: "#19FF19FF"
@@ -725,7 +728,7 @@
         orGroup: GiftPool
       - id: PlushieDiona
         orGroup: GiftPool
-      - id: PlushieArachind
+      - id: PlushieArachnid
         orGroup: GiftPool
       - id: ToyMouse
         orGroup: GiftPool
@@ -1006,3 +1009,59 @@
     tags:
     - Fruit
     - Slice
+
+- type: entity
+  name: avocado
+  parent: FoodProduceBase
+  id: FoodAvocado
+  description: Nicado.
+  components:
+  - type: Item
+    heldPrefix: produce
+  - type: Edible
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 3
+      - ReagentId: OilOlive
+        Quantity: 5
+      - ReagentId: Vitamin
+        Quantity: 2
+  - type: Sprite
+    sprite: _Wega/Objects/Specific/Hydroponics/avocado.rsi
+    state: produce
+  - type: Produce
+    plantId: AvocadoPlants
+  - type: Extractable
+  - type: Tag
+    tags:
+    - Vegetable
+
+- type: entity
+  name: cucumber
+  parent: FoodProduceBase
+  id: FoodCucumber
+  description: Cucumber.
+  components:
+  - type: Item
+    heldPrefix: produce
+  - type: Edible
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 3
+      - ReagentId: Water
+        Quantity: 5
+      - ReagentId: Vitamin
+        Quantity: 2
+  - type: Sprite
+    sprite: _Wega/Objects/Specific/Hydroponics/cucumber.rsi
+    state: produce
+  - type: Produce
+    plantId: CucumberPlants
+  - type: Extractable
+  - type: Tag
+    tags:
+    - Vegetable

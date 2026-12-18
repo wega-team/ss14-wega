@@ -51,8 +51,8 @@ public sealed partial class BatteryWeaponFireMode
 
     // Corvax-Wega-MagVisuals-start
     [DataField]
-    public string State = string.Empty;
-
+    public float? FireRate;
+	
     [DataField]
     public string MagState = string.Empty;
     // Corvax-Wega-MagVisuals-end

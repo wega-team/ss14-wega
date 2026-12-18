@@ -1,3 +1,6 @@
+ui-options-barks-volume = Громкость Барков:
+ui-options-audio-effects = Звуковые эффекты
+ui-options-audio-effects-tooltip = Включает или отключает динамическое эхо в помещениях.
 ui-options-function-strangle = Душить
 ui-options-function-offer-item = Переключить режим передачи предмета
 ui-options-function-toggle-posing = Переключить режим позирования
@@ -11,3 +14,7 @@ ui-options-postprocess = Экспериментальная постобрабо
 ui-options-postprocess-tooltip =
     При включении, обилие света создает эффект переосвещенности.
     Данный параметр влияет лишь на визуальную составляющую.
+ui-options-stylish-label = Стилизация (рекомендуется переподключение):
+ui-options-stylish-current = Текущая
+ui-options-stylish-old = Старая
+ui-options-stylish-event = Ивентовая

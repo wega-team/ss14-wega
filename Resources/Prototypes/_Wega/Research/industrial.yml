@@ -56,7 +56,7 @@
     - ConstructorSuitModule
   technologyPrerequisites:
   - IndustrialModifier
-  
+
 - type: technology
   id: BorgModuleT3Indastrial
   name: research-technology-indastrial-t3-borgmodule

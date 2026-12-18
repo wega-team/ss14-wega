@@ -18,7 +18,7 @@
       - state: equipped-INNERCLOTHING-top
       - state: equipped-INNERCLOTHING-down
         color: "#b3b3b9"
-      
+
 #Grey top
 - type: entity
   parent: ClothingUniformBase
@@ -410,7 +410,7 @@
         map: [ "torso" ]
       - state: base_leg_cshirt
         map: [ "leg" ]
-        
+
 - type: entity
   parent: ClothingUniformRandomWega
   id: ClothingUniformRandomBraWega

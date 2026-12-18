@@ -28,7 +28,7 @@
           effect: Vomit
 
     CriticalBurn:
-      type: "CriticalBurn" 
+      type: "CriticalBurn"
       decayRate: 0.3
       effects:
         - threshold: 20

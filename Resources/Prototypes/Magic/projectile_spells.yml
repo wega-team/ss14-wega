@@ -5,6 +5,7 @@
   description: Fires an explosive fireball towards the clicked location.
   components:
   - type: Magic
+    requiresClothes: true # Corvax-Wega-Add
   - type: Action
     useDelay: 15
     itemIconStyle: BigAction
@@ -22,7 +23,7 @@
     event: !type:ProjectileSpellEvent
       prototype: ProjectileFireball
   - type: SpeakOnAction
-    sentence: action-speech-spell-fireball
+    dialogueDataset: DatasetActionFireballDialogue
   - type: ActionUpgrade
     effectedLevels:
       2: ActionFireballII

@@ -22,7 +22,8 @@
     - UniformUpgrade
     - Badge
   - type: StealTarget
-    stealGroup: BadgeSec
+    stealGroup:
+    - BadgeSec
 
 # Sec
 
@@ -146,4 +147,3 @@
   - type: ClothingUpgrade
     examineText: clothing-upgrade-examine-text-brigmed
     sprite: { sprite: _Wega/Clothing/Accessories/SecBadge/brigmedbadge.rsi, state: equipped-NECK }
-

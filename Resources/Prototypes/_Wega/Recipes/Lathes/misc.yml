@@ -59,16 +59,6 @@
     Durathread: 100
 
 - type: latheRecipe
-  id: Binoculars
-  result: Binoculars
-  categories:
-  - Tools
-  completetime: 2
-  materials:
-    Steel: 100
-    Glass: 50
-
-- type: latheRecipe
   id: TravelCameraCivilian
   result: TravelCameraCivilian
   categories:
@@ -78,3 +68,16 @@
     Steel: 500
     Plastic: 300
     Gold: 10
+
+- type: latheRecipe
+  id: SynthCore
+  result: SynthCore
+  categories:
+  - Tools
+  completetime: 5
+  materials:
+    Steel: 1500
+    Plasma: 1000
+    Gold: 500
+    Silver: 500
+    Diamond: 200

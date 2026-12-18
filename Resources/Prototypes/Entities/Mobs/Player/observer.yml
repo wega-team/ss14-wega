@@ -27,6 +27,7 @@
         density: 15
         layer:
         - GhostImpassable
+  - type: IgnoreSoundInsulation # Corvax-Wega-SoundInsulation
 
 # shared parent between aghosts, replay spectators and normal observers
 - type: entity
@@ -76,6 +77,10 @@
     drawFov: false
   - type: Input
     context: "ghost"
+  - type: Speech
+  - type: Emoting
+  - type: TypingIndicator
+    proto: defaultUnshaded
   - type: Examiner
     skipChecks: true
   - type: Ghost

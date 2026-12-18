@@ -115,7 +115,7 @@
       100: Critical
       160: Dead
   - type: Speech
-    allowedEmotes: ['FilinidMeows', 'Purr', 'FilinidHisses']
+    allowedEmotes: ['FilinidMeows', 'Purr', 'Hiss']
   - type: Vocal
     emoteSounds: MaleFelinid
   - type: DnaModifier
@@ -219,6 +219,9 @@
     data:
       sprite: Mobs/Customization/eyes.rsi
       state: eyes
+  - type: EyeBlinking
+    eyelidsSprite: /Textures/Mobs/Species/Human/parts.rsi
+  - type: Appearance
 
 - type: entity
   parent: [ OrganBaseTongue, OrganFelinidInternal ]

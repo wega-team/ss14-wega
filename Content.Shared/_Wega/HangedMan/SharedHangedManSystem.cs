@@ -1,5 +1,8 @@
 using Content.Shared.ActionBlocker;
+using Content.Shared.Administration.Logs;
 using Content.Shared.Buckle.Components;
+using Content.Shared.CombatMode.Pacification;
+using Content.Shared.Database;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.DoAfter;
@@ -19,12 +22,9 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.HangedMan;
 
-/// <summary>
-/// Handles the "Висельница" suicide mechanic: dragging a mob onto the structure
-/// equips a noose cloak that immobilizes the wearer and asphyxiates them.
-/// </summary>
 public sealed partial class SharedHangedManSystem : EntitySystem
 {
+    [Dependency] private ISharedAdminLogManager _adminLogger = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private ActionBlockerSystem _actionBlocker = default!;
@@ -48,12 +48,9 @@ public sealed partial class SharedHangedManSystem : EntitySystem
         SubscribeLocalEvent<HangedManStructureComponent, DragDropTargetEvent>(OnDragDropTarget);
         SubscribeLocalEvent<HangedManStructureComponent, HangDoAfterEvent>(OnHangDoAfter);
 
-        // Cloak: equip/unequip wiring.
-        SubscribeLocalEvent<HangedManComponent, GotEquippedEvent>(OnGotEquipped);
         SubscribeLocalEvent<HangedManComponent, GotUnequippedEvent>(OnGotUnequipped);
 
-        // Victim: blocks, height, damage. Removal goes through the normal
-        // clothing unequip (self) and strip (others) systems.
+        SubscribeLocalEvent<HangedManVictimComponent, AnchorStateChangedEvent>(OnVictimAnchorChanged);
         SubscribeLocalEvent<HangedManVictimComponent, ComponentStartup>(OnVictimStartup);
         SubscribeLocalEvent<HangedManVictimComponent, ComponentShutdown>(OnVictimShutdown);
         SubscribeLocalEvent<HangedManVictimComponent, UpdateCanMoveEvent>(OnVictimUpdateCanMove);
@@ -69,13 +66,13 @@ public sealed partial class SharedHangedManSystem : EntitySystem
         if (args.Handled)
             return;
 
-        args.CanDrop = CanHang(args.Dragged);
+        args.CanDrop = CanHang(args.User, args.Dragged);
         args.Handled = true;
     }
 
     private void OnDragDropTarget(Entity<HangedManStructureComponent> ent, ref DragDropTargetEvent args)
     {
-        if (args.Handled || !CanHang(args.Dragged))
+        if (args.Handled || !CanHang(args.User, args.Dragged))
             return;
 
         args.Handled = true;
@@ -86,7 +83,7 @@ public sealed partial class SharedHangedManSystem : EntitySystem
                 Loc.GetString("hangedman-begin-hang-self-observers", ("user", Identity.Entity(args.User, EntityManager))),
                 ent, args.User, PopupType.LargeCaution);
         else
-            _popup.PopupPredicted(
+            _popup.PopupEntity(
                 Loc.GetString("hangedman-begin-hang-self-other", ("target", Identity.Entity(args.Dragged, EntityManager))),
                 Loc.GetString("hangedman-begin-hang-other",
                     ("user", Identity.Entity(args.User, EntityManager)),
@@ -108,7 +105,7 @@ public sealed partial class SharedHangedManSystem : EntitySystem
 
     private void OnHangDoAfter(Entity<HangedManStructureComponent> ent, ref HangDoAfterEvent args)
     {
-        if (args.Handled || args.Cancelled || args.Target is not { } victim || !CanHang(victim))
+        if (args.Handled || args.Cancelled || args.Target is not { } victim || !CanHang(args.Args.User, victim))
             return;
 
         args.Handled = true;
@@ -122,18 +119,23 @@ public sealed partial class SharedHangedManSystem : EntitySystem
             && !_inventory.TryUnequip(args.Args.User, victim, NeckSlot, out _, reparent: true))
             return;
 
-        var oldCoords = Transform(victim).Coordinates;
         var structureCoords = Transform(ent).Coordinates;
-        _transform.SetCoordinates(victim, structureCoords);
-
         var cloak = Spawn(ent.Comp.Cloak, structureCoords);
 
-        if (!_inventory.TryEquip(victim, cloak, NeckSlot, silent: true, force: true))
+        if (!_inventory.TryEquip(args.Args.User, victim, cloak, NeckSlot, silent: true))
         {
             Del(cloak);
-            _transform.SetCoordinates(victim, oldCoords);
             return;
         }
+
+        _transform.SetCoordinates(victim, structureCoords);
+        var hanged = EnsureComp<HangedManVictimComponent>(victim);
+        hanged.HangedBy = args.Args.User;
+        hanged.NextDamage = _timing.CurTime + hanged.DamageInterval;
+        _audio.PlayPvs(Comp<HangedManComponent>(cloak).HangSound, victim);
+        _popup.PopupEntity(Loc.GetString("hangedman-hanged-self"),
+            Loc.GetString("hangedman-hanged-other", ("target", Identity.Entity(victim, EntityManager))),
+            victim, victim, PopupType.LargeCaution);
 
         _adminLogger.Add(LogType.Action, LogImpact.High,
             $"{ToPrettyString(args.Args.User):user} hanged {ToPrettyString(victim):target}");
@@ -145,33 +147,13 @@ public sealed partial class SharedHangedManSystem : EntitySystem
 
     #region Cloak
 
-    private void OnGotEquipped(Entity<HangedManComponent> ent, ref GotEquippedEvent args)
-    {
-        // Server authoritative: the victim component is networked to the client.
-        if (args.Slot != NeckSlot || _net.IsClient)
-            return;
-
-        var victim = EnsureComp<HangedManVictimComponent>(args.EquipTarget);
-        victim.Cloak = ent.Owner;
-        victim.NextDamage = _timing.CurTime + victim.DamageInterval;
-        Dirty(args.EquipTarget, victim);
-
-        // Cable ties tightening as the victim is hung.
-        _audio.PlayPvs(ent.Comp.HangSound, args.EquipTarget);
-
-        _popup.PopupPredicted(Loc.GetString("hangedman-hanged-self"),
-            Loc.GetString("hangedman-hanged-other", ("target", Identity.Entity(args.EquipTarget, EntityManager))),
-            args.EquipTarget, args.EquipTarget, PopupType.LargeCaution);
-    }
-
     private void OnGotUnequipped(Entity<HangedManComponent> ent, ref GotUnequippedEvent args)
     {
         // Server authoritative: deletion and component removal are replicated to the client.
         if (args.Slot != NeckSlot || _net.IsClient)
             return;
 
-        if (HasComp<HangedManVictimComponent>(args.EquipTarget))
-            RemComp<HangedManVictimComponent>(args.EquipTarget);
+        RemComp<HangedManVictimComponent>(args.EquipTarget);
 
         // The noose vanishes once removed.
         QueueDel(ent);
@@ -190,6 +172,14 @@ public sealed partial class SharedHangedManSystem : EntitySystem
 
         // Anchor so the victim cannot be shoved around by lockers, other mobs, etc.
         _transform.AnchorEntity(ent.Owner);
+    }
+
+    private void OnVictimAnchorChanged(Entity<HangedManVictimComponent> ent, ref AnchorStateChangedEvent args)
+    {
+        if (_net.IsClient || args.Anchored || ent.Comp.LifeStage > ComponentLifeStage.Running || TerminatingOrDeleted(ent))
+            return;
+
+        RemoveNoose(ent);
     }
 
     private void OnVictimShutdown(Entity<HangedManVictimComponent> ent, ref ComponentShutdown args)
@@ -246,7 +236,8 @@ public sealed partial class SharedHangedManSystem : EntitySystem
         if (_net.IsClient)
             return;
 
-        _inventory.TryUnequip(ent, NeckSlot, out _, force: true, reparent: true);
+        if (_inventory.TryGetSlotEntity(ent, NeckSlot, out var item) && HasComp<HangedManComponent>(item))
+            _inventory.TryUnequip(ent, NeckSlot, out _, force: true, reparent: true);
     }
 
     #endregion
@@ -264,12 +255,12 @@ public sealed partial class SharedHangedManSystem : EntitySystem
             if (_timing.CurTime < victim.NextDamage)
                 continue;
 
-            victim.NextDamage += victim.DamageInterval;
+            victim.NextDamage = _timing.CurTime + victim.DamageInterval;
 
             if (_mobState.IsDead(uid))
                 continue;
 
-            _damageable.TryChangeDamage(uid, victim.Damage, ignoreResistances: true);
+            _damageable.TryChangeDamage(uid, victim.Damage, ignoreResistances: true, origin: victim.HangedBy);
         }
     }
 

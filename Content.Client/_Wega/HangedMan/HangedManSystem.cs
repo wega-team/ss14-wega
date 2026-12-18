@@ -1,21 +1,15 @@
 using System.Numerics;
 using Content.Shared.HangedMan;
 using Robust.Client.GameObjects;
-using Robust.Client.Graphics;
 using Robust.Shared.Timing;
 
 namespace Content.Client.HangedMan;
 
-/// <summary>
-/// Applies the gentle swaying of a hanged mob's sprite, pivoting from a point
-/// above the head. The rope itself is drawn by <see cref="HangedManRopeOverlay"/>.
-/// </summary>
 public sealed partial class HangedManSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SpriteSystem _sprite = default!;
-    [Dependency] private IOverlayManager _overlay = default!;
-    [Dependency] private IEyeManager _eye = default!;
+    [Dependency] private AppearanceSystem _appearance = default!;
 
     /// <summary>
     /// How far above the sprite origin the swing pivots, in tiles.
@@ -25,29 +19,11 @@ public sealed partial class HangedManSystem : EntitySystem
     // Remembers each victim's original sprite offset so it can be restored.
     private readonly Dictionary<EntityUid, Vector2> _baseOffsets = new();
 
-    private HangedManRopeFrontOverlay? _frontOverlay;
-    private HangedManRopeBehindOverlay? _behindOverlay;
-
     public override void Initialize()
     {
         base.Initialize();
 
         SubscribeLocalEvent<HangedManVictimComponent, ComponentRemove>(OnRemove);
-
-        _frontOverlay = new HangedManRopeFrontOverlay(EntityManager, _timing, _eye);
-        _behindOverlay = new HangedManRopeBehindOverlay(EntityManager, _timing, _eye);
-        _overlay.AddOverlay(_frontOverlay);
-        _overlay.AddOverlay(_behindOverlay);
-    }
-
-    public override void Shutdown()
-    {
-        base.Shutdown();
-
-        if (_frontOverlay != null)
-            _overlay.RemoveOverlay(_frontOverlay);
-        if (_behindOverlay != null)
-            _overlay.RemoveOverlay(_behindOverlay);
     }
 
     public override void FrameUpdate(float frameTime)

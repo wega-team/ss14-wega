@@ -138,8 +138,8 @@
     - ServiceStatic
     - PowerCellsStatic
     - ElectronicsStatic
+    - HydroponicsStatic
     - ScienceStatic # Corvax-Wega
-    - HydroponicsStatic # Corvax-Wega
   - type: EmagLatheRecipes
     emagStaticPacks:
     - SecurityAmmoStatic
@@ -313,6 +313,7 @@
     - RoboticsStatic
     - BorgModulesStatic
     - BorgLimbsStatic
+    - PowerCellsStatic
     - ModesuitPartStatic # Corvax-Wega-Edit
     - ModesuitModuleStatic # Corvax-Wega-Edit
     dynamicPacks:
@@ -323,18 +324,19 @@
     - BorgModules
     - MechParts
     - MechEquipment
+    - PowerCells
   - type: MaterialStorage
     whitelist: *StandardMaterialWhitelist
   - type: OreSiloClient
   - type: GuideHelp
     guides:
     - Robotics
-# Corvax-wega-start
+  # Corvax-wega-start
   - type: EmagLatheRecipes
     emagStaticPacks:
     - ModesuitModuleSecStatic
     - ModesuitModuleSecReach
-# Corvax-wega-end
+  # Corvax-wega-end
 
 - type: entity
   id: Biofabricator
@@ -377,7 +379,7 @@
 
 - type: entity
   id: SecurityTechFab
-  parent: BaseLatheLube
+  parent: [BaseCorvaxContraband433DepartmentsSecurity, BaseLatheLube] # Corvax-Contraband
   name: security techfab
   description: Prints equipment for use by security crew.
   components:
@@ -430,7 +432,7 @@
 
 - type: entity
   id: AmmoTechFab
-  parent: BaseLatheLube
+  parent: [BaseCorvaxContraband433DepartmentsSecurity, BaseLatheLube] # Corvax-Contraband
   name: ammo techfab
   description: Prints the bare minimum of bullets that any budget military or armory could need. Nothing fancy.
   components:
@@ -504,7 +506,8 @@
   - type: Machine
     board: MedicalTechFabCircuitboard
   - type: StealTarget
-    stealGroup: MedicalTechFabCircuitboard
+    stealGroup:
+    - MedicalTechFabCircuitboard
   - type: OreSiloClient
   - type: LatheAnnouncing
     channels: [Medical]
@@ -535,6 +538,7 @@
     - ClothingCivilian
     - ClothingCargo
     - ClothingCommand
+    - ClothingDresses
     - ClothingEngineering
     - ClothingMedical
     - ClothingScience
@@ -647,12 +651,16 @@
   - type: Machine
     board: OreProcessorIndustrialMachineCircuitboard
   - type: Lathe
-    materialUseMultiplier: 0.75
+    # materialUseMultiplier: 0.75 # Corvax-Wega-Edit
     timeMultiplier: 0.5
     staticPacks:
     - OreSmelting
     - RGlassSmelting
     - AdvancedSmelting
+  # Corvax-Wega-Start
+  - type: OreProcessorPoints
+    isProm: true
+  # Corvax-Wega-End
 
 - type: entity
   parent: BaseLathe

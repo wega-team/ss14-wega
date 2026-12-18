@@ -18,6 +18,9 @@
           startingItem: PowerCellMicroreactor
           disableEject: true
           swap: false
+    - type: EmpResistance
+      strengthMultiplier: 0
+      durationMultiplier: 0
 
 - type: entity
   id: XenoborgHolosignForcefield
@@ -215,6 +218,9 @@
         startingItem: PowerCellSmallNuclear
         disableEject: true
         swap: false
+  - type: EmpResistance
+    strengthMultiplier: 0
+    durationMultiplier: 0
 
 - type: entity
   parent: Holoprojector
@@ -223,7 +229,7 @@
   description: Creates an impassable forcefield that won't let anything through. Close proximity may or may not cause cancer.
   components:
     - type: HolosignProjector
-      signProto: FloorTrapEMPXenoborg
+      signProto: FloorTrapEMPXenoborgStart
       chargeUse: 360
     - type: Sprite
       sprite:  _Wega/Objects/Devices/Holoprojectors/xfield.rsi
@@ -235,6 +241,9 @@
           startingItem: PowerCellMicroreactor
           disableEject: true
           swap: false
+    - type: EmpResistance
+      strengthMultiplier: 0
+      durationMultiplier: 0
 
 - type: entity
   parent: RepeirModeDevice
@@ -263,9 +272,8 @@
   - type: UseDelay
     delay: 120
   - type: Sprite
-    sprite: Structures/Wallmounts/air-alarm.rsi
-    layers:
-    - state: alarm0
+    sprite: _Wega/Objects/Specific/Robotics/iconitem.rsi
+    state: alarm0
   - type: Item
     size: Tiny
   - type: SpawnItemsOnUse
@@ -345,6 +353,9 @@
       - !type:PlaySoundBehavior
         sound:
           collection: MetalBreak
+  - type: EmpResistance
+    strengthMultiplier: 0
+    durationMultiplier: 0
 
 - type: entity
   parent: ClothingHeadBase
@@ -412,8 +423,11 @@
   - type: BatterySelfRecharger
     autoRechargeRate: 50
   - type: BatteryAmmoProvider
-    proto: IonScan
-    fireCost: 250
+    proto: IonScanDamage
+    fireCost: 500
+  - type: EmpResistance
+    strengthMultiplier: 0
+    durationMultiplier: 0
 
 - type: entity
   name: upgradebrain
@@ -452,3 +466,21 @@
     whitelist:
       components:
         - FloorTile
+
+- type: entity
+  parent: [ BorgHypo, BaseXenoborgContraband ]
+  id: LexorinHypo
+  name: lexorin hypo
+  description: A self-refilling injector for rapid administration of nocturine to victms.
+  components:
+  - type: Solution
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Lexorin
+        Quantity: 10
+  - type: SolutionRegeneration
+    generated:
+      reagents:
+      - ReagentId: Lexorin
+        Quantity: 0.2

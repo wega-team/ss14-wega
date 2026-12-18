@@ -11,10 +11,12 @@ using Content.Server.RoundEnd;
 using Content.Server.Audio;
 using Content.Server.Chat.Systems;
 using Content.Shared.Achievements;
+using Content.Shared.Antag;
 using Content.Shared.Veil.Cult.Components;
 using Content.Shared.CombatMode.Pacification;
 using Content.Shared.Database;
-using Content.Shared.GameTicking.Components;
+using Content.Shared.GameTicking;
+using Content.Shared.GameTicking.Rules;
 using Content.Shared.Humanoid;
 using Content.Shared.Mind;
 using Content.Shared.Mobs;
@@ -22,8 +24,9 @@ using Content.Shared.NPC.Prototypes;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Pinpointer;
+using Content.Shared.RoundEnd;
+using Content.Shared.Station.Systems;
 using Content.Shared.Zombies;
-using Content.Shared.Station;
 using Content.Shared.StatusEffectNew;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
@@ -39,11 +42,12 @@ namespace Content.Server.GameTicking.Rules
     {
         [Dependency] private SharedAchievementsSystem _achievement = default!;
         [Dependency] private ActionsSystem _action = default!;
-        [Dependency] private AntagSelectionSystem _antag = default!;
+        [Dependency] private ServerAntagSelectionSystem _antag = default!;
         [Dependency] private ISharedPlayerManager _player = default!;
         [Dependency] private IPlayerManager _playerManager = default!;
         [Dependency] private IAdminLogManager _adminLogManager = default!;
         [Dependency] private MindSystem _mind = default!;
+        [Dependency] private MindLinkSystem _mindLink = default!;
         [Dependency] private NpcFactionSystem _npcFaction = default!;
         [Dependency] private RoleSystem _role = default!;
         [Dependency] private RoundEndSystem _roundEndSystem = default!;
@@ -53,7 +57,7 @@ namespace Content.Server.GameTicking.Rules
         [Dependency] private ObjectivesSystem _objectives = default!;
         [Dependency] private TargetObjectiveSystem _target = default!;
         [Dependency] private MetaDataSystem _meta = default!;
-        [Dependency] private SharedStationSystem _stationSystem = default!;
+        [Dependency] private StationSystem _stationSystem = default!;
         [Dependency] private EntityLookupSystem _entityLookup = default!;
         [Dependency] private ServerGlobalSoundSystem _sound = default!;
         [Dependency] private StatusEffectsSystem _effects = default!;
@@ -93,6 +97,7 @@ namespace Content.Server.GameTicking.Rules
 
         private void MakeCultist(EntityUid ent)
         {
+            var cultist = EnsureComp<VeilCultistComponent>(ent);
             var actionPrototypes = new[]
             {
                 VeilCultistComponent.MidasTouch
@@ -110,6 +115,7 @@ namespace Content.Server.GameTicking.Rules
                 RemComp(ent, compType);
 
             _effects.TryRemoveStatusEffect(ent, Clumsy);
+            _mindLink.AddChannel(ent, cultist.CultMindChannel);
 
             CreateObjectivesForCultist(ent);
         }
@@ -133,7 +139,7 @@ namespace Content.Server.GameTicking.Rules
                 return;
 
             var station = stations[0];
-            var mainGrid = _stationSystem.GetLargestGrid(station);
+            var mainGrid = _stationSystem.GetLargestGrid(station.Owner);
             cult.Station = mainGrid;
             var placeCandidates = new List<EntityUid>();
             var enumerator = EntityQueryEnumerator<NavMapBeaconComponent, TransformComponent>(); // WarpPoint doesnt usually work here cuz were using navigation beacons now.
@@ -208,16 +214,12 @@ namespace Content.Server.GameTicking.Rules
             }
 
             _npcFaction.AddFaction(uid, Faction);
-            var culsistComp = EnsureComp<VeilCultistComponent>(uid);
             _adminLogManager.Add(LogType.Mind, LogImpact.Medium, $"{ToPrettyString(uid)} converted into a Veil Cult");
             if (mindId == default || !_role.MindHasRole<VeilCultistComponent>(mindId))
                 _role.MindAddRole(mindId, "MindRoleVeilCultist");
             if (mind is { UserId: not null } && _player.TryGetSessionById(mind.UserId, out var session))
                 _antag.SendBriefing(session, MakeBriefing(uid), Color.Orange, new SoundPathSpecifier("/Audio/_Wega/Ambience/Antag/veilcult_start.ogg"));
             RemComp<AutoVeilCultistComponent>(uid);
-
-            var mindLink = EnsureComp<MindLinkComponent>(uid);
-            mindLink.Channels.Add(culsistComp.CultMindChannel);
 
             var ritualObjective = _objectives.TryCreateObjective(mindId, mind, "VeilCultRitualObjective");
             if (ritualObjective != null) _mind.AddObjective(mindId, mind, ritualObjective.Value);
@@ -327,7 +329,7 @@ namespace Content.Server.GameTicking.Rules
         public VeilCultRuleComponent? GetActiveRule()
         {
             var query = QueryActiveRules();
-            while (query.MoveNext(out _, out _, out var cult, out _))
+            while (query.MoveNext(out _, out var cult, out _, out _))
             {
                 return cult;
             }
@@ -363,15 +365,13 @@ namespace Content.Server.GameTicking.Rules
         }
         // endround
 
-        protected override void AppendRoundEndText(EntityUid uid,
-            VeilCultRuleComponent component,
-            GameRuleComponent gameRule,
+        protected override void AppendRoundEndText(Entity<VeilCultRuleComponent> rule,
             ref RoundEndTextAppendEvent args)
         {
-            var winText = Loc.GetString($"veil-cult-{component.WinType.ToString().ToLower()}");
+            var winText = Loc.GetString($"veil-cult-{rule.Comp.WinType.ToString().ToLower()}");
             args.AddLine(winText);
 
-            foreach (var cond in component.VeilCultWinCondition)
+            foreach (var cond in rule.Comp.VeilCultWinCondition)
             {
                 var text = Loc.GetString($"veil-cult-cond-{cond.ToString().ToLower()}");
                 args.AddLine(text);
@@ -379,7 +379,7 @@ namespace Content.Server.GameTicking.Rules
 
             args.AddLine(Loc.GetString("veil-cultist-list-start"));
 
-            var antags = _antag.GetAntagIdentifiers(uid);
+            var antags = _antag.GetAntagIdentifiers(rule.Owner);
             foreach (var (_, sessionData, name) in antags)
             {
                 args.AddLine(Loc.GetString("veil-cultist-list-name-user", ("name", name), ("user", sessionData.UserName)));

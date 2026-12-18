@@ -198,9 +198,6 @@
   id: Sheild
 
 - type: Tag
-  id: BananiumClakson
-
-- type: Tag
   id: Ushanka
 
 - type: Tag
@@ -238,21 +235,6 @@
 
 - type: Tag
   id: Cook
-
-- type: Tag
-  id: MagazineEagle
-
-- type: Tag
-  id: MagazineHristov
-
-- type: Tag
-  id: ExtMagazineRifle
-
-- type: Tag
-  id: Ingredient
-
-- type: Tag
-  id: PlantAnalyzer
 
 - type: Tag
   id: ClockworkGlassShard
@@ -447,6 +429,36 @@
   id: BluespaceCore
 
 - type: Tag
+  id: FlameCore
+
+- type: Tag
+  id: IceCore
+
+- type: Tag
+  id: ChemCore
+
+- type: Tag
+  id: ElecCore
+
+- type: Tag
+  id: ShadowCore
+
+- type: Tag
+  id: FloraCore
+
+- type: Tag
+  id: RockCore
+
+- type: Tag
+  id: TechCore
+
+- type: Tag
+  id: FleshCore
+
+- type: Tag
+  id: Synthcore
+
+- type: Tag
   id: BorgScience
 
 - type: Tag
@@ -590,10 +602,10 @@
 
 - type: Tag
   id: Tear1
-  
+
 - type: Tag
   id: Tear2
-  
+
 - type: Tag
   id: Tear3
 
@@ -602,3 +614,110 @@
 
 - type: Tag
   id: PKAWeapon
+
+- type: Tag
+  id: BorgModulePower
+
+- type: Tag
+  id: BorgModuleArmorSec
+
+- type: Tag
+  id: BorgModuleLethalSec
+
+- type: Tag
+  id: BorgModuleLethalSyndi
+
+- type: Tag
+  id: XenoBorgModuleStalthWeapons
+
+- type: Tag
+  id: XenoborgModuleStealthInvisible
+
+- type: Tag
+  id: XenoborgModuleHeavyBalance
+
+# Nuka Tags Start
+
+- type: Tag
+  id: MagazineEagle
+
+- type: Tag
+  id: MagazineHristov
+
+- type: Tag
+  id: ExtMagazineRifle
+
+- type: Tag
+  id: MagazinePistolSubMachineGunMG90
+
+- type: Tag
+  id: CartridgePistolMG90
+
+- type: Tag
+  id: GrenadeMini
+
+# Nuka Tags End
+
+- type: Tag
+  id: MobShadekin
+
+- type: Tag
+  id: RiftHealAura
+
+- type: Tag
+  id: Core
+
+- type: Tag
+  id: EyesImplants
+
+# Dwarf
+
+- type: Tag
+  id: DwarfLeftArm
+
+- type: Tag
+  id: DwarfRightArm
+
+- type: Tag
+  id: DwarfLeftHand
+
+- type: Tag
+  id: DwarfRightHand
+
+- type: Tag
+  id: DwarfLeftLeg
+
+- type: Tag
+  id: DwarfRightLeg
+
+- type: Tag
+  id: DwarfLeftFoot
+
+- type: Tag
+  id: DwarfRightFoot
+
+# Resomi
+
+- type: Tag
+  id: ResomiLeftArm
+
+- type: Tag
+  id: ResomiRightArm
+
+- type: Tag
+  id: ResomiLeftHand
+
+- type: Tag
+  id: ResomiRightHand
+
+- type: Tag
+  id: ResomiLeftLeg
+
+- type: Tag
+  id: ResomiRightLeg
+
+- type: Tag
+  id: ResomiLeftFoot
+
+- type: Tag
+  id: ResomiRightFoot

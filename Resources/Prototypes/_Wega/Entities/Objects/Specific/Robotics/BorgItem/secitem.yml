@@ -11,6 +11,9 @@
         startingItem: PowerCellMicroreactor
         disableEject: true
         swap: false
+  - type: EmpResistance
+    strengthMultiplier: 0
+    durationMultiplier: 0
 
 - type: entity
   name: makeshift disabler pistol
@@ -35,38 +38,76 @@
     layers:
     - state: icon
   - type: Battery
-    maxCharge: 2000
-    startingCharge: 2000
+    maxCharge: 1200
+    startingCharge: 1200
   - type: BatteryAmmoProvider
-    proto: BulletDisablerSmg
+    proto: BulletDisablerSmgSlowing
     fireCost: 40
   - type: BatterySelfRecharger
     autoRechargeRate: 20
   - type: AmmoCounter
   - type: BatteryWeaponFireModes
     fireModes:
-    - proto: BulletDisablerSmg
+    - proto: BulletDisablerSmgSlowing
       fireCost: 40
-    - proto: BulletTaser
-      fireCost: 400
-
+      fireRate: 4.5
+    - proto: BulletTaserBorg
+      fireCost: 600
+      fireRate: 0.5
+  - type: EmpResistance
+    strengthMultiplier: 0
+    durationMultiplier: 0
 
 - type: entity
-  parent: WeaponMeleeNeedle
-  id: WeaponMeleeNeedleBorgSec
+  parent: Stunbaton
+  id: StunbatonBorg
+  categories: [ HideSpawnMenu ]
   name: security damage stick
   description: A specialty weapon used in the destruction of unique syndicate morale-boosting equipment.
   components:
+  - type: ItemToggleMeleeWeapon
+    activatedDamage:
+      types:
+        Heat: 1
   - type: MeleeWeapon
-    wideAnimationRotation: -135
     damage:
       types:
         Blunt: 15
-    bluntStaminaDamageFactor: 2.5
   - type: DamageOtherOnHit
     damage:
       types:
         Piercing: 0
+  - type: BatterySelfRecharger
+    autoRechargeRate: 10
+    autoRechargePauseTime: 20
+  - type: Battery
+    maxCharge: 240
+
+- type: entity
+  parent: Stunbaton
+  id: StunbatonBorgUp
+  categories: [ HideSpawnMenu ]
+  name: security damage stick
+  description: A specialty weapon used in the destruction of unique syndicate morale-boosting equipment.
+  components:
+  - type: ItemToggleMeleeWeapon
+    activatedDamage:
+      types:
+        Heat: 10
+        Blunt: 10
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 15
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Piercing: 0
+  - type: BatterySelfRecharger
+    autoRechargeRate: 10
+    autoRechargePauseTime: 20
+  - type: Battery
+    maxCharge: 400
 
 # SEC Lethal
 - type: entity
@@ -102,6 +143,9 @@
   - type: BatterySelfRecharger
     autoRechargeRate: 40
   - type: AmmoCounter
+  - type: EmpResistance
+    strengthMultiplier: 0
+    durationMultiplier: 0
 
 # SEC Dec
 - type: entity
@@ -171,6 +215,9 @@
       fireCost: 250
     - proto: TearGasGrenadeProject
       fireCost: 500
+  - type: EmpResistance
+    strengthMultiplier: 0
+    durationMultiplier: 0
 
 - type: entity
   name: box granade
@@ -201,22 +248,59 @@
       sprite: Objects/Weapons/Melee/teleriot_shield.rsi
       heldPrefix: teleriot
     - type: Blocking
-      activeBlockFraction: 0.8
-      passiveBlockFraction: 0.5
+      activeBlockFraction: 0.0
+      passiveBlockFraction: 0.0
       passiveBlockModifier:
-        coefficients:
-          Heat: 0.5
         flatReductions:
-          Blunt: 100000000000
-          Piercing: 100000000000
-          Slash: 100000000000
-          Heat: 100000000000
-          Cellular: 100000000000
-          Caustic: 100000000000
-          Cold: 100000000000
-          Radiation: 100000000000
-          Shock: 100000000000
-          Poison: 100000000000
+          Blunt: 500
+          Piercing: 500
+          Slash: 500
+          Heat: 500
+          Cellular: 500
+          Caustic: 500
+          Cold: 500
+          Radiation: 500
+          Shock: 500
+          Poison: 500
+
+- type: entity
+  name: Bullet shield borg
+  parent: TelescopicShieldBorg
+  id: BulletShieldBorg
+  description: It s nanomachine, son!
+  components:
+    - type: Sprite
+      state: riot_bullet-icon
+      sprite: Objects/Weapons/Melee/shields.rsi
+    - type: Item
+      sprite: Objects/Weapons/Melee/shields.rsi
+      heldPrefix: riot_bullet
+
+- type: entity
+  name: laser shield borg
+  parent: TelescopicShieldBorg
+  id: LaserSheildBorg
+  description: It s nanomachine, son!
+  components:
+    - type: Sprite
+      sprite: Objects/Weapons/Melee/shields.rsi
+      state: riot_laser-icon
+    - type: Item
+      sprite: Objects/Weapons/Melee/shields.rsi
+      heldPrefix: riot_laser
+
+- type: entity
+  name: riot shield borg
+  parent: TelescopicShieldBorg
+  id: RiotSheildBorg
+  description: It s nanomachine, son!
+  components:
+    - type: Sprite
+      sprite: Objects/Weapons/Melee/shields.rsi
+      state: riot-icon
+    - type: Item
+      sprite: Objects/Weapons/Melee/shields.rsi
+      heldPrefix: riot
 
 # Sec Rare
 - type: entity
@@ -225,8 +309,6 @@
   id: WeaponBorgTurel
   description: Better pray it won't burn your hands off.
   components:
-  - type: Wieldable
-  - type: GunRequiresWield
   - type: Gun
     fireRate: 5
     selectedMode: Fullauto
@@ -250,85 +332,28 @@
   - type: BatteryAmmoProvider
     proto: RedLightLaser
     fireCost: 50
+  - type: BatteryWeaponFireModes
+    fireModes:
+    - proto: RedLightLaser
+      fireCost: 50
+      fireRate: 5
+    - proto: RedShuttleLaser
+      fireCost: 250
+      fireRate: 1
   - type: Battery
     maxCharge: 2500
-    startingCharge: 0
+    startingCharge: 2500
   - type: BatterySelfRecharger
     autoRechargeRate: 50
     autoRechargePauseTime: 10
   - type: AmmoCounter
-  - type: SpeedModifiedOnWield
-    walkModifier: 0.1
-    sprintModifier: 0.1
-  - type: CursorOffsetRequiresWield
+  - type: ClothingSpeedModifier
+    walkModifier: 0.8
+    sprintModifier: 0.8
   - type: Unremoveable
-  - type: ItemSelector
-    items:
-    - WeaponBorgTurel
-    - WeaponBorgDeathGun
-  - type: ActivatableUI
-    key: enum.ItemSelectorUiKey.Key
-  - type: UserInterface
-    interfaces:
-      enum.ItemSelectorUiKey.Key:
-        type: ItemSelectorBoundUserInterface
   - type: Tag
     tags:
     - Itemborg
-
-- type: entity
-  name: turel laser pistol
-  parent: BaseItem
-  id: WeaponBorgDeathGun
-  description: Better pray it won't burn your hands off.
-  components:
-  - type: Wieldable
-  - type: GunRequiresWield
-  - type: Gun
-    fireRate: 1
-    selectedMode: SemiAuto
-    availableModes:
-    - SemiAuto
-    angleDecay: 0
-    minAngle: 0
-    maxAngle: 0
-    soundGunshot:
-      path: /Audio/Weapons/Guns/Gunshots/ship_svalinn.ogg
-      params:
-        variation: 0.05
-  - type: Sprite
-    sprite: _Wega/Objects/Weapons/Guns/Battery/borggun.rsi
-    layers:
-    - state: icon
-  - type: Item
-    sprite: _Wega/Objects/Weapons/Guns/Battery/borggun.rsi
-    storedOffset: 0,-4
-  - type: Appearance
-  - type: BatteryAmmoProvider
-    proto: RedShuttleLaser
-    fireCost: 150
-  - type: Battery
-    maxCharge: 1500
-    startingCharge: 0
-  - type: BatterySelfRecharger
-    autoRechargeRate: 25
-    autoRechargePauseTime: 10
-  - type: AmmoCounter
-  - type: SpeedModifiedOnWield
-    walkModifier: 0.1
-    sprintModifier: 0.1
-  - type: CursorOffsetRequiresWield
-  - type: Unremoveable
-  - type: ItemSelector
-    items:
-    - WeaponBorgTurel
-    - WeaponBorgDeathGun
-  - type: ActivatableUI
-    key: enum.ItemSelectorUiKey.Key
-  - type: UserInterface
-    interfaces:
-      enum.ItemSelectorUiKey.Key:
-        type: ItemSelectorBoundUserInterface
-  - type: Tag
-    tags:
-    - Itemborg
+  - type: EmpResistance
+    strengthMultiplier: 0
+    durationMultiplier: 0

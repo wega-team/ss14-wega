@@ -44,6 +44,10 @@
       - !type:CleanBloodstream
         excluded: Charcoal
         cleanseRate: 3
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectGlowing
+        time: 20 # three minutes per 5u
+        type: Remove
 
 - type: reagent
   id: Ash
@@ -54,6 +58,7 @@
 
 - type: reagent
   id: Lye
+  contrabandSeverity: Corvax442 # Corvax-Contraband
   name: reagent-name-lye
   desc: reagent-desc-lye
   flavor: alkaline
@@ -76,6 +81,7 @@
 
 - type: reagent
   id: Artifexium
+  contrabandSeverity: Corvax442 # Corvax-Contraband
   name: reagent-name-artifexium
   desc: reagent-desc-artifexium
   flavor: metallic
@@ -100,6 +106,7 @@
 - type: reagent
   parent: Artifexium
   id: ArtifactGlue
+  contrabandSeverity: Corvax442 # Corvax-Contraband
   name: reagent-name-artifact-glue
   desc: reagent-desc-artifact-glue
   flavor: artifactglue

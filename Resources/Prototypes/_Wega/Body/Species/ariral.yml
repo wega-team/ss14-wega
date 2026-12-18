@@ -147,7 +147,7 @@
     bloodReferenceSolution:
       reagents:
       - ReagentId: AriralBlood
-        Quantity: 200
+        Quantity: 400
     bloodlossDamage:
       types:
         Bloodloss: 1.5
@@ -156,7 +156,7 @@
         Bloodloss: -1
     bleedReductionAmount: 0.2
   - type: Temperature
-    specificHeat: 46
+    specificHeat: 3000
   - type: TemperatureDamage
     heatDamageThreshold: 325
     coldDamageThreshold: 260
@@ -284,6 +284,9 @@
     data:
       sprite: Mobs/Customization/eyes.rsi
       state: eyes
+  - type: EyeBlinking
+    eyelidsSprite: /Textures/Mobs/Species/Human/parts.rsi
+  - type: Appearance
 
 - type: entity
   parent: [ OrganBaseTongue, OrganAriralInternal ]

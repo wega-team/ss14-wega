@@ -2,15 +2,15 @@ using System.Numerics;
 using Content.Server.Lavaland.Components;
 using Content.Server.Pinpointer;
 using Content.Server.Radio.EntitySystems;
-using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Events;
 using Content.Server.Shuttles.Systems;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Lavaland.Components;
 using Content.Shared.Pinpointer;
 using Content.Shared.Popups;
+using Content.Shared.Shuttles.Components;
 using Content.Shared.Tiles;
-using Content.Shared.Timing;
+using Content.Shared.Timing.Systems;
 using Robust.Server.GameObjects;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.Map;
@@ -24,7 +24,7 @@ public sealed partial class AuxiliaryBaseLandingSystem : EntitySystem
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private UseDelaySystem _useDelay = default!;
     [Dependency] private MapSystem _mapSystem = default!;
-    [Dependency] private NavMapSystem _navMap = default!;
+    [Dependency] private ServerNavMapSystem _navMap = default!;
     [Dependency] private ShuttleSystem _shuttle = default!;
     [Dependency] private RadioSystem _radio = default!;
 

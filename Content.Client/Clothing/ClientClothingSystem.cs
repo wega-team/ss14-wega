@@ -14,6 +14,7 @@ using Content.Shared.Item;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
+using Robust.Shared.Serialization.Manager;
 using Robust.Shared.Serialization.TypeSerializers.Implementations;
 using Robust.Shared.Utility;
 using static Robust.Client.GameObjects.SpriteComponent;
@@ -55,6 +56,7 @@ public sealed partial class ClientClothingSystem : ClothingSystem
     };
 
     [Dependency] private IResourceCache _cache = default!;
+    [Dependency] private ISerializationManager _seriMan = default!;
     [Dependency] private DisplacementMapSystem _displacement = default!;
     [Dependency] private InventorySystem _inventorySystem = default!;
     [Dependency] private SpriteSystem _sprite = default!;
@@ -140,16 +142,22 @@ public sealed partial class ClientClothingSystem : ClothingSystem
                     continue;
             }
 
-            var key = layer.MapKeys?.FirstOrDefault() ?? $"{args.Slot}-{i++}";
-            args.Layers.Add((key, new PrototypeLayerData
+            var key = layer.MapKeys?.FirstOrDefault();
+            if (key == null)
             {
-                MapKeys = layer.MapKeys,
-                RsiPath = layer.RsiPath,
-                State = newState,
-                Color = layer.Color,
-                Scale = layer.Scale,
-                Shader = layer.Shader
-            }));
+                // using the $"{args.Slot}" layer key as the "bookmark" for layer ordering until layer draw depths get added
+                key = $"{args.Slot}-{i}";
+                i++;
+            }
+
+            ent.Comp.MappedLayer = key;
+
+            // Create a copy of the layer, which might get modified.
+            PrototypeLayerData newLayer = new();
+            _seriMan.CopyTo(layer, ref newLayer, notNullableOverride: true);
+            newLayer.State = newState;
+
+            args.Layers.Add((key, newLayer));
             // Corvax-Wega-ToggleClothing-Edit-end
         }
 
@@ -163,7 +171,7 @@ public sealed partial class ClientClothingSystem : ClothingSystem
 
                 var layerData = new PrototypeLayerData
                 {
-                    RsiPath = rsi.RsiPath.ToString(),
+                    RsiPath = (SpriteSpecifierSerializer.TextureRoot / rsi.RsiPath).ToString(),
                     State = rsi.RsiState,
                 };
 
@@ -372,7 +380,7 @@ public sealed partial class ClientClothingSystem : ClothingSystem
 
         // temporary, until layer draw depths get added. Basically: a layer with the key "slot" is being used as a
         // bookmark to determine where in the list of layers we should insert the clothing layers.
-        var slotLayerExists = _sprite.LayerMapTryGet((equipee, sprite), slot, out var index, false);
+        var slotLayerExists = _sprite.LayerMapTryGet((equipee, sprite), GetLayerBookmark((equipee, sprite), equipment, slot), out var index, false); // Corvax-Wega-NeckGaiter-Layer
 
         // Select displacement maps
         var displacementData = inventory.Displacements.GetValueOrDefault(slot); //Default unsexed map
@@ -384,11 +392,11 @@ public sealed partial class ClientClothingSystem : ClothingSystem
             {
                 case Sex.Male:
                     if (inventory.MaleDisplacements.Count > 0)
-                        displacementData = inventory.MaleDisplacements.GetValueOrDefault(slot);
+                        displacementData = inventory.MaleDisplacements.GetValueOrDefault(slot) ?? displacementData; // Corvax-Wega-Displacement-Fix
                     break;
                 case Sex.Female:
                     if (inventory.FemaleDisplacements.Count > 0)
-                        displacementData = inventory.FemaleDisplacements.GetValueOrDefault(slot);
+                        displacementData = inventory.FemaleDisplacements.GetValueOrDefault(slot) ?? displacementData; // Corvax-Wega-Displacement-Fix
                     break;
             }
         }

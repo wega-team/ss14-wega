@@ -6,12 +6,13 @@
   conserveEnergy: false
   reactants:
     SlimeExtractGray:
-      amount: 2
+      amount: 5
     Blood:
-      amount: 4
+      amount: 10
   effects:
     - !type:SpawnEntity
       entity: MonkeyCube
+      number: 3
 
 - type: reaction
   id: CreateGraySlime
@@ -42,13 +43,13 @@
   id: FireReagenst
   reactants:
     SlimeExtractOrange:
-      amount: 2.5
+      amount: 1
     Blood:
-      amount: 5
+      amount: 2
   products:
-    Phlogiston: 3
-    Napalm: 3
-    
+    Phlogiston: 5
+    Napalm: 5
+
 - type: reaction
   id: FireEffect
   reactants:
@@ -78,7 +79,7 @@
     Plasma:
       amount: 2
   products:
-    SlimeSteroid: 1
+    SlimeSteroid: 2
 
 # Blue
 - type: reaction
@@ -89,7 +90,7 @@
     Blood:
       amount: 2
   products:
-    SlimeStabilizer: 1
+    SlimeStabilizer: 2
 
 - type: reaction
   id: CryoxadoneAlt
@@ -140,8 +141,8 @@
       amount: 2
   effects:
     - !type:Emp
-      rangeModifier: 0.2
-      maxRange: 6
+      rangeModifier: 5
+      maxRange: 20
       energyConsumption: 12500
       duration: 15
 
@@ -163,11 +164,12 @@
   id: SlimeLightEffect
   reactants:
     SlimeExtractYellow:
-      amount: 1
+      amount: 5
     Water:
-      amount: 2
+      amount: 10
   effects:
-    - !type:Flash
+    - !type:SpawnEntity
+      entity: SlimeLight
 
 # Dark Purple
 - type: reaction
@@ -177,13 +179,13 @@
   conserveEnergy: false
   reactants:
     SlimeExtractDarkPurple:
-      amount: 2.5
-    Plasma:
       amount: 5
+    Plasma:
+      amount: 10
   effects:
     - !type:SpawnEntity
       entity: SheetPlasma1
-      number: 10
+      number: 20
 
 - type: reaction
   id: SheetPlasmaGlass
@@ -192,13 +194,13 @@
   conserveEnergy: false
   reactants:
     SlimeExtractDarkPurple:
-      amount: 2.5
-    Water:
       amount: 5
+    Water:
+      amount: 10
   effects:
     - !type:SpawnEntity
       entity: SheetPGlass1
-      number: 10
+      number: 20
 
 # Dark Blue
 - type: reaction
@@ -222,7 +224,7 @@
     Water:
       amount: 10
   products:
-    ChillPotion: 10
+    ChillPotion: 30
 
 # Silver
 - type: reaction
@@ -295,7 +297,9 @@
       amount: 2
   effects:
     - !type:SpawnEntity
-      entity: FloorTileItemSepia
+      entity: FloorTileItemWegaSepia
+      number: 30
+
 
 - type: reaction
   id: TimeStopEffect
@@ -307,26 +311,16 @@
   effects:
     - !type:TimeStopEffect
 
-- type: reaction
-  id: HeatResistPotion
-  reactants:
-    SlimeExtractSepia:
-      amount: 5
-    Water:
-      amount: 10
-  products:
-    HeatResistPotion: 10
-
 # Azure
 - type: reaction
   id: SlimeReinforcer
   reactants:
     SlimeExtractAzure:
-      amount: 1
+      amount: 5
     Plasma:
-      amount: 2
+      amount: 10
   products:
-    SlimeReinforcer: 1
+    SlimeReinforcer: 2
 
 # Pyrite
 - type: reaction
@@ -337,7 +331,21 @@
     Water:
       amount: 10
   products:
-    RadiationResistPotion: 25
+    RadiationResistPotion: 30
+
+- type: reaction
+  id: ArmorRadiation
+  impact: Low
+  quantized: true
+  conserveEnergy: false
+  reactants:
+    SlimeExtractPyrite:
+      amount: 5
+    Plasma:
+      amount: 10
+  effects:
+    - !type:SpawnEntity
+      entity: SlimePoisonArmorRadiation
 
 # Green
 - type: reaction
@@ -348,29 +356,67 @@
     Water:
       amount: 10
   products:
-    CellularResistPotion: 10
+    CellularResistPotion: 30
 
 # Red
 - type: reaction
   id: MutationsPotion
   reactants:
     SlimeExtractRed:
-      amount: 1
+      amount: 5
     Plasma:
-      amount: 2
+      amount: 10
   products:
-    MutationsPotion: 1
+    MutationsPotion: 10
+
+- type: reaction
+  id: SlimeSpeed
+  impact: Low
+  quantized: true
+  conserveEnergy: false
+  reactants:
+    SlimeExtractRed:
+      amount: 5
+    Blood:
+      amount: 10
+  effects:
+    - !type:SpawnEntity
+      entity: SlimePoisonSpeed
 
 # Pink
 - type: reaction
   id: IncreaseFriendshipPotion
   reactants:
     SlimeExtractPink:
-      amount: 1
+      amount: 5
     Plasma:
-      amount: 2
+      amount: 10
   products:
-    IncreaseFriendshipPotion: 1
+    IncreaseFriendshipPotion: 10
+
+- type: reaction
+  id: SlimeHeat
+  impact: Low
+  quantized: true
+  conserveEnergy: false
+  reactants:
+    SlimeExtractPink:
+      amount: 5
+    Blood:
+      amount: 10
+  effects:
+    - !type:SpawnEntity
+      entity: SlimePoisonArmorHeat
+
+- type: reaction
+  id: HeatResistPotion
+  reactants:
+    SlimeExtractPink:
+      amount: 5
+    Water:
+      amount: 10
+  products:
+    HeatResistPotion: 30
 
 # Gold
 - type: reaction
@@ -386,6 +432,7 @@
   effects:
     - !type:SpawnEntity
       entity: NetralAnimalSpawn
+      number: 3
 
 - type: reaction
   id: RandomAgressiveAnimal
@@ -400,6 +447,7 @@
   effects:
     - !type:SpawnEntity
       entity: AngryAnimalSpawn
+      number: 3
 
 - type: reaction
   id: RandomPassiveAnimal
@@ -414,6 +462,7 @@
   effects:
     - !type:SpawnEntity
       entity: PassiveAnimalSpawn
+      number: 3
 
 # Oil
 - type: reaction
@@ -424,7 +473,7 @@
     Blood:
       amount: 2
   products:
-    SpeedPotion: 2
+    SpeedPotion: 3
 
 - type: reaction
   id: OilExtractExplosion
@@ -436,31 +485,32 @@
   effects:
   - !type:Explosion
     explosionType: Default
-    maxTotalIntensity: 60
-    intensitySlope: 5
-    maxIntensity: 100
+    maxTotalIntensity: 400
+    intensitySlope: 10
+    intensityPerUnit: 10
+    maxIntensity: 400
 
 # Black
 - type: reaction
   id: AdvancedMutateToxin
   reactants:
     SlimeExtractBlack:
-      amount: 1
+      amount: 5
     Plasma:
-      amount: 2
+      amount: 10
   products:
-    AdvancedMutateToxin: 2
+    AdvancedMutateToxin: 15
 
 # Light Pink
 - type: reaction
   id: MindPotion
   reactants:
     SlimeExtractLightPink:
-      amount: 1
+      amount: 5
     Plasma:
-      amount: 2
+      amount: 10
   products:
-    MindPotion: 2
+    MindPotion: 10
 
 # Adamantine
 - type: reaction
@@ -471,7 +521,21 @@
     Blood:
       amount: 10
   products:
-    IronSkinResistPotion: 10
+    IronSkinResistPotion: 30
+
+- type: reaction
+  id: SlimeBrute
+  impact: Low
+  quantized: true
+  conserveEnergy: false
+  reactants:
+    SlimeExtractAdamantine:
+      amount: 5
+    Plasma:
+      amount: 10
+  effects:
+    - !type:SpawnEntity
+      entity: SlimePoisonArmorBrute
 
 # Rainbow
 - type: reaction
@@ -487,6 +551,7 @@
   effects:
     - !type:SpawnEntity
       entity: SlimeSpawn
+      number: 5
 
 - type: reaction
   id: TechnologyDiskT3
@@ -501,3 +566,4 @@
   effects:
     - !type:SpawnEntity
       entity: TechnologyDiskT3
+      number: 5

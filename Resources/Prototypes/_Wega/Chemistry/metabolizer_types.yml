@@ -9,3 +9,11 @@
 - type: metabolizerType
   id: Ariral
   name: metabolizer-type-ariral
+
+- type: metabolizerType
+  id: Feroxi
+  name: metabolizer-type-feroxi
+
+- type: metabolizerType
+  id: Shadekin
+  name: metabolizer-type-shadekin

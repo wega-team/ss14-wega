@@ -10,11 +10,11 @@
     layers:
     - state: bluespace_lifeline
   - type: EmitSoundOnSpawn
-    sound: 
+    sound:
       path: /Audio/Effects/tesla_consume.ogg
       params:
         variation: 0.3
-        
+
 - type: entity
   id: TempPlusForOrangeSlime
   categories: [ HideSpawnMenu ]
@@ -28,7 +28,7 @@
     tempChangePerSecond: 500
   - type: TimedDespawn
     lifetime: 2
-    
+
 - type: entity
   id: TempMinusForSlime
   categories: [ HideSpawnMenu ]

@@ -219,6 +219,7 @@
   - ChaplainJumpsuit
   - CommonBackpack
   - ChaplainOuterClothing
+  - ChaplainShoes
   - ChaplainBible
   - Glasses
   - BaseShoose # Corvax-Wega-Add
@@ -780,6 +781,7 @@
   - TramDriverHat
   - TramDriverGloves
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
   #- TramDriverJobTrinkets

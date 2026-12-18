@@ -60,7 +60,7 @@
   toolName: tool-quality-bone-setter-tool-name
   spawn: BoneSetter
   icon: { sprite: _Wega/Objects/Specific/Medical/Surgery/bone_setter.rsi, state: bonesetter }
-  
+
 - type: tool
   id: VeilCultClockworkSlab
   name: tool-quality-dagger-name

@@ -1,6 +1,6 @@
 using Content.Server.Fax;
 using Content.Server.MassMedia.Systems;
-using Content.Server.Station.Systems;
+using Content.Shared.Station.Systems;
 using Content.Shared.Corvax.CCCVars;
 using Content.Shared.Fax.Components;
 using Content.Shared.GameTicking;
@@ -99,7 +99,7 @@ namespace Content.Server.Corvax.StationGoal
                 foreach (var spawnEnt in goal.Spawns)
                     SpawnAtPosition(spawnEnt, Transform(faxUid).Coordinates);
 
-                wasSent |= fax.ReceiveStationGoal;
+                wasSent = true;
             }
 
             // Publish news if at least one fax received the goal.

@@ -1,10 +1,8 @@
 using Content.Shared.Chat;
 using Content.Shared.Corvax.CCCVars;
 using Content.Shared.Corvax.TTS;
-using Content.Shared.SoundInsolation; // Corvax-Wega-SoundInsolation
 using Content.Shared.GameTicking;
 using Robust.Client.Audio;
-using Robust.Client.Player; // Corvax-Wega-SoundInsolation
 using Robust.Client.ResourceManagement;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Components;
@@ -24,11 +22,9 @@ namespace Content.Client.Corvax.TTS;
 public sealed partial class TTSSystem : EntitySystem
 {
     [Dependency] private IConfigurationManager _cfg = default!;
-    [Dependency] private IPlayerManager _player = default!; // Corvax-Wega-SoundInsolation
     [Dependency] private IResourceManager _res = default!;
     [Dependency] private IRobustRandom _ran = default!;
     [Dependency] private AudioSystem _audio = default!;
-    [Dependency] private SoundInsulationSystem _soundInsulation = default!; // Corvax-Wega-SoundInsolation
 
     private ISawmill _sawmill = default!;
     private static MemoryContentRoot _contentRoot = new();
@@ -53,7 +49,8 @@ public sealed partial class TTSSystem : EntitySystem
     private readonly HashSet<NetEntity> _playingEntities = new();
     private readonly Dictionary<NetEntity, Queue<PlayTTSEvent>> _entityQueues = new();
     private TTSVoiceEffectPreset _voiceEffectPreset = TTSVoiceEffectPreset.None;
-    private int _fileIdx = 0;
+    private bool _ttsEnabled;
+    private int _fileIdx;
 
     public override void Initialize()
     {
@@ -65,18 +62,17 @@ public sealed partial class TTSSystem : EntitySystem
         }
 
         _sawmill = Logger.GetSawmill("tts");
+        _cfg.OnValueChanged(CCCVars.TTSEnabled, OnTtsEnabledChanged, true);
         _cfg.OnValueChanged(CCCVars.TTSVoiceEffect, OnVoiceEffectChanged, true);
         _cfg.OnValueChanged(CCCVars.TTSRadioVolume, OnRadioVolumeChanged, true);
         _cfg.OnValueChanged(CCCVars.TTSVolume, OnVolumeChanged, true);
-
-        SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup);
-        SubscribeNetworkEvent<PlayTTSEvent>(OnPlayTTS);
     }
 
     public override void Shutdown()
     {
         base.Shutdown();
 
+        _cfg.UnsubValueChanged(CCCVars.TTSEnabled, OnTtsEnabledChanged);
         _cfg.UnsubValueChanged(CCCVars.TTSVoiceEffect, OnVoiceEffectChanged);
         _cfg.UnsubValueChanged(CCCVars.TTSRadioVolume, OnRadioVolumeChanged);
         _cfg.UnsubValueChanged(CCCVars.TTSVolume, OnVolumeChanged);
@@ -87,20 +83,21 @@ public sealed partial class TTSSystem : EntitySystem
         ShutdownEffects();
     }
 
+    private void OnTtsEnabledChanged(bool value)
+    {
+        _ttsEnabled = value;
+
+        if (!value)
+        {
+            ShutdownEffects();
+        }
+    }
+
     private void OnVoiceEffectChanged(int newValue)
     {
         _voiceEffectPreset = (TTSVoiceEffectPreset)newValue;
 
-        if (_cachedVoiceEffectEntity != null)
-        {
-            if (!TerminatingOrDeleted(_cachedVoiceEffectEntity.Value))
-                Del(_cachedVoiceEffectEntity.Value);
-
-            _cachedVoiceEffectEntity = null;
-        }
-
-        if (_voiceEffectPreset != TTSVoiceEffectPreset.None)
-            EnsureVoiceEffectInitialized();
+        ShutdownVoiceEffect();
     }
 
     private void OnVolumeChanged(float value)
@@ -113,6 +110,7 @@ public sealed partial class TTSSystem : EntitySystem
         _radioVolume = value;
     }
 
+    [SubscribeNetworkEvent]
     private void OnRoundRestartCleanup(RoundRestartCleanupEvent ev)
     {
         _entityQueues.Clear();
@@ -126,15 +124,19 @@ public sealed partial class TTSSystem : EntitySystem
         RaiseNetworkEvent(new RequestPreviewTTSEvent(voiceId));
     }
 
+    [SubscribeNetworkEvent]
     private void OnPlayTTS(PlayTTSEvent ev)
     {
+        if (!_ttsEnabled)
+            return;
+
         // It will stop clogging up your memory if you turn off one of the sliders to 0
         if (ev.IsRadio && _radioVolume <= 0)
         {
             _sawmill.Verbose("Radio TTS volume zero, skipping playback");
             return;
         }
-        else if (_volume <= 0)
+        if (_volume <= 0)
         {
             _sawmill.Verbose("TTS volume zero, skipping playback");
             return;
@@ -195,15 +197,10 @@ public sealed partial class TTSSystem : EntitySystem
             }
         }
 
-        if (ev == null)
-        {
-            _playingEntities.Remove(entityUid);
-            return;
-        }
-
         try
         {
-            PlayTTSInternal(ev, () =>
+            PlayTTSInternal(ev,
+                () =>
             {
                 _playingEntities.Remove(entityUid);
                 ProcessNextInQueueForEntity(entityUid);
@@ -232,8 +229,6 @@ public sealed partial class TTSSystem : EntitySystem
 
         var soundSpecifier = new ResolvedPathSpecifier(Prefix / filePath);
 
-        (EntityUid Entity, AudioComponent Component)? audioResult = null;
-
         try
         {
             if (ev.IsRadio)
@@ -249,41 +244,26 @@ public sealed partial class TTSSystem : EntitySystem
 
                 PlayRadioWithEffectInternal(audioResource, soundSpecifier, radioParams);
             }
-            else if (ev.SourceUid != null)
-            {
-                var sourceUid = GetEntity(ev.SourceUid.Value);
-                if (TerminatingOrDeleted(sourceUid))
-                {
-                    onComplete?.Invoke();
-                    return;
-                }
-
-                float volumeMultiplier = 1f;
-                if (_player.LocalEntity != null && Exists(_player.LocalEntity.Value))
-                {
-                    var insulation = _soundInsulation.GetSoundInsulation(sourceUid, _player.LocalEntity.Value);
-                    if (insulation >= 0.95f)
-                        return;
-
-                    if (insulation > 0.1f && insulation < 0.95f)
-                    {
-                        volumeMultiplier = 1f - MathHelper.Lerp(0.1f, 0.9f, insulation);
-                        volumeMultiplier = Math.Clamp(volumeMultiplier, 0.1f, 0.9f);
-                    }
-                }
-
-                var insulationParams = audioParams
-                    .WithVolume(AdjustVolume(ev.SourceUid == null, ev.IsWhisper, ev.IsRadio, volumeMultiplier));
-
-                audioResult = _audio.PlayEntity(audioResource.AudioStream, sourceUid, soundSpecifier, insulationParams);
-                if (audioResult != null && _voiceEffectPreset != 0)
-                {
-                    ApplyVoiceEffect(audioResult.Value, _voiceEffectPreset);
-                }
-            }
             else
             {
-                audioResult = _audio.PlayGlobal(audioResource.AudioStream, soundSpecifier, audioParams);
+                Entity<AudioComponent>? audioResult;
+
+                if (ev.SourceUid != null)
+                {
+                    var sourceUid = GetEntity(ev.SourceUid.Value);
+                    if (TerminatingOrDeleted(sourceUid))
+                    {
+                        onComplete?.Invoke();
+                        return;
+                    }
+
+                    audioResult = _audio.PlayEntity(audioResource.AudioStream, sourceUid, soundSpecifier, audioParams);
+                }
+                else
+                {
+                    audioResult = _audio.PlayGlobal(audioResource.AudioStream, soundSpecifier, audioParams);
+                }
+
                 if (audioResult != null && _voiceEffectPreset != 0)
                 {
                     ApplyVoiceEffect(audioResult.Value, _voiceEffectPreset);
@@ -298,13 +278,16 @@ public sealed partial class TTSSystem : EntitySystem
         var duration = audioResource.AudioStream?.Length ?? TimeSpan.Zero;
         var delay = duration + TimeSpan.FromSeconds(PlaybackDelay);
 
-        Timer.Spawn(delay, () =>
+        Timer.Spawn(delay,
+            () =>
         {
             onComplete?.Invoke();
         });
     }
 
-    private void PlayRadioWithEffectInternal(AudioResource audioResource, ResolvedPathSpecifier soundSpecifier,
+    private void PlayRadioWithEffectInternal(
+        AudioResource audioResource,
+        ResolvedPathSpecifier soundSpecifier,
         AudioParams audioParams)
     {
         var audioResult = _audio.PlayGlobal(audioResource.AudioStream, soundSpecifier, audioParams);
@@ -323,14 +306,14 @@ public sealed partial class TTSSystem : EntitySystem
 
     #region Utility Methods
 
-    private float AdjustVolume(bool isGlobal, bool isWhisper, bool isRadio,
-        float volumeMultiplier = 1f) // Corvax-Wega-SoundInsolation-Edit
+    private float AdjustVolume(bool isGlobal, bool isWhisper, bool isRadio)
     {
         var volume = isRadio
             ? MinimalVolume + SharedAudioSystem.GainToVolume(_radioVolume)
             : MinimalVolume + SharedAudioSystem.GainToVolume(_volume);
 
-        if (isGlobal) return volume + SharedAudioSystem.GainToVolume(GlobalVolumeBonus);
+        if (isGlobal)
+            return volume + SharedAudioSystem.GainToVolume(GlobalVolumeBonus);
 
         if (isWhisper)
         {
@@ -338,11 +321,10 @@ public sealed partial class TTSSystem : EntitySystem
             volume -= SharedAudioSystem.GainToVolume(fade);
         }
 
-        volume *= volumeMultiplier; // Corvax-Wega-SoundInsolation
         return volume;
     }
 
-    private float AdjustDistance(bool isWhisper)
+    private static float AdjustDistance(bool isWhisper)
     {
         return isWhisper ? SharedChatSystem.WhisperMuffledRange : SharedChatSystem.VoiceRange;
     }

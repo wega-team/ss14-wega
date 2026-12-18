@@ -125,6 +125,8 @@
   id: ClothingHeadHatHoodExplorerBDM
   categories: [ HideSpawnMenu ]
   components:
+  - type: Physics
+    canCollide: False
   - type: Unremoveable
   - type: DeleteOnDrop
   - type: Dirtable

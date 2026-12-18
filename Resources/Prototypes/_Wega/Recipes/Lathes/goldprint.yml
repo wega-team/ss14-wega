@@ -11,9 +11,9 @@
   completetime: 60
   materials:
     Silver: 50
-    
+
 - type: latheRecipe
-  id: GoldRingDiamond 
+  id: GoldRingDiamond
   result: GoldRingDiamond
   completetime: 60
   materials:
@@ -21,7 +21,7 @@
     Diamond: 50
 
 - type: latheRecipe
-  id: SilverRingDiamond 
+  id: SilverRingDiamond
   result: SilverRingDiamond
   completetime: 60
   materials:
@@ -29,15 +29,15 @@
     Diamond: 50
 
 - type: latheRecipe
-  id: GoldRingGem  
-  result: GoldRingGem 
+  id: GoldRingGem
+  result: GoldRingGem
   completetime: 60
   materials:
     Gold: 200
     Diamond: 50
-    
+
 - type: latheRecipe
-  id: SilverRingGem 
+  id: SilverRingGem
   result: SilverRingGem
   completetime: 60
   materials:
@@ -45,7 +45,7 @@
     Diamond: 50
 
 - type: latheRecipe
-  id: HolyHandGrenadeMir 
+  id: HolyHandGrenadeMir
   result: HolyHandGrenadeMir
   completetime: 6.4
   materials:
@@ -54,13 +54,13 @@
     Diamond: 100
 
 - type: latheRecipe
-  id: ClothingHandsGoldBrasetGem 
+  id: ClothingHandsGoldBrasetGem
   result: ClothingHandsGoldBrasetGem
   completetime: 6.4
   materials:
     Gold: 400
     Diamond: 100
-    
+
 - type: latheRecipe
   id: ClothingHandsGoldBraset
   result: ClothingHandsGoldBraset
@@ -81,7 +81,7 @@
   completetime: 6.4
   materials:
     Gold: 600
-    
+
 - type: latheRecipe
   id: ClothingHandsKnuckleBoneCrushers
   result: ClothingHandsKnuckleBoneCrushers
@@ -89,7 +89,7 @@
   materials:
     Gold: 3000
     Silver: 100
-    
+
 - type: latheRecipe
   id: ClothingBeltChampion
   result: ClothingBeltChampion
@@ -98,4 +98,3 @@
     Gold: 2000
     Silver: 500
     Diamond: 100
-

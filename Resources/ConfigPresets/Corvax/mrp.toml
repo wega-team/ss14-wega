@@ -2,7 +2,7 @@
 fallbackpreset = "extended"
 lobbyenabled = true
 role_timers = true
-contraband_examine = false
+# contraband_examine = false
 
 [ic]
 flavor_text = true
@@ -30,3 +30,6 @@ restart_enabled = false
 
 [ghost.go_lobby]
 enabled = true
+
+[accessibility]
+vacuum_overlay = false

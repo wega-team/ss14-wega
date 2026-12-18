@@ -16,10 +16,10 @@
       - to: bluesheildfinished
         steps:
         - tool: Pulsing
-          doAfter: 20     
+          doAfter: 20
     - node: bluesheildfinished
       entity: BlueSheildSheild
-      
+
 - type: constructionGraph
   id: EnergySheild
   start: start
@@ -38,7 +38,7 @@
       - to: bluesheildfinished
         steps:
         - tool: Pulsing
-          doAfter: 20     
+          doAfter: 20
     - node: bluesheildfinished
       entity: EnergyShield
 

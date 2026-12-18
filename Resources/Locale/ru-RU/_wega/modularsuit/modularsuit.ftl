@@ -100,6 +100,9 @@ modsuit-microwave-cooked = {CAPITALIZE($target)} нагрет.
 modsuit-microwave-cancelled = Подогрев отменен.
 modsuit-springlock-locked = Ой-ой, кажется вы больше никогда не будете прежними.
 modsuit-springlock-unequipped-failed = Я уже часть команды, часть корабля.
+modsuit-ash-accretion-engaged = Пепельное покрытие активировано.
+modsuit-ash-accretion-disengaged = Пепельное покрытие деактивировано.
+modsuit-ash-accretion-armor-examine = [color=orange]Пепельное покрытие[/color] дополнительно:
 modsuit-tanning-used = Вы чувствуете тёплое свечение, распространяющееся по коже...
 modsuit-tanning-max = Ваша кожа не может стать ещё темнее больше.
 modsuit-atrocinator-used = Таинственная сила вырывается из костюма, разбрасывая всех вокруг!
@@ -109,6 +112,15 @@ modsuit-atrocinator-no-targets = Ничего не происходит...
 modsuit-module-requires-item = Для работы модуля требуется установленный элемент.
 modsuit-module-requires-gravity-core = Для работы модуля требуется гравитационное ядро.
 modsuit-module-requires-bluespace-core = Для работы модуля требуется блюспейс ядро.
+modsuit-module-requires-elec-core = Для работы модуля требуется электрическое ядро.
+modsuit-module-requires-flesh-core = Для работы модуля требуется ядро плоти.
+modsuit-module-requires-flora-core = Для работы модуля требуется ядро флоры.
+modsuit-module-requires-chem-core = Для работы модуля требуется химическое ядро.
+modsuit-module-requires-flame-core = Для работы модуля требуется пламенное ядро.
+modsuit-module-requires-ice-core = Для работы модуля требуется ледянное ядро.
+modsuit-module-requires-tech-core = Для работы модуля требуется технологическое ядро.
+modsuit-module-requires-shadow-core = Для работы модуля требуется ядро теней.
+modsuit-module-requires-rock-core = Для работы модуля требуется каменное ядро.
 
 # Verbs
 modsuit-grabber-eject-all = Извлечь все предметы

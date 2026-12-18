@@ -119,8 +119,8 @@
       collection: DeathGasp
     # Corvax-Wega-Start
     Purr:
-      collection: ReptilianPurr 
-    FilinidHisses:
+      collection: ReptilianPurr
+    Hiss:
       collection: ReptilianHiss
     Growl:
       collection: ReptilianGrowl
@@ -160,8 +160,8 @@
       collection: FemaleDeathGasp
     # Corvax-Wega-Start
     Purr:
-      collection: ReptilianPurr 
-    FilinidHisses:
+      collection: ReptilianPurr
+    Hiss:
       collection: ReptilianHiss
     Growl:
       collection: ReptilianGrowl
@@ -221,6 +221,8 @@
       collection: MaleMoans # Corvax-Wega
     FilinidMeows: # Corvax-Wega
       collection: FelinidMeowsSound # Corvax-Wega
+    SlimeBubble: # Corvax-Wega
+      collection: SlimeBubbles # Corvax-Wega
   params:
     variation: 0.125
 
@@ -270,6 +272,8 @@
       collection: FemaleMoans # Corvax-Wega
     FilinidMeows: # Corvax-Wega
       collection: FelinidMeowsSound # Corvax-Wega
+    SlimeBubble: # Corvax-Wega
+      collection: SlimeBubbles # Corvax-Wega
   params:
     variation: 0.125
 
@@ -303,6 +307,10 @@
       path: /Audio/Effects/Gasp/vox_gasp.ogg
     DefaultDeathgasp:
       path: /Audio/Effects/Gasp/vox_DeathGasp.ogg
+    Hiss:
+      path: /Audio/Voice/Vox/vox_hiss.ogg
+    Caw:
+      path: /Audio/Voice/Vox/vox_caw.ogg
   params:
     variation: 0.125
     # TODO: We need vox sounds for the other emotes
@@ -587,8 +595,16 @@
       collection: MaleGasp
     DefaultDeathgasp:
       collection: MaleDeathGasp
-    FilinidMeows: # Corvax-Wega
-      collection: FelinidMeowsSound # Corvax-Wega
+    # Corvax-Wega-start
+    FilinidMeows:
+      collection: FelinidMeowsSound
+    Purr:
+      collection: VulpakinUruru
+    Snore:
+      collection: Snores
+    Moan:
+      collection: MaleMoans
+    # Corvax-Wega-end
 
 - type: emoteSounds
   id: FemaleVulpkanin
@@ -632,8 +648,16 @@
       collection: FemaleGasp
     DefaultDeathgasp:
       collection: FemaleDeathGasp
-    FilinidMeows: # Corvax-Wega
-      collection: FelinidMeowsSound # Corvax-Wega
+    # Corvax-Wega-start
+    FilinidMeows:
+      collection: FelinidMeowsSound
+    Purr:
+      collection: VulpakinUruru
+    Snore:
+      collection: Snores
+    Moan:
+      collection: FemaleMoans
+    # Corvax-Wega-end
 
 # body emotes
 - type: emoteSounds

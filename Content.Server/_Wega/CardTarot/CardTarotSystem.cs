@@ -7,7 +7,6 @@ using Content.Server.Economy.SlotMachine;
 using Content.Server.Hallucinations;
 using Content.Server.Polymorph.Systems;
 using Content.Server.Revolutionary.Components;
-using Content.Server.Shuttles.Components;
 using Content.Server.Stack;
 using Content.Server.Surgery;
 using Content.Shared.Administration.Systems;
@@ -42,6 +41,7 @@ using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.Pinpointer;
 using Content.Shared.Polymorph;
 using Content.Shared.Popups;
+using Content.Shared.Shuttles.Components;
 using Content.Shared.Stacks;
 using Content.Shared.Station.Components;
 using Content.Shared.StatusEffectNew;
@@ -819,7 +819,7 @@ public sealed partial class CardTarotSystem : EntitySystem
             {
                 for (int i = 0; i < 8; i++)
                 {
-                    var angle = (float)i / 8 * MathHelper.TwoPi;
+                    var angle = (float)i / 8 * MathF.Tau;
                     var offset = new Vector2(
                         (float)Math.Cos(angle) * radiusStep,
                         (float)Math.Sin(angle) * radiusStep);

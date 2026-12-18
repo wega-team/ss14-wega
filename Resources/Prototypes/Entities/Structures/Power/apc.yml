@@ -129,16 +129,28 @@
     guides:
     - VoltageNetworks
     - Power
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.45,0.25,0.05"
+        density: 5
+        mask:
+        - FullTileMask
+  # Corvax-Wega-VeilCult-Start
   - type: ContainerContainer
     containers:
       integration_cog: !type:ContainerSlot
   - type: ItemSlots
     slots:
       integration_cog:
-        # ejectOnInteract: true
+        ejectOnInteract: false
         whitelist:
           tags:
           - InteractionCog
+  # Corvax-Wega-VeilCult-End
+  - type: StylishSprite # Corvax-Wega-Stylish
 
 # APC under construction
 - type: entity
@@ -170,6 +182,7 @@
       - !type:PlaySoundBehavior
         sound:
           collection: MetalBreak
+  - type: StylishSprite # Corvax-Wega-Stylish
 # Constructed APC
 - type: entity
   parent: BaseAPC

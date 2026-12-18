@@ -1,4 +1,4 @@
-﻿using Content.Shared.Actions;
+using Content.Shared.Actions;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
 using Content.Shared.Changeling.Components;
@@ -9,6 +9,7 @@ using Content.Shared.IdentityManagement;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
+using Content.Shared.Surgery.Components; // Corvax-Wega-Add
 using Robust.Shared.Audio.Systems;
 
 namespace Content.Shared.Changeling.Systems;
@@ -62,10 +63,17 @@ public sealed partial class RegenerativeStasisSystem : EntitySystem
         EnterStasis((ent, ent.Comp), args.Performer);
     }
 
+    [SubscribeLocalEvent]
+    private void OnHeadslugTookBody(Entity<RegenerativeStasisActionComponent> ent, ref ActionRelayedEvent<BodyTakenByHeadslugEvent> args)
+    {
+        if (args.Args.StartStasis)
+            EnterStasis(ent.AsNullable(), args.Args.Target, args.Args.StasisDurationMultiplier);
+    }
+
     /// <summary>
     /// Enter the stasis and set the action cooldown depending on the damage you have taken.
     /// </summary>
-    public void EnterStasis(Entity<RegenerativeStasisActionComponent?> ent, EntityUid target)
+    public void EnterStasis(Entity<RegenerativeStasisActionComponent?> ent, EntityUid target, float durationMultiplier = 1f)
     {
         if (!Resolve(ent.Owner, ref ent.Comp))
             return;
@@ -92,7 +100,8 @@ public sealed partial class RegenerativeStasisSystem : EntitySystem
         var stasisDuration = ent.Comp.MinStasisCooldown;
 
         stasisDuration += ent.Comp.BonusCooldownPerDamage * (double)_damage.GetTotalDamage(target);
-        stasisDuration = new TimeSpan(Math.Clamp(stasisDuration.Ticks, ent.Comp.MinStasisCooldown.Ticks, ent.Comp.MaxStasisCooldown.Ticks)); // No clamp method for TimeSpans
+        var calculatedDuration = (long)(Math.Clamp(stasisDuration.Ticks, ent.Comp.MinStasisCooldown.Ticks, ent.Comp.MaxStasisCooldown.Ticks) * durationMultiplier); // No clamp method for TimeSpans
+        stasisDuration = new TimeSpan(calculatedDuration);
 
         _metaData.SetEntityName(ent, Loc.GetString("changeling-stasis-active-name"));
         _metaData.SetEntityDescription(ent, Loc.GetString("changeling-stasis-active-desc"));
@@ -115,6 +124,15 @@ public sealed partial class RegenerativeStasisSystem : EntitySystem
 
         // Heal all damage.
         _damage.ClearAllDamage(target);
+
+		// Corvax-Wega-Start
+		if (TryComp<OperatedComponent>(target, out var oper))
+		{
+			oper.InternalDamages.Clear();
+			oper.ResetOperationState("Default");
+		}
+
+		// Corvax-Wega-End
 
         // Heal bloodloss and stop bleeding.
         if (TryComp<BloodstreamComponent>(target, out var bloodstream))
@@ -160,6 +178,7 @@ public sealed partial class RegenerativeStasisSystem : EntitySystem
             _metaData.SetEntityDescription(ent, ent.Comp.InitialDescription);
 
         _actions.SetToggled(ent.Owner, ent.Comp.IsInStasis);
+        _actions.SetCooldown(ent.Owner, ent.Comp.MinStasisCooldown); // Don't allow entering stasis right after cancelling it.
     }
 }
 

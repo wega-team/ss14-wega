@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using Content.Shared.Xenobiology.Components.Server;
 using Content.Shared.Xenobiology.Events;
 

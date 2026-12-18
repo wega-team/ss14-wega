@@ -58,7 +58,7 @@ public abstract partial class SharedBorgSystem
     private void OnWhitelistExamine(Entity<BorgModuleWhitelistComponent> ent, ref ExaminedEvent args)
     {
         if (ent.Comp.WhitelistInfo is null)
-            return;
+            return;	
 
         using (args.PushGroup(nameof(BorgModuleComponent), 1))
         {
@@ -120,8 +120,13 @@ public abstract partial class SharedBorgSystem
                 var handId = $"{GetNetEntity(module.Owner)}-hand-{i}";
                 if (itemModuleComp.StoredItems.TryGetValue(handId, out var item))
                 {
-                    _container.Remove(item, container, destination: coordinates);
-                    itemModuleComp.StoredItems.Remove(handId);
+					// Corvax-Wega-Start
+					if (!_tagSystem.HasTag(item, ItemborgTag))
+					{
+						_container.Remove(item, container, destination: coordinates);
+						itemModuleComp.StoredItems.Remove(handId);
+					}
+					// Corvax-Wega-End
                 }
             }
         }
@@ -130,7 +135,7 @@ public abstract partial class SharedBorgSystem
 
         // Default modules should not be dropped so let's remove them.
         if (TryComp<BorgModuleComponent>(module, out var moduleComp) && moduleComp.DefaultModule)
-            PredictedQueueDel(module);
+            QueueDel(module);
     }
 
     #endregion
