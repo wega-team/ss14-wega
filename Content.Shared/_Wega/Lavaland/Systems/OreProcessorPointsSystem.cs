@@ -27,12 +27,24 @@ public sealed partial class OreProcessorPointsSystem : EntitySystem
         if (!args.IsInDetailsRange)
             return;
 
-        args.AddMarkup(Loc.GetString("ore-processor-points", ("points", entity.Comp.AccumulatedPoints)) + "\n");
+		var prompoints = entity.Comp.AccumulatedPoints * entity.Comp.Multiplay;
+
+		if (entity.Comp.IsProm)
+		{
+			args.AddMarkup(Loc.GetString("ore-processor-points", ("points", prompoints)) + "\n");
+		}
+		else
+		{
+			args.AddMarkup(Loc.GetString("ore-processor-points", ("points", entity.Comp.AccumulatedPoints)) + "\n");
+		}
     }
 
     private void OnMaterialInserted(EntityUid uid, OreProcessorPointsComponent component, ref MaterialEntityInsertedEvent args)
     {
+#pragma warning disable CS0618 // It drives me crazy
         var stackEntity = args.MaterialComp.Owner;
+#pragma warning restore CS0618
+
         if (!TryComp<StackComponent>(stackEntity, out var stack))
             return;
 
@@ -77,6 +89,10 @@ public sealed partial class OreProcessorPointsSystem : EntitySystem
             return false;
 
         var points = entity.Comp.AccumulatedPoints;
+
+		if (entity.Comp.IsProm)
+			points *= entity.Comp.Multiplay;
+
         pointsCard.Points += points;
         entity.Comp.AccumulatedPoints = 0;
 
@@ -98,7 +114,7 @@ public sealed partial class OreProcessorPointsSystem : EntitySystem
 
         var points = entity.Comp.Points;
         pointsCard.Points += points;
-        _popup.PopupClient(Loc.GetString("points-capital-add-points", ("points", points)), args.User, args.User);
+        _popup.PopupEntity(Loc.GetString("points-capital-add-points", ("points", points)), args.User, args.User);
         Del(entity);
     }
 }

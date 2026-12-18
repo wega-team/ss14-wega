@@ -3,6 +3,7 @@ loadout-group-top = Верхнее белье
 loadout-group-bottom = Нижнее белье
 loadout-group-socks = Носки
 loadout-group-base-shoes = Обувь, базовая
+loadout-group-sec-badge = СБ, жетоны
 
 # Heads
 loadout-group-sponsor-head = Спонсор, голова
@@ -13,6 +14,9 @@ loadout-group-sponsor-neck = Спонсор, шея
 # Gloves
 loadout-group-sponsor-gloves = Спонсор, перчатки
 
+# Outer
+loadout-group-sponsor-outer= Спонсор, верхняя одежда
+
 # Command
 loadout-group-captain-top = Капитан, верхнее белье
 loadout-group-captain-bottom = Капитан, нижнее белье
@@ -21,6 +25,8 @@ loadout-group-capitan-gloves = Капитан, перчатки
 loadout-group-blue-shield-head = Офицер "Синий Щит", голова
 loadout-group-blue-shield-jumpsuit = Офицер "Синий Щит", комбинезон
 loadout-group-blue-shield-backpack = Офицер "Синий Щит", рюкзак
+loadout-group-blue-shield-belt = Офицер "Синий Щит", пояс
+loadout-group-blue-shield-neck = Офицер "Синий Щит", шея
 loadout-group-blue-shield-outer = Офицер "Синий Щит", верхняя одежда
 loadout-group-blue-shield-top = Офицер "Синий Щит", верхнее белье
 loadout-group-blue-shield-bottom = Офицер "Синий Щит", нижнее белье

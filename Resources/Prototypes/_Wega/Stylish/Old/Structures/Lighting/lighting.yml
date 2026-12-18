@@ -1,0 +1,53 @@
+- type: stylishPreset
+  parent: BaseStylishOld
+  id: StylishWallLightOld
+  rsiPath: Structures/Wallmounts/Lighting/light-tube.rsi
+  offsets:
+  - 0, 0.625
+  - 0, 0.72
+  - 0, 0.845
+  - 0, 0.72
+  entities:
+  - AlwaysPoweredWallLight
+  - PoweredlightEmpty
+  - Poweredlight
+  - PoweredlightLED
+  - AlwaysPoweredLightLED
+  - PoweredlightExterior
+  - AlwaysPoweredLightExterior
+  - PoweredlightSodium
+  - AlwaysPoweredLightSodium
+  - AlwaysPoweredlightColor
+  - PoweredlightCyan
+  - AlwaysPoweredlightCyan
+  - PoweredlightBlue
+  - AlwaysPoweredlightBlue
+  - PoweredlightYellow
+  - AlwaysPoweredlightYellow
+  - PoweredlightPink
+  - AlwaysPoweredlightPink
+  - PoweredlightOrange
+  - AlwaysPoweredlightOrange
+  - PoweredlightBlack
+  - AlwaysPoweredlightBlack
+  - PoweredlightRed
+  - AlwaysPoweredlightRed
+  - PoweredlightGreen
+  - AlwaysPoweredlightGreen
+
+- type: stylishPreset
+  parent: BaseStylishOld
+  id: StylishWallSmallLightOld
+  rsiPath: Structures/Wallmounts/Lighting/light-small.rsi
+  offsets:
+  - 0, 0.625
+  - 0, 0.72
+  - 0, 0.845
+  - 0, 0.72
+  entities:
+  - SmallLight
+  - PoweredSmallLightEmpty
+  - PoweredLEDSmallLight
+  - PoweredDimSmallLight
+  - PoweredWarmSmallLight
+  - PoweredSmallLight

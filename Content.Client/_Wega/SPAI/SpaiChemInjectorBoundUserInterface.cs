@@ -13,8 +13,8 @@ public sealed class SpaiChemInjectorBoundUserInterface : BoundUserInterface
     {
         base.Open();
         _window = this.CreateWindow<SpaiChemInjectorWindow>();
-        _window.OnInjectPressed += (reagentId, cost) =>
-            SendMessage(new SpaiChemInjectorInjectMessage(reagentId, cost));
+        _window.OnInjectPressed += reagentId =>
+            SendMessage(new SpaiChemInjectorInjectMessage(reagentId));
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)

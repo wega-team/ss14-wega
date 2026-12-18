@@ -5,6 +5,7 @@
     enum.HumanoidVisualLayers.Hair:
       limit: 1
       required: false
+      weight: 1
     enum.HumanoidVisualLayers.FacialHair:
       limit: 1
       required: false
@@ -45,10 +46,10 @@
     # Corvax-Sponsors-end
   appearances:
     enum.HumanoidVisualLayers.Hair:
-      layerAlpha: 0.72
-      # matchSkin: true # Corvax-Wega-Edit
+      layerAlpha: 0.5 # Corvax-Wega-Edit
+      matchSkin: true
     enum.HumanoidVisualLayers.FacialHair:
-      layerAlpha: 0.72
+      layerAlpha: 0.5 # Corvax-Wega-Edit
       matchSkin: true
 
 - type: entity
@@ -77,8 +78,8 @@
       FootLeft: OrganSlimePersonFootLeft
       FootRight: OrganSlimePersonFootRight
       Brain: OrganSlimePersonCore
+      Eyes: OrganSlimePersonEyes
       Lungs: OrganSlimePersonLungs
-      Eyes: OrganSlimePersonEyes # Corvax-Wega-Add
   - type: HumanoidProfile
     species: SlimePerson
 
@@ -116,17 +117,15 @@
   - type: Speech
     speechVerb: Slime
     speechSounds: Slime
-    allowedEmotes: ['Squish']
+    allowedEmotes: ['Squish', 'SlimeBubble'] # Corvax-Wega-Edit
   - type: TypingIndicator
     proto: slime
   - type: Vocal
-    sounds:
-      Male: MaleSlime
-      Female: FemaleSlime
-      Unsexed: MaleSlime
+    emoteSounds: MaleSlime
   - type: Damageable
     damageModifierSet: Slime
   - type: PassiveDamage # Around 8 damage a minute healed
+    intervalHaltOnDamageTaken: 5s
     allowedStates:
     - Alive
     damage:
@@ -157,24 +156,23 @@
       Flammable: [ Touch ]
       Extinguish: [ Touch ]
     reactions:
-    - reagents: [ Water, SpaceCleaner ]
+    - reagents: [ Water, Holywater, SpaceCleaner ]
       methods: [ Touch ]
       effects:
       - !type:WashCreamPie
-    - reagents: [ Water ]
+    - reagents: [ Water, Holywater ]
       methods: [ Touch ]
       effects:
       - !type:HealthChange
         damage:
           types:
-            Heat: 0.05
+            Heat: 0.5 # Corvax-Wega-Edit
       - !type:PopupMessage
         type: Local
         visualType: Large
         messages: [ "slime-hurt-by-water-popup" ]
         probability: 0.25
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: FoodMeatSlime
       amount: 5
@@ -198,9 +196,14 @@
     - BleedersBite
     - SLIMEITIS
   # Corvax-Wega-Disease-end
+  # Corvax-Wega-Genetics-start
+  - type: DnaModifier
+    upper: MobSlimePerson
+    lowest: MobAdultSlimesGreen
+  # Corvax-Wega-Genetics-end
 
 - type: entity
-  parent: OrganBase
+  parent: OrganBaseOrganic
   id: OrganSlimePerson
   abstract: true
   suffix: slime person
@@ -287,12 +290,23 @@
     maxReagents: 6
     metabolizerTypes: [ Slime ]
     stages: [ Digestion, Bloodstream, Metabolites ]
-  # # Corvax-Wega-Surgery-start
-  # - type: Tag
-  #   tags:
-  #   - BaseOrgan
-  #   - SlimeCore
-  # # Corvax-Wega-Surgery-end
+  # Corvax-Wega-Surgery-start
+  - type: Tag
+    tags:
+    - BaseOrgan
+    - SlimeCore
+  # Corvax-Wega-Surgery-end
+
+- type: entity
+  parent: [ OrganBaseEyes, OrganSlimePersonInternal, OrganSlimePersonExternal ]
+  id: OrganSlimePersonEyes
+  components:
+  - type: VisualOrgan
+    data:
+      sprite: Mobs/Customization/eyes.rsi
+  - type: EyeBlinking
+    eyelidsSprite: /Textures/Mobs/Species/Human/parts.rsi
+  - type: Appearance
 
 - type: entity
   parent: [ OrganBaseLungs, OrganSlimePersonInternal, OrganSlimePersonMetabolizer ]

@@ -28,7 +28,7 @@
       prob: 0.7
     - id: Multitool
       prob: 0.2
-    - id: trayScanner
+    - id: TRayScanner
       prob: 0.7
     - id: GasAnalyzer
       prob: 0.7
@@ -151,10 +151,12 @@
     - id: ClothingMaskGasAtmos
     - id: ClothingOuterSuitAtmosFire
     - id: ClothingHeadHelmetAtmosFire
+    - id: ClothingHandsGlovesAtmos # Corvax-Wega
     - id: GasAnalyzer
     - id: MedkitOxygenFilled
     - id: HolofanProjector
     - id: RCD
+    - id: RPD # Corvax-Wega
     - id: RCDAmmo
     - id: AirGrenade
     - id: PlushieLizardJobAtmospherictechnician
@@ -198,7 +200,7 @@
     children:
     - id: ClothingHandsGlovesColorYellow
     - id: ClothingMaskGas
-    - id: trayScanner
+    - id: TRayScanner
     - id: RCD
     - id: RCDAmmo
     - id: MetalFoamGrenade

@@ -1,6 +1,7 @@
 - type: entity
-  parent: [SolutionMopLarge,BaseItem]
+  parent: [ SolutionMopLarge, BaseItem ]
   name: mop
+  categories: [ HideSpawnMenu ]
   id: BorgMopItem
   suffix: Cyborg
   description: A mop that can't be stopped, viscera cleanup detail awaits.
@@ -35,10 +36,6 @@
     sprite: Objects/Specific/Janitorial/mop.rsi
   - type: Absorbent
     useAbsorberSolution: true
-  - type: SolutionContainerManager
-    solutions:
-      absorbed:
-        maxVol: 100
   - type: UseDelay
     delay: 1
   - type: PhysicalComposition
@@ -56,6 +53,7 @@
 - type: entity
   parent: BorgMopItem
   name: advanced mop
+  categories: [ HideSpawnMenu ]
   id: BorgAdvMopItem
   description: Motorized mop that has a bigger reservoir and quickly replaces reagents inside with water. Automatic Clown Countermeasure not included.
   components:
@@ -85,19 +83,80 @@
       tags:
         - Mop
         - MopAdv
-# Ubor rare
-- type: entity
-  parent: LightReplacer
-  id: LightReplacerBorg
-  suffix: Borg
-  components:
-  - type: LightReplacer
-    contents:
-    - id: LightTube
-      amount: 1000
-    - id: LightBulb
-      amount: 1000
 
+- type: entity
+  parent: BaseItem
+  id: BorgGeneratorBoxLight
+  name: light box generator
+  description: Tastes like cardboard.
+  components:
+  - type: UseDelay
+    delay: 150
+  - type: Sprite
+    sprite: Objects/Devices/gates.rsi
+    layers:
+    - state: base
+  - type: Item
+    size: Tiny
+  - type: SpawnItemsOnUse
+    uses: 100000
+    items:
+      - id: BoxLightMixed
+        orGroup: DountBorg
+    sound:
+      path: /Audio/Machines/phasein.ogg
+
+- type: entity
+  parent: BaseItem
+  id: BorgGeneratorRestock
+  name: restock generator
+  description: Tastes like cardboard.
+  components:
+  - type: UseDelay
+    delay: 150
+  - type: Sprite
+    sprite: _Wega/Mobs/Species/Android/parts.rsi
+    layers:
+    - state: gas_module
+  - type: Item
+    size: Tiny
+  - type: SpawnItemsOnUse
+    uses: 100000
+    items:
+      - id: VendingMachineRestockDiscountDans
+        orGroup: RestockBorg
+      - id: VendingMachineRestockGetmoreChocolateCorp
+        orGroup: RestockBorg
+      - id: VendingMachineRestockChang
+        orGroup: RestockBorg
+      - id: VendingMachineRestockDonut
+        orGroup: RestockBorg
+      - id: VendingMachineRestockSmokes
+        orGroup: RestockBorg
+      - id: VendingMachineRestockHotDrinks
+        orGroup: RestockBorg
+      - id: VendingMachineRestockCondimentStation
+        orGroup: RestockBorg
+      - id: VendingMachineRestockHappyHonk
+        orGroup: RestockBorg
+      - id: VendingMachineRestockRobustSoftdrinks
+        orGroup: RestockBorg
+    sound:
+      path: /Audio/Machines/phasein.ogg
+
+- type: entity
+  parent: TrashBagHolding
+  id: BorgTrashBagHolding
+  categories: [ HideSpawnMenu ]
+  name: internal trash bag
+  description: An upgraded trash bag with a larger internal volume, installed directly into a custodial cyborg.
+  components:
+  - type: MagnetPickup
+    slotFlags: null
+    range: 2
+    requireActiveHand: true
+
+# Ubor rare
 - type: entity
   name: hydra borg
   id: WeaponHydraBorg
@@ -122,7 +181,7 @@
       containers:
         ballistic-ammo: !type:Container
     - type: BallisticAmmoProvider
-      capacity: 5
+      capacity: 10
       proto: BulletGrenadeCleanade
       cycleable: false
     - type: BallisticAmmoSelfRefiller

@@ -1,6 +1,6 @@
 - type: entity
   id: BaseLathe
-  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  parent: [ BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible ]
   abstract: true
   name: lathe
   components:
@@ -23,15 +23,11 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 100
+        damage: 175
       behaviors:
       - !type:PlaySoundBehavior
         sound:
           collection: MetalBreak
-      - !type:ChangeConstructionNodeBehavior
-        node: machineFrame
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
   - type: WiresPanel
   - type: ActivatableUI
     key: enum.LatheUiKey.Key
@@ -142,8 +138,8 @@
     - ServiceStatic
     - PowerCellsStatic
     - ElectronicsStatic
+    - HydroponicsStatic
     - ScienceStatic # Corvax-Wega
-    - HydroponicsStatic # Corvax-Wega
   - type: EmagLatheRecipes
     emagStaticPacks:
     - SecurityAmmoStatic
@@ -201,12 +197,10 @@
     runningState: building
     unlitIdleState: unlit
     unlitRunningState: unlit-building
-    # staticPacks:
-    # - ChemistryStatic
-    # - SurgeryStatic
+    staticPacks:
+    - ChemistryStatic
+    # - SurgeryStatic # Corvax-Wega-Edit
     dynamicPacks:
-    # Corvax-Wega-Edit
-    - ChemistryStatic # Corvax-Wega-Edit
     - AdvancedTools
     - ScienceEquipment
     - ScienceExplosives
@@ -318,7 +312,8 @@
     staticPacks:
     - RoboticsStatic
     - BorgModulesStatic
-    - BorgLimbsStatic 
+    - BorgLimbsStatic
+    - PowerCellsStatic
     - ModesuitPartStatic # Corvax-Wega-Edit
     - ModesuitModuleStatic # Corvax-Wega-Edit
     dynamicPacks:
@@ -329,18 +324,19 @@
     - BorgModules
     - MechParts
     - MechEquipment
+    - PowerCells
   - type: MaterialStorage
     whitelist: *StandardMaterialWhitelist
   - type: OreSiloClient
   - type: GuideHelp
     guides:
     - Robotics
-# Corvax-wega-start
+  # Corvax-wega-start
   - type: EmagLatheRecipes
     emagStaticPacks:
     - ModesuitModuleSecStatic
     - ModesuitModuleSecReach
-# Corvax-wega-end
+  # Corvax-wega-end
 
 - type: entity
   id: Biofabricator
@@ -383,7 +379,7 @@
 
 - type: entity
   id: SecurityTechFab
-  parent: BaseLatheLube
+  parent: [BaseCorvaxContraband433DepartmentsSecurity, BaseLatheLube] # Corvax-Contraband
   name: security techfab
   description: Prints equipment for use by security crew.
   components:
@@ -436,7 +432,7 @@
 
 - type: entity
   id: AmmoTechFab
-  parent: BaseLatheLube
+  parent: [BaseCorvaxContraband433DepartmentsSecurity, BaseLatheLube] # Corvax-Contraband
   name: ammo techfab
   description: Prints the bare minimum of bullets that any budget military or armory could need. Nothing fancy.
   components:
@@ -495,23 +491,27 @@
     unlitRunningState: unlit-building
     staticPacks:
     - TopicalsStatic
+    - ChemistryStatic
     - MedicalStatic
     - RollerBedsStatic
     - MedicalClothingStatic
     - EmptyMedkitsStatic
+    # - SurgeryStatic # Corvax-Wega-Edit
     dynamicPacks:
-    - ChemistryStatic # Corvax-Wega-Edit
-    - SurgeryStatic # Corvax-Wega-Edit
     - Chemistry
-    - AdvencedMed # Corvax-Wega-Edit
-    - ImplantMed # Corvax-Wega-Edit
+    # Corvax-Wega-Add-start
+    - AdvencedMed
+    - ImplantMed
+    # Corvax-Wega-Add-end
   - type: Machine
     board: MedicalTechFabCircuitboard
   - type: StealTarget
-    stealGroup: MedicalTechFabCircuitboard
+    stealGroup:
+    - MedicalTechFabCircuitboard
   - type: OreSiloClient
   - type: LatheAnnouncing
     channels: [Medical]
+  - type: AmbientMusicMarkerMedical
 
 - type: entity
   parent: BaseLathe
@@ -538,6 +538,7 @@
     - ClothingCivilian
     - ClothingCargo
     - ClothingCommand
+    - ClothingDresses
     - ClothingEngineering
     - ClothingMedical
     - ClothingScience
@@ -650,12 +651,16 @@
   - type: Machine
     board: OreProcessorIndustrialMachineCircuitboard
   - type: Lathe
-    materialUseMultiplier: 0.75
+    # materialUseMultiplier: 0.75 # Corvax-Wega-Edit
     timeMultiplier: 0.5
     staticPacks:
     - OreSmelting
     - RGlassSmelting
     - AdvancedSmelting
+  # Corvax-Wega-Start
+  - type: OreProcessorPoints
+    isProm: true
+  # Corvax-Wega-End
 
 - type: entity
   parent: BaseLathe

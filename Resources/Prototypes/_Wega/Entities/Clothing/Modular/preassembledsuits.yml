@@ -144,11 +144,12 @@
   components:
   - type: ModularSuitPreassembled
     modules:
+    - AshAccretionSuitModule
     - GPSSuitModule
     - OreBagSuitModule
     - GrabberSuitModule
     - DrillSuitModule
-    - StorageSuitModule
+    - StorageLargeSuitModule
     - AdvancedFlashlightSuitModuleAqua
   - type: ItemSlots
     slots:
@@ -396,6 +397,7 @@
     - RadiationShieldSuitModule
     - WeldingSuitModule
     - StorageLargeSuitModule
+    - GunSuitModule
     - AdvancedFlashlightSuitModuleAqua
   - type: ItemSlots
     slots:

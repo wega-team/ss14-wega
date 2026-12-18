@@ -27,11 +27,9 @@ public sealed class SpaiChemInjectorBoundUserInterfaceState : BoundUserInterface
 public sealed class SpaiChemInjectorInjectMessage : BoundUserInterfaceMessage
 {
     public readonly string ReagentId;
-    public readonly int EnergyCost;
 
-    public SpaiChemInjectorInjectMessage(string reagentId, int energyCost)
+    public SpaiChemInjectorInjectMessage(string reagentId)
     {
         ReagentId = reagentId;
-        EnergyCost = energyCost;
     }
 }

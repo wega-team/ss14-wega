@@ -1,4 +1,4 @@
-## base module
+# Base module
 - type: entity
   id: BaseBorgModuleSecurity
   parent: BaseBorgModule
@@ -28,7 +28,37 @@
       - state: base-part-inhand-right
       - state: base-stripes-inhand-right
 
-## Med Module
+- type: entity
+  id: BaseBorgModuleSyndicateMedical
+  parent: BaseBorgModule
+  abstract: true
+  components:
+  - type: BorgModule
+    borgFitTypes:
+    - borg-type-syndicate-medical
+  - type: Tag
+    tags:
+    - BorgModuleSyndicateMedical
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: base-icon-inhand-left
+        color: "#FF0000"
+      - state: base-module-inhand-left
+        color: "#891417"
+      - state: base-part-inhand-left
+      - state: base-stripes-inhand-left
+        color: "#7B0F12"
+      right:
+      - state: base-icon-inhand-right
+        color: "#FF0000"
+      - state: base-module-inhand-right
+        color: "#891417"
+      - state: base-part-inhand-right
+      - state: base-stripes-inhand-right
+        color: "#7B0F12"
+
+# Med Module
 - type: entity
   id: BorgModuleSurgery
   parent: [ BaseBorgModuleMedical, BaseProviderBorgModule ]
@@ -42,19 +72,8 @@
     - state: icon-surgery
   - type: ItemBorgModule
     hands:
-    - item: ScalpelAS
-      hand:
-        emptyLabel: borg-slot-surgery-empty
-        emptyRepresentative: ScalpelAS
-        whitelist:
-          tags:
-          - Itemborg
-    - hand:
-        emptyLabel: borg-slot-surgery-empty
-        emptyRepresentative: CauteryAS
-        whitelist:
-          tags:
-          - Itemborg
+    - item: OmnitoolSurgical
+    - item: MedicaloloprojectorField
     - item: SprayBottleEthanol
       hand:
         emptyRepresentative: SprayBottle
@@ -84,7 +103,6 @@
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: surgery-module }
 
 # Cargo Module
-
 - type: entity
   id: BorgModuleKinetic
   parent: [ BaseBorgModuleCargo, BaseProviderBorgModule ]
@@ -109,7 +127,6 @@
           - PKAUpgrade
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: kinetic-weapon-module }
-
 
 # Science
 - type: entity
@@ -138,10 +155,21 @@
         emptyRepresentative: ConstrukAndCabel
         emptyLabel: borg-slot-construction-empty
         whitelist:
+          components:
+          - PowerCell
           tags:
           - ConstructionMaterial
           - PowerCell
           - CableCoil
+    - hand:
+        emptyRepresentative: DoorElectronics
+        emptyLabel: borg-slot-circuitboards-empty
+        whitelist:
+          components:
+          - Circuitboard
+        blacklist:
+          components:
+          - SiliconLawProvider
     - hand:
         emptyRepresentative: ScientistIcon # Corvax-Wega-Robot
         emptyLabel: borg-slot-diski-empty
@@ -149,6 +177,7 @@
           components:
           - ResearchDisk
           - TechnologyDisk
+    - item: TechDiskBagT3Borg
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: adv-anomaly-module }
 
@@ -172,6 +201,9 @@
         whitelist:
           tags:
           - SlimeRND
+          components:
+          - SlimeSpeed
+          - SlimeArmor
     - item: BorgFireExtinguisher
     - item: KitchenKnife
     - hand:
@@ -183,6 +215,14 @@
         blacklist:
           components:
           - Clothing
+    - hand:
+        emptyRepresentative: MonkeyCubeWrapped
+        emptyLabel: borg-slot-cube-empty
+        whitelist:
+          components:
+          - Rehydratable
+          tags:
+          - WrappedCube
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: slime-module }
 
@@ -281,8 +321,8 @@
           - PowerCell
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: robotic-module }
-## Basic Module
 
+# Basic Module
 - type: entity
   id: BorgModuleCommonMedical
   parent: [ BaseBorgModule, BaseProviderBorgModule ]
@@ -305,21 +345,60 @@
         whitelist:
           components:
           - Healing
-    - item: BorgHypoTricordrazineBase
-      hand:
-        emptyLabel: borg-slot-hypo-empty
-        emptyRepresentative: BorgHypoTricordrazineBase
-        whitelist:
-          tags:
-          - Itemborg
-    - hand:
-        emptyLabel: borg-slot-hypo-empty
-        emptyRepresentative: BorgHypoEpinephrineBase
-        whitelist:
-          tags:
-          - Itemborg
+    - item: BorgHypoGeneratedGeneral
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: medical-common-module }
+
+- type: entity
+  id: BorgModuleCommonPostMan
+  parent: [ BaseBorgModule, BaseProviderBorgModule ]
+  name: postman common module
+  description: Everyone can heal your action!
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Robotics/borgmodule.rsi
+    layers:
+    - state: generic
+    - state: icon-appraisal
+  - type: ItemBorgModule
+    hands:
+    - item: AppraisalTool
+    - hand:
+        emptyLabel: borg-slot-documents-empty
+        emptyRepresentative: Paper
+        whitelist:
+          tags:
+          - Book
+          - Dice
+          - Document
+          - Figurine
+          - TabletopBoard
+          - Write
+          components:
+          - Delivery
+    - hand:
+        emptyLabel: borg-slot-delivery-empty
+        emptyRepresentative: PackageDelivery
+        whitelist:
+          tags:
+          - Book
+          - Dice
+          - Document
+          - Figurine
+          - TabletopBoard
+          - Write
+          components:
+          - Delivery
+    - item: BoxFolderYellowEmpty
+    - item: MailBag
+    - hand:
+        emptyLabel: borg-slot-cash-only-empty
+        emptyRepresentative: CashOnlyIcon
+        whitelist:
+          components:
+          - Cash
+  - type: BorgModuleIcon
+    icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: post-module }
 
 - type: entity
   id: BorgModuleFulton
@@ -387,6 +466,8 @@
           tags:
           - Dice
           - Figurine
+    - item: RubberStampApproved
+    - item: RubberStampDenied
     - item: BooksBag
     - item: ChameleonPDA
   - type: BorgModuleIcon
@@ -460,6 +541,8 @@
         emptyRepresentative: BorgModuleConstructionMaterialPlaceholder
         emptyLabel: borg-slot-construction-empty
         whitelist:
+          components:
+          - PowerCell
           tags:
           - ConstructionMaterial
           - PowerCell
@@ -514,12 +597,20 @@
     layers:
     - state: generic
     - state: icon-speed
+  - type: BorgModuleWhitelist
+    moduleBlacklist:
+      tags:
+      - BorgModulePower
   - type: ComponentBorgModule
     components:
     - type: SpeedUpGen
       damageBooster: false
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: speed }
+  - type: Tag
+    tags:
+    - BorgModuleGeneric
+    - BorgModulePower
 
 - type: entity
   id: BorgModuleCommonMagBoots
@@ -553,12 +644,15 @@
     hands:
     - item: BorgGeneratorCommonCandy
     - hand:
-        emptyRepresentative: FoodProduceLollipopMedical
-        emptyLabel: borg-slot-candy-empty
+        emptyRepresentative: BorgIconKitchenIcon
+        emptyLabel: borg-slot-food-empty
         whitelist:
-          tags:
-          - Lollipops
-    - item: BorgDrinkSolutionWaterCommon
+          components:
+          - Edible
+        blacklist:
+          components:
+          - Clothing
+    - item: BorgDrinkSolutionBase
     - item: BorgGeneratorCup
     - hand:
         emptyLabel: borg-slot-chemical-containers-empty
@@ -582,6 +676,10 @@
     layers:
     - state: generic
     - state: icon-repeir
+  - type: BorgModuleWhitelist
+    moduleBlacklist:
+      tags:
+      - BorgModulePower
   - type: ItemBorgModule
     hands:
     - hand:
@@ -606,6 +704,10 @@
           Heat: -0.25
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: repeir-module }
+  - type: Tag
+    tags:
+    - BorgModuleGeneric
+    - BorgModulePower
 
 - type: entity
   id: BorgModuleNightVison
@@ -624,41 +726,6 @@
       tintColor: "#449544"
 
 - type: entity
-  id: BorgModuleMusique
-  parent: [ BaseBorgModule, BaseProviderBorgModule ]
-  name: musique cyborg module
-  components:
-  - type: Sprite
-    layers:
-    - state: generic
-    - state: icon-musique
-  - type: ItemBorgModule
-    hands:
-    - item: SynthesizerInstrument
-      hand:
-        emptyLabel: borg-slot-instruments-empty
-        emptyRepresentative: MusicIcon
-        whitelist:
-          components:
-          - Instrument
-    - item: ElectricGuitarInstrument
-      hand:
-        emptyLabel: borg-slot-instruments-empty
-        emptyRepresentative: MusicIcon
-        whitelist:
-          components:
-          - Instrument
-    - item: SaxophoneInstrument
-      hand:
-        emptyLabel: borg-slot-instruments-empty
-        emptyRepresentative: MusicIcon
-        whitelist:
-          components:
-          - Instrument
-  - type: BorgModuleIcon
-    icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: musical-module }
-
-- type: entity
   id: BorgModuleCleaningCommon
   parent: [ BaseBorgModule, BaseProviderBorgModule ]
   name: cleaning common cyborg module
@@ -671,18 +738,14 @@
     hands:
     - item: BorgMopItem
     - item: Bucket
-    - item: Beaker
-      hand:
-        emptyLabel: borg-slot-beakers-empty
-        emptyRepresentative: Beaker
-        whitelist:
-          components:
-          - FitsInDispenser
     - item: SprayBottle
+    - item: BorgTrashBag
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: cleaning-module }
+
 # Servive Module
 
+# Servive Module
 - type: entity
   id: BorgModuleCook
   parent: [ BaseBorgModuleService, BaseProviderBorgModule ]
@@ -698,48 +761,54 @@
     hands:
     - item: ButchCleaver
     - item: RollingPin
-    - hand:
-        emptyRepresentative: FoodBowlBig
-        emptyLabel: borg-slot-cook-empty
-        whitelist:
-          tags:
-          - Cook
     - item: Beaker
       hand:
-        emptyLabel: borg-slot-chemical-containers-empty
-        emptyRepresentative: Beaker
+        emptyLabel: borg-slot-small-containers-empty
+        emptyRepresentative: BorgModuleDinnerwarePlaceholder
         whitelist:
           components:
           - FitsInDispenser
           tags:
-          - ChemDispensable
+          - Dinnerware
+          - Cook
+          - Cookware
     - hand:
-        emptyRepresentative: ReagentContainerFlour
         emptyLabel: borg-slot-ingredient-empty
+        emptyRepresentative: BorgModuleRawIngredientPlaceholder
+        whitelist:
+          tags:
+          - FoodSnack
+          - Fruit
+          - Ingredient
+          - Meat
+          - Packet
+          - Raw
+          - Vegetable
+          - WrappedCube
+          components:
+          - Produce
+          - Rehydratable # For butchering
+        blacklist:
+          tags:
+          - ChiliBowl
+          - Cooked
+          - Cookware
+          - Dinnerware
+          - Donut
+          - DonkPocket
+          - Pie
+          - Pizza
+          - Soup
+          - FoodSnack
+          - FinishedMeal
+    - hand:
+        emptyRepresentative: MonkeyCubeWrapped
+        emptyLabel: borg-slot-cube-empty
         whitelist:
           components:
-          - SlimeFood
+          - Rehydratable
           tags:
-          - Ingredient
-          - Packet
-          - SaltShaker
-          - PepperShaker
-          - Enzyme
-          - Mayo
-          - FoodSnack
-    - hand:
-        emptyRepresentative: FoodMeat
-        emptyLabel: borg-slot-meat-empty
-        whitelist:
-          tags:
-          - Meat
-    - hand:
-        emptyRepresentative: FoodCabbage
-        emptyLabel: borg-slot-botany-empty
-        whitelist:
-          tags:
-          - Vegetable
-          - Fruit
+          - WrappedCube
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: cook-module }
 
@@ -778,7 +847,6 @@
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: bar-module }
 
 # Security module
-
 - type: entity
   id: BorgModuleDisabler
   parent: [ BaseBorgModuleSecurity, BaseProviderBorgModule ]
@@ -794,7 +862,7 @@
     hands:
     # - item: StunprodBorg
     - item: WeaponBorgDisabler
-    - item: WeaponMeleeNeedleBorgSec
+    - item: StunbatonBorg
     - item: Flash
       hand:
         emptyLabel: borg-slot-flash-empty
@@ -862,6 +930,17 @@
     layers:
     - state: security
     - state: icon-sheild
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.75
+        Slash: 0.75
+        Piercing: 0.75
+        Heat: 0.75
+  - type: BorgModuleWhitelist
+    moduleBlacklist:
+      tags:
+      - BorgModuleArmorSec
   - type: ItemBorgModule
     hands:
     - hand:
@@ -876,8 +955,165 @@
     - type: TelekinesisGen
       itemPrototype: TelescopicShieldBorg
       handPos: Left
+    - type: SimpleSpriteOverlay
+      overlaySprite:
+        sprite: _Wega/Mobs/Silicon/chassis.rsi
+        state: borg_sheild_teleskop
+    - type: FlashImmunity
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: sheild-module }
+  - type: Tag
+    tags:
+    - BorgModuleSecurity
+    - BorgModuleArmorSec
+
+- type: entity
+  id: BorgModuleSheildLaser
+  parent: [ BaseBorgModuleSecurity, BaseProviderBorgModule ]
+  name: sheld laser module
+  description: Everyone can heal your action!
+  components:
+  - type: Sprite
+    sprite: _Wega/Objects/Specific/Robotics/borgmodule.rsi
+    layers:
+    - state: security
+    - state: icon-sheild-laser
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 0.6
+  - type: BorgModuleWhitelist
+    moduleBlacklist:
+      tags:
+      - BorgModuleArmorSec
+  - type: ItemBorgModule
+    hands:
+    - hand:
+        emptyRepresentative: Nanopast
+        emptyLabel: borg-slot-nanopasta-empty
+        whitelist:
+          tags:
+          - Nanopast
+    - item: BorgGeneratorNanopast
+  - type: ComponentBorgModule
+    components:
+    - type: TelekinesisGen
+      itemPrototype: LaserSheildBorg
+      handPos: Left
+    - type: Reflect
+      reflectProb: 0.5
+      reflects:
+        - Energy
+    - type: FlashImmunity
+    - type: SimpleSpriteOverlay
+      overlaySprite:
+        sprite: _Wega/Mobs/Silicon/chassis.rsi
+        state: borg_sheild_laser
+  - type: BorgModuleIcon
+    icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: sheild-module }
+  - type: Tag
+    tags:
+    - BorgModuleSecurity
+    - BorgModuleArmorSec
+
+- type: entity
+  id: BorgModuleSheildBullet
+  parent: [ BaseBorgModuleSecurity, BaseProviderBorgModule ]
+  name: sheld bullet module
+  description: Everyone can heal your action!
+  components:
+  - type: Sprite
+    sprite: _Wega/Objects/Specific/Robotics/borgmodule.rsi
+    layers:
+    - state: security
+    - state: icon-sheild-bullet
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.6
+        Heat: 0.9
+  - type: BorgModuleWhitelist
+    moduleBlacklist:
+      tags:
+      - BorgModuleArmorSec
+  - type: ItemBorgModule
+    hands:
+    - hand:
+        emptyRepresentative: Nanopast
+        emptyLabel: borg-slot-nanopasta-empty
+        whitelist:
+          tags:
+          - Nanopast
+    - item: BorgGeneratorNanopast
+  - type: ComponentBorgModule
+    components:
+    - type: TelekinesisGen
+      itemPrototype: BulletShieldBorg
+      handPos: Left
+    - type: SimpleSpriteOverlay
+      overlaySprite:
+        sprite: _Wega/Mobs/Silicon/chassis.rsi
+        state: borg_sheild_bullet
+    - type: FlashImmunity
+  - type: BorgModuleIcon
+    icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: sheild-module }
+  - type: Tag
+    tags:
+    - BorgModuleSecurity
+    - BorgModuleArmorSec
+
+- type: entity
+  id: BorgModuleSheildRiot
+  parent: [ BaseBorgModuleSecurity, BaseProviderBorgModule ]
+  name: sheld riot module
+  description: Everyone can heal your action!
+  components:
+  - type: Sprite
+    sprite: _Wega/Objects/Specific/Robotics/borgmodule.rsi
+    layers:
+    - state: security
+    - state: icon-sheild-riot
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.9
+        Heat: 0.9
+  - type: BorgModuleWhitelist
+    moduleBlacklist:
+      tags:
+      - BorgModuleArmorSec
+  - type: ItemBorgModule
+    hands:
+    - hand:
+        emptyRepresentative: Nanopast
+        emptyLabel: borg-slot-nanopasta-empty
+        whitelist:
+          tags:
+          - Nanopast
+    - item: BorgGeneratorNanopast
+  - type: ComponentBorgModule
+    components:
+    - type: TelekinesisGen
+      itemPrototype: RiotSheildBorg
+      handPos: Left
+    - type: FlashImmunity
+    - type: SimpleSpriteOverlay
+      overlaySprite:
+        sprite: _Wega/Mobs/Silicon/chassis.rsi
+        state: borg_sheild_riot
+  - type: BorgModuleIcon
+    icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: sheild-module }
+  - type: Tag
+    tags:
+    - BorgModuleSecurity
+    - BorgModuleArmorSec
 
 - type: entity
   id: BorgModuleGranader
@@ -928,10 +1164,14 @@
     layers:
     - state: security
     - state: icon-gun
+  - type: BorgModuleWhitelist
+    moduleBlacklist:
+      tags:
+      - BorgModuleLethalSec
   - type: ItemBorgModule
     hands:
     - item: WeaponBorgLethal
-    - item: Truncheon
+    - item: StunbatonBorgUp
     - item: Flash
       hand:
         emptyLabel: borg-slot-flash-empty
@@ -941,7 +1181,43 @@
           - Flash
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: gun-module }
-## Rare
+  - type: Tag
+    tags:
+    - BorgModuleSecurity
+    - BorgModuleLethalSec
+
+## Jaintor
+
+- type: entity
+  id: BorgModuleRestock
+  parent: [ BaseBorgModuleJanitor, BaseProviderBorgModule ]
+  name: restock cyborg module
+  components:
+  - type: Sprite
+    sprite: _Wega/Objects/Specific/Robotics/borgmodule.rsi
+    layers:
+    - state: janitor
+    - state: icon-restock
+  - type: ItemBorgModule
+    hands:
+    - item: Screwdriver
+    - hand:
+        emptyLabel: borg-slot-restock-empty
+        emptyRepresentative: VendingMachineRestockGetmoreChocolateCorp
+        whitelist:
+          components:
+          - VendingMachineRestock
+    - hand:
+        emptyLabel: borg-slot-restock-empty
+        emptyRepresentative: VendingMachineRestockGetmoreChocolateCorp
+        whitelist:
+          components:
+          - VendingMachineRestock
+    - item: BorgGeneratorRestock
+  - type: BorgModuleIcon
+    icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: restock-module }
+
+# Rare
 - type: entity
   id: BorgModuleSecRare
   parent: [ BaseBorgModuleSecurity, BaseProviderBorgModule ]
@@ -971,6 +1247,10 @@
     layers:
     - state: command
     - state: icon-gun-rare
+  - type: BorgModuleWhitelist
+    moduleBlacklist:
+      tags:
+      - BorgModuleLethalSec
   - type: ItemBorgModule
     hands:
     - item: WeaponBorgTurel
@@ -980,14 +1260,12 @@
         whitelist:
           tags:
           - Itemborg
-    - hand:
-        emptyLabel: borg-slot-turelgun-empty
-        emptyRepresentative: WeaponBorgTurel
-        whitelist:
-          tags:
-          - Itemborg
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: lethal-rare }
+  - type: Tag
+    tags:
+    - BorgModuleSecurity
+    - BorgModuleLethalSec
 
 - type: entity
   id: BorgModuleCargoRare
@@ -1020,7 +1298,7 @@
     - state: icon-mining-rare
   - type: ItemBorgModule
     hands:
-    - item: WeaponPlasmaCutter
+    - item: WeaponPlasmaCutterBorg
     - item: AdvancedMineralScannerUnpowered
     - hand:
         emptyLabel: borg-slot-ore-empty
@@ -1033,6 +1311,12 @@
           - Gems
     - item: BorgOreBagOfHolding
     - item: BorgOreBagOfHolding
+  - type: ComponentBorgModule
+    components:
+    - type: SimpleSpriteOverlay
+      overlaySprite:
+        sprite: _Wega/Mobs/Silicon/chassis.rsi
+        state: cheflava
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: mining-rare }
 
@@ -1068,9 +1352,8 @@
   - type: ItemBorgModule
     hands:
     - item: WeaponHydraBorg
-    - item: LightReplacerBorg
-    - item: BorgTrashBag
-    - item: BorgTrashBag
+    - item: BorgTrashBagHolding
+    - item: BorgTrashBagHolding
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: ubor-rare }
 
@@ -1111,6 +1394,12 @@
     - item: BorgGeneratorTile
     - item: BorgGeneratorMaterialSteal
     - item: BorgGeneratorMaterialPlasteel
+  - type: ComponentBorgModule
+    components:
+    - type: SimpleSpriteOverlay
+      overlaySprite:
+        sprite: _Wega/Mobs/Silicon/chassis.rsi
+        state: chefce
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: rcd-rare }
 
@@ -1157,20 +1446,8 @@
         blacklist:
           components:
           - Clothing
-    - item: BorgDrinkSolutionWater
-      hand:
-        emptyLabel: borg-slot-drinks-empty
-        emptyRepresentative: BorgDrinkSolutionWater
-        whitelist:
-          tags:
-          - Itemborg
-    - hand:
-        emptyLabel: borg-slot-drinks-empty
-        emptyRepresentative: BorgDrinkSolutionCoffe
-        whitelist:
-          tags:
-          - Itemborg
-    - item: BorgGeneratorDrinkGlass
+          - SolutionContainerVisuals
+    - item: BorgDrinkSolutionPro
     - hand:
         emptyLabel: borg-slot-chemical-containers-empty
         emptyRepresentative: DrinkGlass
@@ -1179,6 +1456,7 @@
           - FitsInDispenser
           tags:
           - ChemDispensable
+    - item: BorgGeneratorDrinkGlass
     - item: BoxFreezer
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: cook-rare }
@@ -1214,19 +1492,34 @@
     - state: icon-doc-rare
   - type: ItemBorgModule
     hands:
-    - item: BorgHypoTricordrazine
+    - item: HandheldHealthAnalyzer
+    - item: BorgHypoGeneratedAdvensed
+    - item: BorgDropper
+    - item: SyringeBluespace
+    - item: Jug
       hand:
-        emptyLabel: borg-slot-hypo-empty
-        emptyRepresentative: BorgHypoTricordrazine
+        emptyLabel: borg-slot-chemical-containers-empty
+        emptyRepresentative: Beaker
         whitelist:
+          components:
+          - FitsInDispenser
           tags:
-          - Itemborg
-    - hand:
-        emptyLabel: borg-slot-hypo-empty
-        emptyRepresentative: BorgHypoBicaridine
+          - ChemDispensable
+    - item: Jug
+      hand:
+        emptyLabel: borg-slot-chemical-containers-empty
+        emptyRepresentative: Beaker
         whitelist:
+          components:
+          - FitsInDispenser
           tags:
-          - Itemborg
+          - ChemDispensable
+  - type: ComponentBorgModule
+    components:
+    - type: SimpleSpriteOverlay
+      overlaySprite:
+        sprite: _Wega/Mobs/Silicon/chassis.rsi
+        state: chefcmo
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: med-rare }
 
@@ -1263,7 +1556,7 @@
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: rnd-rare }
 
-## Syndicate
+# Syndicate
 - type: entity
   id: BorgModuleChina
   parent: [ BaseBorgModuleSyndicateAssault, BaseProviderBorgModule, BaseSyndicateContraband ]
@@ -1294,10 +1587,22 @@
     layers:
     - state: syndicate
     - state: icon-sniper
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.8
+        Slash: 0.8
+        Piercing: 0.8
+        Heat: 0.8
+  - type: BorgModuleWhitelist
+    moduleBlacklist:
+      tags:
+      - BorgModuleLethalSyndi
   - type: ItemBorgModule
     hands:
     - item: BorgWeaponSniperHristovAdvanced
     - item: WeaponPistolDesertEagleBorg
+    - item: EnergyDaggerLoud
     - item: PinpointerSyndicateNuclear
     - item: PinpointerUniversal # Corvax-Wega-Robot-add
   - type: ComponentBorgModule
@@ -1308,6 +1613,10 @@
         - Energy
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: sniper-module }
+  - type: Tag
+    tags:
+    - BorgModuleSyndicateAssault
+    - BorgModuleLethalSyndi
 
 - type: entity
   id: BorgModuleCR20Advensed
@@ -1320,23 +1629,35 @@
     layers:
     - state: syndicate
     - state: icon-cr20-gun
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.6
+        Heat: 0.6
+  - type: BorgModuleWhitelist
+    moduleBlacklist:
+      tags:
+      - BorgModuleLethalSyndi
   - type: ItemBorgModule
     hands:
     - item: WeaponSubMachineGunC20rROWAdvensed
-    - item: CyborgEnergySword
+    - item: CyborgEnergySwordDouble
     - item: PinpointerSyndicateNuclear
     - item: PinpointerUniversal # Corvax-Wega-Robot-add
   - type: ComponentBorgModule
     components:
-    - type: TelekinesisGen
-      itemPrototype: TelescopicShieldBorgSyndCr20
-      handPos: Left
     - type: Reflect
       reflectProb: 0.5
       reflects:
         - Energy
   - type: BorgModuleIcon
     icon: { sprite: Interface/Actions/actions_borg.rsi, state: syndicate-c20r-module }
+  - type: Tag
+    tags:
+    - BorgModuleSyndicateAssault
+    - BorgModuleLethalSyndi
 
 - type: entity
   id: BorgModuleNightVisonSyndi
@@ -1353,7 +1674,7 @@
     components:
     - type: NaturalNightVision
       tintColor: "#953c3c"
-      
+
 - type: entity
   id: BorgModuleRepiarSyndi
   parent: [ BaseBorgModuleSyndicateAssault, BaseSyndicateContraband ]
@@ -1377,7 +1698,84 @@
           Slash: -1
           Piercing: -1
           Heat: -1
-## Xenoborg
+
+- type: entity
+  id: BorgModuleSurgerySyndicate
+  parent: [ BaseBorgModuleSyndicateMedical, BaseProviderBorgModule ]
+  name: surgery module
+  description: Surgical module, built-in all necessary surgical instruments and sterilization device. Now cutting out the brain of a crew member has become easier!
+  components:
+  - type: Sprite
+    layers:
+    - state: syndicate
+    - state: icon-syndicate
+  - type: ItemBorgModule
+    hands:
+    - item: OmnitoolSurgicalEvil
+    - item: MedicaloloprojectorField
+    - item: SprayBottleEthanol
+      hand:
+        emptyRepresentative: SprayBottle
+        emptyLabel: borg-slot-spray-empty
+        whitelist:
+          tags:
+          - Spray
+    - hand:
+        emptyRepresentative: OrganHumanHeart
+        emptyLabel: borg-slot-biomaterials-empty
+        whitelist:
+          components:
+          - Organ
+          tags:
+          - BaseBodyPart
+    - hand:
+        emptyRepresentative: EmptySubdermalImplant
+        emptyLabel: borg-slot-implants-empty
+        whitelist:
+          components:
+          - SubdermalImplant
+          - Implanter
+          tags:
+          - SubdermalHeadImplant
+          - Pill
+  - type: BorgModuleIcon
+    icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: surgery-s-module }
+
+- type: entity
+  id: BorgModuleChemSyndicate
+  parent: [ BaseBorgModuleSyndicateMedical, BaseProviderBorgModule ]
+  name: chem module
+  description: Surgical module, built-in all necessary surgical instruments and sterilization device. Now cutting out the brain of a crew member has become easier!
+  components:
+  - type: Sprite
+    layers:
+    - state: syndicate
+    - state: icon-syndicate
+  - type: ItemBorgModule
+    hands:
+    - item: HandheldHealthAnalyzer
+    - item: BaseBorgHypoSyndie
+    - item: DefibrillatorSyndicateCyborg
+    - item: BorgHypoGeneratedSyndieGeneral
+    - item: Jug
+      hand:
+        emptyLabel: borg-slot-chemical-containers-empty
+        emptyRepresentative: Beaker
+        whitelist:
+          components:
+          - FitsInDispenser
+          tags:
+          - ChemDispensable
+    - hand:
+        emptyLabel: borg-slot-topicals-empty
+        emptyRepresentative: MedicalIcon
+        whitelist:
+          components:
+          - Healing
+  - type: BorgModuleIcon
+    icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: chem-s-module }
+
+# Xenoborg
 - type: entity
   id: BorgModuleXenoConstruction
   parent: [ BaseXenoborgModuleEngi, BaseProviderBorgModule, BaseXenoborgContraband  ]
@@ -1393,6 +1791,8 @@
         emptyRepresentative: ConstrukAndCabel
         emptyLabel: borg-slot-construction-empty
         whitelist:
+          components:
+          - PowerCell
           tags:
           - ConstructionMaterial
           - PowerCell
@@ -1401,12 +1801,14 @@
         emptyRepresentative: ConstrukAndCabel
         emptyLabel: borg-slot-construction-empty
         whitelist:
+          components:
+          - PowerCell
           tags:
           - ConstructionMaterial
           - PowerCell
           - CableCoil
     - hand:
-        emptyRepresentative: FloorTileItemXenoborg
+        emptyRepresentative: FloorTileItemSteel
         emptyLabel: borg-slot-tiles-empty
         whitelist:
           components:
@@ -1440,7 +1842,7 @@
     - state: icon-xenoborg-holowall
   - type: ItemBorgModule
     hands:
-    - item: XenoborgHoloprojectorForcefield
+    - item: HoloprojectorXenoField
     - hand:
         emptyRepresentative: Nanopast
         emptyLabel: borg-slot-nanopasta-empty
@@ -1449,7 +1851,7 @@
           - Nanopast
     - item: BorgGeneratorNanopastXenoborg
   - type: BorgModuleIcon
-    icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: xfield-module }
+    icon: { sprite: Interface/Actions/actions_borg.rsi, state: xenoborg-deflector-module }
 
 - type: entity
   id: XenoborgModuleCommonRepeir
@@ -1462,6 +1864,10 @@
     layers:
     - state: xenoborg_generic
     - state: icon-repeir
+  - type: BorgModuleWhitelist
+    moduleBlacklist:
+      tags:
+      - XenoborgModuleHeavyBalance
   - type: ItemBorgModule
     hands:
     - hand:
@@ -1486,6 +1892,10 @@
           Heat: -0.5
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: repeir-xenoborg-module }
+  - type: Tag
+    tags:
+    - XenoborgModuleHeavy
+    - XenoborgModuleHeavyBalance
 
 - type: entity
   id: BorgModuleNightVisoXenoborg
@@ -1552,12 +1962,45 @@
     layers:
     - state: xenoborg_stealth
     - state: icon-emp
+  - type: BorgModuleWhitelist
+    moduleBlacklist:
+      tags:
+      - XenoborgModulePrimaryWeapon
   - type: ItemBorgModule
     hands:
-    - item: WeaponIonCarabine
+    - item: WeaponIonCarabineXenoborg
     - item: XenoborgHoloprojectorEMPTrap
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: emp-module }
+  - type: Tag
+    tags:
+    - XenoborgModuleStealth
+    - XenoborgModulePrimaryWeapon
+
+- type: entity
+  parent: [ BaseXenoborgModuleStealth, BaseProviderBorgModule, BaseXenoborgContraband ]
+  id: XenoborgModuleLexorinHypo
+  name: lexorin xenoborg module
+  description: Module with a self-refilling nocturine hypo.
+  components:
+  - type: Sprite
+    sprite: _Wega/Objects/Specific/Robotics/borgmodule.rsi
+    layers:
+    - state: xenoborg_stealth
+    - state: icon-xenoborg-hypo2
+  - type: BorgModuleWhitelist
+    moduleBlacklist:
+      tags:
+      - XenoborgModulePrimaryWeapon
+  - type: ItemBorgModule
+    hands:
+    - item: LexorinHypo
+  - type: BorgModuleIcon
+    icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: xenoborg-hypo-2-module }
+  - type: Tag
+    tags:
+    - XenoborgModuleStealth
+    - XenoborgModulePrimaryWeapon
 
 - type: entity
   parent: [ BaseXenoborgModuleEngi, BaseProviderBorgModule, BaseXenoborgContraband ]
@@ -1579,6 +2022,8 @@
           - Brain
           - BorgBrain
           - ChameleonClothing # Corvax-Wega-Add
+          tags:
+          - UpgradeKitBrain
     - hand:
         emptyRepresentative: XenoborgModuleBasic
         emptyLabel: borg-slot-modules-empty
@@ -1593,11 +2038,14 @@
           - PowerCell
     - item: TurboItemRechargerXenoborg
     - item: XenoborgModuleBag
+  - type: ComponentBorgModule
+    components:
+    - type: EmpResistance
+      strengthMultiplier: 0
   - type: BorgModuleIcon
     icon: { sprite: Interface/Actions/actions_borg.rsi, state: xenoborg-module-module }
 
-  # Clockwork
-  
+# Clockwork
 - type: entity
   id: BorgModuleClockwork
   parent: [ BaseBorgModule, BaseProviderBorgModule, BaseSyndicateContraband ]
@@ -1615,3 +2063,57 @@
     - item: WeaponClockworkSwordBorg
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: clockwork-module }
+
+- type: entity
+  parent: BaseItem
+  id: ModuleCommand
+  name: Module support
+  description: "An obsidian rod that strikes paranormal things."
+  components:
+  - type: Sprite
+    sprite: _Wega/Objects/Specific/Robotics/borgmodule.rsi
+    layers:
+    - state: command
+  - type: Item
+    size: Small
+  - type: ItemSelector
+    items:
+    - BorgModuleCommonHand
+    - BorgModuleSecRare
+    - BorgModuleCargoRare
+    - BorgModuleEngenerRare
+    - BorgModuleCleanerRare
+    - BorgModuleMedicalRare
+    - BorgModuleServiceRare
+    - BorgModuleScienceRND
+  - type: ActivatableUI
+    key: enum.ItemSelectorUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.ItemSelectorUiKey.Key:
+        type: ItemSelectorBoundUserInterface
+
+- type: entity
+  parent: BaseItem
+  id: ModuleSelectorSheild
+  name: security selector sheild
+  description: "An obsidian rod that strikes paranormal things."
+  components:
+  - type: Sprite
+    sprite: _Wega/Objects/Specific/Robotics/borgmodule.rsi
+    layers:
+    - state: security
+  - type: Item
+    size: Small
+  - type: ItemSelector
+    items:
+    - BorgModuleSheild
+    - BorgModuleSheildLaser
+    - BorgModuleSheildBullet
+    - BorgModuleSheildRiot
+  - type: ActivatableUI
+    key: enum.ItemSelectorUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.ItemSelectorUiKey.Key:
+        type: ItemSelectorBoundUserInterface

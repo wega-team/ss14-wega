@@ -26,6 +26,9 @@
       "name": "salvage"
     },
     {
+      "name": "core"
+    },
+    {
       "name": "scarf"
     },
     {
@@ -45,6 +48,12 @@
     },
     {
       "name": "turtleneck"
+    },
+    {
+      "name": "crash"
+    },
+    {
+      "name": "kinetic"
     }
   ]
 }

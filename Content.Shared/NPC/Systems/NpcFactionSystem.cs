@@ -12,7 +12,6 @@ namespace Content.Shared.NPC.Systems;
 public sealed partial class NpcFactionSystem : EntitySystem
 {
     [Dependency] private EntityLookupSystem _lookup = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private SharedTransformSystem _xform = default!;
 
     /// <summary>
@@ -25,6 +24,7 @@ public sealed partial class NpcFactionSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<NpcFactionMemberComponent, ComponentStartup>(OnFactionStartup);
+        SubscribeLocalEvent<NpcFactionMemberComponent, AfterAutoHandleStateEvent>(OnFactionHandleState); // Corvax-Wega-FactionLock
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnProtoReload);
 
         InitializeException();
@@ -41,6 +41,13 @@ public sealed partial class NpcFactionSystem : EntitySystem
     {
         RefreshFactions(ent);
     }
+
+    // Corvax-Wega-FactionLock-start
+    private void OnFactionHandleState(Entity<NpcFactionMemberComponent> ent, ref AfterAutoHandleStateEvent args)
+    {
+        RefreshFactions(ent);
+    }
+    // Corvax-Wega-FactionLock-end
 
     /// <summary>
     /// Refreshes the cached factions for this component.
@@ -104,7 +111,7 @@ public sealed partial class NpcFactionSystem : EntitySystem
     /// </summary>
     public void AddFaction(Entity<NpcFactionMemberComponent?> ent, [ForbidLiteral] string faction, bool dirty = true)
     {
-        if (!_proto.HasIndex<NpcFactionPrototype>(faction))
+        if (!ProtoMan.HasIndex<NpcFactionPrototype>(faction))
         {
             Log.Error($"Unable to find faction {faction}");
             return;
@@ -113,6 +120,8 @@ public sealed partial class NpcFactionSystem : EntitySystem
         ent.Comp ??= EnsureComp<NpcFactionMemberComponent>(ent);
         if (!ent.Comp.Factions.Add(faction))
             return;
+
+        Dirty(ent.Owner, ent.Comp); // Corvax-Wega-FactionLock
 
         if (dirty)
             RefreshFactions((ent, ent.Comp));
@@ -127,7 +136,7 @@ public sealed partial class NpcFactionSystem : EntitySystem
 
         foreach (var faction in factions)
         {
-            if (!_proto.HasIndex(faction))
+            if (!ProtoMan.HasIndex(faction))
             {
                 Log.Error($"Unable to find faction {faction}");
                 continue;
@@ -135,6 +144,8 @@ public sealed partial class NpcFactionSystem : EntitySystem
 
             ent.Comp.Factions.Add(faction);
         }
+
+        Dirty(ent.Owner, ent.Comp); // Corvax-Wega-FactionLock
 
         if (dirty)
             RefreshFactions((ent, ent.Comp));
@@ -145,7 +156,7 @@ public sealed partial class NpcFactionSystem : EntitySystem
     /// </summary>
     public void RemoveFaction(Entity<NpcFactionMemberComponent?> ent, [ForbidLiteral] string faction, bool dirty = true)
     {
-        if (!_proto.HasIndex<NpcFactionPrototype>(faction))
+        if (!ProtoMan.HasIndex<NpcFactionPrototype>(faction))
         {
             Log.Error($"Unable to find faction {faction}");
             return;
@@ -156,6 +167,8 @@ public sealed partial class NpcFactionSystem : EntitySystem
 
         if (!ent.Comp.Factions.Remove(faction))
             return;
+
+        Dirty(ent.Owner, ent.Comp); // Corvax-Wega-FactionLock
 
         if (dirty)
             RefreshFactions((ent, ent.Comp));
@@ -170,6 +183,8 @@ public sealed partial class NpcFactionSystem : EntitySystem
             return;
 
         ent.Comp.Factions.Clear();
+
+        Dirty(ent.Owner, ent.Comp); // Corvax-Wega-FactionLock
 
         if (dirty)
             RefreshFactions((ent, ent.Comp));
@@ -307,7 +322,7 @@ public sealed partial class NpcFactionSystem : EntitySystem
 
     private void RefreshFactions()
     {
-        _factions = _proto.EnumeratePrototypes<NpcFactionPrototype>().ToFrozenDictionary(
+        _factions = ProtoMan.EnumeratePrototypes<NpcFactionPrototype>().ToFrozenDictionary(
             faction => faction.ID,
             faction =>  new FactionData
             {

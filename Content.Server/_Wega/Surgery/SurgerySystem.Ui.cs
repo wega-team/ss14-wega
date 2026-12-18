@@ -1,14 +1,28 @@
 using System.Linq;
 using Content.Shared.Buckle.Components;
 using Content.Shared.Interaction;
-using Content.Shared.Kitchen.Components;
 using Content.Shared.Surgery;
 using Content.Shared.Surgery.Components;
+using Content.Shared.Tools;
+using Robust.Shared.Prototypes;
 
 namespace Content.Server.Surgery;
 
 public sealed partial class SurgerySystem
 {
+	private static readonly ProtoId<ToolQualityPrototype>[] SharpQualities =
+	{
+        "Scalpel",
+        "Hemostat",
+        "Retractor",
+        "Cautery",
+        "Sawing",
+        "Drilling",
+        "FixOVein",
+        "BoneGel",
+        "BoneSetter"
+	};
+
     private void UiInitialize()
     {
         SubscribeLocalEvent<OperatedComponent, AfterInteractUsingEvent>(OnInteractUsing);
@@ -21,7 +35,7 @@ public sealed partial class SurgerySystem
         var used = args.Used;
 
         var hasSpecialTool = comp.SpecialTool != null && _tool.HasQuality(used, comp.SpecialTool);
-        var hasDefaultTool = comp.SpecialTool == null && HasComp<SharpComponent>(used);
+    var hasDefaultTool = comp.SpecialTool == null && SharpQualities.Any(q => _tool.HasQuality(used, q));
         if (!hasSpecialTool && !hasDefaultTool)
             return;
 
@@ -45,7 +59,7 @@ public sealed partial class SurgerySystem
         if (comp.GraphId == null)
             return;
 
-        var graph = _proto.Index<SurgeryGraphPrototype>(comp.GraphId);
+        var graph = ProtoMan.Index<SurgeryGraphPrototype>(comp.GraphId);
         UpdateUi(uid, args.Actor, comp, graph);
     }
 
@@ -73,7 +87,7 @@ public sealed partial class SurgerySystem
                 AddNodeSteps(startNode, patient, comp, groups);
             }
         }
-        else if (_proto.TryIndex(comp.CurrentNode, out SurgeryNodePrototype? nodeProto))
+        else if (ProtoMan.TryIndex(comp.CurrentNode, out SurgeryNodePrototype? nodeProto))
         {
             var node = ConvertToRuntimeNode(nodeProto);
             AddNodeSteps(node, patient, comp, groups);

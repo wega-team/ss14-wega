@@ -2,6 +2,7 @@ using Content.Server.Lavaland.Components;
 using Content.Server.Shuttles.Components;
 using Content.Shared.Lavaland;
 using Content.Shared.Lavaland.Components;
+using Content.Shared.Shuttles.Components;
 using Robust.Server.GameObjects;
 using Robust.Shared.Timing;
 
@@ -14,6 +15,14 @@ public sealed partial class LavalandPenalServitudeShuttleSystem
 
     private void OnConsoleInit(EntityUid uid, PenalServitudeShuttleConsoleComponent component, MapInitEvent args)
     {
+        var query = EntityQueryEnumerator<LavalandComponent>();
+        while (query.MoveNext(out var planetUid, out var _))
+        {
+            var meta = MetaData(planetUid);
+            component.CurrentPlanet = meta.EntityName;
+            break;
+        }
+
         UpdateLocation(uid, component);
     }
 
@@ -163,6 +172,7 @@ public sealed partial class LavalandPenalServitudeShuttleSystem
             status,
             component.Location,
             launchTime,
+            component.CurrentPlanet,
             canCall
         );
 

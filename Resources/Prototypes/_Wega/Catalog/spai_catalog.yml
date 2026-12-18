@@ -1,5 +1,5 @@
 # Синдикатский Персональный ИИ — каталог модулей
-# Валюта: SiliconMemory. Стартовый баланс: 120.
+# Валюта: SiliconMemory. Стартовый баланс: 150.
 #
 # Закрытый канал связи — загружен изначально (через компонент ActiveRadio на сущности).
 
@@ -46,7 +46,8 @@
   id: SPAIThermalVision
   name: spai-thermal-vision-name
   description: spai-thermal-vision-desc
-  productAction: ActionSPAIThermalVision
+  icon: /Textures/Interface/Actions/eyeopen.png
+  productComponents: SPAIThermalVisionModule
   cost:
     SiliconMemory: 35
   categories:

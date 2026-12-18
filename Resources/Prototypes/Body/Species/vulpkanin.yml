@@ -28,28 +28,28 @@
       required: true
       default: [ FoxTail ] # Corvax-Vulp_Port VulpTailVulp
     enum.HumanoidVisualLayers.LArm:
-      limit: 2
+      limit: 3 # Corvax-Wega-Marking-Edit
       required: false
     enum.HumanoidVisualLayers.RArm:
-      limit: 2
+      limit: 3 # Corvax-Wega-Marking-Edit
       required: false
     enum.HumanoidVisualLayers.LHand:
-      limit: 2
+      limit: 3 # Corvax-Wega-Marking-Edit
       required: false
     enum.HumanoidVisualLayers.RHand:
-      limit: 2
+      limit: 3 # Corvax-Wega-Marking-Edit
       required: false
     enum.HumanoidVisualLayers.LLeg:
-      limit: 2
+      limit: 3 # Corvax-Wega-Marking-Edit
       required: false
     enum.HumanoidVisualLayers.RLeg:
-      limit: 2
+      limit: 3 # Corvax-Wega-Marking-Edit
       required: false
     enum.HumanoidVisualLayers.LFoot:
-      limit: 2
+      limit: 3 # Corvax-Wega-Marking-Edit
       required: false
     enum.HumanoidVisualLayers.RFoot:
-      limit: 2
+      limit: 3 # Corvax-Wega-Marking-Edit
       required: false
     enum.HumanoidVisualLayers.UndergarmentTop:
       limit: 1
@@ -112,6 +112,18 @@
             sprite: Corvax/Mobs/Species/displacement.rsi
             state: socks
     # Corvax-Wega-Add-end
+    # Corvax-Wega-Displacement-Fix-start
+      underwearbottom:
+        sizeMaps:
+          32:
+            sprite: Corvax/Mobs/Species/displacement.rsi
+            state: jumpsuit-female
+      underweartop:
+        sizeMaps:
+          32:
+            sprite: Corvax/Mobs/Species/displacement.rsi
+            state: jumpsuit-female
+    # Corvax-Wega-Displacement-Fix-end
     displacements:
       jumpsuit:
         sizeMaps:
@@ -169,7 +181,7 @@
       neck:
         sizeMaps:
           32:
-            sprite: Mobs/Species/Vulpkanin/displacement.rsi
+            sprite: _Wega/Mobs/Species/Vulpkanin/displacement.rsi # Corvax-Wega-Displacement-Fix
             state: neck
       eyes:
         sizeMaps:
@@ -181,6 +193,23 @@
           32:
             sprite: Mobs/Species/Vulpkanin/displacement.rsi
             state: belt
+    # Corvax-Wega-Displacement-Fix-start
+      mask:
+        sizeMaps:
+          32:
+            sprite: Corvax/Mobs/Species/displacement.rsi
+            state: mask
+      underwearbottom:
+        sizeMaps:
+          32:
+            sprite: Corvax/Mobs/Species/displacement.rsi
+            state: jumpsuit
+      underweartop:
+        sizeMaps:
+          32:
+            sprite: Corvax/Mobs/Species/displacement.rsi
+            state: jumpsuit
+    # Corvax-Wega-Displacement-Fix-end
 
 - type: entity
   parent:
@@ -202,14 +231,11 @@
   - type: Speech
     speechSounds: Vulpkanin
     speechVerb: Vulpkanin
-    allowedEmotes: [ 'Bark', 'Snarl', 'Whine', 'Howl', 'Growl' ]
+    allowedEmotes: [ 'Bark', 'Snarl', 'Whine', 'Howl', 'Growl', 'Purr' ]
   - type: TypingIndicator
     proto: vulpkanin
   - type: Vocal
-    sounds:
-      Male: MaleVulpkanin
-      Female: FemaleVulpkanin
-      Unsexed: MaleVulpkanin
+    emoteSounds: MaleVulpkanin
   - type: Damageable
     damageModifierSet: Vulpkanin
   - type: MeleeWeapon
@@ -220,8 +246,6 @@
       types:
         Piercing: 2
         Slash: 3
-  - type: Temperature
-    specificHeat: 44
   - type: TemperatureDamage
     heatDamageThreshold: 320
     coldDamageThreshold: 230
@@ -233,9 +257,6 @@
         Heat: 2.5 # Per second, scales with temperature & other constants
   - type: Wagging
     action: ActionToggleWaggingVulpkanin
-  - type: TemperatureProtection
-    heatingCoefficient: 1.2
-    coolingCoefficient: 0.3
   - type: JumpAbility
     action: ActionVulpkaninGravityJump
     canCollide: true
@@ -265,9 +286,14 @@
       types:
         Asphyxiation: -2.0
   # Corvax-Vulp_Port end
+  # Corvax-Wega-Genetics-start
+  - type: DnaModifier
+    upper: MobVulpkanin
+    lowest: MobWolfling
+  # Corvax-Wega-Genetics-end
 
 - type: entity
-  parent: OrganBase
+  parent: OrganBaseOrganic
   id: OrganVulpkanin
   abstract: true
   suffix: vulpkanin
@@ -372,6 +398,10 @@
 - type: entity
   parent: [ OrganVulpkaninVisual, OrganBaseEyes, OrganVulpkaninInternal ]
   id: OrganVulpkaninEyes
+  components:
+  - type: EyeBlinking
+    eyelidsSprite: /Textures/Mobs/Species/Vulpkanin/parts.rsi
+  - type: Appearance
 
 - type: entity
   parent: [ OrganBaseTongue, OrganVulpkaninInternal ]

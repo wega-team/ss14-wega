@@ -7,7 +7,7 @@
   - type: StorageFill
     contents:
       - id: BoxPillCanisterMech
-      
+
 - type: entity
   id: CrateBoxPillCanisterBurn
   parent: CrateMedicalSecure
@@ -16,8 +16,8 @@
   components:
   - type: StorageFill
     contents:
-      - id: BoxPillCanisterBurn   
-      
+      - id: BoxPillCanisterBurn
+
 - type: entity
   id: CrateBoxPillCanisterToxin
   parent: CrateMedicalSecure
@@ -57,7 +57,7 @@
   - type: StorageFill
     contents:
       - id: BoxPillCanisterPro
-      
+
 - type: entity
   id: CrateCloningConsoleFlatpack
   parent: CrateScienceSecure
@@ -89,34 +89,3 @@
     - id: MedicalScannerFlatpack
     - id: CloningConsoleFlatpack
     - id: CloningPodFlatpack
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

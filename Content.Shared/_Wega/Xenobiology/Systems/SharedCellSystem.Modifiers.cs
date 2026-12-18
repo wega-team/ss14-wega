@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using Content.Shared.Xenobiology.Components.Container;
 
 namespace Content.Shared.Xenobiology.Systems;
@@ -35,7 +35,7 @@ public abstract partial class SharedCellSystem
     {
         foreach (var modifierId in cell.Modifiers)
         {
-            if (!_prototype.TryIndex(modifierId, out var modifierProto))
+            if (!ProtoMan.TryIndex(modifierId, out var modifierProto))
             {
                 Log.Error($"Enumerate modifiers prototype with nonexistent id {modifierId}");
                 continue;

@@ -1,4 +1,4 @@
-﻿using Content.Shared.Xenobiology.UI;
+using Content.Shared.Xenobiology.UI;
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;
 

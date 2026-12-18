@@ -1,6 +1,7 @@
 # species
 - type: emoteSounds
   id: MaleHuman
+  voiceSelectorName: humanoid-profile-editor-voice-masculine
   params:
     variation: 0.125
   sounds:
@@ -47,6 +48,7 @@
 
 - type: emoteSounds
   id: FemaleHuman
+  voiceSelectorName: humanoid-profile-editor-voice-feminine
   params:
     variation: 0.125
   sounds:
@@ -93,6 +95,7 @@
 
 - type: emoteSounds
   id: MaleReptilian
+  voiceSelectorName: humanoid-profile-editor-voice-masculine
   params:
     variation: 0.125
   sounds:
@@ -116,8 +119,8 @@
       collection: DeathGasp
     # Corvax-Wega-Start
     Purr:
-      collection: ReptilianPurr 
-    FilinidHisses:
+      collection: ReptilianPurr
+    Hiss:
       collection: ReptilianHiss
     Growl:
       collection: ReptilianGrowl
@@ -133,6 +136,7 @@
 
 - type: emoteSounds
   id: FemaleReptilian
+  voiceSelectorName: humanoid-profile-editor-voice-feminine
   params:
     variation: 0.125
   sounds:
@@ -156,8 +160,8 @@
       collection: FemaleDeathGasp
     # Corvax-Wega-Start
     Purr:
-      collection: ReptilianPurr 
-    FilinidHisses:
+      collection: ReptilianPurr
+    Hiss:
       collection: ReptilianHiss
     Growl:
       collection: ReptilianGrowl
@@ -173,6 +177,7 @@
 
 - type: emoteSounds
   id: MaleSlime
+  voiceSelectorName: humanoid-profile-editor-voice-masculine
   sounds:
     Squish:
       collection: Squishes
@@ -216,11 +221,14 @@
       collection: MaleMoans # Corvax-Wega
     FilinidMeows: # Corvax-Wega
       collection: FelinidMeowsSound # Corvax-Wega
+    SlimeBubble: # Corvax-Wega
+      collection: SlimeBubbles # Corvax-Wega
   params:
     variation: 0.125
 
 - type: emoteSounds
   id: FemaleSlime
+  voiceSelectorName: humanoid-profile-editor-voice-feminine
   sounds:
     Squish:
       collection: Squishes
@@ -264,11 +272,14 @@
       collection: FemaleMoans # Corvax-Wega
     FilinidMeows: # Corvax-Wega
       collection: FelinidMeowsSound # Corvax-Wega
+    SlimeBubble: # Corvax-Wega
+      collection: SlimeBubbles # Corvax-Wega
   params:
     variation: 0.125
 
 - type: emoteSounds
   id: UnisexVox
+  voiceSelectorName: humanoid-profile-editor-voice-neutral
   sounds:
     Scream:
       path: /Audio/Voice/Vox/shriek1.ogg
@@ -296,12 +307,17 @@
       path: /Audio/Effects/Gasp/vox_gasp.ogg
     DefaultDeathgasp:
       path: /Audio/Effects/Gasp/vox_DeathGasp.ogg
+    Hiss:
+      path: /Audio/Voice/Vox/vox_hiss.ogg
+    Caw:
+      path: /Audio/Voice/Vox/vox_caw.ogg
   params:
     variation: 0.125
     # TODO: We need vox sounds for the other emotes
 
 - type: emoteSounds
   id: UnisexDiona
+  voiceSelectorName: humanoid-profile-editor-voice-neutral
   sounds:
     Scream:
       path: /Audio/Voice/Diona/diona_scream.ogg
@@ -326,6 +342,7 @@
 
 - type: emoteSounds
   id: UnisexArachnid
+  voiceSelectorName: humanoid-profile-editor-voice-neutral
   params:
     variation: 0.125
   sounds:
@@ -350,6 +367,7 @@
 
 - type: emoteSounds
   id: UnisexDwarf
+  voiceSelectorName: humanoid-profile-editor-voice-masculine
   sounds:
     Scream:
       collection: MaleScreams
@@ -397,6 +415,7 @@
 
 - type: emoteSounds
   id: FemaleDwarf
+  voiceSelectorName: humanoid-profile-editor-voice-feminine
   sounds:
     Scream:
       collection: FemaleScreams
@@ -444,6 +463,7 @@
 
 - type: emoteSounds
   id: UnisexMoth
+  voiceSelectorName: humanoid-profile-editor-voice-neutral
   params:
     variation: 0.125
   sounds:
@@ -535,6 +555,7 @@
 # Vulp Sounds
 - type: emoteSounds
   id: MaleVulpkanin
+  voiceSelectorName: humanoid-profile-editor-voice-masculine
   params:
     variation: 0.125
   sounds:
@@ -574,11 +595,20 @@
       collection: MaleGasp
     DefaultDeathgasp:
       collection: MaleDeathGasp
-    FilinidMeows: # Corvax-Wega
-      collection: FelinidMeowsSound # Corvax-Wega
+    # Corvax-Wega-start
+    FilinidMeows:
+      collection: FelinidMeowsSound
+    Purr:
+      collection: VulpakinUruru
+    Snore:
+      collection: Snores
+    Moan:
+      collection: MaleMoans
+    # Corvax-Wega-end
 
 - type: emoteSounds
   id: FemaleVulpkanin
+  voiceSelectorName: humanoid-profile-editor-voice-feminine
   params:
     variation: 0.125
   sounds:
@@ -618,8 +648,16 @@
       collection: FemaleGasp
     DefaultDeathgasp:
       collection: FemaleDeathGasp
-    FilinidMeows: # Corvax-Wega
-      collection: FelinidMeowsSound # Corvax-Wega
+    # Corvax-Wega-start
+    FilinidMeows:
+      collection: FelinidMeowsSound
+    Purr:
+      collection: VulpakinUruru
+    Snore:
+      collection: Snores
+    Moan:
+      collection: FemaleMoans
+    # Corvax-Wega-end
 
 # body emotes
 - type: emoteSounds
@@ -756,6 +794,20 @@
     path: /Audio/Animals/goat_bah.ogg
     params:
       variation: 0.125
+
+- type: emoteSounds
+  id: Sheep
+  sound:
+    collection: Sheep
+    params:
+      variation: 0.05
+
+- type: emoteSounds
+  id: SheepSpace
+  sound:
+    collection: SheepSpace
+    params:
+      variation: 0.05
 
 - type: emoteSounds
   id: Scurret

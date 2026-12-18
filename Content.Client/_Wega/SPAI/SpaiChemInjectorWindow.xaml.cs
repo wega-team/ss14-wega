@@ -9,7 +9,7 @@ namespace Content.Client._Wega.SPAI;
 [GenerateTypedNameReferences]
 public sealed partial class SpaiChemInjectorWindow : FancyWindow
 {
-    public event Action<string, int>? OnInjectPressed;
+    public event Action<string>? OnInjectPressed;
 
     public SpaiChemInjectorWindow()
     {
@@ -31,8 +31,7 @@ public sealed partial class SpaiChemInjectorWindow : FancyWindow
                 Margin = new Thickness(2),
             };
             var id = reagent.ReagentId;
-            var cost = reagent.EnergyCost;
-            btn.OnPressed += _ => OnInjectPressed?.Invoke(id, cost);
+            btn.OnPressed += _ => OnInjectPressed?.Invoke(id);
             ReagentGrid.Children.Add(btn);
         }
     }

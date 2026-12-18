@@ -177,12 +177,6 @@
 # Synthetic Surgery end
 
 - type: Tag
-  id: JanicartKeys
-
-- type: Tag
-  id: VehicleKey
-
-- type: Tag
   id: CapacitorStockPart
 
 - type: Tag
@@ -202,9 +196,6 @@
 
 - type: Tag
   id: Sheild
-
-- type: Tag
-  id: BananiumClakson
 
 - type: Tag
   id: Ushanka
@@ -244,21 +235,6 @@
 
 - type: Tag
   id: Cook
-
-- type: Tag
-  id: MagazineEagle
-
-- type: Tag
-  id: MagazineHristov
-
-- type: Tag
-  id: ExtMagazineRifle
-
-- type: Tag
-  id: Ingredient
-
-- type: Tag
-  id: PlantAnalyzer
 
 - type: Tag
   id: ClockworkGlassShard
@@ -310,7 +286,7 @@
 
 - type: Tag
   id: GunUpgradeAoE
-  
+
 - type: Tag
   id: GunUpgradePressure
 
@@ -342,6 +318,15 @@
   id: CrusherUpgradeFrostbiteWeaverFrostGland
 
 - type: Tag
+  id: CrusherUpgradeWhiteWolfEar
+
+- type: Tag
+  id: CrusherUpgradeIceDemonCube
+
+- type: Tag
+  id: CrusherUpgradePolarBearPaw
+
+- type: Tag
   id: CrusherUpgradeBDM
 
 - type: Tag
@@ -357,6 +342,21 @@
   id: CrusherUpgradeHierophant
 
 - type: Tag
+  id: CrusherUpgradeBroodmother
+
+- type: Tag
+  id: CrusherUpgradeLegionnaire
+
+- type: Tag
+  id: CrusherUpgradeWendigo
+
+- type: Tag
+  id: CrusherUpgradeFrostMiner
+
+- type: Tag
+  id: CrusherUpgradeTheThing
+
+- type: Tag
   id: MaterialsThrophy
 
 - type: Tag
@@ -369,6 +369,9 @@
   id: DragonHide
 
 - type: Tag
+  id: PolarBearHide
+
+- type: Tag
   id: ExplorerSuit
 
 - type: Tag
@@ -378,6 +381,12 @@
   id: GoliathCloak
 
 - type: Tag
+  id: WendigoSkull
+
+- type: Tag
+  id: IceCrystal
+
+- type: Tag
   id: UniformUpgrade
 
 - type: Tag
@@ -385,6 +394,9 @@
 
 - type: Tag
   id: SkullCodpieceUpgrade
+
+- type: Tag
+  id: PandoraHopeUpgrade
 
 - type: Tag
   id: MagmiteAlloy
@@ -415,6 +427,36 @@
 
 - type: Tag
   id: BluespaceCore
+
+- type: Tag
+  id: FlameCore
+
+- type: Tag
+  id: IceCore
+
+- type: Tag
+  id: ChemCore
+
+- type: Tag
+  id: ElecCore
+
+- type: Tag
+  id: ShadowCore
+
+- type: Tag
+  id: FloraCore
+
+- type: Tag
+  id: RockCore
+
+- type: Tag
+  id: TechCore
+
+- type: Tag
+  id: FleshCore
+
+- type: Tag
+  id: Synthcore
 
 - type: Tag
   id: BorgScience
@@ -517,28 +559,165 @@
 
 - type: Tag
   id: Saw
-  
+
   # Veil Cult Tags Start
-  
+
 - type: Tag
   id: InteractionCog
-  
+
 - type: Tag
   id: StrangeShard
-  
+
 - type: Tag
   id: SoulVessel
-  
+
 - type: Tag
   id: Brass
-  
+
 - type: Tag
   id: ChargedBrass
-  
+
   # Veil Cult Tags End
-  
+
 - type: Tag
   id: OrganicBrain
 
 - type: Tag
   id: Bola
+
+- type: Tag
+  id: Morgue
+
+- type: Tag
+  id: BorgModuleSyndicateMedical
+
+- type: Tag
+  id: TechnologyDiskT3
+
+- type: Tag
+  id: Badge
+
+- type: Tag
+  id: Camera
+
+- type: Tag
+  id: Tear1
+
+- type: Tag
+  id: Tear2
+
+- type: Tag
+  id: Tear3
+
+- type: Tag
+  id: UpgradeKitBrain
+
+- type: Tag
+  id: PKAWeapon
+
+- type: Tag
+  id: BorgModulePower
+
+- type: Tag
+  id: BorgModuleArmorSec
+
+- type: Tag
+  id: BorgModuleLethalSec
+
+- type: Tag
+  id: BorgModuleLethalSyndi
+
+- type: Tag
+  id: XenoBorgModuleStalthWeapons
+
+- type: Tag
+  id: XenoborgModuleStealthInvisible
+
+- type: Tag
+  id: XenoborgModuleHeavyBalance
+
+# Nuka Tags Start
+
+- type: Tag
+  id: MagazineEagle
+
+- type: Tag
+  id: MagazineHristov
+
+- type: Tag
+  id: ExtMagazineRifle
+
+- type: Tag
+  id: MagazinePistolSubMachineGunMG90
+
+- type: Tag
+  id: CartridgePistolMG90
+
+- type: Tag
+  id: GrenadeMini
+
+# Nuka Tags End
+
+- type: Tag
+  id: MobShadekin
+
+- type: Tag
+  id: RiftHealAura
+
+- type: Tag
+  id: Core
+
+- type: Tag
+  id: EyesImplants
+
+# Dwarf
+
+- type: Tag
+  id: DwarfLeftArm
+
+- type: Tag
+  id: DwarfRightArm
+
+- type: Tag
+  id: DwarfLeftHand
+
+- type: Tag
+  id: DwarfRightHand
+
+- type: Tag
+  id: DwarfLeftLeg
+
+- type: Tag
+  id: DwarfRightLeg
+
+- type: Tag
+  id: DwarfLeftFoot
+
+- type: Tag
+  id: DwarfRightFoot
+
+# Resomi
+
+- type: Tag
+  id: ResomiLeftArm
+
+- type: Tag
+  id: ResomiRightArm
+
+- type: Tag
+  id: ResomiLeftHand
+
+- type: Tag
+  id: ResomiRightHand
+
+- type: Tag
+  id: ResomiLeftLeg
+
+- type: Tag
+  id: ResomiRightLeg
+
+- type: Tag
+  id: ResomiLeftFoot
+
+- type: Tag
+  id: ResomiRightFoot

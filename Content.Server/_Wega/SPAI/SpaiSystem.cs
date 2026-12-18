@@ -1,4 +1,3 @@
-using Content.Server.Body.Systems;
 using Content.Server.Doors.Systems;
 using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
@@ -6,6 +5,7 @@ using Content.Shared._Wega.SPAI;
 using Content.Shared.Actions;
 using Content.Shared.Actions.Components;
 using Content.Shared.Body.Components;
+using Content.Shared.Body.Systems;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Doors.Components;
 using Content.Shared.Electrocution;
@@ -13,10 +13,8 @@ using Content.Shared.Interaction;
 using Content.Shared.Mind;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Overlays;
-using Content.Shared._Wega.NinjaVisor;
 using Content.Shared.PAI;
 using Content.Shared.Popups;
-using Content.Server.SurveillanceCamera;
 using Robust.Server.GameObjects;
 using Robust.Shared.Prototypes;
 
@@ -34,7 +32,6 @@ public sealed partial class SpaiSystem : EntitySystem
     [Dependency] private DoorSystem _doors = default!;
     [Dependency] private ApcSystem _apc = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
-    [Dependency] private SurveillanceCameraMonitorSystem _cameraMonitor = default!;
 
     private static readonly EntProtoId ChemInjectorOpenAction = "ActionSPAIChemInjectorOpen";
 
@@ -64,19 +61,20 @@ public sealed partial class SpaiSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<PAIComponent, SpaiToggleThermalVisionEvent>(OnToggleThermalVision);
         SubscribeLocalEvent<PAIComponent, SpaiToggleSecurityHudEvent>(OnToggleSecurityHud);
         SubscribeLocalEvent<PAIComponent, SpaiInstallChemInjectorEvent>(OnInstallChemInjector);
         SubscribeLocalEvent<PAIComponent, SpaiInstallWeakAiEvent>(OnInstallWeakAi);
 
-        SubscribeLocalEvent<SurveillanceCameraMonitorComponent, BoundUIOpenedEvent>(OnCameraMonitorOpened);
-        SubscribeLocalEvent<SpaiChemInjectorComponent, BoundUIOpenedEvent>(OnChemInjectorUiOpened);
-        SubscribeLocalEvent<SpaiChemInjectorComponent, SpaiChemInjectorInjectMessage>(OnChemInjectorMessage);
+        Subs.BuiEvents<SpaiChemInjectorComponent>(SpaiChemInjectorUiKey.Key, subs =>
+        {
+            subs.Event<BoundUIOpenedEvent>(OnChemInjectorUiOpened);
+            subs.Event<SpaiChemInjectorInjectMessage>(OnChemInjectorMessage);
+        });
 
         SubscribeLocalEvent<SpaiWeakAiCapabilityComponent, SpaiToggleDoorEvent>(OnWeakAiToggleDoor);
         SubscribeLocalEvent<SpaiWeakAiCapabilityComponent, SpaiAirlockElectrifyEvent>(OnWeakAiElectrify);
         SubscribeLocalEvent<SpaiWeakAiCapabilityComponent, SpaiAirlockBoltEvent>(OnWeakAiBolt);
-SubscribeLocalEvent<SpaiWeakAiCapabilityComponent, SpaiAirlockEmergencyAccessEvent>(OnWeakAiEmergencyAccess);
+        SubscribeLocalEvent<SpaiWeakAiCapabilityComponent, SpaiAirlockEmergencyAccessEvent>(OnWeakAiEmergencyAccess);
         SubscribeLocalEvent<SpaiWeakAiCapabilityComponent, SpaiApcDisableEvent>(OnWeakAiApc);
     }
 
@@ -101,23 +99,6 @@ SubscribeLocalEvent<SpaiWeakAiCapabilityComponent, SpaiAirlockEmergencyAccessEve
             if (_ui.IsUiOpen(uid, SpaiChemInjectorUiKey.Key))
                 SendChemInjectorState((uid, comp));
         }
-    }
-
-    private void OnToggleThermalVision(Entity<PAIComponent> ent, ref SpaiToggleThermalVisionEvent args)
-    {
-        if (TryComp<NinjaVisorComponent>(ent.Owner, out var visor) && visor.Mode == NinjaVisorMode.Thermal)
-        {
-            RemComp<NinjaVisorComponent>(ent.Owner);
-            _popup.PopupEntity(Loc.GetString("spai-thermal-vision-off"), ent.Owner, ent.Owner);
-        }
-        else
-        {
-            var comp = EnsureComp<NinjaVisorComponent>(ent.Owner);
-            comp.Mode = NinjaVisorMode.Thermal;
-            Dirty(ent.Owner, comp);
-            _popup.PopupEntity(Loc.GetString("spai-thermal-vision-on"), ent.Owner, ent.Owner);
-        }
-        args.Handled = true;
     }
 
     private void OnToggleSecurityHud(Entity<PAIComponent> ent, ref SpaiToggleSecurityHudEvent args)
@@ -154,11 +135,6 @@ SubscribeLocalEvent<SpaiWeakAiCapabilityComponent, SpaiAirlockEmergencyAccessEve
         args.Handled = true;
     }
 
-    private void OnCameraMonitorOpened(Entity<SurveillanceCameraMonitorComponent> ent, ref BoundUIOpenedEvent args)
-    {
-        _cameraMonitor.AfterOpenUserInterface(ent.Owner, args.Actor);
-    }
-
     private void OnChemInjectorUiOpened(Entity<SpaiChemInjectorComponent> ent, ref BoundUIOpenedEvent args)
     {
         SendChemInjectorState(ent);
@@ -176,6 +152,11 @@ SubscribeLocalEvent<SpaiWeakAiCapabilityComponent, SpaiAirlockEmergencyAccessEve
 
     private void OnChemInjectorMessage(Entity<SpaiChemInjectorComponent> ent, ref SpaiChemInjectorInjectMessage args)
     {
+        var reagentId = args.ReagentId;
+        var reagent = Array.Find(ChemReagentDefs, entry => entry.Id == reagentId);
+        if (reagent.Id == null || args.Actor != ent.Owner)
+            return;
+
         var carrier = FindCarrier(ent.Owner);
         if (carrier == null)
         {
@@ -183,7 +164,7 @@ SubscribeLocalEvent<SpaiWeakAiCapabilityComponent, SpaiAirlockEmergencyAccessEve
             return;
         }
 
-        if (ent.Comp.Energy < args.EnergyCost)
+        if (ent.Comp.Energy < reagent.Cost)
         {
             _popup.PopupEntity(Loc.GetString("spai-inject-no-energy"), ent.Owner, ent.Owner);
             SendChemInjectorState(ent);
@@ -196,10 +177,10 @@ SubscribeLocalEvent<SpaiWeakAiCapabilityComponent, SpaiAirlockEmergencyAccessEve
             return;
         }
 
-        var solution = new Solution(args.ReagentId, args.EnergyCost);
+        var solution = new Solution(reagent.Id, reagent.Cost);
         if (_bloodstream.TryAddToBloodstream((carrier.Value, bloodstream), solution))
         {
-            ent.Comp.Energy -= args.EnergyCost;
+            ent.Comp.Energy -= reagent.Cost;
             Dirty(ent.Owner, ent.Comp);
             _popup.PopupEntity(Loc.GetString("spai-inject-success"), ent.Owner, ent.Owner);
         }

@@ -3,20 +3,23 @@
   maps:
   # Highpop
   - WegaKerberos
-  - WegaCyberiad
   - WegaCereStation
   - WegaSpectrum
   - WegaEmerald
   - WegaFland
+  - WegaVoid
   # Midpop
+  - WegaCyberiad
+  - WegaRadstation
   - WegaIshimura
   - WegaKilo
-  - Core
-  - Bagel
-  - Marathon
+  - WegaCore
+  - WegaBagel
+  - WegaMarathon
   # Lowpop
-  - CorvaxSilly
+  - WegaFalcon
+  - WegaSilly
   - WegaTuhoba
-  - Barratry
-  - Packed
-  - Meta
+  - WegaBarratry
+  - WegaPacked
+  - WegaMeta

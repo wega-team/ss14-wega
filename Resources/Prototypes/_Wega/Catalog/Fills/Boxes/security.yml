@@ -39,7 +39,7 @@
           # amount: 1
         # - id: WiretappingServerDelta
           # amount: 1
-          
+
 - type: entity
   name: box with bodycam
   id: BoxBodycam
@@ -53,7 +53,7 @@
     contents:
       - id: WiretappingCameraAlphaOff
         amount: 9
-        
+
 - type: entity
   name: box with holly grenade
   id: BoxHollyGrenade

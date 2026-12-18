@@ -1,11 +1,13 @@
-- type: marking
-  id: PawSocks
-  bodyPart: RFoot #highest possible layer
-  groupWhitelist: [Vulpkanin]
-  # sponsorOnly: true # Corvax-Wega-Temporarily
-  sprites:
-    - sprite: Corvax/Mobs/Customization/vulpkanin.rsi
-      state: pawsocks
+# Corvax-Wega-Marking-Edit-start
+#- type: marking
+#  id: PawSocks
+#  bodyPart: Special # Corvax-Wega-Marking-Edit
+#  groupWhitelist: [Vulpkanin]
+#  # sponsorOnly: true # Corvax-Wega-Temporarily
+#  sprites:
+#    - sprite: Corvax/Mobs/Customization/vulpkanin.rsi
+#      state: pawsocks
+# Corvax-Wega-Marking-Edit-end
 
 - type: marking
   id: FoxTail

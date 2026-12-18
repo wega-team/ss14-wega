@@ -11,6 +11,9 @@
     department: Security
     time: 20h # Corvax-Wega-Edit
   guides: [ NuclearOperatives ]
+  tags:
+  - OffStation
+  - Roundstart
 
 - type: antag
   id: NukeopsMedic
@@ -28,6 +31,9 @@
     department: Security
     time: 30h # Corvax-Wega-Edit
   guides: [ NuclearOperatives ]
+  tags:
+  - OffStation
+  - Roundstart
 
 - type: antag
   id: NukeopsCommander
@@ -43,6 +49,9 @@
     time: 50h # Corvax-Wega-Edit
   # should be changed to nukie playtime when thats tracked (wyci)
   guides: [ NuclearOperatives ]
+  tags:
+  - OffStation
+  - Roundstart
 
 - type: antagSpecifier
   abstract: true
@@ -131,7 +140,7 @@
     ears: ClothingHeadsetAltSyndicate
     gloves: ClothingHandsGlovesCombat
     # outerClothing: ClothingOuterHardsuitSyndie # Corvax-Wega-ModularSuits-Edit
-    shoes: ClothingShoesBootsCombatFilled
+    shoes: ClothingShoesBootsMagSyndie
     id: SyndiOperativePDA
     pocket2: PlushieCarp
     belt: ClothingBeltMilitaryWebbing
@@ -166,7 +175,7 @@
   equipment:
     id: SyndiCommanderPDA
     neck: SyndicateWhistle
-    back: ClothingBackpackDuffelSyndicate
+    back: ClothingBackpackDuffelSyndicate # Corvax-Wega
     outerClothing: ClothingOuterHardsuitSyndieCommander
  # Corvax-Wega-start
   storage:
@@ -194,7 +203,6 @@
   equipment:
     eyes: ClothingEyesHudSyndicateAgent
     # outerClothing: ClothingOuterHardsuitSyndieMedic # Corvax-Wega-ModularSuits-Edit
-    # shoes: ClothingShoesBootsMagSyndie # Corvax-Wega-ModularSuits-Edit
     id: SyndiCorpsmanPDA
     belt: ClothingBeltMilitaryWebbingMedFilled
   storage:
@@ -208,6 +216,7 @@
     # - HandheldHealthAnalyzer # Corvax-Wega-edit
     - CombatMedipen
     - DeathAcidifierImplanter
+    - SyndicateLauncherSyringe # Corvax-Wega-Nuka
   inhand: # Corvax-Wega-Surgery
   - SurgerykitFilledSyndie # Corvax-Wega-Surgery
   - HardsuitOperMedSelector # Corvax-Wega-ModularSuits-Edit

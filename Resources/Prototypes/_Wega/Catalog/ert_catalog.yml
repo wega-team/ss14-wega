@@ -555,7 +555,7 @@
     TacticalResource: 1
   categories:
   - ERTEquipment
-  
+
 - type: listing
   id: ERTNightVision
   name: uplink-nightvision-name
@@ -565,6 +565,17 @@
     TacticalResource: 10
   categories:
   - ERTEquipment
+
+- type: listing
+  id: ERTAnomalySelector
+  name: tactical-interface-module-name
+  description: tactical-interface-module-desc
+  productEntity: OtherCoreSuitModuleSelector
+  categories:
+  - ERTEquipment
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
 
 - type: listing
   id: ERTRCDCombat

@@ -98,8 +98,7 @@
         Slash: 2
         Piercing: 3
   - type: Temperature
-    currentTemperature: 310.15
-    specificHeat: 46
+    specificHeat: 3000
   - type: TemperatureDamage
     heatDamageThreshold: 343
     coldDamageThreshold: 255
@@ -235,6 +234,9 @@
     data:
       sprite: Mobs/Customization/eyes.rsi
       state: eyes
+  - type: EyeBlinking
+    eyelidsSprite: /Textures/Mobs/Species/Human/parts.rsi
+  - type: Appearance
 
 - type: entity
   parent: [ OrganBaseTongue, OrganDemonInternal ]

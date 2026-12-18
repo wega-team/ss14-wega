@@ -29,26 +29,13 @@
         - SubdermalImplant
     allowDeimplantAll: false
     deimplantWhitelist:
+    # Corvax-Wega-Start
     - SadTromboneImplant
     - LightImplant
     - BikeHornImplant
     - TrackingImplant
-    - StorageImplant
-    - FreedomImplant
-    - UplinkImplant
-    - EmpImplant
-    - ScramImplant
-    - DnaScramblerImplant
-    - MicroBombImplant
-    - MacroBombImplant
-    - DeathAcidifierImplant
-    - DeathRattleImplant
     - MindShieldImplant
-    - FakeMindShieldImplant
-    - RadioImplant
-    - ChameleonControllerImplant
-    - VoiceMaskImplant
-    - LoyaltyImplant #Corvax-Wega-Edit
+    # Corvax-Wega-End
     deimplantFailureDamage:
       types:
         Cellular: 50
@@ -82,6 +69,9 @@
     interfaces:
       enum.DeimplantUiKey.Key:
         type: DeimplantBoundUserInterface
+  - type: Tag
+    tags:
+    - SmeltingImmune
 
 - type: entity
   id: Implanter
@@ -154,7 +144,8 @@
           True: {state: broken}
           False: {state: implanter1}
   - type: Tag
-    tags: []
+    tags:
+    - SmeltingImmune
 
 #Fun implanters
 
@@ -221,7 +212,7 @@
 - type: entity
   id: UplinkImplanter
   name: uplink implanter
-  parent: BaseImplantOnlyImplanterSyndi
+  parent: [BaseCorvaxContraband436, BaseImplantOnlyImplanterSyndi] # Corvax-Contraband
   components:
   - type: Implanter
     implant: UplinkImplant

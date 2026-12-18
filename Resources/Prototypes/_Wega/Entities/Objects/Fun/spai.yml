@@ -10,8 +10,11 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
-    icon: { sprite: Interface/Actions/actions_ai.rsi, state: camera_light }
     itemIconStyle: NoItem
+  - type: Sprite
+    sprite: Interface/Actions/actions_ai.rsi
+    layers:
+    - state: camera_light
   - type: InstantAction
     event: !type:OpenUiActionEvent
       key: enum.SurveillanceCameraMonitorUiKey.Key
@@ -24,8 +27,11 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
-    icon: { sprite: Interface/Actions/actions_ai.rsi, state: crew_monitor }
     itemIconStyle: NoItem
+  - type: Sprite
+    sprite: Interface/Actions/actions_ai.rsi
+    layers:
+    - state: crew_monitor
   - type: InstantAction
     event: !type:SpaiToggleSecurityHudEvent
 
@@ -37,27 +43,40 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
-    icon: { sprite: Interface/Actions/actions_ai.rsi, state: station_records }
     itemIconStyle: NoItem
+  - type: Sprite
+    sprite: Interface/Actions/actions_ai.rsi
+    layers:
+    - state: station_records
   - type: InstantAction
     event: !type:OpenUiActionEvent
       key: enum.CriminalRecordsConsoleKey.Key
 
 - type: entity
+  id: SPAIThermalVisionModule
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ThermalVision
+    toggleAction: ActionSPAIThermalVision
+
+- type: entity
   parent: BaseMentalAction
   id: ActionSPAIThermalVision
   name: Термальное зрение
-  description: Включить или выключить термальное зрение — позволяет видеть живые объекты через стены.
-  categories: [ HideSpawnMenu ]
+  description: Позволяет видеть живых существ сквозь стены и в темноте.
   components:
   - type: Action
-    icon: Interface/Actions/eyeopen.png
     itemIconStyle: NoItem
     useDelay: 1
+  - type: Sprite
+    layers:
+    - texture: Interface/Actions/eyeopen.png
+      map: ["enum.ActionVisuals.Icon"]
+    - texture: Interface/Actions/eyeclose.png
+      map: ["enum.ActionVisuals.IconToggled"]
+      visible: false
   - type: InstantAction
-    event: !type:SpaiToggleThermalVisionEvent
-
-# Инъектор химикатов — установочное действие, которое выдаёт 7 действий инъекции
+    event: !type:ToggleActionEvent
 
 - type: entity
   parent: BaseMentalAction
@@ -67,8 +86,11 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
-    icon: { sprite: Objects/Specific/Chemistry/syringe.rsi, state: syringe_base0 }
     itemIconStyle: NoItem
+  - type: Sprite
+    sprite: Objects/Specific/Chemistry/syringe.rsi
+    layers:
+    - state: syringe_base0
   - type: InstantAction
     event: !type:SpaiInstallChemInjectorEvent
 
@@ -82,8 +104,11 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
-    icon: { sprite: Objects/Specific/Chemistry/syringe.rsi, state: syringe_base0 }
     itemIconStyle: NoItem
+  - type: Sprite
+    sprite: Objects/Specific/Chemistry/syringe.rsi
+    layers:
+    - state: syringe_base0
   - type: InstantAction
     event: !type:OpenUiActionEvent
       key: enum.SpaiChemInjectorUiKey.Key
@@ -98,8 +123,11 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
-    icon: { sprite: Interface/Actions/actions_ai.rsi, state: ai_core }
     itemIconStyle: NoItem
+  - type: Sprite
+    sprite: Interface/Actions/actions_ai.rsi
+    layers:
+    - state: ai_core
   - type: InstantAction
     event: !type:SpaiInstallWeakAiEvent
 
@@ -113,9 +141,12 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
-    icon: { sprite: Interface/Actions/actions_ai.rsi, state: unbolt_door }
     itemIconStyle: NoItem
     useDelay: 10
+  - type: Sprite
+    sprite: Interface/Actions/actions_ai.rsi
+    layers:
+    - state: unbolt_door
   - type: TargetAction
     range: 20
   - type: EntityTargetAction
@@ -132,9 +163,12 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
-    icon: { sprite: Interface/Actions/actions_ai.rsi, state: bolt_door }
     itemIconStyle: NoItem
     useDelay: 10
+  - type: Sprite
+    sprite: Interface/Actions/actions_ai.rsi
+    layers:
+    - state: bolt_door
   - type: TargetAction
     range: 20
   - type: EntityTargetAction
@@ -148,9 +182,12 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
-    icon: { sprite: Interface/Actions/actions_ai.rsi, state: door_overcharge_on }
     itemIconStyle: NoItem
     useDelay: 10
+  - type: Sprite
+    sprite: Interface/Actions/actions_ai.rsi
+    layers:
+    - state: door_overcharge_on
   - type: TargetAction
     range: 20
   - type: EntityTargetAction
@@ -167,9 +204,12 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
-    icon: { sprite: Interface/Actions/actions_ai.rsi, state: emergency_on }
     itemIconStyle: NoItem
     useDelay: 10
+  - type: Sprite
+    sprite: Interface/Actions/actions_ai.rsi
+    layers:
+    - state: emergency_on
   - type: TargetAction
     range: 20
   - type: EntityTargetAction
@@ -183,9 +223,12 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
-    icon: { sprite: Interface/Actions/actions_ai.rsi, state: emergency_off }
     itemIconStyle: NoItem
     useDelay: 10
+  - type: Sprite
+    sprite: Interface/Actions/actions_ai.rsi
+    layers:
+    - state: emergency_off
   - type: TargetAction
     range: 20
   - type: EntityTargetAction
