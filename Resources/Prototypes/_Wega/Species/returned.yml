@@ -1,7 +1,7 @@
 - type: species
   id: Returned
   name: species-name-returned
-  roundStart: true
+  roundStart: false # No Halloween
   prototype: MobReturned
   defaultSkinTone: "#34a223"
   dollPrototype: AppearanceReturned
