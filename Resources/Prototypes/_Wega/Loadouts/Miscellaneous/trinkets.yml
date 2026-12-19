@@ -104,6 +104,14 @@
     - PlushieSharkBlue
   groupBy: "wegatoyload"
 
+#region Hallowen
+- type: loadout
+  id: HallowenVoucherCard
+  storage:
+    back:
+    - HallowenVoucherCard
+#endregion
+
 #region New Year Gear
 - type: loadout
   id: HatNewYearRed

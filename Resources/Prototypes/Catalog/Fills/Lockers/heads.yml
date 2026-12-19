@@ -19,6 +19,7 @@
     - id: FundingAllocationComputerFlatpack # Corvax-Wega
     - id: AccessConfiguratorCargo # Corvax-Wega
     - id: LandingDesignatorMining # Corvax-Wega-Lavaland
+    # - id: CandyBag # Corvax-Wega-Halloween # No Halloween
 
 - type: entity
   id: LockerQuarterMasterFilled
@@ -58,6 +59,7 @@
         max: 15
     - id: PlushieLizardJobCaptain
       prob: 0.02
+    # - id: CandyBag # Corvax-Wega-Halloween # No Halloween
     # Corvax-Start
     - id: PrinterDocFlatpack
     - id: ClothingOuterCoatCaptain
@@ -147,6 +149,7 @@
       prob: 0.02
     - id: ClothingOuterCoatHOP # Corvax-Resprite
     - id: PrinterDocFlatpack # Corvax-Printer
+    # - id: CandyBag # Corvax-Wega-Halloween # No Halloween
 
 - type: entity
   id: LockerHeadOfPersonnelFilled
@@ -185,6 +188,7 @@
     - id: PlushieLizardJobChiefengineer
       prob: 0.02
     - id: PrinterDocFlatpack # Corvax-Printer
+    # - id: CandyBag # Corvax-Wega-Halloween # No Halloween
 
 # Hardsuit table, used for suit storage as well
 - type: entityTable
@@ -250,6 +254,7 @@
     - id: PlushieLizardJobChiefmedicalofficer
       prob: 0.02
     - id: PrinterDocFlatpack # Corvax-Printer
+    # - id: CandyBag # Corvax-Wega-Halloween # No Halloween
 
 # Hardsuit table, used for suit storage as well
 - type: entityTable
@@ -305,6 +310,7 @@
     - id: PlushieLizardJobResearchdirector
       prob: 0.02
     - id: PrinterDocFlatpack # Corvax-Printer
+    # - id: CandyBag # Corvax-Wega-Halloween # No Halloween
 
 # Hardsuit table, used for suit storage as well
 - type: entityTable
@@ -377,6 +383,7 @@
     # Corvax-Wega-End
     - id: PlushieLizardJobHeadofsecurity
       prob: 0.02
+    # - id: CandyBag # Corvax-Wega-Halloween # No Halloween
     # Corvax-Start
     - id: BookBusido
     - id: SecApartmentTablet
