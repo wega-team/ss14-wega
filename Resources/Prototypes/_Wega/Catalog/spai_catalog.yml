@@ -1,8 +1,3 @@
-# Синдикатский Персональный ИИ — каталог модулей
-# Валюта: SiliconMemory. Стартовый баланс: 150.
-#
-# Закрытый канал связи — загружен изначально (через компонент ActiveRadio на сущности).
-
 - type: listing
   id: SPAICameraAccess
   name: spai-camera-access-name
