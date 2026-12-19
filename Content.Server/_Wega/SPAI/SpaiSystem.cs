@@ -148,7 +148,6 @@ public sealed partial class SpaiSystem : EntitySystem
         args.Handled = true;
     }
 
-    [SubscribeLocalEvent]
     private void OnChemInjectorUiOpened(Entity<SpaiChemInjectorComponent> ent, ref BoundUIOpenedEvent args)
     {
         SendChemInjectorState(ent);
@@ -164,7 +163,6 @@ public sealed partial class SpaiSystem : EntitySystem
         _ui.SetUiState(ent.Owner, SpaiChemInjectorUiKey.Key, state);
     }
 
-    [SubscribeLocalEvent]
     private void OnChemInjectorMessage(Entity<SpaiChemInjectorComponent> ent, ref SpaiChemInjectorInjectMessage args)
     {
         var reagentId = args.ReagentId;
