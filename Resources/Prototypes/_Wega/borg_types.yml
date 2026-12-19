@@ -123,7 +123,9 @@
 
   # Visual — matches the ninja chassis sprite
   inventoryTemplateId: borgShort
+  spriteBodyRsi: _Wega/Mobs/Silicon/ninja.rsi
   spriteBodyState: ninja
+  spriteToggleLightState: ninja_e
   spriteHasMindState: ninja_e
   spriteNoMindState: ninja_e
 

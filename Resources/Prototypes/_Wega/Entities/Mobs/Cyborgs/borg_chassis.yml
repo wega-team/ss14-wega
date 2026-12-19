@@ -239,6 +239,10 @@
       map: ["enum.BorgVisualLayers.Light"]
       shader: unshaded
       visible: false
+    - state: ninja_e
+      map: ["light", "enum.BorgVisualLayers.LightStatus"]
+      shader: unshaded
+      visible: false
   - type: NinjaBorgVisuals
   - type: BorgSwitchableType
     selectedBorgType: ninja
