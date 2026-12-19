@@ -210,13 +210,16 @@ public sealed partial class SpaiSystem : EntitySystem
     private void OnInstallWeakAi(Entity<PAIComponent> ent, ref SpaiInstallWeakAiEvent args)
     {
         EnsureComp<SpaiWeakAiCapabilityComponent>(ent.Owner);
+
         // Store in mind's container so actions survive polymorph revert (PVS-safe)
         var container = _mind.TryGetMind(ent.Owner, out var mindId, out _) ? mindId : ent.Owner;
         foreach (var protoId in WeakAiActions)
             _actions.AddAction(ent.Owner, protoId, container);
+
         // Remove install action from mind's container and delete it
         _actionContainer.RemoveAction(new Entity<ActionComponent?>(args.Action.Owner, args.Action.Comp));
         QueueDel(args.Action.Owner);
+
         _popup.PopupEntity(Loc.GetString("spai-weak-ai-installed"), ent.Owner, ent.Owner);
         args.Handled = true;
     }
