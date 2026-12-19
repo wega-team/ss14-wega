@@ -47,6 +47,7 @@
   - type: GeneralStationRecordConsole
 
   # Visual
+  spriteBodyRsi: "_Wega/Mobs/Silicon/Chassis/security.rsi"
   inventoryTemplateId: borgTall
   spriteBodyState: security
   spriteHasMindState: security_e
@@ -87,6 +88,7 @@
   - type: SolutionScanner
 
   # Visual
+  spriteBodyRsi: "_Wega/Mobs/Silicon/Chassis/science.rsi"
   inventoryTemplateId: borgShort
   spriteBodyState: science
   spriteHasMindState: science_e

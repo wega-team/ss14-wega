@@ -4,10 +4,12 @@
   name: ATV crate
   description: An Absolutely Taxable Vehicle to help cargo with hauling.
   components:
-  - type: StorageFill
-    contents:
-      - id: VehicleATV
-      - id: VehicleKeyATV
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: VehicleATV
+        - id: VehicleKeyATV
 
 - type: entity
   id: CrateFunSyndicateSegway
@@ -15,8 +17,10 @@
   name: Syndicate segway crate
   description: A crate containing a two-wheeler that will help you escape from the security officers. Or not.
   components:
-    - type: StorageFill
-      contents:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
         - id: VehicleSyndicateSegway
         - id: VehicleKeySyndicateSegway
 
@@ -26,8 +30,10 @@
   name: board arcade game
   description: Create for REAL GAMER ( loot off)
   components:
-    - type: StorageFill
-      contents:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
         - id: SpaceVillainArcadeComputerCircuitboard
           amount: 2
         - id: BlockGameArcadeComputerCircuitboard
@@ -39,8 +45,10 @@
   name: crate box of lava lamps
   description: Рypnotize your moth.
   components:
-    - type: StorageFill
-      contents:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
         - id: LavaLampPink
           amount: 2
         - id: LavaLampBlue

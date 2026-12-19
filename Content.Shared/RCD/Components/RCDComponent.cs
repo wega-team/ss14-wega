@@ -13,7 +13,7 @@ namespace Content.Shared.RCD.Components;
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 [Access(typeof(RCDSystem), typeof(RCDUpgradeKitSystem))] // Covrax-Wega-Upgradable-RCD
-public sealed partial class RCDComponent : Component 
+public sealed partial class RCDComponent : Component
 {
     /// <summary>
     /// List of RCD prototypes that the device comes loaded with
@@ -31,7 +31,7 @@ public sealed partial class RCDComponent : Component
     /// The ProtoId of the currently selected RCD prototype
     /// </summary>
     [DataField, AutoNetworkedField]
-    public ProtoId<RCDPrototype> ProtoId { get; set; } = "Invalid";
+    public ProtoId<RCDPrototype>? ProtoId { get; set; }
 
     /// <summary>
     /// The direction constructed entities will face upon spawning

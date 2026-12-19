@@ -78,6 +78,7 @@
   parent:
   - AppearanceShadekin
   - BaseSpeciesMobOrganic
+  - BaseOperated
   id: MobShadekin
   name: Urist McMar
   components:

@@ -1006,7 +1006,8 @@
     color: "#78645c"
   # Corvax-Wega-Add-Start
   - type: Voucher
-    typeVoucher: Security
+    typeVoucher:
+    - Security
   # Corvax-Wega-Add-End
   - type: GuideHelp
     guides:
@@ -1238,7 +1239,9 @@
     dataset: AutoDrobeAds
   # Corvax-Wega-Add-Start
   - type: Voucher
-    typeVoucher: Theater
+    typeVoucher:
+    - Theater
+    - Hallowen
   # Corvax-Wega-Add-End
   - type: SpeakOnUIClosed
     pack: GenericVendGoodbyes
@@ -1447,7 +1450,8 @@
       enum.WiresUiKey.Key:
         type: WiresBoundUserInterface
   - type: Voucher
-    typeVoucher: Salvage
+    typeVoucher:
+    - Salvage
   - type: UtilityVendor
     categories:
       - UtilityBasic

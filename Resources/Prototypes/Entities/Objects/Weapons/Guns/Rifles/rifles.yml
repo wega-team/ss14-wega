@@ -25,9 +25,13 @@
       - SemiAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/batrifle.ogg
+      params:
+        variation: 0.075
   - type: ChamberMagazineAmmoProvider
     soundRack:
       path: /Audio/Weapons/Guns/Cock/sf_rifle_cock.ogg
+      params:
+        variation: 0.075
   - type: ItemSlots
     disableSmartEquipEject: true # Corvax-Wega-Add
     slots:
@@ -80,9 +84,13 @@
     angleDecay: 9.5
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/rifle2.ogg
+      params:
+        variation: 0.075
   - type: ChamberMagazineAmmoProvider
     soundRack:
       path: /Audio/Weapons/Guns/Cock/ltrifle_cock.ogg
+      params:
+        variation: 0.075
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -134,6 +142,8 @@
     angleDecay: 9.5
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/ltrifle.ogg
+      params:
+        variation: 0.075
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -213,9 +223,11 @@
     minAngle: 21
     maxAngle: 32
     angleIncrease: 1
-    angleDecay: 9.5 
+    angleDecay: 9.5
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/estocshot.ogg
+      params:
+        variation: 0.075
     shotsPerBurst: 3
     selectedMode: Burst
     availableModes:

@@ -190,7 +190,7 @@
   id: BorgModuleT3Biochemical
   name: research-technology-biochemical-chemistry
   icon:
-    sprite: Mobs/Silicon/chassis.rsi
+    sprite: Mobs/Silicon/Chassis/medical.rsi
     state: medical
   discipline: Biochemical
   tier: 3
