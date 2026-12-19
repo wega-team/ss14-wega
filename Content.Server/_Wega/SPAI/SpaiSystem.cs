@@ -185,6 +185,7 @@ public sealed partial class SpaiSystem : EntitySystem
         SendChemInjectorState(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnInstallWeakAi(Entity<PAIComponent> ent, ref SpaiInstallWeakAiEvent args)
     {
         EnsureComp<SpaiWeakAiCapabilityComponent>(ent.Owner);
