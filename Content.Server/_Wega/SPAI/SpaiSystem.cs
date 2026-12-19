@@ -200,6 +200,7 @@ public sealed partial class SpaiSystem : EntitySystem
         args.Handled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnWeakAiToggleDoor(Entity<SpaiWeakAiCapabilityComponent> ent, ref SpaiToggleDoorEvent args)
     {
         if (!TryComp<DoorComponent>(args.Target, out var door))
