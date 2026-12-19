@@ -107,8 +107,6 @@
     event: !type:OpenUiActionEvent
       key: enum.SpaiChemInjectorUiKey.Key
 
-# Слабые возможности ИИ — установочное действие
-
 - type: entity
   parent: BaseMentalAction
   id: ActionSPAIWeakAIInstall
