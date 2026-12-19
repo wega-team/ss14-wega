@@ -21,6 +21,12 @@ namespace Content.Client._Wega.Prosthesis.UI
             base.Open();
             _menu = this.CreateWindowCenteredLeft<ProsthesisWindow>();
             _menu.OnColorSelected += SelectColor;
+            _menu.OnSynchronizationToggled += SetSynchronization;
+        }
+
+        public void SetSynchronization(bool synchronization)
+        {
+            SendMessage(new ProsthesisSynchronizationMessage(synchronization));
         }
 
         public void SelectColor(Color color)
@@ -36,6 +42,7 @@ namespace Content.Client._Wega.Prosthesis.UI
                 return;
 
             _menu.UpdateColor(cast.Color);
+            _menu.UpdateSynchronization(cast.Synchronization);
         }
     }
 }

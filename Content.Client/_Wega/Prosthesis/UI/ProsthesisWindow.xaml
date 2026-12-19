@@ -12,5 +12,6 @@
         <ColorSelectorSliders Name="ColorSelector"
                               SelectorType="Rgb"
                               IsAlphaVisible="True"/>
+        <CheckBox Name="SynchronizationCheckBox" Text="Синхронизировать с расой"/>
     </BoxContainer>
 </DefaultWindow>

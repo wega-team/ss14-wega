@@ -12,7 +12,7 @@ namespace Content.Server.Prosthesis;
 public sealed partial class ProsthesisSystem : EntitySystem
 {
     [Dependency] private UserInterfaceSystem _uiSystem = default!;
-
+    [Dependency] private SharedVisualBodySystem _visualBody = default!;
 
     public override void Initialize()
     {
@@ -21,6 +21,7 @@ public sealed partial class ProsthesisSystem : EntitySystem
         SubscribeLocalEvent<ProsthesisComponent, ProsthesisColorMessage>(OnProsthesisBoundUIColor);
         SubscribeLocalEvent<ProsthesisComponent, UseInHandEvent>(OnProsthesisUse);
         SubscribeLocalEvent<ProsthesisComponent, OrganGotInsertedEvent>(OnGotInserted);
+        SubscribeLocalEvent<ProsthesisComponent, ProsthesisSynchronizationMessage>(OnSetSynchronization);
     }
 
 
@@ -33,7 +34,7 @@ public sealed partial class ProsthesisSystem : EntitySystem
             return;
 
         _uiSystem.TryToggleUi(uid, ProsthesisUiKey.Key, args.User);
-        _uiSystem.SetUiState(uid, ProsthesisUiKey.Key, new ProsthesisBoundUserInterfaceState(component.Color));
+        _uiSystem.SetUiState(uid, ProsthesisUiKey.Key, new ProsthesisBoundUserInterfaceState(component.Color, component.Synchronization));
         args.Handled = true;
     }
 
@@ -41,6 +42,12 @@ public sealed partial class ProsthesisSystem : EntitySystem
     {
         comp.Color = args.Color.WithAlpha(MathF.Max(args.Color.A, 0.55f));
         Dirty(uid, comp);
+    }
+
+    private void OnSetSynchronization(Entity<ProsthesisComponent> ent, ref ProsthesisSynchronizationMessage args)
+    {
+        ent.Comp.Synchronization = args.Synchronization;
+        Dirty(ent);
     }
 
     private void OnGotInserted(Entity<ProsthesisComponent> ent, ref OrganGotInsertedEvent args)
@@ -58,6 +65,7 @@ public sealed partial class ProsthesisSystem : EntitySystem
         var applyEv = new ApplyOrganProfileDataEvent(profile, null);
         var relayedEv = new BodyRelayedEvent<ApplyOrganProfileDataEvent>((args.Target, body), applyEv);
 
+        _visualBody.SyncOrganVisual((uid, organ), args.Target, ent.Comp.Synchronization);
         RaiseLocalEvent(uid, ref relayedEv);
     }
 }

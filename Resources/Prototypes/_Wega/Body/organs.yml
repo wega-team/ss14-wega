@@ -53,6 +53,8 @@
     - BaseBodyPart
     - LeftArmSynthetic
     - LeftArm
+    - DwarfLeftArm
+    - ResomiLeftArm
 
 - type: entity
   parent: [ OrganBaseArmRight, OrganProsthesisExternal ]
@@ -63,6 +65,9 @@
     - BaseBodyPart
     - RightArmSynthetic
     - RightArm
+    - DwarfRightArm
+    - ResomiRightArm
+
 
 - type: entity
   parent: [ OrganBaseHandLeft, OrganProsthesisExternal ]
@@ -73,6 +78,8 @@
     - BaseBodyPart
     - LeftHandSynthetic
     - LeftHand
+    - DwarfLeftHand
+    - ResomiLeftHand
 
 - type: entity
   parent: [ OrganBaseHandRight, OrganProsthesisExternal ]
@@ -83,6 +90,8 @@
     - BaseBodyPart
     - RightHandSynthetic
     - RightHand
+    - DwarfRightHand
+    - ResomiRightHand
 
 - type: entity
   parent: [ OrganBaseLegLeft, OrganProsthesisExternal ]
@@ -93,6 +102,8 @@
     - BaseBodyPart
     - LeftLegSynthetic
     - LeftLeg
+    - DwarfLeftLeg
+    - ResomiLeftLeg
 
 - type: entity
   parent: [ OrganBaseLegRight, OrganProsthesisExternal ]
@@ -103,6 +114,8 @@
     - BaseBodyPart
     - RightLegSynthetic
     - RightLeg
+    - DwarfRightLeg
+    - ResomiRightLeg
 
 - type: entity
   parent: [ OrganBaseFootLeft, OrganProsthesisExternal ]
@@ -113,6 +126,8 @@
     - BaseBodyPart
     - LeftFootSynthetic
     - LeftFoot
+    - DwarfLeftFoot
+    - ResomiLeftFoot
 
 - type: entity
   parent: [ OrganBaseFootRight, OrganProsthesisExternal ]
@@ -123,3 +138,5 @@
     - BaseBodyPart
     - RightFootSynthetic
     - RightFoot
+    - DwarfRightFoot
+    - ResomiRightFoot

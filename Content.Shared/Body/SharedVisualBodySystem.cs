@@ -231,6 +231,23 @@ public abstract partial class SharedVisualBodySystem : EntitySystem
 
         SetOrganMarkings(ent, resolved, ent.Comp.MarkingsDisplacement);
     }
+
+    // Sync limb rsi to target torso race
+    public void SyncOrganVisual(Entity<VisualOrganComponent> ent, EntityUid target, bool sync) // Corvax-Wega-Add
+    {
+        if (!TryComp<BodyComponent>(target, out var body))
+            return;
+        if (body.Organs is null || body.Organs.ContainedEntities.Count == 0)
+            return;
+        if (!TryComp<VisualOrganComponent>(body.Organs.ContainedEntities[0], out var targetTorso))
+            return;
+
+        if (sync)
+            ent.Comp.Data.RsiPath = targetTorso.Data.RsiPath;
+
+        ent.Comp.Displacement = targetTorso.Displacement; // dwarfism fix
+        Dirty(ent);
+    }
 }
 
 /// <summary>

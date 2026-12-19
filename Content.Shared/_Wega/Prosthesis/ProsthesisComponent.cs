@@ -9,6 +9,8 @@ public sealed partial class ProsthesisComponent : Component
 {
     [DataField, AutoNetworkedField]
     public Color Color = Color.White;
+    [DataField, AutoNetworkedField]
+    public bool Synchronization = true;
 }
 
 [Serializable, NetSerializable]
@@ -28,12 +30,25 @@ public sealed class ProsthesisColorMessage : BoundUserInterfaceMessage
 }
 
 [Serializable, NetSerializable]
+public sealed class ProsthesisSynchronizationMessage : BoundUserInterfaceMessage
+{
+    public readonly bool Synchronization;
+
+    public ProsthesisSynchronizationMessage(bool synchronization)
+    {
+        Synchronization = synchronization;
+    }
+}
+
+[Serializable, NetSerializable]
 public sealed class ProsthesisBoundUserInterfaceState : BoundUserInterfaceState
 {
     public Color Color;
+    public bool Synchronization;
 
-    public ProsthesisBoundUserInterfaceState(Color color)
+    public ProsthesisBoundUserInterfaceState(Color color, bool synchronization)
     {
         Color = color;
+        Synchronization = synchronization;
     }
 }

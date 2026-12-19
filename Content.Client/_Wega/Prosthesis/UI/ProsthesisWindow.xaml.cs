@@ -19,6 +19,7 @@ namespace Content.Client._Wega.Prosthesis.UI
         private readonly SpriteSystem _spriteSystem = default!;
 
         public event Action<Color>? OnColorSelected;
+        public event Action<bool>? OnSynchronizationToggled;
 
         public ProsthesisWindow()
         {
@@ -27,6 +28,7 @@ namespace Content.Client._Wega.Prosthesis.UI
             _spriteSystem = _entitySystem.GetEntitySystem<SpriteSystem>();
 
             ColorSelector.OnColorChanged += SelectColor;
+            SynchronizationCheckBox.OnToggled += args => SelectSynchronization(args.Pressed);
         }
 
         private void SelectColor(Color color)
@@ -49,6 +51,16 @@ namespace Content.Client._Wega.Prosthesis.UI
             {
                 BackgroundColor = color
             };
+        }
+
+        private void SelectSynchronization(bool synchronization)
+        {
+            OnSynchronizationToggled?.Invoke(synchronization);
+        }
+
+        public void UpdateSynchronization(bool synchronization)
+        {
+            SynchronizationCheckBox.Pressed = synchronization;
         }
     }
 }
