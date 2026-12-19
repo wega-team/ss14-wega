@@ -20,7 +20,7 @@ public sealed partial class ChiurizinSystem : EntitySystem
 {
     [Dependency] private SharedTransformSystem _xform = default!;
     [Dependency] private DamageableSystem _damageable = default!;
-    [Dependency] private SharedStealthSystem _stealth = default!;
+    [Dependency] private StealthSystem _stealth = default!;
 
     private static readonly DamageSpecifier StasisHealPerSecond = new()
     {

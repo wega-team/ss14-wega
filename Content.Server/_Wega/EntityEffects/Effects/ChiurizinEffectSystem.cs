@@ -41,7 +41,7 @@ public sealed partial class ChiurizinEffectSystem : EntityEffectSystem<MetaDataC
     [Dependency] private DiseaseSystem _disease = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private AdminFrozenSystem _adminFrozen = default!;
-    [Dependency] private SharedStealthSystem _stealth = default!;
+    [Dependency] private StealthSystem _stealth = default!;
     [Dependency] private BloodstreamSystem _bloodstream = default!;
     [Dependency] private SurgerySystem _surgery = default!;
 
@@ -100,9 +100,9 @@ public sealed partial class ChiurizinEffectSystem : EntityEffectSystem<MetaDataC
             stasis.Timer = duration;
             stasis.VisualEntity = Spawn("ChiurizinStasisVisual", new EntityCoordinates(uid, Vector2.Zero));
 
-            if (TryComp<StealthComponent>(uid, out var existingStealth))
+            if (HasComp<StealthComponent>(uid))
             {
-                stasis.OriginalVisibility = _stealth.GetVisibility(uid, existingStealth);
+                stasis.OriginalVisibility = _stealth.GetVisibility(uid);
                 stasis.AddedStealth = false;
             }
             else
