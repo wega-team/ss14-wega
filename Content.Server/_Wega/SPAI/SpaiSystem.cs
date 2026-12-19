@@ -244,6 +244,7 @@ public sealed partial class SpaiSystem : EntitySystem
         args.Handled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnWeakAiApc(Entity<SpaiWeakAiCapabilityComponent> ent, ref SpaiApcDisableEvent args)
     {
         if (!TryComp<ApcComponent>(args.Target, out _))
