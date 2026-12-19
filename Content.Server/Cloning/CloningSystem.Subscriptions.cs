@@ -56,6 +56,8 @@ public sealed partial class CloningSystem
     {
         base.Initialize();
 
+        SubscriptionsInitialize(); // Corvax-Wega-Add
+
         // These are used for <see cref="CopyItem"/>.
         // Anything not copied over here gets reverted to the values the item had in its prototype.
         // This method of copying items is of course not perfect as we cannot clone every single component, which would be pretty much impossible with our ECS.
