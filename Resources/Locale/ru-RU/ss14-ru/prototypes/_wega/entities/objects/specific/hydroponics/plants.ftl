@@ -1,7 +1,5 @@
 ent-RosePlants = роза
     .desc = { ent-BasePlant.desc }
-ent-SunflowerPlants = подсолнух
-    .desc = { ent-BasePlant.desc }
 ent-ClownflowerPlants = клоунский цветок
     .desc = { ent-BasePlant.desc }
 ent-FireblossomflowerPlants = огнецвет

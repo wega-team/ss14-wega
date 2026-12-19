@@ -380,7 +380,7 @@ public sealed partial class ClientClothingSystem : ClothingSystem
 
         // temporary, until layer draw depths get added. Basically: a layer with the key "slot" is being used as a
         // bookmark to determine where in the list of layers we should insert the clothing layers.
-        var slotLayerExists = _sprite.LayerMapTryGet((equipee, sprite), slot, out var index, false);
+        var slotLayerExists = _sprite.LayerMapTryGet((equipee, sprite), GetLayerBookmark((equipee, sprite), equipment, slot), out var index, false); // Corvax-Wega-NeckGaiter-Layer
 
         // Select displacement maps
         var displacementData = inventory.Displacements.GetValueOrDefault(slot); //Default unsexed map
@@ -392,11 +392,11 @@ public sealed partial class ClientClothingSystem : ClothingSystem
             {
                 case Sex.Male:
                     if (inventory.MaleDisplacements.Count > 0)
-                        displacementData = inventory.MaleDisplacements.GetValueOrDefault(slot);
+                        displacementData = inventory.MaleDisplacements.GetValueOrDefault(slot) ?? displacementData; // Corvax-Wega-Displacement-Fix
                     break;
                 case Sex.Female:
                     if (inventory.FemaleDisplacements.Count > 0)
-                        displacementData = inventory.FemaleDisplacements.GetValueOrDefault(slot);
+                        displacementData = inventory.FemaleDisplacements.GetValueOrDefault(slot) ?? displacementData; // Corvax-Wega-Displacement-Fix
                     break;
             }
         }

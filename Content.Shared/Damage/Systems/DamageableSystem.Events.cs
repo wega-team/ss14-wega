@@ -258,7 +258,7 @@ public record struct BeforeDamageChangedEvent(DamageSpecifier Damage, EntityUid?
 ///
 ///     For example, armor.
 /// </summary>
-public sealed class DamageModifyEvent(DamageSpecifier damage, EntityUid? origin = null)
+public sealed class DamageModifyEvent(DamageSpecifier damage, EntityUid? origin = null, float armorPenetration = 0f) // Corvax-Wega-ArmorPenetration-Edit
     : EntityEventArgs, IInventoryRelayEvent
 {
     /// <inheritdoc/>
@@ -282,6 +282,15 @@ public sealed class DamageModifyEvent(DamageSpecifier damage, EntityUid? origin 
     ///     Contains the entity which caused the damage, if any was responsible.
     /// </summary>
     public readonly EntityUid? Origin = origin;
+
+    // Corvax-Wega-ArmorPenetration-Start
+    /// <summary>
+    ///     Доля защиты экипировки, игнорируемая при нанесении урона.
+    ///     Значение ограничивается диапазоном от 0 до 1.
+    ///     Не влияет на врождённые сопротивления цели.
+    /// </summary>
+    public readonly float ArmorPenetration = Math.Clamp(armorPenetration, 0f, 1f);
+    // Corvax-Wega-ArmorPenetration-End
 }
 
 /// <summary>
@@ -291,7 +300,18 @@ public sealed class DamageModifyEvent(DamageSpecifier damage, EntityUid? origin 
 /// <param name="Origin">The originator of the damage</param>
 /// <param name="InterruptsDoAfters">If the damage being dealt will interrupt do-afters</param>
 [ByRefEvent]
-public readonly record struct DamageDealtEvent(DamageSpecifier Damage, EntityUid? Origin, bool InterruptsDoAfters);
+public readonly record struct DamageDealtEvent(DamageSpecifier Damage, EntityUid? Origin, bool InterruptsDoAfters)
+{
+    /// <summary>
+    /// A cached version of <see cref="DamageSpecifier.AnyPositive"/> for <see cref="Damage"/>.
+    /// </summary>
+    public readonly bool AnyPositive = Damage.AnyPositive();
+
+    /// <summary>
+    /// A cached value of <see cref="DamageSpecifier.GetTotal"/> for <see cref="Damage"/>.
+    /// </summary>
+    public readonly FixedPoint2 Total = Damage.GetTotal();
+}
 
 [Obsolete("Will be replaced with damage-model specific events; general 'took damage' can be served by DamageDealtEvent")]
 public sealed class DamageChangedEvent : EntityEventArgs

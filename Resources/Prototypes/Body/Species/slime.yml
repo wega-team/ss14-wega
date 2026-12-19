@@ -289,7 +289,7 @@
   - type: Metabolizer
     maxReagents: 6
     metabolizerTypes: [ Slime ]
-    stages: [ Digestion, Bloodstream, Metabolites ]
+    stages: [ Metabolites, Bloodstream, Digestion ]
   # Corvax-Wega-Surgery-start
   - type: Tag
     tags:

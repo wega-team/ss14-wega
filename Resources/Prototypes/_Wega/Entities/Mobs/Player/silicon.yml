@@ -22,7 +22,7 @@
     state: std_mod
   - type: SiliconLawProvider
     laws: thiefimov
-    
+
 - type: entity
   id: PlayerBorgSyndicateMedicalBattery
   parent: BorgChassisSyndicateMedical

@@ -9,6 +9,7 @@
     - id: CigPackGreen
       prob: 0.50
     - id: ClothingHeadsetAltCargo
+    - id: ClothingNeckCargomedal
     - id: DoorRemoteCargo
     - id: AstroNavCartridge
     - id: ClothingHandsKnuckleDustersQM
@@ -18,6 +19,7 @@
     - id: FundingAllocationComputerFlatpack # Corvax-Wega
     - id: AccessConfiguratorCargo # Corvax-Wega
     - id: LandingDesignatorMining # Corvax-Wega-Lavaland
+    # - id: CandyBag # Corvax-Wega-Halloween # No Halloween
 
 - type: entity
   id: LockerQuarterMasterFilled
@@ -57,6 +59,7 @@
         max: 15
     - id: PlushieLizardJobCaptain
       prob: 0.02
+    # - id: CandyBag # Corvax-Wega-Halloween # No Halloween
     # Corvax-Start
     - id: PrinterDocFlatpack
     - id: ClothingOuterCoatCaptain
@@ -137,7 +140,7 @@
     - id: ClothingBackpackIan
       prob: 0.5
     - id: ClothingHeadsetCommand
-    - id: ClothingNeckGoldmedal
+    - id: ClothingNeckServicemedal
     - id: DoorRemoteService
     - id: HoPIDCard
     - id: WeaponDisabler
@@ -146,6 +149,7 @@
       prob: 0.02
     - id: ClothingOuterCoatHOP # Corvax-Resprite
     - id: PrinterDocFlatpack # Corvax-Printer
+    # - id: CandyBag # Corvax-Wega-Halloween # No Halloween
 
 - type: entity
   id: LockerHeadOfPersonnelFilled
@@ -170,6 +174,7 @@
     - id: ClothingEyesGlassesMeson
     - id: ClothingHandsGlovesAtmos # Corvax-Wega
     - id: ClothingHeadsetAltEngineering
+    - id: ClothingNeckEngineermedal
     - id: DoorRemoteEngineering
     - id: RPD # Corvax-Wega
     # Covrax-Wega-CombatRCD-Start
@@ -183,6 +188,7 @@
     - id: PlushieLizardJobChiefengineer
       prob: 0.02
     - id: PrinterDocFlatpack # Corvax-Printer
+    # - id: CandyBag # Corvax-Wega-Halloween # No Halloween
 
 # Hardsuit table, used for suit storage as well
 - type: entityTable
@@ -241,12 +247,14 @@
     # Standard command gear
     - id: RubberStampCMO
     - id: ClothingHeadsetAltMedical
+    - id: ClothingNeckMedicalmedal
     - id: DoorRemoteMedical
     - id: BoxEncryptionKeyMedical
     - id: BoxCMOCircuitboards
     - id: PlushieLizardJobChiefmedicalofficer
       prob: 0.02
     - id: PrinterDocFlatpack # Corvax-Printer
+    # - id: CandyBag # Corvax-Wega-Halloween # No Halloween
 
 # Hardsuit table, used for suit storage as well
 - type: entityTable
@@ -293,6 +301,7 @@
     - id: BoxRDCircuitboards
     - id: ClothingBeltUtilityFilled
     - id: ClothingHeadsetAltScience
+    - id: ClothingNeckSciencemedal
     - id: DoorRemoteResearch
     - id: HandTeleporter
     - id: RubberStampRd
@@ -301,6 +310,7 @@
     - id: PlushieLizardJobResearchdirector
       prob: 0.02
     - id: PrinterDocFlatpack # Corvax-Printer
+    # - id: CandyBag # Corvax-Wega-Halloween # No Halloween
 
 # Hardsuit table, used for suit storage as well
 - type: entityTable
@@ -350,7 +360,9 @@
       prob: 0.50
     - id: ClothingBeltSecurityFilled
     - id: ClothingEyesGlassesSecurity
+    - id: ClothingHandsGlovesCombat
     - id: ClothingHeadsetAltSecurity
+    - id: ClothingNeckSecuritymedal
     - id: ClothingOuterCoatHoSTrench
     - id: ClothingShoesBootsJack
     - id: FlashlightSeclite
@@ -371,6 +383,7 @@
     # Corvax-Wega-End
     - id: PlushieLizardJobHeadofsecurity
       prob: 0.02
+    # - id: CandyBag # Corvax-Wega-Halloween # No Halloween
     # Corvax-Start
     - id: BookBusido
     - id: SecApartmentTablet

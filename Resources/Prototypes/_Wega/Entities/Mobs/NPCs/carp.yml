@@ -33,7 +33,7 @@
       - Carp
       - DoorBumpOpener
       - CannotSuicide
-      - RiftHealAura 
+      - RiftHealAura
 
 - type: entity
   id: MobCarpHoloDragon
@@ -70,5 +70,4 @@
       - Carp
       - DoorBumpOpener
       - CannotSuicide
-      - RiftHealAura 
-         
+      - RiftHealAura

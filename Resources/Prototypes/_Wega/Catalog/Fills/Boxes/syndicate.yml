@@ -1,29 +1,31 @@
 # - type: entity
-  # id: WiretappingKit
-  # parent: [BoxCardboard, BaseSyndicateContraband]
-  # name: Wiretapping Kit
-  # suffix: Filled
-  # components:
-    # - type: StorageFill
-      # contents:
-        # - id: WiretappingServer
-          # amount: 1
-        # - id: WiretappingTerminal
-          # amount: 1
-        # - id: WiretappingCamera
-          # amount: 4
-          
+# id: WiretappingKit
+# parent: [BoxCardboard, BaseSyndicateContraband]
+# name: Wiretapping Kit
+# suffix: Filled
+# components:
+# - type: EntityTableContainerFill
+# containers:
+# storagebase: !type:AllSelector
+# children:
+# - id: WiretappingServer
+# - id: WiretappingTerminal
+# - id: WiretappingCamera
+# amount: 4
+
 - type: entity
   id: BorgKit
   parent: [BoxCardboard, BaseSyndicateContraband]
   name: cyborg Kit
   suffix: Filled
   components:
-    - type: Sprite
-      layers:
-        - state: box_of_doom
-    - type: StorageFill
-      contents:
+  - type: Sprite
+    layers:
+    - state: box_of_doom
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
         - id: ReinforcementRadioSyndicateCyborgAssault
         - id: ModuleSyndiWeapon
         - id: ModuleSyndiSupport
@@ -35,14 +37,16 @@
   name: syndi barmen Kit
   description: The Syndicate's Young Bartender's Kit consists of six Syndi-shakers for the entire company.
   components:
-    - type: Sprite
-      layers: 
-        - state: box_of_doom
-        - state: vials
-    - type: Storage
-      grid:
-      - 0,0,5,2
-    - type: StorageFill
-      contents:
+  - type: Sprite
+    layers:
+    - state: box_of_doom
+    - state: vials
+  - type: Storage
+    grid:
+    - 0,0,5,2
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
         - id: DrinkShakerSyndi
           amount: 6

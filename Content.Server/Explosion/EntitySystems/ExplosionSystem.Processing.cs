@@ -332,7 +332,6 @@ public sealed partial class ExplosionSystem
 
         foreach (var (uid, xform) in state.Item1)
         {
-            processed.Add(uid);
             ProcessEntity(uid, epicenter, damage, throwForce, id, xform, fireStacks, cause);
         }
 
@@ -364,7 +363,10 @@ public sealed partial class ExplosionSystem
         {
             // parented directly to the map, use local position
             if (state.GridBox.Contains(Vector2.Transform(xform.LocalPosition, state.InvSpaceMatrix)))
+            {
+                state.Processed.Add(uid);
                 state.List.Add((uid, xform));
+            }
 
             return true;
         }
@@ -372,7 +374,10 @@ public sealed partial class ExplosionSystem
         // finally check if it intersects our tile
         var wpos = state.System.GetWorldPosition(xform);
         if (state.GridBox.Contains(Vector2.Transform(wpos, state.InvSpaceMatrix)))
+        {
+            state.Processed.Add(uid);
             state.List.Add((uid, xform));
+        }
 
         return true;
     }
@@ -457,12 +462,12 @@ public sealed partial class ExplosionSystem
                     continue;
 
                 // TODO EXPLOSIONS turn explosions into entities, and pass the the entity in as the damage origin.
-                _damageableSystem.ChangeDamage((entity, damageable), damage);
+                var dealt = _damageableSystem.ChangeDamage((entity, damageable), damage); // Corvax-Wega-HE-Fix
 
-                // Corvax-Wega-Surgery-start
-                if (damage.GetTotal() > 100f && HasComp<BodyComponent>(entity))
-                    _surgery.ExplosionLimbLoss(entity, damage.GetTotal());
-                // Corvax-Wega-Surgery-end
+                // Corvax-Wega-HE-Fix-start
+                if (HasComp<BodyComponent>(entity))
+                    _surgery.ExplosionLimbLoss(entity, dealt.GetTotal());
+                // Corvax-Wega-HE-Fix-end
 
                 if (_actorQuery.HasComp(entity))
                 {
@@ -480,8 +485,8 @@ public sealed partial class ExplosionSystem
         {
             if (_flammableQuery.TryGetComponent(uid, out var flammable))
             {
-                flammable.FireStacks += fireStacksOnIgnite.Value;
-                _flammableSystem.Ignite(uid, uid, flammable);
+                _flammableSystem.AdjustFireStacks((uid, flammable), fireStacksOnIgnite.Value);
+                _flammableSystem.Ignite((uid, flammable), uid);
             }
         }
 

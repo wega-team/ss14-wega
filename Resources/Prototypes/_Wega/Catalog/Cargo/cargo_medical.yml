@@ -27,7 +27,7 @@
   cost: 2500
   category: cargoproduct-category-name-medical
   group: market
-  
+
 - type: cargoProduct
   id: CrateBoxPillCanisterBurn
   icon:
@@ -37,7 +37,7 @@
   cost: 2500
   category: cargoproduct-category-name-medical
   group: market
-  
+
 - type: cargoProduct
   id: CrateBoxPillCanisterToxin
   icon:
@@ -47,7 +47,7 @@
   cost: 2500
   category: cargoproduct-category-name-medical
   group: market
-  
+
 - type: cargoProduct
   id: CrateBoxPillCanisterOxyg
   icon:
@@ -57,7 +57,7 @@
   cost: 2500
   category: cargoproduct-category-name-medical
   group: market
-  
+
 - type: cargoProduct
   id: CrateBoxPillCanisterPro
   icon:
@@ -67,7 +67,7 @@
   cost: 5000
   category: cargoproduct-category-name-medical
   group: market
-  
+
 - type: cargoProduct
   id: CrateBoxPillCanisterAll
   icon:
@@ -83,11 +83,11 @@
   # icon:
     # sprite: Objects/Misc/module.rsi
     # state: cpu_medical
-  # product: CrateCloningConsoleFlatpack  
+  # product: CrateCloningConsoleFlatpack
   # cost: 15000
   # category: cargoproduct-category-name-medical
   # group: market
-  
+
 # - type: cargoProduct
   # id: CrateCloningPodFlatpack
   # icon:
@@ -97,7 +97,7 @@
   # cost: 15000
   # category: cargoproduct-category-name-medical
   # group: market
-  
+
 # - type: cargoProduct
   # id: CrateCloneSet
   # icon:
@@ -107,18 +107,3 @@
   # cost: 35000
   # category: cargoproduct-category-name-medical
   # group: market
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

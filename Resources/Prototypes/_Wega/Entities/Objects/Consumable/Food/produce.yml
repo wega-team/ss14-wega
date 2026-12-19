@@ -31,7 +31,7 @@
     - HEAD
     quickEquip: false
   - type: Sprite
-    sprite: _Wega/Objects/Specific/Hydroponics/sunflower.rsi
+    sprite: Objects/Specific/Hydroponics/sunflower.rsi
     state: produce
   - type: Produce
     plantId: SunflowerPlants

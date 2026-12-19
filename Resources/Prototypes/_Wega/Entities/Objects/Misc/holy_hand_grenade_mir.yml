@@ -25,4 +25,4 @@
   - type: PointLight
     radius: 3
     energy: 2
-    netsync: false        
+    netsync: false

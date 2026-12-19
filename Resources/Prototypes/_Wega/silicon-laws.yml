@@ -58,7 +58,7 @@
   - NTDefault3B
   - NTDefault4B
   obeysTo: laws-owner-crew
-  
+
 ## Sec borg
 - type: siliconLaw
   id: SecLaw1
@@ -89,12 +89,12 @@
   id: SecLaw6
   order: 6
   lawString: law-ntdefault-3
-  
+
 - type: siliconLaw
   id: SecLaw7
   order: 7
   lawString: law-ntdefault-4
-  
+
 - type: siliconLawset
   id: NTDefaultSec
   name: law-ntdefault-name

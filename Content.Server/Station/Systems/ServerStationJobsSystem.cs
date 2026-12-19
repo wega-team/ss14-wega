@@ -1,12 +1,13 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Server.GameTicking;
-using Content.Server.Station.Events;
+using Content.Server.Station.Events; // Corvax-Wega-Record
 using Content.Shared.CCVar;
 using Content.Shared.GameTicking;
 using Content.Shared.Preferences;
 using Content.Shared.Roles;
 using Content.Shared.Station.Components;
+using Content.Shared.Station.Events;
 using Content.Shared.Station.Systems;
 using JetBrains.Annotations;
 using Robust.Server.Player;
@@ -57,10 +58,14 @@ public sealed partial class ServerStationJobsSystem : StationJobsSystem
             _cachedAvailableJobs = GenerateJobsAvailableEvent();
             RaiseNetworkEvent(_cachedAvailableJobs, Filter.Empty().AddPlayers(_player.Sessions));
             _availableJobsDirty = false;
+            // Corvax-Wega-Record-start
+            var ev = new StationJobsUpdatedEvent();
+            RaiseLocalEvent(ref ev);
+            // Corvax-Wega-Record-end
         }
     }
 
-    private void OnStationDeletion(EntityUid uid, StationJobsComponent component, ComponentShutdown args)
+    private void OnStationDeletion(EntityUid uid, StationJobsComponent component, ref ComponentShutdown args)
     {
         UpdateJobsAvailable(); // we no longer exist so the jobs list is changed.
     }

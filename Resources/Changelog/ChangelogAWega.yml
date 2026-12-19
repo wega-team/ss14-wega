@@ -1830,3 +1830,147 @@ Entries:
   id: 235
   time: '2026-11-07T17:24:24Z'
   url: https://github.com/wega-team/ss14-wega/pull/595
+- author: Ja4zuk0
+  changes:
+  - type: Add
+    message: Добавлена поддержка пробития брони для оружия ближнего боя.
+  - type: Tweak
+    message: Гемомансер и гаргантюа больше не могут использовать огнестрельное оружие.
+  - type: Tweak
+    message: Переработаны способности BloodSwell и рывок гаргантюа.
+  - type: Tweak
+    message: Изменены правила появления антагонистов и игровые режимы.
+  id: 236
+  time: '2026-11-14T08:47:26Z'
+  url: https://github.com/wega-team/ss14-wega/pull/583
+- author: ElusiveTheDrake
+  changes:
+  - type: Tweak
+    message: Тенекины теперь не могут ставить порталы рядом с другими порталами
+  - type: Fix
+    message: Тенекины теперь не могут переносить существ через свои порталы
+  id: 237
+  time: '2026-11-22T12:45:27Z'
+  url: https://github.com/wega-team/ss14-wega/pull/602
+- author: ddepsadd
+  changes:
+  - type: Add
+    message: 'Шахтёрский МОД-костюм получил встроенный модуль "Пепельное покрытие": на лаве и айсмуне даёт броню и не замедляет, лучше держит взрывы и защищает от погоды. @liquiduser4rl толстый.'
+  - type: Tweak
+    message: В собранном шахтёрском МОД-костюме модуль хранения заменён на большой.
+  id: 238
+  time: '2026-11-22T13:03:10Z'
+  url: https://github.com/wega-team/ss14-wega/pull/600
+- author: GaMEWAR360
+  changes:
+  - type: Add
+    message: Новые глазные импланты и их изучение!
+  - type: Add
+    message: В фабрикатор биокубов добавлены все кубы предков рас!
+  - type: Tweak
+    message: Экстрактор имплантов вновь способен извлекать импланты, однако теперь только НТшные и которые являются подкожными.
+  id: 239
+  time: '2026-11-22T13:05:34Z'
+  url: https://github.com/wega-team/ss14-wega/pull/601
+- author: Lo1lolo-byte
+  changes:
+  - type: Fix
+    message: имплант подчинения снова подчиняет — работают блокировки самоимпланта, трупа и mindshield, цель получает задачу и эффекты
+  id: 240
+  time: '2026-11-22T22:01:25Z'
+  url: https://github.com/wega-team/ss14-wega/pull/599
+- author: SvarshikSatanist
+  changes:
+  - type: Remove
+    message: Удалено веселье!
+  id: 241
+  time: '2026-12-01T10:37:20Z'
+  url: https://github.com/wega-team/ss14-wega/pull/606
+- author: GaMEWAR360
+  changes:
+  - type: Tweak
+    message: Ближнее оружие для СБ боргов, теперь у него две вариации шок-дубинок. Турельный модуль теперь работает по режимам, вместо селектора.
+  - type: Tweak
+    message: Хирургические модули боргов ( обычного и синди ) теперь имеют хирургический омнитул и проектор операционнных столов, сам проектор может работать как монитор сканера тела.
+  id: 242
+  time: '2026-12-17T17:48:28Z'
+  url: https://github.com/wega-team/ss14-wega/pull/605
+- author: ddepsadd
+  changes:
+  - type: Fix
+    message: Шейный гетр больше не перекрывает волосы.
+  id: 243
+  time: '2026-12-17T18:06:29Z'
+  url: https://github.com/wega-team/ss14-wega/pull/614
+- author: ddepsadd
+  changes:
+  - type: Fix
+    message: Одежда на самках вульп садится по фигуре.
+  - type: Fix
+    message: Плащи у вульп не накладываются на ботинки.
+  - type: Fix
+    message: Хвосты спереди рисуются за телом, а не поверх ног и одежды.
+  - type: Tweak
+    message: Носки на лапах разделены по конечностям и красятся. Выберите их заново.
+  - type: Add
+    message: Вульпы храпят и стонут.
+  id: 244
+  time: '2026-12-18T15:43:09Z'
+  url: https://github.com/wega-team/ss14-wega/pull/616
+- author: Golubgik
+  changes:
+  - type: Add
+    message: Новая способность генокрада, позволяющая ему отращивать недостающие конечности и органы
+  id: 245
+  time: '2026-12-19T08:42:29Z'
+  url: https://github.com/wega-team/ss14-wega/pull/611
+- author: ddepsadd
+  changes:
+  - type: Tweak
+    message: Ксеноборги теперь могут выпасть основным режимом в крупном секрете.
+  - type: Tweak
+    message: Режим ксеноборгов доступен от 20 игроков вместо 30.
+  - type: Tweak
+    message: 'Количество ксеноборгов на старте зависит от онлайна: 2 при онлайне до 40, 3 при 40–49, 4 при 50+.'
+  - type: Add
+    message: Квота по бананам.
+  id: 246
+  time: '2026-12-19T08:45:25Z'
+  url: https://github.com/wega-team/ss14-wega/pull/612
+- author: ddepsadd
+  changes:
+  - type: Tweak
+    message: Изменён баланс станнера.
+  id: 247
+  time: '2026-12-19T08:45:59Z'
+  url: https://github.com/wega-team/ss14-wega/pull/613
+- author: ddepsadd
+  changes:
+  - type: Fix
+    message: Капитан и ГП снова могут управлять слотами должностей через консоль станционного учёта.
+  id: 248
+  time: '2026-12-19T14:52:42Z'
+  url: https://github.com/wega-team/ss14-wega/pull/615
+- author: ddepsadd
+  changes:
+  - type: Fix
+    message: Взрывы теперь не так сильно отрывают конечности.
+  id: 249
+  time: '2026-12-19T14:53:52Z'
+  url: https://github.com/wega-team/ss14-wega/pull/618
+- author: ddepsadd
+  changes:
+  - type: Tweak
+    message: Корабельные орудия стреляют только закреплёнными и с питанием от ЛВ-сети. Пиратской пушке питание не нужно.
+  id: 250
+  time: '2026-12-19T14:54:44Z'
+  url: https://github.com/wega-team/ss14-wega/pull/619
+- author: Kirill2253
+  changes:
+  - type: Add
+    message: СпИИ было добавлено прослушивание всех радиочастот, а также новые приложения в магазине - термальное зрение, худ СБ, слабые возможности ИИ, доступ к изменениям записей СБ, инъектор с различными лекарствами и доступ к камерам
+  - type: Tweak
+    message: Цена СпИИ была изменена на 7 ТК
+  id: 251
+  time: '2026-12-19T17:12:33Z'
+  url: https://github.com/wega-team/ss14-wega/pull/450

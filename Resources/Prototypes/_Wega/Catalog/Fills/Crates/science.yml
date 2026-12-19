@@ -4,9 +4,10 @@
   name: crate with box dna disks
   description: Contains BoxDnaFisk for save genoms.
   components:
-  - type: StorageFill
-    contents:
-      - id: BoxDnaFisk
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: BoxDnaFisk
 
 - type: entity
   id: CrateRNDServerFlatpack
@@ -14,9 +15,10 @@
   name: RnD server flatpack
   description: Contains a flatpack of a RnD server. Requires Science access to open.
   components:
-  - type: StorageFill
-    contents:
-    - id: RNDServerFlatpack
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: RNDServerFlatpack
 
 - type: entity
   id: CrateMiningServerMAXFlatpack
@@ -24,31 +26,35 @@
   name: mining servers and console flatpack
   description: Contains a flatpack of a mining servers and console.
   components:
-  - type: StorageFill
-    contents:
-    - id: MiningServerFlatpack
-      amount: 2
-    - id: MiningMonitoringConsoleFlatpack
-    
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: MiningServerFlatpack
+          amount: 2
+        - id: MiningMonitoringConsoleFlatpack
+
 - type: entity
   id: CrateMiningServerFlatpack
   parent: CrateScience
   name: mining server flatpack
   description: Contains a flatpack of a mining server.
   components:
-  - type: StorageFill
-    contents:
-    - id: MiningServerFlatpack
-    
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: MiningServerFlatpack
+
 - type: entity
   id: CrateGeneticAncestorCube
   parent: CrateScienceSecure
   name: genetic ancestor cube crate
   description: A crate containing single box of cubes of genetic ancestors. Requires Science access to open.
   components:
-  - type: StorageFill
-    contents:
-      - id: GeneticAncestorCubeBox
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: GeneticAncestorCubeBox
 
 - type: entity
   id: CrateMedkitAndroid
@@ -56,16 +62,18 @@
   name: crate with medkit for anroid
   description: Contains medkit for anroid.
   components:
-  - type: StorageFill
-    contents:
-      - id: MedkitAndroidFilled
-      
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: MedkitAndroidFilled
+
 - type: entity
   id: CrateMedkitAndroidBlack
   parent: CrateScience
   name: crate with box dna disks
   description: Contains black medkit for anroid.
   components:
-  - type: StorageFill
-    contents:
-      - id: MedkitAndroidBlackFilled
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: MedkitAndroidBlackFilled

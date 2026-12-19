@@ -17,6 +17,11 @@
     soundGroups:
       Brute:
         collection: GlassSmack
+  - type: RangedDamageSound
+    soundGroups:
+      Brute:
+        collection:
+          GlassBulletImpact
   - type: WallMount
     arc: 360 # interact despite grilles
   - type: Tag
@@ -142,9 +147,11 @@
   - type: IconSmooth
     key: windows-tinted
     states:
-    - !type:CardinalCornerSpriteSmoothing
-      mask: [ windows-tinted ]
-      altMask:
+    # Corvax-Wega-Stylish-Edit-start
+    - !type:CornerSpriteSmoothing
+      mask:
+      - windows-tinted
+    # Corvax-Wega-Stylish-Edit-end
       - windows
       - windows-reinf
       - windows-plasma

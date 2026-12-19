@@ -43,19 +43,21 @@
     tags:
     - BoxCardboard
     - BoxHug
-  - type: StorageFill
-    contents:
-      - id: AnomalyCorePyroclastic
-      - id: AnomalyCoreGravity
-      - id: AnomalyCoreIce
-      - id: AnomalyCoreFlesh
-      - id: AnomalyCoreLiquid
-      - id: AnomalyCoreRock
-      - id: AnomalyCoreBluespace
-      - id: AnomalyCoreElectricity
-      - id: AnomalyCoreFlora
-      - id: AnomalyCoreShadow
-      - id: AnomalyCoreTech
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: AnomalyCorePyroclastic
+        - id: AnomalyCoreGravity
+        - id: AnomalyCoreIce
+        - id: AnomalyCoreFlesh
+        - id: AnomalyCoreLiquid
+        - id: AnomalyCoreRock
+        - id: AnomalyCoreBluespace
+        - id: AnomalyCoreElectricity
+        - id: AnomalyCoreFlora
+        - id: AnomalyCoreShadow
+        - id: AnomalyCoreTech
   - type: Storage
     maxItemSize: Ginormous
     grid:

@@ -1,3 +1,4 @@
+using Content.Shared.Audio;
 using Content.Shared.Mind;
 using Content.Shared.StatusIcon;
 using Robust.Shared.Audio;
@@ -105,7 +106,7 @@ public sealed partial class BloodRitualDimensionalRendingComponent : Component
 
     public float NextTimeTick { get; set; }
 
-    [DataField("ritualMusic")]
+    [DataField, AllowStereo]
     public SoundSpecifier RitualMusic = new SoundCollectionSpecifier("BloodCultMusic");
 
     public bool SoundPlayed;

@@ -83,7 +83,7 @@
       tags:
         - Mop
         - MopAdv
-        
+
 - type: entity
   parent: BaseItem
   id: BorgGeneratorBoxLight
