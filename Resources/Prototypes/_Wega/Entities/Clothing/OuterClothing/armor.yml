@@ -403,3 +403,36 @@
   - type: Construction
     graph: GodslayerArmour
     node: armour
+
+- type: entity
+  parent: [ ClothingOuterBaseLarge, AllowSuitStorageClothing ]
+  id: ClothingOuterArmorBoneSave
+  suffix: Fake
+  name: bone armor
+  description: Sits on you like a second skin.
+  components:
+  - type: Sprite
+    sprite: Clothing/OuterClothing/Armor/bone_armor.rsi
+  - type: Clothing
+    sprite: Clothing/OuterClothing/Armor/bone_armor.rsi
+  - type: GroupExamine
+  - type: Construction
+    graph: BoneArmor
+    node: armor
+  - type: ProtectedFromStepTriggers
+    slots: WITHOUT_POCKET
+
+- type: entity
+  parent: ClothingOuterBaseLarge
+  id: ClothingOuterSuitSpaceNinjaSave
+  suffix: Fake
+  name: space ninja suit
+  description: This black technologically advanced, cybernetically-enhanced suit provides many abilities like invisibility or teleportation.
+  components:
+  - type: Sprite
+    sprite: Clothing/OuterClothing/Suits/spaceninja.rsi
+  - type: Clothing
+    sprite: Clothing/OuterClothing/Suits/spaceninja.rsi
+  - type: HideLayerClothing
+    slots:
+    - Tail

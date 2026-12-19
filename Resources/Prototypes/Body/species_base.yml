@@ -168,6 +168,8 @@
   - type: MagbootsUser # Corvax-Wega-AdvMagboots
   - type: RandomPrice
     maxRandomPrice: 20000
+  - type: KillTracker
+    killState: Dead
   - type: Tag
     tags:
     - CanPilot

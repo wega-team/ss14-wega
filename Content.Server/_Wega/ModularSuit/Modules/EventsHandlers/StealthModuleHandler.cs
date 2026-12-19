@@ -1,18 +1,12 @@
 using Content.Shared.Modular.Suit;
 using Content.Shared.Stealth;
 using Content.Shared.Stealth.Components;
-using Content.Shared.Interaction;
-using Content.Shared.Physics;
-using Robust.Shared.Serialization;
-using Robust.Shared.Map;
 
 namespace Content.Server.Modular.Suit;
 
 public sealed partial class StealthModuleHandler : ModuleActionHandler
 {
-    [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private SharedInteractionSystem _interaction = default!;
-    [Dependency] private SharedStealthSystem _stealth = default!;
+    [Dependency] private StealthSystem _stealth = default!;
 
 
     public override void Initialize()
@@ -50,7 +44,7 @@ public sealed partial class StealthModuleHandler : ModuleActionHandler
         if (!TryComp<StealthComponent>(user, out var stealth))
         {
             stealth = EnsureComp<StealthComponent>(user);
-            _stealth.SetVisibility(user, strong, stealth);
+            _stealth.SetVisibility(user, strong);
             _stealth.SetEnabled(user, false, stealth);
         }
 

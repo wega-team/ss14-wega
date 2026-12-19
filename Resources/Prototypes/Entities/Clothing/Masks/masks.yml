@@ -646,6 +646,10 @@
     dirtState: gaiter
     equippedDirtState: equipped-gaiter
   # Corvax-Wega-Dirtable-end
+  # Corvax-Wega-NeckGaiter-Layer-start
+  - type: ClothingLayerBookmark
+    layer: maskUnderHair
+  # Corvax-Wega-NeckGaiter-Layer-end
 
 - type: entity
   parent: ClothingMaskNeckGaiter

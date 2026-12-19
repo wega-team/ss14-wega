@@ -4,7 +4,9 @@
   name: uranium sheet crate
   description: 30 sheets of uranium, packed with care.
   components:
-  - type: StorageFill
-    contents:
-      - id: SheetUranium
-        amount: 1
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: SheetUranium
+          amount: 1

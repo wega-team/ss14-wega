@@ -10,6 +10,7 @@ using Robust.Shared.Enums;
 using Content.Server.Popups;
 using Robust.Server.Audio;
 using Content.Shared.Corvax.TTS;
+using Robust.Shared.Prototypes;
 
 namespace Content.Server._Wega.Android;
 
@@ -26,15 +27,15 @@ public sealed partial class AndroidFrameSystem : SharedAndroidFrameSystem
     public override void Initialize()
     {
         base.Initialize();
-
-        SubscribeLocalEvent<AndroidFrameComponent, ComponentInit>(OnInit);
-        Subs.BuiEvents<AndroidFrameComponent>(AndroidConstructUiKey.Key, subs =>
+        Subs.BuiEvents<AndroidFrameComponent>(AndroidConstructUiKey.Key,
+            subs =>
         {
             subs.Event<AndroidConstructEditMessage>(OnEditUiMessage);
             subs.Event<AndroidConstructAssembleMessage>(OnAssembleUiMessage);
         });
     }
 
+    [SubscribeLocalEvent]
     private void OnInit(EntityUid uid, AndroidFrameComponent component, ComponentInit args)
     {
         if (!ProtoMan.Resolve(component.Species, out var species))
@@ -73,12 +74,19 @@ public sealed partial class AndroidFrameSystem : SharedAndroidFrameSystem
             return false;
 
         var profile = component.Profile;
-
         switch (profile.Sex)
         {
-            case Sex.Male: profile = profile.WithGender(Gender.Male); break;
-            case Sex.Female: profile = profile.WithGender(Gender.Female); break;
-            default: profile = profile.WithGender(Gender.Neuter); break;
+            case Sex.Male:
+                profile = profile.WithGender(Gender.Male);
+                break;
+
+            case Sex.Female:
+                profile = profile.WithGender(Gender.Female);
+                break;
+
+            default:
+                profile = profile.WithGender(Gender.Neuter);
+                break;
         }
 
         var speciesEntity = Spawn(species.Prototype, Transform(uid).Coordinates);
@@ -87,7 +95,7 @@ public sealed partial class AndroidFrameSystem : SharedAndroidFrameSystem
         _metaData.SetEntityName(speciesEntity, profile.Name);
 
         var tts = EnsureComp<TTSComponent>(speciesEntity);
-        string voice = profile.Sex switch
+        ProtoId<TTSVoicePrototype> voice = profile.Sex switch
         {
             Sex.Female => "Alyx_Alyx",
             _ => "Wheatley"
@@ -95,11 +103,14 @@ public sealed partial class AndroidFrameSystem : SharedAndroidFrameSystem
         tts.VoicePrototypeId = voice;
 
         // Replace Battery
-        if (TryComp<PowerCellSlotComponent>(speciesEntity, out var cellComp) && battery.HasValue &&
-            _container.TryGetContainer(speciesEntity, cellComp.CellSlotId, out var cellSlot))
+        if (TryComp<PowerCellSlotComponent>(speciesEntity, out var cellComp) && battery.HasValue
+            && _container.TryGetContainer(speciesEntity, cellComp.CellSlotId, out var cellSlot))
         {
             foreach (var toDelete in cellSlot.ContainedEntities)
+            {
                 Del(toDelete);
+            }
+
             _container.Insert(battery.Value, cellSlot, force: true);
         }
 

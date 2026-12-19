@@ -1,6 +1,6 @@
 - type: accessGroup
   id: AllAccess
-  name: all-access-group # Corvax-Wega-Add
+  name: id-card-access-group-all-access
   consoleAvaible: true # Corvax-Wega-Add
   tags:
   - EmergencyShuttleRepealAll
@@ -40,5 +40,6 @@
 
 - type: accessGroup
   id: General
+  name: id-card-access-group-general
   tags:
   - Maintenance
