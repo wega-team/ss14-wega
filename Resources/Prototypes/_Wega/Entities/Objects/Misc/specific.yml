@@ -17,7 +17,8 @@
     whitelist:
       tags:
       - Lollipops
-  - type: StorageFill
-    contents:
-    - id: FoodProduceLollipopMedRandom
-      amount: 80
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+      - id: FoodProduceLollipopMedRandom
+        amount: 80
