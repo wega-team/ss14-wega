@@ -80,7 +80,7 @@
     flameSound:
       path: /Audio/_Wega/Weapons/Guns/Gunshots/fl_flamethrow.ogg
       params:
-        volume: 0.5 #громко пизда
+        volume: -2
   - type: Sprite
     sprite: _Wega/Objects/Weapons/Guns/Pistols/phantomliberty.rsi
     layers:
