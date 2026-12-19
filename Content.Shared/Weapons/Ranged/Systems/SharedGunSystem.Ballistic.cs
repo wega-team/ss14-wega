@@ -8,6 +8,7 @@ using Content.Shared.Stacks;
 using Content.Shared.Verbs;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
+using Content.Shared.Mind.Components; //Corvax-Wega-Add
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
 using Robust.Shared.Serialization;
@@ -452,7 +453,23 @@ public abstract partial class SharedGunSystem
         }
 
         //Corvax-Wega-Edit-Start
-        if (_netManager.IsServer)
+        EntityUid? user = null;
+        var parent = entity.Owner;
+
+        while (Containers.TryGetContainingContainer(parent, out var container))
+        {
+            parent = container.Owner;
+
+            if (!HasComp<MindContainerComponent>(parent))
+                continue;
+
+            user = parent;
+            break;
+        }
+
+        if (user.HasValue)
+            Audio.PlayPredicted(entity.Comp2.RechargeSound, entity, user);
+        else if (_netManager.IsServer)
             Audio.PlayPvs(entity.Comp2.RechargeSound, entity);
         //Corvax-Wega-Edit-End
 

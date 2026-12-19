@@ -89,6 +89,10 @@
   - type: Appearance
   - type: Item
     size: Small
+    shape:
+    - 0,0,1,0
+    - 0,1,0,1
+    storedOffset: 0,-4
   - type: Clothing
     sprite: _Wega/Objects/Weapons/Guns/Pistols/phantomliberty.rsi
     quickEquip: false
