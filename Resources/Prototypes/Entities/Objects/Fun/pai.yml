@@ -150,6 +150,7 @@
     - Service
     - Supply
     - Syndicate
+  # Corvax-Wega-SPAI-start
   - type: UserInterface
     interfaces:
       enum.StoreUiKey.Key:
@@ -189,6 +190,7 @@
   - type: SurveillanceCameraMonitor
   - type: CriminalRecordsConsole
     suppressStatusRadio: true
+  # Corvax-Wega-SPAI-end
   - type: Appearance
   - type: GenericVisualizer
     visuals:
