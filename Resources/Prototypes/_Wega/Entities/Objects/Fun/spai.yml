@@ -90,8 +90,6 @@
   - type: InstantAction
     event: !type:SpaiInstallChemInjectorEvent
 
-# Открыть панель инъектора (выдаётся после установки)
-
 - type: entity
   parent: BaseMentalAction
   id: ActionSPAIChemInjectorOpen
