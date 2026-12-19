@@ -159,7 +159,7 @@
   icon: { sprite: /Textures/Objects/Fun/pai.rsi, state: syndicate-icon-pai-off }
   productEntity: SyndicatePersonalAI
   cost:
-    Telecrystal: 7
+    Telecrystal: 7 # Corvax-Wega-SPAI-Edit
   categories:
     - UplinkAllies
   conditions:
