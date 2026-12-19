@@ -211,6 +211,7 @@ public sealed partial class SpaiSystem : EntitySystem
         args.Handled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnWeakAiBolt(Entity<SpaiWeakAiCapabilityComponent> ent, ref SpaiAirlockBoltEvent args)
     {
         if (!TryComp<DoorBoltComponent>(args.Target, out var bolts))
