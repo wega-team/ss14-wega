@@ -124,6 +124,7 @@ public sealed partial class SpaiSystem : EntitySystem
             EnsureComp<ShowJobIconsComponent>(ent.Owner);
             EnsureComp<ShowMindShieldIconsComponent>(ent.Owner);
             EnsureComp<ShowHealthIconsComponent>(ent.Owner);
+
             _popup.PopupEntity(Loc.GetString("spai-sec-hud-on"), ent.Owner, ent.Owner);
         }
         args.Handled = true;
