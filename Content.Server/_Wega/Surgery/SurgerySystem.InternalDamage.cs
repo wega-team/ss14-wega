@@ -36,6 +36,17 @@ public sealed partial class SurgerySystem
 
     private static readonly SoundSpecifier GibSound = new SoundPathSpecifier("/Audio/Effects/gib3.ogg");
 
+    private const float LimbLossDamageThreshold = 60f;
+    private const float LimbLossDamageRange = 90f;
+    private const float LimbLossMaxChance = 0.6f;
+    private const float SecondLimbLossModifier = 0.5f;
+
+    public static float GetExplosionLimbLossChance(float damage)
+    {
+        var t = Math.Clamp((damage - LimbLossDamageThreshold) / LimbLossDamageRange, 0f, 1f);
+        return t * t * LimbLossMaxChance;
+    }
+
     private void InternalDamageInitialize()
     {
         SubscribeLocalEvent<OperatedComponent, OrganRemovedFromEvent>(OnOrganRemoved);
@@ -255,6 +266,10 @@ public sealed partial class SurgerySystem
         if (!HasComp<OperatedComponent>(patient) || HasComp<GodmodeComponent>(patient))
             return;
 
+        var chance = GetExplosionLimbLossChance(damage.Float());
+        if (!_random.Prob(chance))
+            return;
+
         if (!TryComp<BodyComponent>(patient, out var body) || body.Organs == null)
             return;
 
@@ -276,7 +291,7 @@ public sealed partial class SurgerySystem
         if (limbs.Count == 0)
             return;
 
-        int limbsToRemove = damage > 200f ? 2 : 1;
+        var limbsToRemove = _random.Prob(chance * SecondLimbLossModifier) ? 2 : 1;
         for (int i = 0; i < limbsToRemove && limbs.Count > 0; i++)
         {
             var limbToRemove = _random.Pick(limbs);
