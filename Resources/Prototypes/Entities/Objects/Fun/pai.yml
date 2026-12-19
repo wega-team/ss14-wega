@@ -141,6 +141,7 @@
   - type: IntrinsicRadioReceiver
   - type: ActiveRadio
     channels:
+    # Corvax-Wega-SPAI-Edit-start
     - Common
     - Command
     - Engineering
@@ -149,6 +150,7 @@
     - Security
     - Service
     - Supply
+    # Corvax-Wega-SPAI-Edit-end
     - Syndicate
   # Corvax-Wega-SPAI-start
   - type: UserInterface
