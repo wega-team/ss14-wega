@@ -140,6 +140,9 @@
   description: A biomechanical capsule that reconstructs a ninja's body from cellular memory.
   components:
   - type: NinjaCloningCapsule
+  - type: ContainerContainer
+    containers:
+      ninja-cloning-body: !type:ContainerSlot {}
   - type: Clickable
   - type: InteractionOutline
   - type: Transform
