@@ -59,23 +59,11 @@ public sealed partial class SpaiSystem : EntitySystem
 
     public override void Initialize()
     {
-        base.Initialize();
-
-        SubscribeLocalEvent<PAIComponent, SpaiToggleSecurityHudEvent>(OnToggleSecurityHud);
-        SubscribeLocalEvent<PAIComponent, SpaiInstallChemInjectorEvent>(OnInstallChemInjector);
-        SubscribeLocalEvent<PAIComponent, SpaiInstallWeakAiEvent>(OnInstallWeakAi);
-
         Subs.BuiEvents<SpaiChemInjectorComponent>(SpaiChemInjectorUiKey.Key, subs =>
         {
             subs.Event<BoundUIOpenedEvent>(OnChemInjectorUiOpened);
             subs.Event<SpaiChemInjectorInjectMessage>(OnChemInjectorMessage);
         });
-
-        SubscribeLocalEvent<SpaiWeakAiCapabilityComponent, SpaiToggleDoorEvent>(OnWeakAiToggleDoor);
-        SubscribeLocalEvent<SpaiWeakAiCapabilityComponent, SpaiAirlockElectrifyEvent>(OnWeakAiElectrify);
-        SubscribeLocalEvent<SpaiWeakAiCapabilityComponent, SpaiAirlockBoltEvent>(OnWeakAiBolt);
-        SubscribeLocalEvent<SpaiWeakAiCapabilityComponent, SpaiAirlockEmergencyAccessEvent>(OnWeakAiEmergencyAccess);
-        SubscribeLocalEvent<SpaiWeakAiCapabilityComponent, SpaiApcDisableEvent>(OnWeakAiApc);
     }
 
     public override void Update(float frameTime)
