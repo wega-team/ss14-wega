@@ -222,6 +222,7 @@ public sealed partial class SpaiSystem : EntitySystem
         args.Handled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnWeakAiElectrify(Entity<SpaiWeakAiCapabilityComponent> ent, ref SpaiAirlockElectrifyEvent args)
     {
         if (!TryComp<ElectrifiedComponent>(args.Target, out var electrified))
