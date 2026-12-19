@@ -75,14 +75,30 @@ public sealed partial class SpaiSystem : EntitySystem
         while (query.MoveNext(out var uid, out var comp))
         {
             if (comp.Energy >= comp.EnergyMax)
+            {
+                if (comp.RefillAccumulator != 0f)
+                {
+                    comp.RefillAccumulator = 0f;
+                    Dirty(uid, comp);
+                }
+
+                continue;
+            }
+
+            if (comp.RefillIntervalSeconds <= 0f)
                 continue;
 
             comp.RefillAccumulator += frameTime;
             if (comp.RefillAccumulator < comp.RefillIntervalSeconds)
                 continue;
 
-            comp.RefillAccumulator -= comp.RefillIntervalSeconds;
-            comp.Energy = Math.Min(comp.Energy + comp.EnergyPerRefill, comp.EnergyMax);
+            comp.RefillAccumulator = 0f;
+
+            var newEnergy = Math.Min(comp.Energy + comp.EnergyPerRefill, comp.EnergyMax);
+            if (newEnergy == comp.Energy)
+                continue;
+
+            comp.Energy = newEnergy;
             Dirty(uid, comp);
 
             if (_ui.IsUiOpen(uid, SpaiChemInjectorUiKey.Key))
