@@ -57,8 +57,10 @@ public sealed partial class ServerStationJobsSystem : StationJobsSystem
             _cachedAvailableJobs = GenerateJobsAvailableEvent();
             RaiseNetworkEvent(_cachedAvailableJobs, Filter.Empty().AddPlayers(_player.Sessions));
             _availableJobsDirty = false;
+            // Corvax-Wega-Record-start
             var ev = new StationJobsUpdatedEvent();
             RaiseLocalEvent(ref ev);
+            // Corvax-Wega-Record-end
         }
     }
 

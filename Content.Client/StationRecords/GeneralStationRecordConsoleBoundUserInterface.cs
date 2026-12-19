@@ -25,7 +25,7 @@ public sealed partial class GeneralStationRecordConsoleBoundUserInterface : Boun
         _window.OnKeySelected += SelectStationRecord;
         _window.OnFiltersChanged += SetStationRecordFilter;
         _window.OnDeleted += id => SendPredictedMessage(new DeleteStationRecord(id));
-        _window.OnJobAdjust += (job, amount) => SendMessage(new AdjustStationJobMsg(job, amount));
+        _window.OnJobAdjust += (job, amount) => SendMessage(new AdjustStationJobMsg(job, amount)); // Corvax-Wega-Record
 
         Update();
     }
@@ -34,7 +34,7 @@ public sealed partial class GeneralStationRecordConsoleBoundUserInterface : Boun
     {
         base.Update();
 
-        UpdateJobs();
+        UpdateJobs(); // Corvax-Wega-Record
 
         if (!EntMan.TryGetComponent(Owner, out GeneralStationRecordConsoleComponent? comp))
             return;
@@ -56,10 +56,12 @@ public sealed partial class GeneralStationRecordConsoleBoundUserInterface : Boun
         _window?.UpdateState(comp.ActiveKey, record, listing, comp.Filter, comp.CanDeleteEntries);
     }
 
+    // Corvax-Wega-Record-start
     public void UpdateJobs()
     {
         _window?.UpdateJobs(EntMan.TryGetComponent(Owner, out StationRecordsJobSlotsComponent? jobSlots) ? jobSlots.Jobs : null);
     }
+    // Corvax-Wega-Record-end
 
     private void SelectStationRecord(uint? key)
     {
