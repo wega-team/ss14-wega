@@ -134,12 +134,15 @@ public sealed partial class SpaiSystem : EntitySystem
     private void OnInstallChemInjector(Entity<PAIComponent> ent, ref SpaiInstallChemInjectorEvent args)
     {
         EnsureComp<SpaiChemInjectorComponent>(ent.Owner);
+
         // Store in mind's container so the action survives polymorph revert (PVS-safe)
         var container = _mind.TryGetMind(ent.Owner, out var mindId, out _) ? mindId : ent.Owner;
         _actions.AddAction(ent.Owner, ChemInjectorOpenAction, container);
+
         // Remove install action from mind's container and delete it
         _actionContainer.RemoveAction(new Entity<ActionComponent?>(args.Action.Owner, args.Action.Comp));
         QueueDel(args.Action.Owner);
+
         _popup.PopupEntity(Loc.GetString("spai-chem-injector-installed"), ent.Owner, ent.Owner);
         args.Handled = true;
     }
