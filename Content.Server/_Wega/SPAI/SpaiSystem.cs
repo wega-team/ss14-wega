@@ -233,6 +233,7 @@ public sealed partial class SpaiSystem : EntitySystem
         args.Handled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnWeakAiEmergencyAccess(Entity<SpaiWeakAiCapabilityComponent> ent, ref SpaiAirlockEmergencyAccessEvent args)
     {
         if (!TryComp<AirlockComponent>(args.Target, out var airlock))
