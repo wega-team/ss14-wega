@@ -1,5 +1,5 @@
-using Content.Server.Atmos.EntitySystems;
 using Content.Shared.Atmos.Components;
+using Content.Shared.Atmos.EntitySystems;
 using Content.Shared.Genetics;
 using Robust.Shared.Random;
 
@@ -22,11 +22,11 @@ public sealed partial class IncendiaryMitochondriaSystem : EntitySystem
                 incendiaryMitochondria.NextTimeTick = 60;
                 if (_random.Next(0, 100) < 50)
                 {
-                    if (TryComp(uid, out FlammableComponent? flammable))
-                    {
-                        flammable.FireStacks = 1f;
-                        _flammable.Ignite(uid, uid);
-                    }
+                    if (!HasComp<FlammableComponent>(uid))
+                        return;
+
+                    _flammable.AdjustFireStacks(uid, 1f);
+                    _flammable.Ignite(uid, uid);
                 }
             }
             incendiaryMitochondria.NextTimeTick -= frameTime;

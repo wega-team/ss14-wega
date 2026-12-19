@@ -1,6 +1,6 @@
-using Content.Server.Atmos.EntitySystems;
 using Content.Server.Chat.Systems;
 using Content.Shared.Atmos.Components;
+using Content.Shared.Atmos.EntitySystems;
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.Popups;
 using Content.Shared.Vampire.Components;
@@ -34,14 +34,14 @@ public sealed partial class HolyPointSystem : EntitySystem
                     if (HasComp<SupremeVampireComponent>(vampire))
                         continue;
 
-                    if (TryComp(vampire.Owner, out FlammableComponent? flammable))
-                    {
-                        flammable.FireStacks += FireStackCount;
-                        _flammable.Ignite(vampire.Owner, uid);
+                    if (!HasComp<FlammableComponent>(vampire.Owner))
+                        return;
 
-                        _chat.TryEmoteWithoutChat(vampire, ProtoMan.Index(Scream), true);
-                        _popup.PopupEntity(Loc.GetString("vampire-holy-point"), vampire.Owner, vampire.Owner, PopupType.LargeCaution);
-                    }
+                    _flammable.AdjustFireStacks(vampire.Owner, FireStackCount);
+                    _flammable.Ignite(vampire.Owner, uid);
+
+                    _chat.TryEmoteWithoutChat(vampire, ProtoMan.Index(Scream), true);
+                    _popup.PopupEntity(Loc.GetString("vampire-holy-point"), vampire.Owner, vampire.Owner, PopupType.LargeCaution);
                 }
             }
             holyPoint.NextTimeTick -= frameTime;

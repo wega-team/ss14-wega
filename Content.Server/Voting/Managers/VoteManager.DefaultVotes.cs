@@ -271,7 +271,7 @@ namespace Content.Server.Voting.Managers
                 }
 				// Corvax-Wega-Vote-start
 				_lastPickedPresets.Add(picked);
-        
+
 				if (_lastPickedPresets.Count > 2)
 					_lastPickedPresets.RemoveAt(0);
 				// Corvax-Wega-Vote-end
@@ -284,7 +284,9 @@ namespace Content.Server.Voting.Managers
         private void CreateMapVote(ICommonSession? initiator)
         {
             // Corvax-Wega-Vote-start
-            var allMaps = _gameMapManager.CurrentlyEligibleMaps();
+            var allMaps = _mapChoices > 0
+                ? _gameMapManager.CurrentlyEligibleMaps().Take(_mapChoices)
+                : _gameMapManager.CurrentlyEligibleMaps();
 
             var maps = allMaps
                 .Where(map => !_lastPickedMaps.Contains(map.ID))
@@ -303,9 +305,9 @@ namespace Content.Server.Voting.Managers
             if (alone)
                 options.InitiatorTimeout = TimeSpan.FromSeconds(10);
 
-            foreach (var (k, v) in maps)
+            foreach (var map in maps)
             {
-                options.Options.Add((v, k));
+                options.Options.Add((map.Key.MapName, map)); // Corvax-Wega-Vote-Edit
             }
 
             WirePresetVoteInitiator(options, initiator);
@@ -319,20 +321,20 @@ namespace Content.Server.Voting.Managers
                 {
                     picked = (GameMapPrototype) _random.Pick(args.Winners);
                     _chatManager.DispatchServerAnnouncement(
-                        Loc.GetString("ui-vote-map-tie", ("picked", maps[picked])));
+                        Loc.GetString("ui-vote-map-tie", ("picked", picked.MapName)));
                 }
                 else
                 {
                     picked = (GameMapPrototype) args.Winner;
                     _chatManager.DispatchServerAnnouncement(
-                        Loc.GetString("ui-vote-map-win", ("winner", maps[picked])));
+                        Loc.GetString("ui-vote-map-win", ("winner", picked.MapName)));
                 }
 
                 _adminLogger.Add(LogType.Vote, LogImpact.Medium, $"Map vote finished: {picked.MapName}");
                 var ticker = _entityManager.EntitySysManager.GetEntitySystem<ServerGameTicker>();
                 if (ticker.CanUpdateMap())
                 {
-                    if (_gameMapManager.CheckMapExists(picked.ID))
+                    if (_gameMapManager.TrySelectMap(picked.ID))
                     {
                         // Corvax-Wega-Vote-start
                         _lastPickedMaps.Add(picked.ID);
@@ -345,7 +347,7 @@ namespace Content.Server.Voting.Managers
                     }
                     else
                     {
-                        _chatManager.DispatchServerAnnouncement(Loc.GetString("ui-vote-map-invalid", ("winner", maps[picked])));
+                        _chatManager.DispatchServerAnnouncement(Loc.GetString("ui-vote-map-invalid", ("winner", picked.MapName)));
                     }
                 }
                 else

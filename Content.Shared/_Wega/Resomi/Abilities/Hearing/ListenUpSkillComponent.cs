@@ -5,14 +5,14 @@ namespace Content.Shared.Resomi.Abilities.Hearing;
 [RegisterComponent]
 public sealed partial class ListenUpSkillComponent : Component
 {
-    [DataField("switchListenUpAction")]
+    [DataField]
     public EntProtoId? SwitchListenUpAction = "SwitchListenUpAction";
 
     [DataField]
     public EntityUid? SwitchListenUpActionEntity;
 
     [DataField]
-    public bool Toggled = false;
+    public bool Toggled;
 
     [DataField]
     public float PrepareTime = 3f;

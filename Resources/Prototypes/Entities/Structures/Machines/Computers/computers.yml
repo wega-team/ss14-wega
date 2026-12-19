@@ -68,6 +68,11 @@
   name: emergency shuttle console
   description: Handles authorization to early launch the shuttle.
   components:
+  - type: ComputerVisuals
+    stateScreen: emergencyshuttle
+    stateKeyboard: emergencyshuttle_key
+    stateKeys: null
+    statePanel: emergencyshuttle_panel
   - type: AccessReader
     access:
     - [ Command ]
@@ -785,6 +790,7 @@
   - type: CargoOrderConsole
     removeLimitAccess: [ "Quartermaster" ]
     allowedGroups: [ "market","SalvageJobReward2","SalvageJobReward3", "SalvageJobRewardMAX"] # Corvax-Wega-Choto
+    acquisitionSlip: PaperAcquisitionSlipCargo
   - type: ActiveRadio
     channels:
     - Supply
@@ -831,6 +837,7 @@
     announcementChannel: Engineering
     removeLimitAccess: [ "ChiefEngineer" ]
     # mode: SendToPrimary # Corvax-Wega
+    acquisitionSlip: PaperAcquisitionSlipEngineering
   - type: ActiveRadio
     channels:
     - Engineering
@@ -855,6 +862,7 @@
     announcementChannel: Medical
     removeLimitAccess: [ "ChiefMedicalOfficer" ]
     # mode: SendToPrimary # Corvax-Wega
+    acquisitionSlip: PaperAcquisitionSlipMedical
   - type: ActiveRadio
     channels:
     - Medical
@@ -879,6 +887,7 @@
     announcementChannel: Science
     removeLimitAccess: [ "ResearchDirector" ]
     # mode: SendToPrimary # Corvax-Wega
+    acquisitionSlip: PaperAcquisitionSlipScience
   - type: ActiveRadio
     channels:
     - Science
@@ -903,6 +912,7 @@
     removeLimitAccess: [ "HeadOfSecurity" ]
     # mode: SendToPrimary # Corvax-Wega
     allowedGroups: [ "market", "sec", "SalvageJobReward2","SalvageJobReward3", "SalvageJobRewardMAX"] # Corvax-Wega-Choto
+    acquisitionSlip: PaperAcquisitionSlipSecurity
   - type: ActiveRadio
     channels:
     - Security
@@ -926,6 +936,7 @@
     announcementChannel: Service
     removeLimitAccess: [ "HeadOfPersonnel" ]
     # mode: SendToPrimary # Corvax-Wega
+    acquisitionSlip: PaperAcquisitionSlipService
   - type: ActiveRadio
     channels:
     - Service
