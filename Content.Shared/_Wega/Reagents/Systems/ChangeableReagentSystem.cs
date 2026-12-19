@@ -34,10 +34,10 @@ public sealed partial class ChangeableReagentSystem : EntitySystem
             return;
 
         var account = GetReagent(component);
-        if (account.Reagent.Count == 0) 
+        if (account.Reagent.Count == 0)
             return;
 
-        if (!_protoMan.TryIndex<ReagentPrototype>(account.Reagent[0].Reagent.Prototype, out var proto)) 
+        if (!_protoMan.TryIndex<ReagentPrototype>(account.Reagent[0].Reagent.Prototype, out var proto))
             return;
 
         args.PushMarkup(Loc.GetString("set-reagent", ("reagent", Loc.GetString(proto.LocalizedName))));
@@ -110,7 +110,7 @@ public sealed partial class ChangeableReagentSystem : EntitySystem
             return false;
 
         SetReagent(ent, index, user);
-		
+
         return true;
     }
 
@@ -125,7 +125,7 @@ public sealed partial class ChangeableReagentSystem : EntitySystem
 			if (user != null)
 				_popupSystem.PopupEntity(Loc.GetString("set-reagent", ("reagent", Loc.GetString(prototype.LocalizedName))),ent, user.Value);
 		}
-		
+
         if (TryComp<SolutionRegenerationComponent>(ent, out var regenComp))
         {
             var newSolution = new Solution();

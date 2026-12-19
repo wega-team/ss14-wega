@@ -36,10 +36,10 @@
   - type: Sprite
     sprite: Interface/Actions/actions_borg.rsi
     layers:
-    - state: xenoborg-eye-module    
+    - state: xenoborg-eye-module
   - type: InstantAction
     event: !type:SteathAbilityEvent {}
-    
+
 - type: entity
   parent: BaseAction
   id: ActionStealthCyborgTwo

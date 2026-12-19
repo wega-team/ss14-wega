@@ -7,7 +7,7 @@
   cost: 5000
   category: cargoproduct-category-name-materials
   group: market
-  
+
 - type: cargoProduct
   id: CrateMaterialWood
   icon:

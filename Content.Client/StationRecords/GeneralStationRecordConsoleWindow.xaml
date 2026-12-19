@@ -17,7 +17,7 @@
                     <ItemList Name="RecordListing" />
                 </ScrollContainer>
                 <!-- Corvax-Wega-Record-start -->
-                <ScrollContainer VerticalExpand="True">
+                <ScrollContainer Name="JobListingScroll" VerticalExpand="True">
                     <BoxContainer Name="JobListing"
                                   Orientation="Vertical"
                                   HorizontalExpand="True"

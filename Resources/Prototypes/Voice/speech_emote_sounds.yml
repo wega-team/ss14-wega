@@ -595,10 +595,16 @@
       collection: MaleGasp
     DefaultDeathgasp:
       collection: MaleDeathGasp
-    FilinidMeows: # Corvax-Wega
-      collection: FelinidMeowsSound # Corvax-Wega
-    Purr: # Corvax-Wega
-      collection: VulpakinUruru # Corvax-Wega
+    # Corvax-Wega-start
+    FilinidMeows:
+      collection: FelinidMeowsSound
+    Purr:
+      collection: VulpakinUruru
+    Snore:
+      collection: Snores
+    Moan:
+      collection: MaleMoans
+    # Corvax-Wega-end
 
 - type: emoteSounds
   id: FemaleVulpkanin
@@ -642,10 +648,16 @@
       collection: FemaleGasp
     DefaultDeathgasp:
       collection: FemaleDeathGasp
-    FilinidMeows: # Corvax-Wega
-      collection: FelinidMeowsSound # Corvax-Wega
-    Purr: # Corvax-Wega
-      collection: VulpakinUruru # Corvax-Wega
+    # Corvax-Wega-start
+    FilinidMeows:
+      collection: FelinidMeowsSound
+    Purr:
+      collection: VulpakinUruru
+    Snore:
+      collection: Snores
+    Moan:
+      collection: FemaleMoans
+    # Corvax-Wega-end
 
 # body emotes
 - type: emoteSounds

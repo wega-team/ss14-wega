@@ -37,10 +37,11 @@
   - type: Storage
     grid:
     - 0,0,4,1
-  - type: StorageFill
-    contents:
-    - id: Chocopocky
-      amount: 10
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: Chocopocky
+        amount: 10
   - type: ItemCounter
     count:
       tags: [Cigarette]

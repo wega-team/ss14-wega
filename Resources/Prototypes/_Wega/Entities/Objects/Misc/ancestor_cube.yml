@@ -12,38 +12,25 @@
     maxItemSize: Small
     grid:
     - 0,0,3,3
-  - type: StorageFill
-    contents:
-      - id: MonkeyCubeWrapped
-        amount: 1
-      - id: KoboldCubeWrapped
-        amount: 1
-      - id: SlimeCubeWrapped
-        amount: 1
-      - id: TajkeyCubeWrapped
-        amount: 1
-      - id: WolflingCubeWrapped
-        amount: 1
-      - id: StokkeyCubeWrapped
-        amount: 1
-      - id: StokkeyVoxCubeWrapped
-        amount: 1
-      - id: SkrellkeyCubeWrapped
-        amount: 1
-      - id: MonkeyDemonCubeWrapped
-        amount: 1
-      - id: MonkeyDwarfCubeWrapped
-        amount: 1
-      - id: GiantSpiderCubeWrapped
-        amount: 1
-      - id: ParrotCubeWrapped
-        amount: 1
-      - id: CatCubeWrapped
-        amount: 1
-      - id: DionaNymphCubeWrapped
-        amount: 1
-      - id: MothroachCubeWrapped
-        amount: 1
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: MonkeyCubeWrapped
+        - id: KoboldCubeWrapped
+        - id: SlimeCubeWrapped
+        - id: TajkeyCubeWrapped
+        - id: WolflingCubeWrapped
+        - id: StokkeyCubeWrapped
+        - id: StokkeyVoxCubeWrapped
+        - id: SkrellkeyCubeWrapped
+        - id: MonkeyDemonCubeWrapped
+        - id: MonkeyDwarfCubeWrapped
+        - id: GiantSpiderCubeWrapped
+        - id: ParrotCubeWrapped
+        - id: CatCubeWrapped
+        - id: DionaNymphCubeWrapped
+        - id: MothroachCubeWrapped
   - type: Sprite
     sprite: _Wega/Objects/Misc/ancestorcube.rsi
     state: box_ancestor
@@ -54,9 +41,9 @@
   id: TajkeyCubeWrapped
   description: Unwrap this to get a farwa cube.
   components:
-  - type: SpawnItemsOnUse
-    items:
-      - id: TajkeyCube
+  - type: SpawnTableOnUse
+    table:
+      id: TajkeyCube
   - type: Sprite
     state: wrapper
 
@@ -66,9 +53,9 @@
   id: WolflingCubeWrapped
   description: Unwrap this to get a wolpin cube.
   components:
-  - type: SpawnItemsOnUse
-    items:
-      - id: WolflingCube
+  - type: SpawnTableOnUse
+    table:
+      id: WolflingCube
   - type: Sprite
     state: wrapper
 
@@ -78,9 +65,9 @@
   id: StokkeyCubeWrapped
   description: Unwrap this to get a stok cube.
   components:
-  - type: SpawnItemsOnUse
-    items:
-      - id: StokkeyCube
+  - type: SpawnTableOnUse
+    table:
+      id: StokkeyCube
   - type: Sprite
     state: wrapper
 
@@ -90,9 +77,9 @@
   id: StokkeyVoxCubeWrapped
   description: Unwrap this to get a stok vox cube.
   components:
-  - type: SpawnItemsOnUse
-    items:
-      - id: StokkeyVoxCube
+  - type: SpawnTableOnUse
+    table:
+      id: StokkeyVoxCube
   - type: Sprite
     state: wrapper
 
@@ -102,9 +89,9 @@
   id: SkrellkeyCubeWrapped
   description: Unwrap this to get a neara cube.
   components:
-  - type: SpawnItemsOnUse
-    items:
-      - id: SkrellkeyCube
+  - type: SpawnTableOnUse
+    table:
+      id: SkrellkeyCube
   - type: Sprite
     state: wrapper
 
@@ -114,9 +101,9 @@
   id: MonkeyDemonCubeWrapped
   description: Unwrap this to get a demon cube.
   components:
-  - type: SpawnItemsOnUse
-    items:
-      - id: MonkeyDemonCube
+  - type: SpawnTableOnUse
+    table:
+      id: MonkeyDemonCube
 
 - type: entity
   parent: MonkeyCubeWrapped
@@ -124,10 +111,9 @@
   id: MonkeyDwarfCubeWrapped
   description: Unwrap this to get a dwarf cube.
   components:
-  - type: SpawnItemsOnUse
-    items:
-      - id: MonkeyDwarfCube
-
+  - type: SpawnTableOnUse
+    table:
+      id: MonkeyDwarfCube
 
 - type: entity
   parent: BaseWrappedCube
@@ -135,9 +121,9 @@
   id: GiantSpiderCubeWrapped
   description: Unwrap this to get a spider cube.
   components:
-  - type: SpawnItemsOnUse
-    items:
-      - id: GiantSpiderCube
+  - type: SpawnTableOnUse
+    table:
+      id: GiantSpiderCube
   - type: Sprite
     state: wrapper
 
@@ -147,9 +133,9 @@
   id: ParrotCubeWrapped
   description: Unwrap this to get a parrot cube.
   components:
-  - type: SpawnItemsOnUse
-    items:
-      - id: ParrotCube
+  - type: SpawnTableOnUse
+    table:
+      id: ParrotCube
   - type: Sprite
     state: wrapper
 
@@ -159,9 +145,9 @@
   id: CatCubeWrapped
   description: Unwrap this to get a cat cube.
   components:
-  - type: SpawnItemsOnUse
-    items:
-      - id: CatCube
+  - type: SpawnTableOnUse
+    table:
+      id: CatCube
   - type: Sprite
     state: wrapper
 
@@ -171,9 +157,9 @@
   id: DionaNymphCubeWrapped
   description: Unwrap this to get a diona nymph cube.
   components:
-  - type: SpawnItemsOnUse
-    items:
-      - id: DionaNymphCube
+  - type: SpawnTableOnUse
+    table:
+      id: DionaNymphCube
   - type: Sprite
     state: wrapper
 
@@ -183,8 +169,8 @@
   id: MothroachCubeWrapped
   description: Unwrap this to get a mothroach cube.
   components:
-  - type: SpawnItemsOnUse
-    items:
-      - id: MothroachCube
+  - type: SpawnTableOnUse
+    table:
+      id: MothroachCube
   - type: Sprite
     state: wrapper

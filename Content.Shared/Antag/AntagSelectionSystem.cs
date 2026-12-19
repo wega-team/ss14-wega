@@ -181,7 +181,8 @@ public abstract partial class AntagSelectionSystem : GameRuleSystem<AntagSelecti
 
         foreach (var antag in _delayedAntags)
         {
-            if (!TryInitializeAntag(antag.gameRule, antag.antag, antag.player))
+            var wasValid = antag.player.AttachedEntity is { } attached && IsEntityValid(attached, antag.antag); // Corvax-Wega-Tests-Edit
+            if (!TryInitializeAntag(antag.gameRule, antag.antag, antag.player) && wasValid) // Corvax-Wega-Tests-Edit
                 Log.Error($"Gamerule {ToPrettyString(antag.gameRule)} failed to spawn {antag.player.Name} as antag {antag.antag.ID} after spawning.");
         }
 

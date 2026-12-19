@@ -51,7 +51,7 @@ public sealed partial class AntiGravitationHandler : ModuleActionHandler
     private bool PerformAntiGrav(EntityUid user)
     {
         if (_net.IsClient)
-            return false;		
+            return false;
 
         var nearbyTargets = _entityLookup.GetEntitiesInRange<MobStateComponent>(Transform(user).Coordinates, 10f)
            .Where(target => target.Owner != user)
@@ -68,7 +68,7 @@ public sealed partial class AntiGravitationHandler : ModuleActionHandler
 
             Timer.Spawn(TimeSpan.FromSeconds(15), () => Dirty(target, weightless));
 		}
-		
+
         return true;
     }
 }

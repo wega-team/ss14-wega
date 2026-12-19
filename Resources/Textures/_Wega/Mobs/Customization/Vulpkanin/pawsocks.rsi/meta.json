@@ -1,0 +1,43 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Taken from Occulus-Eris (https://github.com/Occulus-Server/Occulus-Eris), modified and addendum by Ko4erga and MureixIoL, tail_fox_waggin and tail_wolf_waggin edited by Litogin. pawsocks split per limb and lightened for tinting by Corvax-Wega.",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "pawsocks-arm-l",
+            "directions": 4
+        },
+        {
+            "name": "pawsocks-arm-r",
+            "directions": 4
+        },
+        {
+            "name": "pawsocks-hand-l",
+            "directions": 4
+        },
+        {
+            "name": "pawsocks-hand-r",
+            "directions": 4
+        },
+        {
+            "name": "pawsocks-leg-l",
+            "directions": 4
+        },
+        {
+            "name": "pawsocks-leg-r",
+            "directions": 4
+        },
+        {
+            "name": "pawsocks-foot-l",
+            "directions": 4
+        },
+        {
+            "name": "pawsocks-foot-r",
+            "directions": 4
+        }
+    ]
+}

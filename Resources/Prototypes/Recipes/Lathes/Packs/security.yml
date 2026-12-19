@@ -105,6 +105,7 @@
   - CableDetStack1
   - EmptyDetonator
   - ExplosivePayload
+  - GrenadeFrag
   - GrenadeBlast
   - GrenadeEMP
   - GrenadeFlash

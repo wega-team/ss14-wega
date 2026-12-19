@@ -1,4 +1,4 @@
-﻿- type: surgeryNode
+- type: surgeryNode
   id: VeilCultistDeconvertationOperation
   description: Извлечь подозрительную латунную шестерню
   transitions:

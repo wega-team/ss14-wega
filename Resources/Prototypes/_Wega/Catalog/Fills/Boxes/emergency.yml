@@ -100,11 +100,13 @@
   description: It's a box with basic internals inside.
   suffix: Security
   components:
-  - type: StorageFill
-    contents:
-    - id: ClothingMaskGasBlueShield
-    - id: DoubleEmergencyOxygenTankFilled
-    - id: EmergencyMedipen
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingMaskGasBlueShield
+        - id: DoubleEmergencyOxygenTankFilled
+        - id: EmergencyMedipen
   - type: Sprite
     layers:
     - state: internals
@@ -115,11 +117,13 @@
   id: BoxSurvivalBlueShieldNitrogen
   suffix: Security N2
   components:
-  - type: StorageFill
-    contents:
-    - id: ClothingMaskGasBlueShield
-    - id: DoubleEmergencyNitrogenTankFilled
-    - id: EmergencyMedipen
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingMaskGasBlueShield
+        - id: DoubleEmergencyNitrogenTankFilled
+        - id: EmergencyMedipen
   - type: Sprite
     layers:
     - state: internals

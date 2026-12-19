@@ -133,7 +133,7 @@
   storage:
     back:
     - AccessoriesBadgeSecT0
-    
+
 - type: loadout
   id: AccessoriesBadgeSecT1
   effects:

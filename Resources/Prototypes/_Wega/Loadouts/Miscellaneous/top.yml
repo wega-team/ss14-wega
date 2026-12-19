@@ -168,7 +168,7 @@
     proto: FemaleRequired
   groupBy: "wegabikini"
 
-# bikini end 
+# bikini end
 
 - type: loadout
   id: ClothingUnderTopBraChast
@@ -458,7 +458,7 @@
   - !type:GroupLoadoutEffect
     proto: FemaleRequired
   groupBy: "wegafishnet"
-  
+
 - type: loadout
   id: ClothingUnderTopBraFishnetPurple
   equipment:
@@ -971,7 +971,7 @@
     proto: FemaleRequired
   groupBy: "wegastrap"
 
-# Starap end 
+# Starap end
 
 # Thong
 - type: loadout

@@ -21,7 +21,7 @@
     state: sheath
   - type: Clothing
     sprite: _Wega/Clothing/Belt/sheriff_sheath.rsi
-    
+
 - type: entity
   parent: ClothingBeltStorageBase
   id: ClothingBeltBeerBandolier

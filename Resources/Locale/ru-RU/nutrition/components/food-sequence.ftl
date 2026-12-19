@@ -32,6 +32,9 @@ food-sequence-content-mushroom = грибами
 food-sequence-content-aloe = алоэ
 food-sequence-content-poppy = маком
 food-sequence-content-lily = лилией
+food-sequence-content-sunflower = подсолнухом
+food-sequence-content-solarflower = солнечником
+food-sequence-content-shadowflower = тенецветом
 food-sequence-content-soy = соей
 food-sequence-content-cheese = сыром
 food-sequence-content-chevre = шевре
@@ -77,6 +80,7 @@ food-sequence-content-spacemans-trumpet = космической трубкой
 food-sequence-content-cherry = вишней
 food-sequence-content-snail = улиткой
 food-sequence-content-anomaly-berry = аномальной ягодой
+food-sequence-content-aloe-ignis = алоэ игнисом
 
 # BURGERS
 
@@ -120,6 +124,7 @@ food-sequence-burger-content-spacemans-trumpet = космотрубо
 food-sequence-burger-content-anomaly-berry = аномо
 food-sequence-burger-content-extradimensional-orange = три-дэ
 food-sequence-burger-content-world-pea = миро
+food-sequence-burger-content-aloe-ignis = алоэ игни
 
 # COTTON BURGERS
 

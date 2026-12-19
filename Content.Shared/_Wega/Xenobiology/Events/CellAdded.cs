@@ -1,4 +1,4 @@
-﻿namespace Content.Shared.Xenobiology.Events;
+namespace Content.Shared.Xenobiology.Events;
 
 public sealed partial class CellAdded : EntityEventArgs
 {

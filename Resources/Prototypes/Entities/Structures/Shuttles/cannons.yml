@@ -30,6 +30,12 @@
   - type: GunSignalControl
   - type: StaticPrice
     price: 1500
+  # Corvax-Wega-Shipguns-Fix-start
+  - type: ApcPowerReceiver
+    powerLoad: 1000
+  - type: ExtensionCableReceiver
+  - type: StationaryGun
+  # Corvax-Wega-Shipguns-Fix-end
 
 # ---- Laser weapon branch ----
 # naming: LSE (Laser) + conventional power + suffix (c for PowerCage, e for wired energy) + Name
@@ -249,6 +255,12 @@
   name: pirate ship cannon
   description: Kaboom!
   components:
+  # Corvax-Wega-Shipguns-Fix-start
+  - type: StationaryGun
+    requirePower: false
+  - type: ApcPowerReceiver
+    needsPower: false
+  # Corvax-Wega-Shipguns-Fix-end
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
@@ -278,6 +290,19 @@
   description: Salvage stationary mining turret. Gradually accumulates charges on its own, extremely effective for asteroid excavation.
   categories: [ DoNotMap ]
   components:
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.45
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+        - BulletImpassable
   - type: Sprite
     sprite: Objects/Weapons/Guns/Shuttles/kinetic.rsi
     layers:

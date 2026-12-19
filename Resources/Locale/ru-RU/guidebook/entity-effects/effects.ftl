@@ -25,6 +25,11 @@ entity-effect-guidebook-spawn-entity =
         *[other] { $amount } { MAKEPLURAL($entname) }
     }
 
+entity-effect-guidebook-spawn-entity-table = { $chance ->
+    [1] Создаёт
+    *[other] создать
+} некоторое количество { $names }
+
 entity-effect-guidebook-destroy =
     { $chance ->
         [1] Уничтожает
@@ -407,7 +412,7 @@ entity-effect-guidebook-ignite =
     { $chance ->
         [1] Поджигает
         *[other] поджечь
-    } the metabolizer
+    } организм
 
 entity-effect-guidebook-make-sentient =
     { $chance ->

@@ -353,7 +353,7 @@
     autoRechargeRate: 35
   - type: Item
     size: Large
-    
+
 - type: entity
   name: pulse shotgun
   parent: BaseWeaponBattery

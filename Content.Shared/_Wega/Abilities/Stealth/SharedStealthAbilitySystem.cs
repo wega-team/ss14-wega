@@ -1,12 +1,7 @@
 using Content.Shared.Actions;
 using Content.Shared.Actions.Components;
-using Content.Shared.Examine;
-using Content.Shared.Mobs;
-using Content.Shared.Mobs.Systems;
 using Content.Shared.Stealth.Components;
-using Content.Shared.Stealth;
 using Content.Shared.Cloning.Events;
-using Robust.Shared.GameStates;
 using Robust.Shared.Timing;
 
 namespace Content.Shared.Stealth;
@@ -14,7 +9,7 @@ namespace Content.Shared.Stealth;
 public sealed partial class SharedStealthAbilitySystem : EntitySystem
 {
     [Dependency] private SharedActionsSystem _actions = default!;
-    [Dependency] private SharedStealthSystem _stealth = default!;
+    [Dependency] private StealthSystem _stealth = default!;
 
     public override void Initialize()
     {
@@ -22,9 +17,9 @@ public sealed partial class SharedStealthAbilitySystem : EntitySystem
 
         SubscribeLocalEvent<StealthAbilityComponent, MapInitEvent >(OnInit);
         SubscribeLocalEvent<StealthAbilityComponent, ComponentShutdown>(OnShutdown);
-		
+
         SubscribeLocalEvent<StealthAbilityComponent, SteathAbilityEvent>(OnAction);
-		
+
         SubscribeLocalEvent<StealthAbilityComponent, CloningEvent>(OnClone);
 	}
 
@@ -33,10 +28,10 @@ public sealed partial class SharedStealthAbilitySystem : EntitySystem
         if (!HasComp<StealthComponent>(entity))
         {
             var stealth = EnsureComp<StealthComponent>(entity);
-            _stealth.SetVisibility(entity, entity.Comp.StealthСoefficient, stealth);
+            _stealth.SetVisibility(entity, entity.Comp.StealthСoefficient);
             _stealth.SetEnabled(entity, false, stealth);
-        }	
-	
+        }
+
         if (!TryComp(entity, out ActionsComponent? comp))
             return;
 
@@ -46,13 +41,13 @@ public sealed partial class SharedStealthAbilitySystem : EntitySystem
     private void OnShutdown(Entity<StealthAbilityComponent> ent, ref ComponentShutdown args)
     {
         _actions.RemoveAction(ent.Owner, ent.Comp.ActionEntity);
-		
+
         if (HasComp<StealthComponent>(ent))
             RemComp<StealthComponent>(ent);
     }
 
     private void OnAction(Entity<StealthAbilityComponent> ent, ref SteathAbilityEvent args)
-    {	
+    {
         if (TryComp(ent, out StealthComponent? steal))
         {
             _stealth.SetEnabled(ent, true, steal);

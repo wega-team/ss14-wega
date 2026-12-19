@@ -7,7 +7,7 @@
     modifiers:
       coefficients:
         Radiation: 0
-        
+
 - type: entity
   parent: StatusEffectDamageModifierBase
   id: StatusEffectCellularProtectionSlime

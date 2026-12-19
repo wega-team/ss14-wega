@@ -10,16 +10,18 @@ public sealed partial class DamageOnActionComponent : Component
     [DataField(required: true), AutoNetworkedField]
     public DamageSpecifier Damage = default!;
 
-    [DataField("flyAction")]
+    [DataField]
     public EntProtoId? Action = "InstantRegeneration";
 
-    [DataField("ActionEntity")] public EntityUid? ActionEntity;
+    [DataField]
+    public EntityUid? ActionEntity;
 
     [DataField]
     public float HungerPerUse = 35f;
 
-    [DataField("cooldown")]
+    [DataField]
     public double Cooldown = 80.0;
+
     public TimeSpan Delay => TimeSpan.FromSeconds(Cooldown);
 }
 

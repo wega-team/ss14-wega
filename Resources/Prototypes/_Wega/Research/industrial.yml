@@ -56,12 +56,12 @@
     - ConstructorSuitModule
   technologyPrerequisites:
   - IndustrialModifier
-  
+
 - type: technology
   id: BorgModuleT3Indastrial
   name: research-technology-indastrial-t3-borgmodule
   icon:
-    sprite: Mobs/Silicon/chassis.rsi
+    sprite: Mobs/Silicon/Chassis/engineer.rsi
     state: engineer
   discipline: Industrial
   tier: 3

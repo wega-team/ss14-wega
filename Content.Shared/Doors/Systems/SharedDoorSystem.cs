@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Numerics;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.Administration.Logs;
@@ -51,9 +52,15 @@ public abstract partial class SharedDoorSystem : EntitySystem
     [Dependency] private SharedMapSystem _mapSystem = default!;
     [Dependency] private SharedPowerReceiverSystem _powerReceiver = default!;
     [Dependency] private WeldableSystem _weldSystem = default!;
+    [Dependency] private SharedTransformSystem _transformSystem = default!;
     [Dependency] private SharedSoundInsulationSystem _soundInsulation = default!; // Corvax-Wega-SoundInsolation
 
     public static readonly ProtoId<TagPrototype> DoorBumpTag = "DoorBumpOpener";
+
+    /// <summary>
+    /// Impulse applied to entities crushed by a door to shove them out of it.
+    /// </summary>
+    private const float CrushImpulse = 300f;
 
     /// <summary>
     ///     A set of doors that are currently opening, closing, or just queued to open/close after some delay.
@@ -575,6 +582,7 @@ public abstract partial class SharedDoorSystem : EntitySystem
 
         // Find entities and apply crushing effects
         var stunTime = door.DoorStunTime + door.OpenTimeOne;
+        var doorPosition = _transformSystem.GetWorldPosition(uid);
         foreach (var entity in GetColliding(uid, physics, null, door.CheckFixtureCollision, door.AllowMachineLayer))
         {
             door.CurrentlyCrushing.Add(entity);
@@ -582,10 +590,17 @@ public abstract partial class SharedDoorSystem : EntitySystem
                 _damageableSystem.TryChangeDamage(entity, door.CrushDamage, origin: uid);
 
             _stunSystem.TryUpdateParalyzeDuration(entity, stunTime);
+
+            var entityPosition = _transformSystem.GetWorldPosition(entity);
+            var entityDirection = entityPosition - doorPosition;
+            // Shove entity away, more if closer to door center, to always land just outside the door.
+            PhysicsSystem.ApplyLinearImpulse(entity, (2f * entityDirection.Normalized() - entityDirection) * CrushImpulse);
         }
 
         if (door.CurrentlyCrushing.Count == 0)
             return;
+
+        Audio.PlayPredicted(door.CrushSound, uid, null);
 
         // queue the door to open so that the player is no longer stunned once it has FINISHED opening.
         door.NextStateChange = GameTiming.CurTime + door.DoorStunTime;
