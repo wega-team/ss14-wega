@@ -1,0 +1,135 @@
+- type: voucherKit
+  id: HallowenPumpkinMan
+  name: voucher-hallowen-pumpkinman-name
+  description: voucher-hallowen-pumpkinman-desc
+  icon: { sprite: Clothing/Head/Misc/pumpkin.rsi, state: "icon" }
+  items:
+  - id: ClothingHeadHatPumpkin
+  - id: ClothingUniformJumpsuitLawyerBlack
+  - id: ClothingHandsGlovesLatex
+  - id: CandyBucket
+
+- type: voucherKit
+  id: HallowenSkeleton
+  name: voucher-hallowen-skeleton-name
+  description: voucher-hallowen-skeleton-desc
+  icon: { sprite: Clothing/Head/Helmets/bone_helmet.rsi, state: "icon" }
+  items:
+  - id: ClothingHeadHelmetBoneSave
+  - id: ClothingOuterArmorBoneSave
+  - id: CandyBucket
+
+- type: voucherKit
+  id: HallowenNinja
+  name: voucher-hallowen-ninja-name
+  description: voucher-hallowen-ninja-desc
+  icon: { sprite: Clothing/Head/Helmets/spaceninja.rsi, state: "icon" }
+  items:
+  - id: ClothingHeadHelmetSpaceNinjaSave
+  - id: ClothingOuterSuitSpaceNinjaSave
+  - id: CandyBucket
+
+- type: voucherKit
+  id: HallowenGhost
+  name: voucher-hallowen-ghost-name
+  description: voucher-hallowen-ghost-desc
+  icon: { sprite: Clothing/OuterClothing/Misc/ghostsheet.rsi, state: "icon" }
+  items:
+  - id: ClothingOuterGhostSheet
+  - id: CandyBucket
+
+- type: voucherKit
+  id: HallowenDemon
+  name: voucher-hallowen-demon-name
+  description: voucher-hallowen-demon-desc
+  icon: { sprite: _Wega/Clothing/Neck/Misc/demonicwings.rsi, state: "icon" }
+  items:
+  - id: ClothingHeadHatDemonicWatermelon
+  - id: ClothingUniformJumpsuitLawyerRed
+  - id: ClothingNeckWingsTail
+  - id: CandyBucket
+
+- type: voucherKit
+  id: HallowenSkub
+  name: voucher-hallowen-skub-name
+  description: voucher-hallowen-skub-desc
+  icon: { sprite: Objects/Misc/skub.rsi, state: "icon" }
+  items:
+  - id: ClothingHeadHatSkub
+  - id: ClothingOuterSkub
+  - id: Skub
+  - id: CandyBucket
+
+- type: voucherKit
+  id: HallowenBorg
+  name: voucher-hallowen-borg-name
+  description: voucher-hallowen-borg-desc
+  icon: { sprite: Clothing/Head/Hats/cardborg_h.rsi, state: "icon" }
+  items:
+  - id: ClothingHeadHatCardborg
+  - id: ClothingOuterCardborg
+  - id: CandyBucket
+
+- type: voucherKit
+  id: HallowenWhitch
+  name: voucher-hallowen-whitch-name
+  description: voucher-hallowen-whitch-desc
+  icon: { sprite: Clothing/Head/Hats/witchhat.rsi, state: "icon" }
+  items:
+  - id: ClothingHeadHatWitch1
+  - id: ClothingHeadHatWitch
+  - id: ClothingOuterSuitWitchRobes
+  - id: CandyBucket
+
+- type: voucherKit
+  id: HallowenCarp
+  name: voucher-hallowen-carp-name
+  description: voucher-hallowen-carp-desc
+  icon: { sprite: Objects/Fun/Plushies/carp.rsi, state: "carpplush" }
+  items:
+  - id: ClothingOuterSuitCarp
+  - id: PlushieCarp
+    amount: 2
+  - id: CandyBucket
+
+- type: voucherKit
+  id: HallowenWizB
+  name: voucher-hallowen-wizb-name
+  description: voucher-hallowen-wizb-desc
+  icon: { sprite: Clothing/Head/Hats/wizard_fake.rsi, state: "icon" }
+  items:
+  - id: ClothingOuterWizardFake
+  - id: ClothingHeadHatWizardFake
+  - id: CandyBucket
+
+- type: voucherKit
+  id: HallowenDoc
+  name: voucher-hallowen-doc-name
+  description: voucher-hallowen-doc-desc
+  icon: { sprite: Clothing/Mask/plaguedoctormask.rsi, state: "icon" }
+  items:
+  - id: ClothingHeadHatPlaguedoctor
+  - id: ClothingMaskPlague
+  - id: ClothingOuterPlagueSuit
+  - id: ClothingShoesBootsJackMir
+  - id: CandyBucket
+
+- type: voucherKit
+  id: HallowenChick
+  name: voucher-hallowen-chick-name
+  description: voucher-hallowen-chick-desc
+  icon: { sprite: Clothing/Head/Misc/chickenhead.rsi, state: "icon" }
+  items:
+  - id: ClothingOuterSuitChicken
+  - id: ClothingHeadHatChickenhead
+  - id: CandyBucket
+
+- type: voucherKit
+  id: HallowenVamp
+  name: voucher-hallowen-vamp-name
+  description: voucher-hallowen-vamp-desc
+  icon: { sprite: _Wega/Clothing/Neck/Cloaks/vampires_cloak.rsi, state: "icon" }
+  items:
+  - id: ClothingNeckCloakHelloweenVampir
+  - id: ClothingUniformJumpsuitLawyerBlack
+  - id: CandyBucket

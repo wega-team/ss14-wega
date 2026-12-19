@@ -9,3 +9,4 @@ species-name-ariral = Арирал
 species-name-feroxi = Ферокси
 species-name-ashwalker = Пеплоходец
 species-name-shadekin = Тенекин
+species-name-returned = Возвращённый
