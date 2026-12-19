@@ -1,0 +1,15 @@
+- type: entity
+  parent: BaseAction
+  id: ActionNinjaBorgToggleChameleon
+  name: Toggle Disguise
+  description: Switch between ninja appearance and a service borg disguise.
+  components:
+  - type: Action
+    useDelay: 2
+    itemIconStyle: BigAction
+  - type: Sprite
+    sprite: _Wega/Actions/ninja.rsi
+    layers:
+    - state: chameleon
+  - type: InstantAction
+    event: !type:NinjaBorgToggleChameleonEvent {}

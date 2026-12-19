@@ -18,7 +18,7 @@
   id: SecSquadThree
   name: chat-radio-secsquad-three
   frequency: 1253
-  keycode: '*'
+  keycode: '!'
   color: "#ff3333"
   longRange: true
 
@@ -52,4 +52,12 @@
   frequency: 1257
   keycode: '%'
   color: "#c22727"
+  longRange: true
+
+- type: radioChannel
+  id: Ninja
+  name: chat-radio-ninja
+  keycode: '*'
+  frequency: 1415
+  color: "#008000"
   longRange: true

@@ -1,5 +1,6 @@
 using Content.Shared.CCVar;
 using Content.Shared.Ghost.Components;
+using Content.Shared.Ninja.Components;
 using Content.Shared.StatusIcon;
 using Content.Shared.StatusIcon.Components;
 using Content.Shared.Stealth.Components;
@@ -84,6 +85,9 @@ public sealed partial class StatusIconSystem : SharedStatusIconSystem
             return false;
 
         if (data.HideOnStealth && HasComp<InStealthComponent>(ent))
+            return false;
+
+        if (HasComp<NinjaCloakActiveComponent>(ent))
             return false;
 
         if (TryComp<SpriteComponent>(ent, out var sprite) && !sprite.Visible)

@@ -1,4 +1,5 @@
 using Content.Server.Objectives.Components;
+using Content.Shared.Station.Systems;
 using Content.Shared.Objectives.Components;
 using Content.Shared.Roles;
 using Content.Shared.Roles.Components;
@@ -19,6 +20,7 @@ public sealed partial class NinjaConditionsSystem : EntitySystem
     [Dependency] private NumberObjectiveSystem _number = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedRoleSystem _roles = default!;
+    [Dependency] private StationSystem _station = default!;
 
     public override void Initialize()
     {
@@ -43,7 +45,7 @@ public sealed partial class NinjaConditionsSystem : EntitySystem
         while (allEnts.MoveNext(out var warpUid, out var warp))
         {
 
-            if (string.IsNullOrWhiteSpace(warp.Location))
+            if (string.IsNullOrWhiteSpace(warp.Location) || _station.GetOwningStation(warpUid) == null)
                 continue;
 
             if (!_whitelist.CheckBoth(warpUid, bombingBlacklist, bombingWhitelist))

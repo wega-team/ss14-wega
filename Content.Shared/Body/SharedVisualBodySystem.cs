@@ -129,9 +129,30 @@ public abstract partial class SharedVisualBodySystem : EntitySystem
 
     protected virtual void SetOrganAppearance(Entity<VisualOrganComponent> ent, PrototypeLayerData data, ProtoId<DisplacementDataPrototype>? displacement)
     {
-        ent.Comp.Data = data;
+        ent.Comp.Data = ClonePrototypeLayerData(data);
         ent.Comp.Displacement = displacement;
         Dirty(ent);
+    }
+
+    private static PrototypeLayerData ClonePrototypeLayerData(PrototypeLayerData src)
+    {
+        return new PrototypeLayerData
+        {
+            Shader = src.Shader,
+            TexturePath = src.TexturePath,
+            RsiPath = src.RsiPath,
+            State = src.State,
+            Scale = src.Scale,
+            Rotation = src.Rotation,
+            Offset = src.Offset,
+            Visible = src.Visible,
+            Color = src.Color,
+            MapKeys = src.MapKeys != null ? new HashSet<string>(src.MapKeys) : null,
+            RenderingStrategy = src.RenderingStrategy,
+            CopyToShaderParameters = src.CopyToShaderParameters,
+            Cycle = src.Cycle,
+            Loop = src.Loop,
+        };
     }
 
     protected virtual void SetOrganMarkings(Entity<VisualOrganMarkingsComponent> ent, Dictionary<HumanoidVisualLayers, List<Marking>> markings, Dictionary<HumanoidVisualLayers, DisplacementData> displacement)
@@ -250,4 +271,3 @@ public readonly record struct ApplyOrganProfileDataEvent(OrganProfileData? Base,
 /// </summary>
 [ByRefEvent]
 public readonly record struct ApplyOrganMarkingsEvent(Dictionary<ProtoId<OrganCategoryPrototype>, Dictionary<HumanoidVisualLayers, List<Marking>>> Markings);
-
