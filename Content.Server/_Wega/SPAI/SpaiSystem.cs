@@ -36,7 +36,7 @@ public sealed partial class SpaiSystem : EntitySystem
 
     private static readonly EntProtoId ChemInjectorOpenAction = "ActionSPAIChemInjectorOpen";
 
-    private static readonly (string Id, int Cost)[] ChemReagentDefs =
+    private static readonly (ProtoId<ReagentPrototype> Id, int Cost)[] ChemReagentDefs =
     [
         ("Kelotane",      5),
         ("Bicaridine",    5),
