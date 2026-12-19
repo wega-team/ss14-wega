@@ -45,8 +45,7 @@ public abstract partial class SharedNinjaSuitSystem : EntitySystem
         SubscribeLocalEvent<NinjaSuitComponent, GetItemActionsEvent>(OnGetItemActions);
         SubscribeLocalEvent<NinjaSuitComponent, DashEvent>(OnDash);
         SubscribeLocalEvent<NinjaSuitComponent, ToggleClothingCheckEvent>(OnCloakCheck);
-        SubscribeLocalEvent<NinjaSuitComponent, CheckItemCreatorEvent>(OnStarCheck);
-        SubscribeLocalEvent<NinjaSuitComponent, CreateItemAttemptEvent>(OnCreateStarAttempt);
+        SubscribeLocalEvent<NinjaSuitComponent, CreateItemAttemptEvent>(OnCreateEquipmentAttempt);
         SubscribeLocalEvent<NinjaSuitComponent, ItemToggleActivateAttemptEvent>(OnActivateAttempt);
         SubscribeLocalEvent<NinjaSuitComponent, GotUnequippedEvent>(OnUnequipped);
     }
@@ -108,9 +107,10 @@ public abstract partial class SharedNinjaSuitSystem : EntitySystem
     /// </summary>
     protected static void AddChosenActionsViaEvent(GetItemActionsEvent args, NinjaSuitComponent comp, int[] choices)
     {
-        // Row 0: Smoke Screen (0) or Chain Kunai (1)
+        // Row 0: Smoke Screen (0), Chain Kunai (1), or Shurikens (2)
         if (choices[0] == 0)      args.AddAction(ref comp.SmokeScreenActionEntity,        comp.SmokeScreenAction);
         else if (choices[0] == 1) args.AddAction(ref comp.ChainKunaiActionEntity,          comp.ChainKunaiAction);
+        else if (choices[0] == 2) args.AddAction(ref comp.ShurikenActionEntity, comp.ShurikenAction);
 
         // Row 1: Phase Cloak (0) is ToggleClothing-based; Healing Cocktail (1) or Adrenaline Burst (2)
         if (choices[1] == 1)      args.AddAction(ref comp.HealingCocktailActionEntity,     comp.HealingCocktailAction);
@@ -197,28 +197,10 @@ public abstract partial class SharedNinjaSuitSystem : EntitySystem
         }
     }
 
-    private void OnStarCheck(Entity<NinjaSuitComponent> ent, ref CheckItemCreatorEvent args)
-    {
-        if (!_ninja.IsNinja(args.User))
-        {
-            args.Cancelled = true;
-            return;
-        }
-
-        if (TryComp<SpiderOSComponent>(ent.Owner, out var spiderOS))
-        {
-            if (!spiderOS.IsActivated)
-            {
-                args.Cancelled = true;
-                return;
-            }
-            // Only allow throwing stars when Steel (col 2) was chosen for row 0
-            if (spiderOS.AbilityChoices[0] != 2)
-                args.Cancelled = true;
-        }
-    }
-
-    private void OnCreateStarAttempt(Entity<NinjaSuitComponent> ent, ref CreateItemAttemptEvent args)
+    /// <summary>
+    /// Any item creation dependent on the ninja suit requires the suit not being disabled!
+    /// </summary>
+    private void OnCreateEquipmentAttempt(Entity<NinjaSuitComponent> ent, ref CreateItemAttemptEvent args)
     {
         if (CheckDisabled(ent, args.User))
             args.Cancelled = true;

@@ -92,6 +92,19 @@
       state: stunbaton_on
 
 - type: entity
+  parent: [BaseNinjaObjective]
+  id: NinjaKillLimitObjective
+  components:
+  - type: Objective
+    icon:
+      sprite: Objects/Weapons/Melee/energykatana.rsi
+      state: icon-green
+  - type: KillLimitCondition
+    killLimit:
+      min: 3
+      max: 3
+
+- type: entity
   parent: BaseNinjaObjective
   id: CargoHackObjective
   components:
@@ -158,6 +171,7 @@
   - type: TargetObjective
     title: objective-condition-ninja-intimidate-title-short
   - type: PickRandomPerson
+    conditions: []
   - type: NinjaIntimidateCondition
     minDamage: 80
     maxDamage: 200

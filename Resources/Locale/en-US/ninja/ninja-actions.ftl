@@ -128,8 +128,8 @@ spider-os-confirm-no = No
 objective-condition-kidnap-title = Find crew with the following roles: { $jobs }
 
 # Blood-Scan Machine
-ninja-blood-scan-machine-name = Blood-Scan Machine
-ninja-blood-scan-machine-desc = A complex device designed to analyze blood at the cellular level. Created by the Spider Clan to verify the nature of the most otherworldly creatures.
+ent-NinjaBloodScanMachine = Blood-Scan Machine
+    .desc = A complex device designed to analyze blood at the cellular level. Created by the Spider Clan to verify the nature of the most otherworldly creatures.
 
 ninja-blood-scan-window-title = Blood-Scan Machine
 ninja-blood-scan-section-samples = Samples

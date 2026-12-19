@@ -190,6 +190,11 @@
   - type: ClothingSpeedModifier
     walkModifier: 1.0
     sprintModifier: 1.0
+  - type: ActionGrant
+    actions:
+    - ActionCreateNanostraps
+  - type: ItemActionGrant
+    activeIfWorn: true
   # core ninja suit stuff
   - type: NinjaSuit
   - type: NinjaUraniumTank

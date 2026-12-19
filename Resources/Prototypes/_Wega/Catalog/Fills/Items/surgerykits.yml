@@ -4,14 +4,16 @@
   parent: Surgerykit
   suffix: Filled
   components:
-  - type: StorageFill
-    contents:
-    - id: Scalpel
-    - id: Hemostat
-    - id: Retractor
-    - id: Cautery
-    - id: Drill
-    - id: Saw
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: Scalpel
+        - id: Hemostat
+        - id: Retractor
+        - id: Cautery
+        - id: Drill
+        - id: Saw
 
 - type: entity
   id: SurgerykitFilledSyndie
@@ -19,15 +21,17 @@
   parent: Surgerykit
   suffix: Filled, Syndie
   components:
-  - type: StorageFill
-    contents:
-    - id: ScalpelAdvanced
-    - id: Hemostat
-    - id: Retractor
-    - id: Cautery
-    - id: FixOVein
-    - id: SawAdvanced
-    - id: Gauze
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ScalpelAdvanced
+        - id: Hemostat
+        - id: Retractor
+        - id: Cautery
+        - id: FixOVein
+        - id: SawAdvanced
+        - id: Gauze
 
 - type: entity
   id: SuperSurgerykitFilled
@@ -35,22 +39,24 @@
   parent: SuperSurgerykit
   suffix: Filled
   components:
-  - type: StorageFill
-    contents:
-    - id: Scalpel
-    - id: Hemostat
-    - id: Retractor
-    - id: Cautery
-    - id: Drill
-    - id: SawElectric
-    - id: BoneSetter
-    - id: BoneGel
-    - id: FixOVein
-    - id: Gauze
-    - id: Bloodpack
-      amount: 2
-    - id: ChemistryBottleEthanol
-      amount: 2
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: Scalpel
+        - id: Hemostat
+        - id: Retractor
+        - id: Cautery
+        - id: Drill
+        - id: SawElectric
+        - id: BoneSetter
+        - id: BoneGel
+        - id: FixOVein
+        - id: Gauze
+        - id: Bloodpack
+          amount: 2
+        - id: ChemistryBottleEthanol
+          amount: 2
 
 - type: entity
   id: SurgerykitFilledPro
@@ -58,13 +64,15 @@
   parent: Surgerykit
   suffix: Cool instrument
   components:
-  - type: StorageFill
-    contents:
-    - id: ScalpelLaser
-    - id: Hemrevein
-    - id: Bonesaw
-    - id: SprayBottleEthanol
-    - id: Bloodpack
-    - id: Gauze
-    - id: ChemistryBottleEthanol
-      amount: 6
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ScalpelLaser
+        - id: Hemrevein
+        - id: Bonesaw
+        - id: SprayBottleEthanol
+        - id: Bloodpack
+        - id: Gauze
+        - id: ChemistryBottleEthanol
+          amount: 6

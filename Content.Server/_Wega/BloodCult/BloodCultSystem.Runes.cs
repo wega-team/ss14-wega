@@ -1,9 +1,9 @@
 using System.Linq;
 using System.Threading.Tasks;
-using Content.Server.Atmos.EntitySystems;
 using Content.Server.Ghost.Roles.Components;
 using Content.Shared.Administration.Systems;
 using Content.Shared.Atmos.Components;
+using Content.Shared.Atmos.EntitySystems;
 using Content.Shared.Blood.Cult;
 using Content.Shared.Blood.Cult.Components;
 using Content.Shared.Veil.Cult.Components;
@@ -766,7 +766,7 @@ public sealed partial class BloodCultSystem
             if (HasComp<NullRodOwnerComponent>(targetFlammable.Owner))
                 continue;
 
-            targetFlammable.Comp.FireStacks = 3f;
+            _flammable.AdjustFireStacks(targetFlammable.Owner, 3f);
             _flammable.Ignite(targetFlammable.Owner, targetFlammable.Owner);
 
             var damage = new DamageSpecifier { DamageDict = { { "Heat", damageValue } } };

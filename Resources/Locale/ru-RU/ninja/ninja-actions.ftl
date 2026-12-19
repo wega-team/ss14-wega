@@ -136,8 +136,8 @@ spider-os-confirm-no = Нет
 objective-condition-kidnap-title = Найти сотрудников следующих должностей: { $jobs }
 
 # Машина анализа крови
-ninja-blood-scan-machine-name = Машина анализа крови
-ninja-blood-scan-machine-desc = Сложное устройство, разработанное для анализа крови на клеточном уровне. Создано Паучьим Кланом для проверки природы потусторонних существ.
+ent-NinjaBloodScanMachine = Машина анализа крови
+    .desc = Сложное устройство, разработанное для анализа крови на клеточном уровне. Создано Паучьим Кланом для проверки природы потусторонних существ.
 
 ninja-blood-scan-window-title = Машина анализа крови
 ninja-blood-scan-section-samples = Образцы

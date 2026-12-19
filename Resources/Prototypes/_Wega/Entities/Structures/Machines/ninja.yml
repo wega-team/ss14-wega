@@ -82,8 +82,8 @@
 - type: entity
   parent: BaseStructure
   id: NinjaBloodScanMachine
-  name: ninja-blood-scan-machine-name
-  description: ninja-blood-scan-machine-desc
+  name: Blood-Scan Machine
+  description: A complex device designed to analyze blood at the cellular level. Created by the Spider Clan to verify the nature of the most otherworldly creatures.
   components:
   - type: NinjaBloodScanMachine
   - type: Clickable

@@ -8,7 +8,7 @@ namespace Content.Shared.Ninja.Components;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class ChainKunaiProjectileComponent : Component
 {
-    [DataField, AutoNetworkedField]
+    [AutoNetworkedField]
     public EntityUid Ninja;
 
     [DataField]

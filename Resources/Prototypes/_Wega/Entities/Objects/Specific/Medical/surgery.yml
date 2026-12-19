@@ -237,7 +237,7 @@
         - SurgeryTool
         - Dropper
     grid:
-    - 0,0,5,2
+    - 0,0,5,3
   - type: Item
     size: Huge
   - type: PhysicalComposition
@@ -273,7 +273,7 @@
         - SurgeryTool
         - Dropper
     grid:
-    - 0,0,7,3
+    - 0,0,7,4
   - type: Item
     size: Huge
   - type: PhysicalComposition

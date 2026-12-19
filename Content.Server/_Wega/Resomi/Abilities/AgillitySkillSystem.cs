@@ -19,19 +19,13 @@ public sealed partial class AgillitySkillSystem : SharedAgillitySkillSystem
 
     private Entity<ActionComponent> _action;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<AgillitySkillComponent, ComponentInit>(OnComponentInit);
-        SubscribeLocalEvent<AgillitySkillComponent, SwitchAgillityActionEvent>(SwitchAgility);
-        SubscribeLocalEvent<AgillitySkillComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshMovespeed);
-    }
-
-    private void OnComponentInit(Entity<AgillitySkillComponent> ent, ref ComponentInit args)
+    [SubscribeLocalEvent]
+    private void OnMapInit(Entity<AgillitySkillComponent> ent, ref MapInitEvent args)
     {
         _actions.AddAction(ent.Owner, ref ent.Comp.SwitchAgilityActionEntity, ent.Comp.SwitchAgilityAction, ent.Owner);
     }
 
+    [SubscribeLocalEvent]
     private void SwitchAgility(Entity<AgillitySkillComponent> ent, ref SwitchAgillityActionEvent args)
     {
         _action = args.Action;
@@ -80,6 +74,7 @@ public sealed partial class AgillitySkillSystem : SharedAgillitySkillSystem
         RaiseLocalEvent(uid, ref ev);
     }
 
+    [SubscribeLocalEvent]
     private void OnRefreshMovespeed(Entity<AgillitySkillComponent> ent, ref RefreshMovementSpeedModifiersEvent args)
     {
         args.ModifySpeed(1f, ent.Comp.SprintSpeedCurrent);
@@ -92,8 +87,7 @@ public sealed partial class AgillitySkillSystem : SharedAgillitySkillSystem
         var query = EntityQueryEnumerator<AgillitySkillComponent>();
         while (query.MoveNext(out var uid, out var resomiComp))
         {
-            if (!TryComp<StaminaComponent>(uid, out var stamina)
-                || !resomiComp.Active
+            if (!TryComp<StaminaComponent>(uid, out var stamina) || !resomiComp.Active
                 || Timing.CurTime < resomiComp.NextUpdateTime)
                 continue;
 

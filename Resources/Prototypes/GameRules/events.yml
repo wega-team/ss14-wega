@@ -306,6 +306,7 @@
   - type: AntagObjectives
     objectives:
     - NinjaSurviveObjective
+    - NinjaKillLimitObjective
   - type: AntagRandomObjectives
     maxDifficulty: 8
     sets:
