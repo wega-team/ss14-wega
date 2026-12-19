@@ -8,5 +8,5 @@ ent-ClothingShoesWinterIceHikingBoots = ледяные походные боти
     .desc = Пара зимних ботинок со специальными накладками на подошве, предназначенными для предотвращения скольжения по замерзшим поверхностям.
 ent-ClothingShoesWinterCursedIceHikingBoots = проклятые ледяные ботинки
     .desc = Эти ботинки прочно прилегают к ногам владельца, как будто являются частью его плоти.
-ent-ClothingShoesBootsJackMir = ботинки чумного доктора
+ent-ClothingShoesBootsJackSave = ботинки чумного доктора
     .desc = Тяжелый топот нагонит жути в эти коридоры.

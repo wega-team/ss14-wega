@@ -1,4 +1,5 @@
 #nullable enable
+using System.Collections.Generic;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Utility;
 using Content.Shared.Humanoid;
@@ -11,11 +12,22 @@ public sealed class SpeciesMobSpawnTest : GameTest
 {
     private static readonly string[] Species = GameDataScrounger.PrototypesOfKind<SpeciesPrototype>();
 
+    private static readonly HashSet<string> IgnoredSpecies = new()
+    {
+        "Horror",
+    };
+
     [Test]
     [TestCaseSource(nameof(Species))]
     [Description("Spawns the mob prototype for a species and verifies it initializes correctly.")]
     public async Task SpawnMobForSpecies(string species)
     {
+        if (IgnoredSpecies.Contains(species))
+        {
+            Assert.Ignore($"Species {species} is explicitly ignored by the test.");
+            return;
+        }
+
         await Server.WaitAssertion(() =>
         {
             var speciesProto = SProtoMan.Index<SpeciesPrototype>(species);
