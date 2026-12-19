@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from https://github.com/tgstation/tgstation, security by zekins3366",
+  "copyright": "Taken from https://github.com/tgstation/tgstation, security by zekins3366, prosthesis by romchek23",
   "size": {
     "x": 32,
     "y": 32
@@ -54,6 +54,9 @@
     },
     {
       "name": "kinetic"
+    },
+    {
+      "name": "prosthesis"
     }
   ]
 }
