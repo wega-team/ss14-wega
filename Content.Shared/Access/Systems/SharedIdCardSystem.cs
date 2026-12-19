@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using Content.Shared.Access.Components;
 using Content.Shared.Administration.Logs;
@@ -56,7 +57,7 @@ public abstract partial class SharedIdCardSystem : EntitySystem
             return;
 
         if (TryFindIdCard(ev.Uid, out var idCard))
-            TryChangeFullName(idCard, ev.NewName, idCard);
+            TryChangeFullName(idCard.Value, ev.NewName, idCard);
     }
 
     private void OnMapInit(EntityUid uid, IdCardComponent id, MapInitEvent args)
@@ -69,9 +70,9 @@ public abstract partial class SharedIdCardSystem : EntitySystem
         if (ev.Handled)
             return;
 
-        if (TryFindIdCard(ev.Target, out var idCard) && !(ev.RequestForAccessLogging && idCard.Comp.BypassLogging))
+        if (TryFindIdCard(ev.Target, out var idCard) && !(ev.RequestForAccessLogging && idCard.Value.Comp.BypassLogging))
         {
-            ev.Title = ExtractFullTitle(idCard);
+            ev.Title = ExtractFullTitle(idCard.Value);
             ev.Handled = true;
         }
     }
@@ -87,21 +88,19 @@ public abstract partial class SharedIdCardSystem : EntitySystem
     ///     Attempt to find an ID card on an entity. This will look in the entity itself, in the entity's hands, and
     ///     in the entity's inventory.
     /// </summary>
-    public bool TryFindIdCard(EntityUid uid, out Entity<IdCardComponent> idCard)
+    public bool TryFindIdCard(EntityUid uid, [NotNullWhen(true)] out Entity<IdCardComponent>? idCard)
     {
         // check held item?
         if (_hands.GetActiveItem(uid) is { } heldItem &&
             TryGetIdCard(heldItem, out idCard))
-        {
             return true;
-        }
 
         // check entity itself
         if (TryGetIdCard(uid, out idCard))
             return true;
 
         // check inventory slot?
-        if (_inventorySystem.TryGetSlotEntity(uid, "id", out var idUid) && TryGetIdCard(idUid.Value, out idCard))
+        if (TryGetIdCardFromInventorySlot(uid, out idCard))
             return true;
 
         return false;
@@ -111,7 +110,7 @@ public abstract partial class SharedIdCardSystem : EntitySystem
     ///     Attempt to get an id card component from an entity, either by getting it directly from the entity, or by
     ///     getting the contained id from a <see cref="PdaComponent"/>.
     /// </summary>
-    public bool TryGetIdCard(EntityUid uid, out Entity<IdCardComponent> idCard)
+    public bool TryGetIdCard(EntityUid uid, [NotNullWhen(true)] out Entity<IdCardComponent>? idCard)
     {
         if (TryComp(uid, out IdCardComponent? idCardComp))
         {
@@ -125,6 +124,18 @@ public abstract partial class SharedIdCardSystem : EntitySystem
             idCard = (pda.ContainedId.Value, idCardComp);
             return true;
         }
+
+        idCard = default;
+        return false;
+    }
+
+    /// <summary>
+    /// Attempt to find an ID card in the inventory slot dedicated to it.
+    /// </summary>
+    public bool TryGetIdCardFromInventorySlot(EntityUid uid, [NotNullWhen(true)] out Entity<IdCardComponent>? idCard)
+    {
+        if (_inventorySystem.TryGetSlotEntity(uid, "id", out var idUid) && TryGetIdCard(idUid.Value, out idCard))
+            return true;
 
         idCard = default;
         return false;

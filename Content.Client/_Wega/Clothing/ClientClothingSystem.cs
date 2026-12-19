@@ -64,4 +64,13 @@ public sealed partial class ClientClothingSystem
                 yield return (contained, upgradeComp);
         }
     }
+
+    private string GetLayerBookmark(Entity<SpriteComponent?> equipee, EntityUid equipment, string slot)
+    {
+        if (TryComp<ClothingLayerBookmarkComponent>(equipment, out var bookmark) &&
+            _sprite.LayerMapTryGet(equipee, bookmark.Layer, out _, false))
+            return bookmark.Layer;
+
+        return slot;
+    }
 }

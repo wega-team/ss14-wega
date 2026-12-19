@@ -1886,3 +1886,34 @@ Entries:
   id: 241
   time: '2026-12-01T10:37:20Z'
   url: https://github.com/wega-team/ss14-wega/pull/606
+- author: GaMEWAR360
+  changes:
+  - type: Tweak
+    message: Ближнее оружие для СБ боргов, теперь у него две вариации шок-дубинок. Турельный модуль теперь работает по режимам, вместо селектора.
+  - type: Tweak
+    message: Хирургические модули боргов ( обычного и синди ) теперь имеют хирургический омнитул и проектор операционнных столов, сам проектор может работать как монитор сканера тела.
+  id: 242
+  time: '2026-12-17T17:48:28Z'
+  url: https://github.com/wega-team/ss14-wega/pull/605
+- author: ddepsadd
+  changes:
+  - type: Fix
+    message: Шейный гетр больше не перекрывает волосы.
+  id: 243
+  time: '2026-12-17T18:06:29Z'
+  url: https://github.com/wega-team/ss14-wega/pull/614
+- author: ddepsadd
+  changes:
+  - type: Fix
+    message: Одежда на самках вульп садится по фигуре.
+  - type: Fix
+    message: Плащи у вульп не накладываются на ботинки.
+  - type: Fix
+    message: Хвосты спереди рисуются за телом, а не поверх ног и одежды.
+  - type: Tweak
+    message: Носки на лапах разделены по конечностям и красятся. Выберите их заново.
+  - type: Add
+    message: Вульпы храпят и стонут.
+  id: 244
+  time: '2026-12-18T15:43:09Z'
+  url: https://github.com/wega-team/ss14-wega/pull/616

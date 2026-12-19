@@ -1,0 +1,24 @@
+- type: entity
+  parent: BaseStorageItem
+  id: CandyBag
+  name: "candy bag"
+  description: Grab as much as you can fit in your pockets!
+  components:
+  - type: Item
+    size: Huge
+  - type: Sprite
+    sprite: _Wega/Objects/Misc/soilbag.rsi
+    state: icon
+  - type: Appearance
+  - type: Storage
+    maxItemSize: Small
+    grid:
+    - 0,0,15,9
+    whitelist:
+      tags:
+      - Lollipops
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:EntSelector
+        id: FoodProduceLollipopMedRandom
+        amount: 80

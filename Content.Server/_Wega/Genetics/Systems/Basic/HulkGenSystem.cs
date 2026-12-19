@@ -29,7 +29,7 @@ public sealed partial class HulkGenSystem : EntitySystem
     private static readonly ProtoId<StructuralEnzymesPrototype> HulkGen = "GeneticsHulkBasic";
 
     [SubscribeLocalEvent]
-    private void OnInit(Entity<HulkGenComponent> ent, ref ComponentInit args)
+    private void OnInit(Entity<HulkGenComponent> ent, ref MapInitEvent args)
         => ent.Comp.ActionEntity = _action.AddAction(ent, ent.Comp.ActionPrototype);
 
     [SubscribeLocalEvent]
@@ -66,7 +66,7 @@ public sealed partial class HulkGenSystem : EntitySystem
 
     #region Abilities
     [SubscribeLocalEvent]
-    private void OnHulkInit(Entity<HulkComponent> ent, ref ComponentInit args)
+    private void OnHulkInit(Entity<HulkComponent> ent, ref MapInitEvent args)
     {
         foreach (var action in ent.Comp.ActionPrototypes)
             ent.Comp.ActionsEntity.Add(_action.AddAction(ent, action));

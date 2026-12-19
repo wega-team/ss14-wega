@@ -72,19 +72,8 @@
     - state: icon-surgery
   - type: ItemBorgModule
     hands:
-    - item: ScalpelAS
-      hand:
-        emptyLabel: borg-slot-surgery-empty
-        emptyRepresentative: ScalpelAS
-        whitelist:
-          tags:
-          - Itemborg
-    - hand:
-        emptyLabel: borg-slot-surgery-empty
-        emptyRepresentative: CauteryAS
-        whitelist:
-          tags:
-          - Itemborg
+    - item: OmnitoolSurgical
+    - item: MedicaloloprojectorField
     - item: SprayBottleEthanol
       hand:
         emptyRepresentative: SprayBottle
@@ -873,7 +862,7 @@
     hands:
     # - item: StunprodBorg
     - item: WeaponBorgDisabler
-    - item: WeaponMeleeNeedleBorgSec
+    - item: StunbatonBorg
     - item: Flash
       hand:
         emptyLabel: borg-slot-flash-empty
@@ -968,7 +957,7 @@
       handPos: Left
     - type: SimpleSpriteOverlay
       overlaySprite:
-        sprite: _Wega/Mobs/Silicon/chassis.rsi
+        sprite: _Wega/Mobs/Silicon/Chassis/borg_sheild.rsi
         state: borg_sheild_teleskop
     - type: FlashImmunity
   - type: BorgModuleIcon
@@ -1021,7 +1010,7 @@
     - type: FlashImmunity
     - type: SimpleSpriteOverlay
       overlaySprite:
-        sprite: _Wega/Mobs/Silicon/chassis.rsi
+        sprite: _Wega/Mobs/Silicon/Chassis/borg_sheild.rsi
         state: borg_sheild_laser
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: sheild-module }
@@ -1068,7 +1057,7 @@
       handPos: Left
     - type: SimpleSpriteOverlay
       overlaySprite:
-        sprite: _Wega/Mobs/Silicon/chassis.rsi
+        sprite: _Wega/Mobs/Silicon/Chassis/borg_sheild.rsi
         state: borg_sheild_bullet
     - type: FlashImmunity
   - type: BorgModuleIcon
@@ -1117,7 +1106,7 @@
     - type: FlashImmunity
     - type: SimpleSpriteOverlay
       overlaySprite:
-        sprite: _Wega/Mobs/Silicon/chassis.rsi
+        sprite: _Wega/Mobs/Silicon/Chassis/borg_sheild.rsi
         state: borg_sheild_riot
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: sheild-module }
@@ -1182,7 +1171,7 @@
   - type: ItemBorgModule
     hands:
     - item: WeaponBorgLethal
-    - item: Truncheon
+    - item: StunbatonBorgUp
     - item: Flash
       hand:
         emptyLabel: borg-slot-flash-empty
@@ -1271,12 +1260,6 @@
         whitelist:
           tags:
           - Itemborg
-    - hand:
-        emptyLabel: borg-slot-turelgun-empty
-        emptyRepresentative: WeaponBorgTurel
-        whitelist:
-          tags:
-          - Itemborg
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: lethal-rare }
   - type: Tag
@@ -1332,7 +1315,7 @@
     components:
     - type: SimpleSpriteOverlay
       overlaySprite:
-        sprite: _Wega/Mobs/Silicon/chassis.rsi
+        sprite: _Wega/Mobs/Silicon/Chassis/robot.rsi
         state: cheflava
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: mining-rare }
@@ -1415,7 +1398,7 @@
     components:
     - type: SimpleSpriteOverlay
       overlaySprite:
-        sprite: _Wega/Mobs/Silicon/chassis.rsi
+        sprite: _Wega/Mobs/Silicon/Chassis/robot.rsi
         state: chefce
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: rcd-rare }
@@ -1535,7 +1518,7 @@
     components:
     - type: SimpleSpriteOverlay
       overlaySprite:
-        sprite: _Wega/Mobs/Silicon/chassis.rsi
+        sprite: _Wega/Mobs/Silicon/Chassis/robot.rsi
         state: chefcmo
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: med-rare }
@@ -1728,26 +1711,8 @@
     - state: icon-syndicate
   - type: ItemBorgModule
     hands:
-    - item: ScalpelAS
-      hand:
-        emptyLabel: borg-slot-surgery-empty
-        emptyRepresentative: ScalpelAS
-        whitelist:
-          tags:
-          - Itemborg
-    - hand:
-        emptyLabel: borg-slot-surgery-empty
-        emptyRepresentative: CauteryAS
-        whitelist:
-          tags:
-          - Itemborg
-    - item: TurboItemRechargerXenoborg
-    - hand:
-        emptyRepresentative: PowerCellHigh
-        emptyLabel: borg-slot-powercell-empty
-        whitelist:
-          components:
-          - PowerCell
+    - item: OmnitoolSurgicalEvil
+    - item: MedicaloloprojectorField
     - item: SprayBottleEthanol
       hand:
         emptyRepresentative: SprayBottle

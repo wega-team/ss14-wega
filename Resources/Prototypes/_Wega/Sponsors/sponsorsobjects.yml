@@ -5,9 +5,10 @@
   name: pet carrier
   description: Allows large animals to be carried comfortably. It smells vaguely of toilet water and explosives.
   components:
-  - type: StorageFill
-    contents:
-    - id: MobCatKittenMars
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: MobCatKittenMars
 
 - type: entity
   parent: MobCatKitten
