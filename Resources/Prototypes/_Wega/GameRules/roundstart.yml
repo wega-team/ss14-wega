@@ -74,6 +74,14 @@
       proto: SpaceNinjaRoundstart
       playerRatio: 1
 
+# A random ninja must not cancel the main preset when fewer than 40 players are ready.
+- type: entity
+  parent: SubNinja
+  id: SubNinjaOptional
+  components:
+  - type: GameRule
+    cancelPresetOnTooFewPlayers: false
+
 # Шаблон 'Защитник': ниндзя защищает жертву предателей.
 # TODO: нужна C# логика для гарантии того, что у предателей есть цель-убийство.
 # Предатели спавнятся отдельным правилом Traitor (пресет SubNinjaDefender).
