@@ -119,9 +119,9 @@
       fly-by: *flybyfixture
   - type: Ammo
   - type: StunOnCollide
-    slowdownAmount: 1.5
-    walkSpeedModifier: 0.8
-    sprintSpeedModifier: 0.8
+    slowdownAmount: 1.5 # Corvax-Wega-Disabler-Rebalance
+    walkSpeedModifier: 0.8 # Corvax-Wega-Disabler-Rebalance
+    sprintSpeedModifier: 0.8 # Corvax-Wega-Disabler-Rebalance
   - type: Projectile
     impactEffect: BulletImpactEffectDisabler
     damage:
