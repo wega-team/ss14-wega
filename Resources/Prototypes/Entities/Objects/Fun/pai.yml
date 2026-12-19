@@ -130,8 +130,8 @@
       shader: unshaded
       map: ["screen"]
   - type: ToggleableGhostRole
-    roleName: spai-system-role-name
-    roleDescription: spai-system-role-description
+    roleName: spai-system-role-name # Corvax-Wega-SPAI-Edit
+    roleDescription: spai-system-role-description # Corvax-Wega-SPAI-Edit
     roleRules: ghost-role-information-familiar-rules
     mindRoles:
     - MindRoleGhostRoleFamiliar
