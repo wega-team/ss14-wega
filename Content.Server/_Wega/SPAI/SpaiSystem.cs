@@ -112,6 +112,7 @@ public sealed partial class SpaiSystem : EntitySystem
         args.Handled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnInstallChemInjector(Entity<PAIComponent> ent, ref SpaiInstallChemInjectorEvent args)
     {
         EnsureComp<SpaiChemInjectorComponent>(ent.Owner);
