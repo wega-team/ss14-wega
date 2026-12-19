@@ -90,6 +90,7 @@ public sealed partial class SpaiSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnToggleSecurityHud(Entity<PAIComponent> ent, ref SpaiToggleSecurityHudEvent args)
     {
         if (HasComp<ShowCriminalRecordIconsComponent>(ent.Owner))
