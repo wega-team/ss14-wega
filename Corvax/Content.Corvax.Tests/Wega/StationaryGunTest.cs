@@ -6,7 +6,7 @@ using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.GameObjects;
 
-namespace Content.IntegrationTests.Tests.Weapons;
+namespace Content.Corvax.Tests.Wega;
 
 [TestOf(typeof(StationaryGunSystem))]
 public sealed class StationaryGunTest : GameTest
