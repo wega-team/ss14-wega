@@ -19,6 +19,6 @@
       - Lollipops
   - type: EntityTableContainerFill
     containers:
-      storagebase:
-      - id: FoodProduceLollipopMedRandom
+      storagebase: !type:EntSelector
+        id: FoodProduceLollipopMedRandom
         amount: 80
