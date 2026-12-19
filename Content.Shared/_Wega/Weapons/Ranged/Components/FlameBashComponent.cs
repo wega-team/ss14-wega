@@ -33,5 +33,4 @@ public sealed partial class FlameBashComponent : Component
 
     [DataField]
     public EntProtoId FlameEffect = "EffectFlameBash";
-
 }
