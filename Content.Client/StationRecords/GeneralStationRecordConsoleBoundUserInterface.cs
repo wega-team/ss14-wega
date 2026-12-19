@@ -25,6 +25,7 @@ public sealed partial class GeneralStationRecordConsoleBoundUserInterface : Boun
         _window.OnKeySelected += SelectStationRecord;
         _window.OnFiltersChanged += SetStationRecordFilter;
         _window.OnDeleted += id => SendPredictedMessage(new DeleteStationRecord(id));
+        _window.OnJobAdjust += (job, amount) => SendMessage(new AdjustStationJobMsg(job, amount)); // Corvax-Wega-Record
 
         Update();
     }
@@ -32,6 +33,8 @@ public sealed partial class GeneralStationRecordConsoleBoundUserInterface : Boun
     public override void Update()
     {
         base.Update();
+
+        UpdateJobs(); // Corvax-Wega-Record
 
         if (!EntMan.TryGetComponent(Owner, out GeneralStationRecordConsoleComponent? comp))
             return;
@@ -54,25 +57,10 @@ public sealed partial class GeneralStationRecordConsoleBoundUserInterface : Boun
     }
 
     // Corvax-Wega-Record-start
-    // private void OnJobsAdd(ButtonEventArgs args)
-    // {
-    //     if (args.Button.Parent?.Parent is not JobRow row || row.Job == null)
-    //         return;
-
-    //     var netEntity = _entityManager.GetNetEntity(_playerManager.LocalSession?.AttachedEntity ?? EntityUid.Invalid);
-    //     AdjustStationJobMsg msg = new(netEntity, row.Job, 1);
-    //     SendMessage(msg);
-    // }
-
-    // private void OnJobsSubtract(ButtonEventArgs args)
-    // {
-    //     if (args.Button.Parent?.Parent is not JobRow row || row.Job == null)
-    //         return;
-
-    //     var netEntity = _entityManager.GetNetEntity(_playerManager.LocalSession?.AttachedEntity ?? EntityUid.Invalid);
-    //     AdjustStationJobMsg msg = new(netEntity, row.Job, -1);
-    //     SendMessage(msg);
-    // }
+    public void UpdateJobs()
+    {
+        _window?.UpdateJobs(EntMan.TryGetComponent(Owner, out StationRecordsJobSlotsComponent? jobSlots) ? jobSlots.Jobs : null);
+    }
     // Corvax-Wega-Record-end
 
     private void SelectStationRecord(uint? key)

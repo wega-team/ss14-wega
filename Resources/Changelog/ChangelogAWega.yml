@@ -1917,3 +1917,60 @@ Entries:
   id: 244
   time: '2026-12-18T15:43:09Z'
   url: https://github.com/wega-team/ss14-wega/pull/616
+- author: Golubgik
+  changes:
+  - type: Add
+    message: Новая способность генокрада, позволяющая ему отращивать недостающие конечности и органы
+  id: 245
+  time: '2026-12-19T08:42:29Z'
+  url: https://github.com/wega-team/ss14-wega/pull/611
+- author: ddepsadd
+  changes:
+  - type: Tweak
+    message: Ксеноборги теперь могут выпасть основным режимом в крупном секрете.
+  - type: Tweak
+    message: Режим ксеноборгов доступен от 20 игроков вместо 30.
+  - type: Tweak
+    message: 'Количество ксеноборгов на старте зависит от онлайна: 2 при онлайне до 40, 3 при 40–49, 4 при 50+.'
+  - type: Add
+    message: Квота по бананам.
+  id: 246
+  time: '2026-12-19T08:45:25Z'
+  url: https://github.com/wega-team/ss14-wega/pull/612
+- author: ddepsadd
+  changes:
+  - type: Tweak
+    message: Изменён баланс станнера.
+  id: 247
+  time: '2026-12-19T08:45:59Z'
+  url: https://github.com/wega-team/ss14-wega/pull/613
+- author: ddepsadd
+  changes:
+  - type: Fix
+    message: Капитан и ГП снова могут управлять слотами должностей через консоль станционного учёта.
+  id: 248
+  time: '2026-12-19T14:52:42Z'
+  url: https://github.com/wega-team/ss14-wega/pull/615
+- author: ddepsadd
+  changes:
+  - type: Fix
+    message: Взрывы теперь не так сильно отрывают конечности.
+  id: 249
+  time: '2026-12-19T14:53:52Z'
+  url: https://github.com/wega-team/ss14-wega/pull/618
+- author: ddepsadd
+  changes:
+  - type: Tweak
+    message: Корабельные орудия стреляют только закреплёнными и с питанием от ЛВ-сети. Пиратской пушке питание не нужно.
+  id: 250
+  time: '2026-12-19T14:54:44Z'
+  url: https://github.com/wega-team/ss14-wega/pull/619
+- author: Kirill2253
+  changes:
+  - type: Add
+    message: СпИИ было добавлено прослушивание всех радиочастот, а также новые приложения в магазине - термальное зрение, худ СБ, слабые возможности ИИ, доступ к изменениям записей СБ, инъектор с различными лекарствами и доступ к камерам
+  - type: Tweak
+    message: Цена СпИИ была изменена на 7 ТК
+  id: 251
+  time: '2026-12-19T17:12:33Z'
+  url: https://github.com/wega-team/ss14-wega/pull/450
