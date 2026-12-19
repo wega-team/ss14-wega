@@ -304,8 +304,10 @@ public sealed partial class SpaiSystem : EntitySystem
         {
             if (HasComp<MobStateComponent>(current))
                 return current;
+
             current = Transform(current).ParentUid;
         }
+
         return null;
     }
 }
