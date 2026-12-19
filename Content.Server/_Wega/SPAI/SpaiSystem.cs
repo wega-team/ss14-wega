@@ -271,7 +271,7 @@ public sealed partial class SpaiSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnWeakAiApc(Entity<SpaiWeakAiCapabilityComponent> ent, ref SpaiApcDisableEvent args)
     {
-        if (!TryComp<ApcComponent>(args.Target, out _))
+        if (!HasComp<ApcComponent>(args.Target))
             return;
 
         _apc.ApcToggleBreaker(args.Target);
