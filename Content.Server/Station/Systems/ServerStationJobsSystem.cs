@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Server.GameTicking;
+using Content.Server.Station.Events; // Corvax-Wega-Record
 using Content.Shared.CCVar;
 using Content.Shared.GameTicking;
 using Content.Shared.Preferences;
@@ -57,6 +58,10 @@ public sealed partial class ServerStationJobsSystem : StationJobsSystem
             _cachedAvailableJobs = GenerateJobsAvailableEvent();
             RaiseNetworkEvent(_cachedAvailableJobs, Filter.Empty().AddPlayers(_player.Sessions));
             _availableJobsDirty = false;
+            // Corvax-Wega-Record-start
+            var ev = new StationJobsUpdatedEvent();
+            RaiseLocalEvent(ref ev);
+            // Corvax-Wega-Record-end
         }
     }
 

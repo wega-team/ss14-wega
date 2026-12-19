@@ -1,3 +1,5 @@
+using Content.Shared.Roles; // Corvax-Wega-Record
+using Robust.Shared.Prototypes; // Corvax-Wega-Record
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.StationRecords;
@@ -47,16 +49,9 @@ public enum StationRecordFilterType : byte
 
 // Corvax-Wega-Record-start
 [Serializable, NetSerializable]
-public sealed class AdjustStationJobMsg : BoundUserInterfaceMessage
+public sealed class AdjustStationJobMsg(ProtoId<JobPrototype> job, int amount) : BoundUserInterfaceMessage
 {
-    public NetEntity User { get; }
-    public string JobProto { get; }
-    public int Amount { get; }
-    public AdjustStationJobMsg(NetEntity user, string jobProto, int amount)
-    {
-        User = user;
-        JobProto = jobProto;
-        Amount = amount;
-    }
+    public readonly ProtoId<JobPrototype> Job = job;
+    public readonly int Amount = amount;
 }
 // Corvax-Wega-Record-end
