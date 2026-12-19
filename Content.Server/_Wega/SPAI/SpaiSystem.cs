@@ -158,7 +158,7 @@ public sealed partial class SpaiSystem : EntitySystem
     {
         var reagents = new List<SpaiReagentEntry>(ChemReagentDefs.Length);
         foreach (var (id, cost) in ChemReagentDefs)
-            reagents.Add(new SpaiReagentEntry(id, Loc.GetString($"reagent-name-{id.ToLower()}"), cost));
+            reagents.Add(new SpaiReagentEntry(id, Loc.GetString($"reagent-name-{id.ToString().ToLower()}"), cost));
 
         var state = new SpaiChemInjectorBoundUserInterfaceState(ent.Comp.Energy, ent.Comp.EnergyMax, reagents);
         _ui.SetUiState(ent.Owner, SpaiChemInjectorUiKey.Key, state);
@@ -168,9 +168,11 @@ public sealed partial class SpaiSystem : EntitySystem
     private void OnChemInjectorMessage(Entity<SpaiChemInjectorComponent> ent, ref SpaiChemInjectorInjectMessage args)
     {
         var reagentId = args.ReagentId;
-        var reagent = Array.Find(ChemReagentDefs, entry => entry.Id == reagentId);
-        if (reagent.Id == null || args.Actor != ent.Owner)
+        var index = Array.FindIndex(ChemReagentDefs, entry => entry.Id == reagentId);
+        if (index < 0 || args.Actor != ent.Owner)
             return;
+
+        var reagent = ChemReagentDefs[index];
 
         var carrier = FindCarrier(ent.Owner);
         if (carrier == null)
