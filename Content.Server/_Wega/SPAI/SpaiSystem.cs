@@ -281,16 +281,17 @@ public sealed partial class SpaiSystem : EntitySystem
 
     private void SetWeakAiGroupCooldown(EntityUid paiUid)
     {
-        foreach (var action in _actions.GetActions(paiUid))
+        var actions = _actions.GetActions(paiUid);
+        foreach (var action in actions)
         {
-            if (MetaData(action.Owner).EntityPrototype?.ID is not {} id)
+            if (MetaData(action.Owner).EntityPrototype?.ID is not { } id)
                 continue;
 
             foreach (var protoId in WeakAiActions)
             {
                 if (protoId.Id == id)
                 {
-                    _actions.SetCooldown((action.Owner, (ActionComponent?) null), WeakAiGroupCooldown);
+                    _actions.SetCooldown(action.Owner, WeakAiGroupCooldown);
                     break;
                 }
             }
