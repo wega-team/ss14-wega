@@ -73,7 +73,6 @@
   components:
   - type: MeleeWeapon
     angle: 0
-    animation: WeaponArcThrust
     wideAnimation: WeaponArcThrust
     wideAnimationRotation: 290
   - type: FlameBash
