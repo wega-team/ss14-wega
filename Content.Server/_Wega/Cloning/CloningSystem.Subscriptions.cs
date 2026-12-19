@@ -1,6 +1,5 @@
 using Content.Shared.Body;
 using Content.Shared.Cloning.Events;
-using Robust.Shared.Prototypes;
 
 namespace Content.Server.Cloning;
 
