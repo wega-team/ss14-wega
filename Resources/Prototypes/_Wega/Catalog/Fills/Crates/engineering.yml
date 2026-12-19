@@ -4,9 +4,11 @@
   name: TEG crate
   description: full thermo-electric generator.
   components:
-  - type: StorageFill
-    contents:
-    - id: TegCirculatorFlatpack
-      amount: 2
-    - id: TegCenterFlatpack
-      amount: 1
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: TegCirculatorFlatpack
+          amount: 2
+        - id: TegCenterFlatpack
+          amount: 1

@@ -14,19 +14,13 @@ public sealed partial class DamageOnActionSystem : EntitySystem
     [Dependency] private SatiationSystem _satiation = default!;
     [Dependency] private PopupSystem _popup = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DamageOnActionComponent, ComponentInit>(OnCompInit);
-        SubscribeLocalEvent<DamageOnActionComponent, DamageOnActionEvent>(OnAction);
-    }
-
-    private void OnCompInit(Entity<DamageOnActionComponent> ent, ref ComponentInit args)
+    [SubscribeLocalEvent]
+    private void OnCompInit(Entity<DamageOnActionComponent> ent, ref MapInitEvent args)
     {
         _actions.AddAction(ent.Owner, ref ent.Comp.ActionEntity, ent.Comp.Action, ent.Owner);
     }
 
+    [SubscribeLocalEvent]
     private void OnAction(Entity<DamageOnActionComponent> ent, ref DamageOnActionEvent args)
     {
         if (!TryComp<SatiationComponent>(ent.Owner, out var satiation))

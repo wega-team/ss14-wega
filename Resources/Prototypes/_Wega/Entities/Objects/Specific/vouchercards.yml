@@ -95,3 +95,29 @@
     - BlueShieldkit2
     - BlueShieldkit3
     - BlueShieldkit4
+
+- type: entity
+  parent: BaseVoucherCard
+  id: HallowenVoucherCard
+  name: halloween voucher card
+  description: "Pick up your costume for the Pumpkin Festival from the Theater-O-Mat."
+  components:
+  - type: Sprite
+    sprite: _Wega/Objects/Misc/vouchers.rsi
+    state: hallowen
+  - type: VoucherCard
+    typeVoucher: Hallowen
+    kits:
+    - HallowenPumpkinMan
+    - HallowenSkeleton
+    - HallowenNinja
+    - HallowenGhost
+    - HallowenDemon
+    - HallowenSkub
+    - HallowenBorg
+    - HallowenWhitch
+    - HallowenCarp
+    - HallowenWizB
+    - HallowenDoc
+    - HallowenChick
+    - HallowenVamp

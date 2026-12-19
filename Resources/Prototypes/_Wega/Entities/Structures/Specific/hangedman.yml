@@ -10,6 +10,8 @@
     state: icon
     scale: 0.8, 0.8
   # Passable - you can walk through the noose.
+  - type: Physics
+    canCollide: false
   - type: Fixtures
     fixtures: {}
   - type: HangedManStructure

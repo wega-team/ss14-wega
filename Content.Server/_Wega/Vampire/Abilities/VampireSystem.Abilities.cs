@@ -30,7 +30,7 @@ public sealed partial class VampireSystem
     [Dependency] private MobThresholdSystem _threshold = default!;
     [Dependency] private MovementSpeedModifierSystem _speed = default!;
     [Dependency] private SharedStaminaSystem _stamina = default!;
-    [Dependency] private SharedStealthSystem _stealth = default!;
+    [Dependency] private StealthSystem _stealth = default!;
     [Dependency] private SharedFlashSystem _flash = default!;
     [Dependency] private MovementModStatusSystem _movementMod = default!;
     [Dependency] private PolymorphSystem _polymorph = default!;

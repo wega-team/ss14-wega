@@ -2,8 +2,10 @@
   parent: ClothingBackpackERTLeader
   id: ClothingBackpackERTAmmoAll
   components:
-    - type: StorageFill
-      contents:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
         - id: MagazinePistolSubMachineGun
           amount: 3
         - id: MagazinePistolSubMachineGunTopMounted
