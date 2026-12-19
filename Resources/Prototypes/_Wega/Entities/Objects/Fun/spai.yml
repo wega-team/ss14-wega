@@ -1,7 +1,3 @@
-# Syndicate Personal AI (СпИИ) — Actions
-
-# Закрытый канал связи — загружен изначально через компонент ActiveRadio на сущности
-
 - type: entity
   parent: BaseMentalAction
   id: ActionSPAICameraAccess
