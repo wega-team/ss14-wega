@@ -1,0 +1,34 @@
+- type: latheRecipe
+  parent: BaseConcreteTileRecipe
+  id: FloorTileConcreteGray
+  result: FloorTileItemConcreteGray
+
+- type: latheRecipe
+  parent: BaseConcreteTileRecipe
+  id: FloorTileConcreteGrayMono
+  result: FloorTileItemConcreteGrayMono
+
+- type: latheRecipe
+  parent: BaseConcreteTileRecipe
+  id: FloorTileConcreteSmooth
+  result: FloorTileItemConcreteSmooth
+
+- type: latheRecipe
+  parent: BaseConcreteTileRecipe
+  id: FloorTileConcreteOld
+  result: FloorTileItemConcreteOld
+
+- type: latheRecipe
+  parent: BaseConcreteTileRecipe
+  id: FloorTileConcreteOldMono
+  result: FloorTileItemConcreteOldMono
+
+- type: latheRecipe
+  parent: BaseConcreteTileRecipe
+  id: FloorTileConcreteOldSmooth
+  result: FloorTileItemConcreteOldSmooth
+
+- type: latheRecipe
+  parent: BaseConcreteTileRecipe
+  id: FloorTileAsphalt
+  result: FloorTileItemAsphalt
