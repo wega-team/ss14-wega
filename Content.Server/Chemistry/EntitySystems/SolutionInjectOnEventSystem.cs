@@ -27,7 +27,7 @@ public sealed partial class SolutionInjectOnCollideSystem : EntitySystem
     [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
     [Dependency] private TagSystem _tag = default!;
 
-    private static readonly ProtoId<TagPrototype> HardsuitTag = "MeleeInjectBlock";
+    private static readonly ProtoId<TagPrototype> HardsuitTag = "MeleeInjectBlock"; // Corvax-Wega-MeleeInjectorBlock-Edit
 
     public override void Initialize()
     {

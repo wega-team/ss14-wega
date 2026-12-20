@@ -3103,6 +3103,9 @@
         Caustic: 0.6
   - type: ExplosionResistance
     damageCoefficient: 0.5
+  - type: Tag
+    tags:
+    - MeleeInjectBlock
 
 - type: entity
   parent: ClothingModularGauntletsBase
