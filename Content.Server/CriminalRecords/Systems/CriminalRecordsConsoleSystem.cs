@@ -161,10 +161,15 @@ public sealed partial class CriminalRecordsConsoleSystem : SharedCriminalRecords
             // this is impossible
             _ => "not-wanted"
         };
-        _radio.SendRadioMessage(ent,
-            Loc.GetString($"criminal-records-console-{statusString}", args),
-            ent.Comp.SecurityChannel,
-            ent);
+        // Corvax-Wega-SPAI-Edit-start
+        if (!ent.Comp.SuppressStatusRadio)
+        {
+            _radio.SendRadioMessage(ent,
+                Loc.GetString($"criminal-records-console-{statusString}", args),
+                ent.Comp.SecurityChannel,
+                ent);
+        }
+        // Corvax-Wega-SPAI-Edit-end
 
         _adminLogger.Add(LogType.Identity, LogImpact.Low, $"{ToPrettyString(mob.Value):name} changed criminal status for {name} to \"{statusString}\"");
 
