@@ -4,6 +4,9 @@
   name: slime analyzer
   description: "A special analytical instrument for obtaining accurate characteristics of slimes."
   components:
+  - type: GuideHelp
+    guides: [ Xenobiology ]
+    openOnActivation: false
   - type: Sprite
     sprite: _Wega/Objects/Specific/Xenobiology/slime_analyzer.rsi
     state: icon

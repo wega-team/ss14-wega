@@ -4,6 +4,9 @@
   name: DNA-modifier console
   description: "This interface is used to change the structure of DNA."
   components:
+  - type: GuideHelp
+    guides: [ Genetic ]
+    openOnActivation: false
   - type: DnaClient
   - type: DnaModifierConsole
   - type: DeviceList
@@ -45,9 +48,6 @@
     radius: 1.5
     energy: 1.6
     color: "#b53ca1"
-  - type: GuideHelp
-    guides:
-    - Science
 
 - type: entity
   parent: BaseComputerAiAccess

@@ -625,6 +625,11 @@
     ports:
       - SurgeryTableSender
   # Corvax-Wega-Surgery-end
+  # Corvax-Wega-Guidebook-start
+  - type: GuideHelp
+    guides: [ Surgery ]
+    openOnActivation: false
+  # Corvax-Wega-Guidebook-end
 
 - type: entity
   parent: [BaseCorvaxContraband433DepartmentsCommand, BaseComputerAiAccess] # Corvax-Contraband
