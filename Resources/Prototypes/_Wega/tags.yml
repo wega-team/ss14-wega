@@ -71,7 +71,7 @@
   id: BasicGlassShard
 
 - type: Tag
-  id: InjectBlock
+  id: MeleeInjectBlock
 
 # Surgery / DONT TOUCH!
 - type: Tag
@@ -673,7 +673,7 @@
 - type: Tag
   id: EyesImplants
 
-# Dwarf Start
+# Dwarf
 
 - type: Tag
   id: DwarfLeftArm
@@ -699,9 +699,7 @@
 - type: Tag
   id: DwarfRightFoot
 
-# Dwarf End
-
-# Resomi Start
+# Resomi
 
 - type: Tag
   id: ResomiLeftArm
@@ -726,5 +724,3 @@
 
 - type: Tag
   id: ResomiRightFoot
-
-# Resomi End
