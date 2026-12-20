@@ -70,9 +70,6 @@
 - type: Tag
   id: BasicGlassShard
 
-- type: Tag
-  id: MeleeInjectBlock
-
 # Surgery / DONT TOUCH!
 - type: Tag
   id: BaseBodyPart

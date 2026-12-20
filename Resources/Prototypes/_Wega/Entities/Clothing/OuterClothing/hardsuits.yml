@@ -124,12 +124,7 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitBlueShield
-  - type: Tag
-    tags:
-    - Hardsuit
-    - ModNotEquipable
-    - WhitelistChameleon
-    - MeleeInjectBlock
+  - type: MeleeInjectBlock
 
 - type: entity
   parent: ClothingOuterHardsuitMaxim

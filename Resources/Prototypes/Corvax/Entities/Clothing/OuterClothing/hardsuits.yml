@@ -30,14 +30,7 @@
     clothingPrototype: ClothingHeadHelmetCBURNLeader
   - type: DiseaseProtection # Corvax-Wega-Disease
     protection: 0.5 # Corvax-Wega-Disease
-  # Corvax-Wega-MeleeInjectorBlock-Start
-  - type: Tag
-    tags:
-    - Hardsuit
-    - ModNotEquipable # Corvax-Wega-ModularSuit
-    - WhitelistChameleon
-    - MeleeInjectBlock
-  # Corvax-Wega-MeleeInjectorBlock-End
+  - type: MeleeInjectBlock # Corvax-Wega-MeleeInjectorBlock-Edit
 
 - type: entity
   parent: ClothingOuterHardsuitSecurity

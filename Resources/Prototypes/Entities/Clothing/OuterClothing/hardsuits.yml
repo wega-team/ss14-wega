@@ -556,14 +556,7 @@
   - type: StealTarget
     stealGroup:
     - HeadHardsuit
-  # Corvax-Wega-MeleeInjectorBlock-Start
-  - type: Tag
-    tags:
-    - Hardsuit
-    - ModNotEquipable # Corvax-Wega-ModularSuit
-    - WhitelistChameleon
-    - MeleeInjectBlock
-  # Corvax-Wega-MeleeInjectorBlock-End
+  - type: MeleeInjectBlock # Corvax-Wega-MeleeInjectorBlock-Edit
 
 #Luxury Mining Hardsuit
 - type: entity
@@ -636,6 +629,7 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitSyndie
+  - type: MeleeInjectBlock # Corvax-Wega-MeleeInjectorBlock-Edit
   - type: Tag
     tags:
     - MonkeyWearable
@@ -643,7 +637,6 @@
     - ModNotEquipable # Corvax-Wega-ModularSuit
     - WhitelistChameleon
     - ScurretWearable
-    - MeleeInjectBlock # Corvax-Wega-MeleeInjectorBlock
   - type: StaticPrice
     price: 5000
 
@@ -660,12 +653,12 @@
     sprite: Clothing/OuterClothing/Hardsuits/syndiemedic.rsi
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitSyndieMedic
+  - type: MeleeInjectBlock # Corvax-Wega-MeleeInjectorBlock-Edit
   - type: Tag
     tags:
     - Hardsuit
     - ModNotEquipable # Corvax-Wega-ModularSuit
     - WhitelistChameleon
-    - MeleeInjectBlock # Corvax-Wega-MeleeInjectorBlock
   - type: DiseaseProtection # Corvax-Wega-Disease
     protection: 0.2 # Corvax-Wega-Disease
 
@@ -710,12 +703,12 @@
     clothingPrototype: ClothingHeadHelmetHardsuitSyndieElite
   - type: DiseaseProtection # Corvax-Wega-Disease
     protection: 0.2 # Corvax-Wega-Disease
+  - type: MeleeInjectBlock # Corvax-Wega-MeleeInjectorBlock-Edit
   - type: Tag
     tags:
     - Hardsuit
     - ModNotEquipable # Corvax-Wega-ModularSuit
     - WhitelistChameleon
-    - MeleeInjectBlock # Corvax-Wega-MeleeInjectorBlock
 
 #Syndicate Commander Hardsuit
 - type: entity
@@ -750,12 +743,12 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitSyndieCommander
+  - type: MeleeInjectBlock # Corvax-Wega-MeleeInjectorBlock-Edit
   - type: Tag
     tags:
     - Hardsuit
     - ModNotEquipable # Corvax-Wega-ModularSuit
     - WhitelistChameleon
-    - MeleeInjectBlock # Corvax-Wega-MeleeInjectorBlock
 
 
 #Cybersun Juggernaut Hardsuit
@@ -788,13 +781,13 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitCybersun
+  - type: MeleeInjectBlock # Corvax-Wega-MeleeInjectorBlock-Edit
   - type: Tag
     tags:
     - MonkeyWearable
     - Hardsuit
     - ModNotEquipable # Corvax-Wega-ModularSuit
     - WhitelistChameleon
-    - MeleeInjectBlock # Corvax-Wega-MeleeInjectorBlock
 
 #Wizard Hardsuit
 - type: entity
@@ -1051,7 +1044,6 @@
     - Hardsuit
     - ModNotEquipable # Corvax-Wega-ModularSuit
     - WhitelistChameleon
-    - MeleeInjectBlock # Corvax-Wega-MeleeInjectorBlock
   - type: StealTarget
     stealGroup:
     - HeadHardsuit
@@ -1118,17 +1110,10 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitDeathsquad
+  - type: MeleeInjectBlock # Corvax-Wega-MeleeInjectorBlock-Edit
   - type: StealTarget
     stealGroup:
     - HeadHardsuit
-  # Corvax-Wega-MeleeInjectorBlock-Start
-  - type: Tag
-    tags:
-    - Hardsuit
-    - ModNotEquipable # Corvax-Wega-ModularSuit
-    - WhitelistChameleon
-    - MeleeInjectBlock
-  # Corvax-Wega-MeleeInjectorBlock-End
 
 #CBURN Hardsuit
 - type: entity
@@ -1165,14 +1150,7 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetCBURN
-  # Corvax-Wega-MeleeInjectorBlock-Start
-  - type: Tag
-    tags:
-    - Hardsuit
-    - ModNotEquipable # Corvax-Wega-ModularSuit
-    - WhitelistChameleon
-    - MeleeInjectBlock
-  # Corvax-Wega-MeleeInjectorBlock-End
+  - type: MeleeInjectBlock # Corvax-Wega-MeleeInjectorBlock-Edit
 
 #MISC. HARDSUITS
 #Clown Hardsuit
