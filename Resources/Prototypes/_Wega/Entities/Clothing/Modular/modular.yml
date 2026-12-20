@@ -361,6 +361,7 @@
     damageCoefficient: 0.2
   - type: Tag
     tags:
+    - WhitelistChameleon
     - MeleeInjectBlock
 
 - type: entity
@@ -1012,6 +1013,7 @@
     damageCoefficient: 0.75
   - type: Tag
     tags:
+    - WhitelistChameleon
     - MeleeInjectBlock
 
 - type: entity
@@ -1400,6 +1402,7 @@
     damageCoefficient: 0.6
   - type: Tag
     tags:
+    - WhitelistChameleon
     - MeleeInjectBlock
 
 - type: entity
@@ -1811,6 +1814,7 @@
     damageCoefficient: 0.75
   - type: Tag
     tags:
+    - WhitelistChameleon
     - MeleeInjectBlock
 
 - type: entity
@@ -2966,6 +2970,7 @@
     damageCoefficient: 0.75
   - type: Tag
     tags:
+    - WhitelistChameleon
     - MeleeInjectBlock
 
 - type: entity
@@ -3105,6 +3110,7 @@
     damageCoefficient: 0.5
   - type: Tag
     tags:
+    - WhitelistChameleon
     - MeleeInjectBlock
 
 - type: entity
@@ -3388,6 +3394,7 @@
     damageCoefficient: 0.75
   - type: Tag
     tags:
+    - WhitelistChameleon
     - MeleeInjectBlock
 
 - type: entity

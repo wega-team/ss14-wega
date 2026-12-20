@@ -559,6 +559,9 @@
   # Corvax-Wega-MeleeInjectorBlock-Start
   - type: Tag
     tags:
+    - Hardsuit
+    - ModNotEquipable # Corvax-Wega-ModularSuit
+    - WhitelistChameleon
     - MeleeInjectBlock
   # Corvax-Wega-MeleeInjectorBlock-End
 
@@ -1048,6 +1051,7 @@
     - Hardsuit
     - ModNotEquipable # Corvax-Wega-ModularSuit
     - WhitelistChameleon
+    - MeleeInjectBlock # Corvax-Wega-MeleeInjectorBlock
   - type: StealTarget
     stealGroup:
     - HeadHardsuit
@@ -1120,6 +1124,9 @@
   # Corvax-Wega-MeleeInjectorBlock-Start
   - type: Tag
     tags:
+    - Hardsuit
+    - ModNotEquipable # Corvax-Wega-ModularSuit
+    - WhitelistChameleon
     - MeleeInjectBlock
   # Corvax-Wega-MeleeInjectorBlock-End
 
@@ -1161,6 +1168,9 @@
   # Corvax-Wega-MeleeInjectorBlock-Start
   - type: Tag
     tags:
+    - Hardsuit
+    - ModNotEquipable # Corvax-Wega-ModularSuit
+    - WhitelistChameleon
     - MeleeInjectBlock
   # Corvax-Wega-MeleeInjectorBlock-End
 

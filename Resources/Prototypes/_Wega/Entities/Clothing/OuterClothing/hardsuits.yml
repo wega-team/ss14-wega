@@ -126,6 +126,9 @@
     clothingPrototype: ClothingHeadHelmetHardsuitBlueShield
   - type: Tag
     tags:
+    - Hardsuit
+    - ModNotEquipable
+    - WhitelistChameleon
     - MeleeInjectBlock
 
 - type: entity

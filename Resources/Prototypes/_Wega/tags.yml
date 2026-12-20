@@ -70,6 +70,9 @@
 - type: Tag
   id: BasicGlassShard
 
+- type: Tag
+  id: InjectBlock
+
 # Surgery / DONT TOUCH!
 - type: Tag
   id: BaseBodyPart
@@ -656,9 +659,6 @@
 - type: Tag
   id: GrenadeMini
 
-- type: Tag
-  id: MeleeInjectBlock
-
 # Nuka Tags End
 
 - type: Tag
@@ -673,7 +673,7 @@
 - type: Tag
   id: EyesImplants
 
-# Dwarf
+# Dwarf Start
 
 - type: Tag
   id: DwarfLeftArm
@@ -699,7 +699,9 @@
 - type: Tag
   id: DwarfRightFoot
 
-# Resomi
+# Dwarf End
+
+# Resomi Start
 
 - type: Tag
   id: ResomiLeftArm
@@ -724,3 +726,5 @@
 
 - type: Tag
   id: ResomiRightFoot
+
+# Resomi End

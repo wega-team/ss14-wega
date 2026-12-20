@@ -574,7 +574,7 @@
   - type: MeleeChemicalInjector
     transferAmount: 1
     solution: melee
-    # pierceArmor: true
+    pierceArmor: true
 
 - type: entity
   parent: [SolutionWeapon, SolutionNormal]

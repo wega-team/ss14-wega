@@ -257,7 +257,7 @@
   - type: MeleeChemicalInjector
     transferAmount: 3 #TODO someone you would need 2 nettles and about 6-7 hits, the DOT is likely to crit them if they are running away with almost no health
     solution: food
-    # pierceArmor: false
+    pierceArmor: false
   - type: Extractable
     grindableSolutionName: food
 
@@ -290,7 +290,7 @@
   - type: MeleeChemicalInjector
     transferAmount: 5
     solution: food
-    # pierceArmor: true
+    pierceArmor: true
   - type: Extractable
     grindableSolutionName: food
 # Corvax-Wega-Start
