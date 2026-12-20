@@ -1974,3 +1974,10 @@ Entries:
   id: 251
   time: '2026-12-19T17:12:33Z'
   url: https://github.com/wega-team/ss14-wega/pull/450
+- author: Ja4zuk0
+  changes:
+  - type: Add
+    message: Добавлен пистолет Призрачная свобода в аплинк агентов и ядерных оперативников.
+  id: 252
+  time: '2026-12-19T21:48:02Z'
+  url: https://github.com/wega-team/ss14-wega/pull/598
