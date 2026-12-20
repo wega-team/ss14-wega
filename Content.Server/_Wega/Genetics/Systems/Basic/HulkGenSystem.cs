@@ -83,12 +83,12 @@ public sealed partial class HulkGenSystem : EntitySystem
     private void OnHulkCharge(Entity<HulkComponent> entity, ref HulkChargeActionEvent args)
     {
         var target = args.Target;
-        var vampirePosition = _transform.GetWorldPosition(entity);
+        var userPosition = _transform.GetWorldPosition(entity);
         var targetPosition = _transform.ToMapCoordinates(Transform(target).Coordinates, true).Position;
-        var direction = (targetPosition - vampirePosition).Normalized();
+        var direction = (targetPosition - userPosition).Normalized();
 
-        if (TryComp(entity, out PhysicsComponent? vampirePhysics))
-            _physics.ApplyLinearImpulse(entity, direction * 20000f, body: vampirePhysics);
+        if (TryComp(entity, out PhysicsComponent? userPhysics))
+            _physics.ApplyLinearImpulse(entity, direction * 20000f, body: userPhysics);
 
         if (TryComp(target, out DestructibleComponent? _))
         {

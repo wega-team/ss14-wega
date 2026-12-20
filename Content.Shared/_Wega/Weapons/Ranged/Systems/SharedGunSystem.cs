@@ -1,5 +1,6 @@
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
+using Robust.Shared.GameStates;
 using Robust.Shared.Map;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Utility;
@@ -8,6 +9,13 @@ namespace Content.Shared.Weapons.Ranged.Systems;
 
 public abstract partial class SharedGunSystem
 {
+    [SubscribeLocalEvent]
+    private void OnTargetedProjectileGetState(EntityUid uid, TargetedProjectileComponent component, ref ComponentGetStateAttemptEvent args)
+    {
+        if (component.Target != EntityUid.Invalid && !Exists(component.Target))
+            component.Target = EntityUid.Invalid;
+    }
+
     /// <summary>
     /// Attempts to shoot directly at a target entity without requiring aim coordinates.
     /// </summary>
