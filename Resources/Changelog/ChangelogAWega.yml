@@ -1981,3 +1981,10 @@ Entries:
   id: 252
   time: '2026-12-19T21:48:02Z'
   url: https://github.com/wega-team/ss14-wega/pull/598
+- author: ElusiveTheDrake
+  changes:
+  - type: Add
+    message: Добавлены ссылки на руководство для вещей Ксенобиологии, Хирургии и Генетики
+  id: 253
+  time: '2026-12-20T12:05:54Z'
+  url: https://github.com/wega-team/ss14-wega/pull/623
