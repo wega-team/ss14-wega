@@ -556,6 +556,7 @@
   - type: StealTarget
     stealGroup:
     - HeadHardsuit
+  - type: MeleeInjectBlock # Corvax-Wega-MeleeInjectorBlock-Edit
 
 #Luxury Mining Hardsuit
 - type: entity
@@ -628,6 +629,7 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitSyndie
+  - type: MeleeInjectBlock # Corvax-Wega-MeleeInjectorBlock-Edit
   - type: Tag
     tags:
     - MonkeyWearable
@@ -700,6 +702,7 @@
     clothingPrototype: ClothingHeadHelmetHardsuitSyndieElite
   - type: DiseaseProtection # Corvax-Wega-Disease
     protection: 0.2 # Corvax-Wega-Disease
+  - type: MeleeInjectBlock # Corvax-Wega-MeleeInjectorBlock-Edit
   - type: Tag
     tags:
     - Hardsuit
@@ -739,6 +742,7 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitSyndieCommander
+  - type: MeleeInjectBlock # Corvax-Wega-MeleeInjectorBlock-Edit
   - type: Tag
     tags:
     - Hardsuit
@@ -776,6 +780,7 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitCybersun
+  - type: MeleeInjectBlock # Corvax-Wega-MeleeInjectorBlock-Edit
   - type: Tag
     tags:
     - MonkeyWearable
@@ -1104,6 +1109,7 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitDeathsquad
+  - type: MeleeInjectBlock # Corvax-Wega-MeleeInjectorBlock-Edit
   - type: StealTarget
     stealGroup:
     - HeadHardsuit
@@ -1143,6 +1149,7 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetCBURN
+  - type: MeleeInjectBlock # Corvax-Wega-MeleeInjectorBlock-Edit
 
 #MISC. HARDSUITS
 #Clown Hardsuit

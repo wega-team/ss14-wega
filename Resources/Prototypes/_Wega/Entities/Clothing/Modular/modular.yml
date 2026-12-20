@@ -279,6 +279,7 @@
           lowPressureMultiplier: 1000
         - type: TemperatureProtection
           coefficient: 0.001
+        - type: MeleeInjectBlock
     blacklist:
       tags:
         - TemperatureRegulatorModuleConflict
@@ -940,6 +941,7 @@
           lowPressureMultiplier: 1000
         - type: TemperatureProtection
           coefficient: 0.01
+        - type: MeleeInjectBlock
   - type: ClothingSpeedModifier
     walkModifier: 0.9
     sprintModifier: 0.9
@@ -1313,6 +1315,7 @@
           coefficient: 0.001
         - type: FireProtection
           reduction: 0.8
+        - type: MeleeInjectBlock
     blacklist:
       tags:
         - TemperatureRegulatorModuleConflict
@@ -1726,6 +1729,7 @@
           lowPressureMultiplier: 1000
         - type: TemperatureProtection
           coefficient: 0.01
+        - type: MeleeInjectBlock
   - type: ClothingSpeedModifier
     walkModifier: 0.9
     sprintModifier: 0.9
@@ -2878,6 +2882,7 @@
           lowPressureMultiplier: 1000
         - type: TemperatureProtection
           coefficient: 0.01
+        - type: MeleeInjectBlock
   - type: ClothingSpeedModifier
     walkModifier: 0.9
     sprintModifier: 0.9
@@ -3019,6 +3024,7 @@
           lowPressureMultiplier: 1000
         - type: TemperatureProtection
           coefficient: 0.01
+        - type: MeleeInjectBlock
 
 - type: entity
   parent: ClothingModularHelmetBase
@@ -3294,6 +3300,7 @@
           lowPressureMultiplier: 1000
         - type: TemperatureProtection
           coefficient: 0.01
+        - type: MeleeInjectBlock
   - type: ClothingSpeedModifier
     walkModifier: 0.9
     sprintModifier: 0.9

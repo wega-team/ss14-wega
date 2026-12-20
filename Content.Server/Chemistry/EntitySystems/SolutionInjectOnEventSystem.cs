@@ -12,6 +12,7 @@ using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Collections;
 using Robust.Shared.Prototypes;
 using Content.Shared.IdentityManagement;
+using Content.Shared.Clothing.Components; // Corvax-Wega-MeleeInjectorBlock-Edit
 
 namespace Content.Server.Chemistry.EntitySystems;
 
@@ -98,7 +99,8 @@ public sealed partial class SolutionInjectOnCollideSystem : EntitySystem
 
             // Yuck, this is way to hardcodey for my tastes
             // TODO blocking injection with a hardsuit should probably done with a cancellable event or something
-            if (!injector.Comp.PierceArmor && _inventory.TryGetSlotEntity(target, "outerClothing", out var suit) && _tag.HasTag(suit.Value, HardsuitTag))
+            if ((!injector.Comp.PierceArmor && _inventory.TryGetSlotEntity(target, "outerClothing", out var suit) && _tag.HasTag(suit.Value, HardsuitTag))
+                || (injector.Comp is MeleeChemicalInjectorComponent && _inventory.TryGetSlotEntity(target, "outerClothing", out suit) && HasComp<MeleeInjectBlockComponent>(suit.Value))) // Corvax-Wega-MeleeInjectorBlock-Edit
             {
                 // Only show popup to attacker
                 _popup.PopupEntity(
