@@ -7,7 +7,6 @@
   components:
   - type: GuideHelp
     guides: [ Xenobiology ]
-    openOnActivation: false
   - type: Sprite
     sprite: _Wega/Mobs/Aliens/slimes.rsi
     state: gray_baby_slime

@@ -6,7 +6,6 @@
   components:
   - type: GuideHelp
     guides: [ Xenobiology ]
-    openOnActivation: false
   - type: Sprite
     sprite: _Wega/Objects/Consumable/Food/extracts.rsi
   - type: Extractable

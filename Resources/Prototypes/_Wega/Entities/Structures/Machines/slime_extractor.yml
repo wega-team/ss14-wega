@@ -8,7 +8,6 @@
   components:
   - type: GuideHelp
     guides: [ Xenobiology ]
-    openOnActivation: false
   - type: Sprite
     sprite: _Wega/Structures/Machines/Xenobilology/slime_extrector.rsi
     layers:

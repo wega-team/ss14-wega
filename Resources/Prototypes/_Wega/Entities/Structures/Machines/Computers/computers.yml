@@ -6,7 +6,6 @@
   components:
   - type: GuideHelp
     guides: [ Genetic ]
-    openOnActivation: false
   - type: DnaClient
   - type: DnaModifierConsole
   - type: DeviceList

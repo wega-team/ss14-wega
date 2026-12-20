@@ -6,7 +6,6 @@
   components:
   - type: GuideHelp
     guides: [ Surgery ]
-    openOnActivation: false
   - type: Sprite
     sprite: _Wega/Structures/Furniture/Tables/holo_optable.rsi
     state: operating_table

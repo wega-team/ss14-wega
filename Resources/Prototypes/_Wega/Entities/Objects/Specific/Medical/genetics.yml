@@ -7,7 +7,6 @@
   components:
   - type: GuideHelp
     guides: [ Genetic ]
-    openOnActivation: false
   - type: Sprite
     sprite: _Wega/Objects/Specific/Medical/dnainjector.rsi
     state: icon
