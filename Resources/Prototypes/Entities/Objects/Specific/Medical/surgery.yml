@@ -12,6 +12,10 @@
   - type: Tag
     tags:
     - SurgeryTool
+  # Corvax-Wega-Guidebook-start
+  - type: GuideHelp
+    guides: [ Surgery ]
+  # Corvax-Wega-Guidebook-end
 
 # Cautery
 
