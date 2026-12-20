@@ -124,6 +124,9 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitBlueShield
+  - type: Tag
+    tags:
+    - MeleeInjectBlock
 
 - type: entity
   parent: ClothingOuterHardsuitMaxim

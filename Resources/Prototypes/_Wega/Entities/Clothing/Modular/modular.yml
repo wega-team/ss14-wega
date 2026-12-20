@@ -359,6 +359,9 @@
     damageCoefficient: 0.15
   - type: ExplosionResistance
     damageCoefficient: 0.2
+  - type: Tag
+    tags:
+    - MeleeInjectBlock
 
 - type: entity
   parent: ClothingModularGauntletsBase
@@ -1007,6 +1010,9 @@
     damageCoefficient: 0.5
   - type: StaminaResistance
     damageCoefficient: 0.75
+  - type: Tag
+    tags:
+    - MeleeInjectBlock
 
 - type: entity
   parent: ClothingModularGauntletsBase
@@ -1392,6 +1398,9 @@
     damageCoefficient: 0.2
   - type: StaminaResistance
     damageCoefficient: 0.6
+  - type: Tag
+    tags:
+    - MeleeInjectBlock
 
 - type: entity
   parent: ClothingModularGauntletsBase
@@ -1800,6 +1809,9 @@
     damageCoefficient: 0.5
   - type: StaminaResistance
     damageCoefficient: 0.75
+  - type: Tag
+    tags:
+    - MeleeInjectBlock
 
 - type: entity
   parent: ClothingModularGauntletsBase
@@ -2952,6 +2964,9 @@
     damageCoefficient: 0.5
   - type: StaminaResistance
     damageCoefficient: 0.75
+  - type: Tag
+    tags:
+    - MeleeInjectBlock
 
 - type: entity
   parent: ClothingModularGauntletsBase
@@ -3368,6 +3383,9 @@
     damageCoefficient: 0.5
   - type: StaminaResistance
     damageCoefficient: 0.75
+  - type: Tag
+    tags:
+    - MeleeInjectBlock
 
 - type: entity
   parent: ClothingModularGauntletsBase

@@ -27,7 +27,7 @@ public sealed partial class SolutionInjectOnCollideSystem : EntitySystem
     [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
     [Dependency] private TagSystem _tag = default!;
 
-    private static readonly ProtoId<TagPrototype> HardsuitTag = "Hardsuit";
+    private static readonly ProtoId<TagPrototype> HardsuitTag = "MeleeInjectBlock";
 
     public override void Initialize()
     {
@@ -74,7 +74,7 @@ public sealed partial class SolutionInjectOnCollideSystem : EntitySystem
     /// Targets are invalid if any of the following are true:
     /// <list type="bullet">
     ///     <item>The target does not have a bloodstream.</item>
-    ///     <item><see cref="BaseSolutionInjectOnEventComponent.PierceArmor"/> is false and the target is wearing a hardsuit.</item>
+        //  <item><see cref=BaseSolutionInjectOnEventComponent.PierceArmor"/> is false and the target is wearing a hardsuit.</item> // Corvax-Wega-MeleeInjectorBlock-Edit
     ///     <item><see cref="BaseSolutionInjectOnEventComponent.BlockSlots"/> is not NONE and the target has an item equipped in any of the specified slots.</item>
     /// </list>
     /// </remarks>
@@ -98,7 +98,7 @@ public sealed partial class SolutionInjectOnCollideSystem : EntitySystem
 
             // Yuck, this is way to hardcodey for my tastes
             // TODO blocking injection with a hardsuit should probably done with a cancellable event or something
-            if (!injector.Comp.PierceArmor && _inventory.TryGetSlotEntity(target, "outerClothing", out var suit) && _tag.HasTag(suit.Value, HardsuitTag))
+            if (_inventory.TryGetSlotEntity(target, "outerClothing", out var suit) && _tag.HasTag(suit.Value, HardsuitTag)) // Corvax-Wega-MeleeInjectorBlock-Edit
             {
                 // Only show popup to attacker
                 _popup.PopupEntity(

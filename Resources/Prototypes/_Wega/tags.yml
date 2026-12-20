@@ -656,6 +656,9 @@
 - type: Tag
   id: GrenadeMini
 
+- type: Tag
+  id: MeleeInjectBlock
+
 # Nuka Tags End
 
 - type: Tag

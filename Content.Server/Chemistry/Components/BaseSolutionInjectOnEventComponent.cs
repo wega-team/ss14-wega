@@ -39,8 +39,8 @@ public abstract partial class BaseSolutionInjectOnEventComponent : Component
     /// <summary>
     /// Whether this will inject through hardsuits or not.
     /// </summary>
-    [DataField]
-    public bool PierceArmor = true;
+    // [DataField]
+    // public bool PierceArmor = true;  // Corvax-Wega-MeleeInjectorBlock-Edit
 
     /// <summary>
     /// Contents of popup message to display to the attacker when injection
