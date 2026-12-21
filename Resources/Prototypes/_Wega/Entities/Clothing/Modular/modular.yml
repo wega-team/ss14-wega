@@ -360,9 +360,6 @@
     damageCoefficient: 0.15
   - type: ExplosionResistance
     damageCoefficient: 0.2
-  - type: Tag
-    tags:
-    - WhitelistChameleon
 
 - type: entity
   parent: ClothingModularGauntletsBase
@@ -1012,9 +1009,6 @@
     damageCoefficient: 0.5
   - type: StaminaResistance
     damageCoefficient: 0.75
-  - type: Tag
-    tags:
-    - WhitelistChameleon
 
 - type: entity
   parent: ClothingModularGauntletsBase
@@ -1401,9 +1395,6 @@
     damageCoefficient: 0.2
   - type: StaminaResistance
     damageCoefficient: 0.6
-  - type: Tag
-    tags:
-    - WhitelistChameleon
 
 - type: entity
   parent: ClothingModularGauntletsBase
@@ -1813,9 +1804,6 @@
     damageCoefficient: 0.5
   - type: StaminaResistance
     damageCoefficient: 0.75
-  - type: Tag
-    tags:
-    - WhitelistChameleon
 
 - type: entity
   parent: ClothingModularGauntletsBase
@@ -2969,9 +2957,6 @@
     damageCoefficient: 0.5
   - type: StaminaResistance
     damageCoefficient: 0.75
-  - type: Tag
-    tags:
-    - WhitelistChameleon
 
 - type: entity
   parent: ClothingModularGauntletsBase
@@ -3109,9 +3094,6 @@
         Caustic: 0.6
   - type: ExplosionResistance
     damageCoefficient: 0.5
-  - type: Tag
-    tags:
-    - WhitelistChameleon
 
 - type: entity
   parent: ClothingModularGauntletsBase
@@ -3393,9 +3375,6 @@
     damageCoefficient: 0.5
   - type: StaminaResistance
     damageCoefficient: 0.75
-  - type: Tag
-    tags:
-    - WhitelistChameleon
 
 - type: entity
   parent: ClothingModularGauntletsBase
