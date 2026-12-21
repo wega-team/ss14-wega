@@ -653,7 +653,6 @@
     sprite: Clothing/OuterClothing/Hardsuits/syndiemedic.rsi
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitSyndieMedic
-  - type: MeleeInjectBlock # Corvax-Wega-MeleeInjectorBlock-Edit
   - type: Tag
     tags:
     - Hardsuit
