@@ -3,7 +3,7 @@
                       xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
                       MinSize="780 600">
     <BoxContainer Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True">
-        <BoxContainer Orientation="Horizontal" VerticalExpand="True" HorizontalExpand="True" Margin="10">
+        <BoxContainer Orientation="Horizontal" VerticalExpand="True" HorizontalExpand="True" Margin="10 0">
             <PanelContainer Name="CategoryPanel" Visible="False" SetWidth="70" Margin="0 0 4 0" VerticalExpand="True">
                 <ScrollContainer HScrollEnabled="False" VerticalExpand="True">
                     <controls:TabBar Name="CategoryTabs"
@@ -42,7 +42,7 @@
         </BoxContainer>
 
         <BoxContainer Orientation="Vertical">
-            <PanelContainer StyleClasses="LowDivider" />
+            <controls:Separator StyleClasses="LowDivider" Orientation="Horizontal" />
             <BoxContainer Orientation="Horizontal" Margin="10 4 5 4" VerticalAlignment="Center">
                 <PanelContainer VerticalAlignment="Center" Margin="0 0 10 0">
                     <PanelContainer.PanelOverride>
