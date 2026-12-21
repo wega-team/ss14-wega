@@ -1988,3 +1988,43 @@ Entries:
   id: 253
   time: '2026-12-20T12:05:54Z'
   url: https://github.com/wega-team/ss14-wega/pull/623
+- author: ivawchik
+  changes:
+  - type: Add
+    message: Скафандрам и МОД-сьютам Оперов, ОБР, РХБЗЗ и ЭС добавлена защита от ввода реагентов через оружие ближнего боя, например копье или смертокрапива. Скафандру ГСБ и ОСЩа также добавлена эта защита.
+  - type: Fix
+    message: Спрайт копья в руках и на рюкзаке.
+  id: 254
+  time: '2026-12-20T23:33:00Z'
+  url: https://github.com/wega-team/ss14-wega/pull/622
+- author: Ja4zuk0
+  changes:
+  - type: Tweak
+    message: Снижено требуемое количество готовых для правила генокрада
+  - type: Tweak
+    message: Изменено количество культистов крови и глав революции в зависимости от числа игроков
+  - type: Tweak
+    message: Вероятность правила Ядерных Оперативников стала равна весу культов
+  - type: Tweak
+    message: Скорректирован выбор правил в обычном и высоком секретах
+  - type: Fix
+    message: Исправлена чрезмерная скорость снарядов у Призрачной Свободы
+  id: 255
+  time: '2026-12-20T23:35:00Z'
+  url: https://github.com/wega-team/ss14-wega/pull/624
+- author: ivawchik
+  changes:
+  - type: Add
+    message: Тайлы серого и старого бетона
+  - type: Add
+    message: Тайлы асфальта
+  id: 256
+  time: '2026-12-20T23:31:00Z'
+  url: https://github.com/wega-team/ss14-wega/pull/625
+- author: Zekins3366
+  changes:
+  - type: Tweak
+    message: Изменено отображение интерфейса меню утильмага
+  id: 257
+  time: '2026-12-21T01:19:00Z'
+  url: https://github.com/wega-team/ss14-wega/pull/626
