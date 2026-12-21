@@ -4,11 +4,13 @@ using Content.Client.Actions.UI;
 using Content.Client.Cooldown;
 using Content.Shared.Actions.Components;
 using Content.Shared.Examine;
+using Content.Shared.Ninja.Components;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
+using Robust.Shared.Graphics.RSI;
 using Robust.Shared.Input;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
@@ -23,6 +25,8 @@ public sealed class ActionButton : Control, IEntityControl
 
     private IEntityManager _entities;
     private IPlayerManager _player;
+    private IGameTiming _gameTiming;
+    private SpriteSystem? _spriteSys;
     private ActionsSystem? _actionsSys;
     private ActionUIController? _controller;
     private bool _beingHovered;
@@ -53,6 +57,16 @@ public sealed class ActionButton : Control, IEntityControl
     private readonly SpriteView _smallItemSpriteView;
     private readonly SpriteView _bigItemSpriteView;
 
+    private Texture? _buttonBackgroundTexture;
+
+    private IRsiStateLike? _bgReadyState;
+    private int _bgReadyCurFrame;
+    private float _bgReadyCurFrameTime;
+
+    // Ninja-suit dynamic color (NinjaAbilityBackgroundComponent)
+    private IRsiStateLike? _ninjaBgStaticState;
+    private int _ninjaLastColor = -1;
+
     public Entity<ActionComponent>? Action { get; private set; }
     public bool Locked { get; set; }
 
@@ -66,6 +80,7 @@ public sealed class ActionButton : Control, IEntityControl
 
         _entities = entities;
         _player = IoCManager.Resolve<IPlayerManager>();
+        _gameTiming = IoCManager.Resolve<IGameTiming>();
         _controller = controller;
 
         MouseFilter = MouseFilterMode.Pass;
@@ -282,6 +297,8 @@ public sealed class ActionButton : Control, IEntityControl
     {
         UpdateItemIcon();
         UpdateActionIcon();
+        _buttonBackgroundTexture = null;
+        _ninjaLastColor = -1;
         UpdateBackground();
     }
 
@@ -291,7 +308,7 @@ public sealed class ActionButton : Control, IEntityControl
         if (Action != null
             || _controller.IsDragging && (Parent == null || GetPositionInParent() == Parent?.ChildCount - 1))
         {
-            Button.Texture = _slotBackground;
+            Button.Texture = _buttonBackgroundTexture ?? _slotBackground;
         }
         else
         {
@@ -329,6 +346,12 @@ public sealed class ActionButton : Control, IEntityControl
     {
         base.FrameUpdate(args);
 
+        if (Action is { } current && _entities.HasComponent<NinjaAbilityBackgroundComponent>(current.Owner))
+        {
+            TickBackgroundAnimation(current.Comp, args.DeltaSeconds);
+            UpdateBackground();
+        }
+
         Cooldown.Visible = Action?.Comp.Cooldown != null;
         if (Action?.Comp is not {} action)
             return;
@@ -338,6 +361,59 @@ public sealed class ActionButton : Control, IEntityControl
 
         if (_toggled != action.Toggled)
             _toggled = action.Toggled;
+    }
+
+    private void TickBackgroundAnimation(ActionComponent action, float deltaSeconds)
+    {
+        _spriteSys ??= _entities.System<SpriteSystem>();
+
+        var color = -1;
+        if (_entities.TryGetComponent(action.AttachedEntity, out SpaceNinjaComponent? ninja) &&
+            ninja.Suit.HasValue &&
+            _entities.TryGetComponent(ninja.Suit.Value, out SpiderOSComponent? spiderOS))
+        {
+            color = spiderOS.SuitColor;
+        }
+
+        if (color == -1)
+        {
+            _buttonBackgroundTexture = Theme.ResolveTexture("SlotBackground");
+            return;
+        }
+
+        if (color != _ninjaLastColor)
+        {
+            _ninjaLastColor = color;
+            var colorStr = color switch { 0 => "red", 1 => "blue", _ => "green" };
+            var bgSpec      = new SpriteSpecifier.Rsi(new ResPath("_Wega/Actions/ninja.rsi"), $"background_{colorStr}");
+            var bgReadySpec = new SpriteSpecifier.Rsi(new ResPath("_Wega/Actions/ninja.rsi"), $"background_{colorStr}_active");
+            _ninjaBgStaticState = _spriteSys.RsiStateLike(bgSpec);
+            _bgReadyState       = _spriteSys.RsiStateLike(bgReadySpec);
+            if (_bgReadyState.IsAnimated)
+            {
+                _bgReadyCurFrame = 0;
+                _bgReadyCurFrameTime = _bgReadyState.GetDelay(0);
+            }
+        }
+
+        var isReadyNinja = action.Cooldown == null || _gameTiming.CurTime >= action.Cooldown.Value.End;
+        if (isReadyNinja && _bgReadyState != null)
+        {
+            if (_bgReadyState.IsAnimated)
+            {
+                _bgReadyCurFrameTime -= deltaSeconds;
+                while (_bgReadyCurFrameTime <= 0)
+                {
+                    _bgReadyCurFrame = (_bgReadyCurFrame + 1) % _bgReadyState.AnimationFrameCount;
+                    _bgReadyCurFrameTime += _bgReadyState.GetDelay(_bgReadyCurFrame);
+                }
+            }
+            _buttonBackgroundTexture = _bgReadyState.GetFrame(RsiDirection.South, _bgReadyCurFrame);
+        }
+        else if (_ninjaBgStaticState != null)
+        {
+            _buttonBackgroundTexture = _ninjaBgStaticState.GetFrame(RsiDirection.South, 0);
+        }
     }
 
     protected override void MouseEntered()

@@ -92,6 +92,13 @@ public sealed partial class VocalSystem : EntitySystem
         AddComp(target, targetComp, true);
     }
 
+    public void SetEmoteSounds(Entity<VocalComponent> ent, ProtoId<EmoteSoundsPrototype>? sounds, ProtoId<EmotePrototype> scream)
+    {
+        ent.Comp.EmoteSounds = sounds;
+        ent.Comp.ScreamId = scream;
+        Dirty(ent);
+    }
+
     private bool TryPlayScreamSound(Entity<VocalComponent> ent, EntityUid user)
     {
         var random = SharedRandomExtensions.PredictedRandom(_timing, GetNetEntity(ent.Owner), GetNetEntity(user));

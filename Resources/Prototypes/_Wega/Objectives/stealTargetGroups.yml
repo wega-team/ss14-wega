@@ -18,3 +18,10 @@
   sprite:
     sprite: _Wega/Clothing/Accessories/SecBadge/secT0.rsi
     state: icon
+
+- type: stealTargetGroup
+  id: WeaponBlueLaserPistol
+  name: steal-target-groups-weapon-blue-laser-pistol
+  sprite:
+    sprite: _Wega/Objects/Weapons/Guns/Battery/bluerantiquelasergun.rsi
+    state: icon

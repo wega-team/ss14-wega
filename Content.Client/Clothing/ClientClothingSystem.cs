@@ -102,6 +102,11 @@ public sealed partial class ClientClothingSystem : ClothingSystem
     [SubscribeLocalEvent]
     private void OnGetVisuals(Entity<ClothingComponent> ent, ref GetEquipmentVisualsEvent args)
     {
+        // Ninja chameleon: this worn item's on-body visual is suppressed (mimicking an empty
+        // target slot) while the item stays equipped so its gameplay components keep working.
+        if (HasComp<Content.Shared.Ninja.Components.NinjaHiddenClothingComponent>(ent))
+            return;
+
         if (!InventoryQuery.TryComp(args.Equipee, out var inventory))
             return;
 
@@ -196,6 +201,9 @@ public sealed partial class ClientClothingSystem : ClothingSystem
     [SubscribeLocalEvent]
     private void OnDidUnequip(Entity<SpriteComponent> entity, ref DidUnequipEvent args)
     {
+        if (HasComp<SuppressClothingVisualsComponent>(entity))
+            return;
+
         if (!_inventorySlotsQuery.TryComp(entity, out var inventorySlots))
             return;
 
@@ -338,6 +346,9 @@ public sealed partial class ClientClothingSystem : ClothingSystem
         InventoryComponent? inventory = null, SpriteComponent? sprite = null, ClothingComponent? clothingComponent = null,
         InventorySlotsComponent? inventorySlots = null)
     {
+        if (HasComp<SuppressClothingVisualsComponent>(equipee))
+            return;
+
         if (!Resolve(equipee, ref inventory, ref sprite, ref inventorySlots) ||
            !Resolve(equipment, ref clothingComponent, false))
         {

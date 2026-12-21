@@ -176,6 +176,19 @@ public abstract partial class ClothingSystem : EntitySystem
         Dirty(uid, clothing);
     }
 
+    public void SetEquippedState(EntityUid uid, string? state, ClothingComponent? clothing = null)
+    {
+        if (!Resolve(uid, ref clothing, false))
+            return;
+
+        if (clothing.EquippedState == state)
+            return;
+
+        clothing.EquippedState = state;
+        _itemSys.VisualsChanged(uid);
+        Dirty(uid, clothing);
+    }
+
     public void SetSlots(EntityUid uid, SlotFlags slots, ClothingComponent? clothing = null)
     {
         if (!Resolve(uid, ref clothing))
@@ -195,6 +208,7 @@ public abstract partial class ClothingSystem : EntitySystem
 
         clothing.ClothingVisuals = otherClothing.ClothingVisuals;
         clothing.EquippedPrefix = otherClothing.EquippedPrefix;
+        clothing.EquippedState = otherClothing.EquippedState;
         clothing.RsiPath = otherClothing.RsiPath;
 
         if (notifyVisualsChanged)

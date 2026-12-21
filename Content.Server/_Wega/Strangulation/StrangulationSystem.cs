@@ -1,5 +1,6 @@
 using Content.Server.Body.Components;
 using Content.Shared.DoAfter;
+using Content.Shared.Ninja.Components;
 using Content.Shared.Verbs;
 using Content.Shared.Strangulation;
 using Content.Shared.Mobs.Systems;
@@ -184,6 +185,9 @@ namespace Content.Server.Strangulation
                 return false;
 
             if (HasComp<StrangulationComponent>(target)) //чтобы удушение не мог начать второй душитель во время идущего процесса
+                return false;
+
+            if (HasComp<EnergyNettedComponent>(target))
                 return false;
 
             if (!_mobStateSystem.IsAlive(strangler))
