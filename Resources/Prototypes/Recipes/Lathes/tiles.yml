@@ -352,6 +352,38 @@
   id: FloorTileItemConcreteSmooth
   result: FloorTileItemConcreteSmooth
 
+# Corvax-Wega-Concrete-Start
+- type: latheRecipe
+  parent: BaseConcreteTileRecipe
+  id: FloorTileItemConcreteGray
+  result: FloorTileItemConcreteGray
+
+- type: latheRecipe
+  parent: BaseConcreteTileRecipe
+  id: FloorTileItemConcreteGrayMono
+  result: FloorTileItemConcreteGrayMono
+
+- type: latheRecipe
+  parent: BaseConcreteTileRecipe
+  id: FloorTileItemConcreteSmooth
+  result: FloorTileItemConcreteSmooth
+
+- type: latheRecipe
+  parent: BaseConcreteTileRecipe
+  id: FloorTileItemConcreteOld
+  result: FloorTileItemConcreteOld
+
+- type: latheRecipe
+  parent: BaseConcreteTileRecipe
+  id: FloorTileItemConcreteOldMono
+  result: FloorTileItemConcreteOldMono
+
+- type: latheRecipe
+  parent: BaseConcreteTileRecipe
+  id: FloorTileItemConcreteOldSmooth
+  result: FloorTileItemConcreteOldSmooth
+# Corvax-Wega-Concrete-End
+
 # Faux
 - type: latheRecipe
   parent: BaseFauxTileRecipe
