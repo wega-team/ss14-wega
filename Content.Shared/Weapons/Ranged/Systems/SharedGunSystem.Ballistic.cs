@@ -8,9 +8,11 @@ using Content.Shared.Stacks;
 using Content.Shared.Verbs;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
+using Content.Shared.Mind.Components; //Corvax-Wega-Add
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
 using Robust.Shared.Serialization;
+using Robust.Shared.Player; //Corvax-Wega-Add
 
 namespace Content.Shared.Weapons.Ranged.Systems;
 
@@ -19,6 +21,7 @@ public abstract partial class SharedGunSystem
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedStackSystem _stack = null!;
+    [Dependency] private ISharedPlayerManager _playerManager = default!; //Corvax-Wega-Add
 
     [MustCallBase]
     protected virtual void InitializeBallistic()
@@ -451,7 +454,26 @@ public abstract partial class SharedGunSystem
             }
         }
 
-        Audio.PlayPredicted(entity.Comp2.RechargeSound, entity, entity);
+        //Corvax-Wega-Edit-Start
+        EntityUid? user = null;
+        var parent = entity.Owner;
+
+        while (Containers.TryGetContainingContainer(parent, out var container))
+        {
+            parent = container.Owner;
+
+            if (!HasComp<MindContainerComponent>(parent))
+                continue;
+
+            user = parent;
+            break;
+        }
+
+        if (user.HasValue && (_netManager.IsServer || user == _playerManager.LocalEntity))
+            Audio.PlayPredicted(entity.Comp2.RechargeSound, entity, user);
+        else if (!user.HasValue && _netManager.IsServer)
+            Audio.PlayPvs(entity.Comp2.RechargeSound, entity);
+        //Corvax-Wega-Edit-End
 
         if (refiller.PowerConsumption > 0)
             TakeCharge(entity, refiller.PowerConsumption);

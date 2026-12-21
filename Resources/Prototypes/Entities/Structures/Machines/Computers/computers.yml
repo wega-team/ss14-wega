@@ -318,6 +318,7 @@
   description: This can be used to check station records.
   components:
   - type: GeneralStationRecordConsole
+  - type: StationRecordsJobSlots # Corvax-Wega-Records-JobSlots
   - type: UserInterface
     interfaces:
         enum.GeneralStationRecordConsoleKey.Key:
@@ -624,6 +625,10 @@
     ports:
       - SurgeryTableSender
   # Corvax-Wega-Surgery-end
+  # Corvax-Wega-Guidebook-start
+  - type: GuideHelp
+    guides: [ Surgery ]
+  # Corvax-Wega-Guidebook-end
 
 - type: entity
   parent: [BaseCorvaxContraband433DepartmentsCommand, BaseComputerAiAccess] # Corvax-Contraband

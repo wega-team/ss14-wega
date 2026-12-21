@@ -61,6 +61,7 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Enums;
 using Robust.Shared.Map;
+using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -303,7 +304,7 @@ public sealed partial class CardTarotSystem : EntitySystem
         if (reversed)
         {
             var nearbyEntity = _entityLookup.GetEntitiesInRange<TransformComponent>(Transform(target).Coordinates, 6f, LookupFlags.Dynamic)
-                .Where(e => !e.Comp.Anchored).ToList();
+                .Where(e => !e.Comp.Anchored && HasComp<PhysicsComponent>(e.Owner)).ToList();
 
             foreach (var entity in nearbyEntity)
             {

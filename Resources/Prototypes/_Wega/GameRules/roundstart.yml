@@ -217,7 +217,7 @@
     antags:
     - !type:LinearAntagCount
       proto: BloodCultist
-      playerRatio: 10
+      playerRatio: 7 # 2/15
       range:
         min: 2 # Minimum 2 required for work gamerule
         max: 4

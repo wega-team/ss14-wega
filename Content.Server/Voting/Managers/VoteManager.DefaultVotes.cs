@@ -284,13 +284,20 @@ namespace Content.Server.Voting.Managers
         private void CreateMapVote(ICommonSession? initiator)
         {
             // Corvax-Wega-Vote-start
-            var allMaps = _mapChoices > 0
-                ? _gameMapManager.CurrentlyEligibleMaps().Take(_mapChoices)
-                : _gameMapManager.CurrentlyEligibleMaps();
+            var allMaps = (_mapChoices > 0
+                    ? _gameMapManager.CurrentlyEligibleMaps().Take(_mapChoices)
+                    : _gameMapManager.CurrentlyEligibleMaps())
+                .ToList();
 
             var maps = allMaps
                 .Where(map => !_lastPickedMaps.Contains(map.ID))
-                .ToDictionary(map => map, map => map.MapName);
+                .ToList();
+
+            if (maps.Count == 0)
+            {
+                _lastPickedMaps.Clear();
+                maps = allMaps;
+            }
             // Corvax-Wega-Vote-end
 
             var alone = _playerManager.PlayerCount == 1 && initiator != null;
@@ -307,7 +314,7 @@ namespace Content.Server.Voting.Managers
 
             foreach (var map in maps)
             {
-                options.Options.Add((map.Key.MapName, map)); // Corvax-Wega-Vote-Edit
+                options.Options.Add((map.MapName, map)); // Corvax-Wega-Vote-Edit
             }
 
             WirePresetVoteInitiator(options, initiator);

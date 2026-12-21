@@ -4,6 +4,8 @@
   name: DNA-modifier disk
   description: "A disk for recording genome data."
   components:
+  - type: GuideHelp
+    guides: [ Genetic ]
   - type: Sprite
     sprite: Objects/Misc/module.rsi
     layers:

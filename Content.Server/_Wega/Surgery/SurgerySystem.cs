@@ -44,6 +44,7 @@ public sealed partial class SurgerySystem : EntitySystem
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private InitialBodySystem _initialbody = default!;
 
     private static readonly ProtoId<EmotePrototype> Scream = "Scream";
     private static readonly ProtoId<DamageTypePrototype> BluntDamage = "Blunt";
@@ -176,7 +177,7 @@ public sealed partial class SurgerySystem : EntitySystem
         }
     }
 
-    private void RestoreMissingOrgans(Entity<OperatedComponent> entity)
+    public void RestoreMissingOrgans(Entity<OperatedComponent> entity)
     {
         if (!TryComp<BodyComponent>(entity, out var body) || body.Organs == null)
             return;
@@ -193,6 +194,8 @@ public sealed partial class SurgerySystem : EntitySystem
         if (!TryComp<InitialBodyComponent>(entity, out var initialBody))
             return;
 
+        var spawned = new Dictionary<ProtoId<OrganCategoryPrototype>, EntityUid>();
+
         foreach (var (organCategory, organProto) in initialBody.Organs)
         {
             if (existingOrgans.Contains(organCategory))
@@ -207,7 +210,11 @@ public sealed partial class SurgerySystem : EntitySystem
 
             var gotInsertedEvent = new OrganGotInsertedEvent(entity);
             RaiseLocalEvent(newOrgan, ref gotInsertedEvent);
+
+            spawned[organCategory] = newOrgan;
         }
+
+        _initialbody.CreateRelate(initialBody, spawned);
     }
 
     public void ClearInternalBleeding(EntityUid uid)

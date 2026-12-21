@@ -462,12 +462,12 @@ public sealed partial class ExplosionSystem
                     continue;
 
                 // TODO EXPLOSIONS turn explosions into entities, and pass the the entity in as the damage origin.
-                _damageableSystem.ChangeDamage((entity, damageable), damage);
+                var dealt = _damageableSystem.ChangeDamage((entity, damageable), damage); // Corvax-Wega-HE-Fix
 
-                // Corvax-Wega-Surgery-start
-                if (damage.GetTotal() > 100f && HasComp<BodyComponent>(entity))
-                    _surgery.ExplosionLimbLoss(entity, damage.GetTotal());
-                // Corvax-Wega-Surgery-end
+                // Corvax-Wega-HE-Fix-start
+                if (HasComp<BodyComponent>(entity))
+                    _surgery.ExplosionLimbLoss(entity, dealt.GetTotal());
+                // Corvax-Wega-HE-Fix-end
 
                 if (_actorQuery.HasComp(entity))
                 {

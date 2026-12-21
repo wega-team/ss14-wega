@@ -119,9 +119,9 @@
       fly-by: *flybyfixture
   - type: Ammo
   - type: StunOnCollide
-    slowdownAmount: 2.2
-    walkSpeedModifier: 0.75
-    sprintSpeedModifier: 0.75
+    slowdownAmount: 1.5 # Corvax-Wega-Disabler-Rebalance
+    walkSpeedModifier: 0.8 # Corvax-Wega-Disabler-Rebalance
+    sprintSpeedModifier: 0.8 # Corvax-Wega-Disabler-Rebalance
   - type: Projectile
     impactEffect: BulletImpactEffectDisabler
     damage:
@@ -131,7 +131,7 @@
       path: /Audio/Weapons/Guns/Hits/disabler_sear.ogg
     forceSound: true
   - type: StaminaDamageOnCollide
-    damage: 8
+    damage: 20 # Corvax-Wega-Disabler-Rebalance
 
 - type: entity
   parent: BaseBullet

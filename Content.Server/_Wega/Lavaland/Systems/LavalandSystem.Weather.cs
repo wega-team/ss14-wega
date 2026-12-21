@@ -20,6 +20,7 @@ using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -41,9 +42,21 @@ public sealed partial class LavalandSystem
     [Dependency] private SharedWeatherSystem _weather = default!;
     [Dependency] private TurfSystem _turf = default!;
 
+    private static readonly (EntProtoId Prototype, int Weight)[] RockWeights =
+    [
+        ("WallRockChromite", 50),
+        ("WallRockChromiteLavalandTin", 20),
+        ("WallRockChromiteLavalandCoal", 15),
+        ("WallRockChromiteLavalandPlasma", 8),
+        ("WallRockChromiteLavalandSilver", 4),
+        ("WallRockChromiteLavalandGold", 2),
+        ("WallRockChromiteLavalandUranium", 1),
+    ];
+
     private static readonly ProtoId<DamageTypePrototype> StructuralDamage = "Structural";
     private static readonly ProtoId<DamageTypePrototype> BluntDamage = "Blunt";
     private static readonly EntProtoId FallingRock = "FallingRockEffect";
+    private static readonly EntProtoId LavaProto = "FloorLavaEntity";
     private const float BlockedShakeModifier = 0.3f;
 
     #region Weather Processing
@@ -202,7 +215,7 @@ public sealed partial class LavalandSystem
         var query = EntityQueryEnumerator<LavalandVisitorComponent>();
         while (query.MoveNext(out var uid, out var visitor))
         {
-            if (visitor.ImmuneToStorm)
+            if (uid == lavalandUid || visitor.ImmuneToStorm)
                 continue;
 
             var transform = Transform(uid);
@@ -322,13 +335,16 @@ public sealed partial class LavalandSystem
 
     private void ApplyWindPush(EntityUid targetUid)
     {
+        if (HasComp<MapComponent>(targetUid) || HasComp<MapGridComponent>(targetUid))
+            return;
+
+        if (!TryComp<PhysicsComponent>(targetUid, out var physics))
+            return;
+
         var windDirection = _random.NextAngle().ToVec();
         var windForce = _random.NextFloat(500f, 1500f);
 
-        if (HasComp<PhysicsComponent>(targetUid))
-        {
-            _physics.ApplyLinearImpulse(targetUid, windDirection * windForce);
-        }
+        _physics.ApplyLinearImpulse(targetUid, windDirection * windForce, body: physics);
     }
 
     #endregion
@@ -350,8 +366,8 @@ public sealed partial class LavalandSystem
             var lavalandQuery = EntityQueryEnumerator<LavalandComponent>();
             while (lavalandQuery.MoveNext(out var lavalandUid, out _))
             {
-                var mapUid = Transform(lavalandUid).MapUid;
-                if (mapUid == null)
+                var mapUid = Transform(lavalandUid).MapUid ?? lavalandUid;
+                if (!mapUid.IsValid())
                     continue;
 
                 var min = _cfg.GetCVar(WegaCVars.LavalandSpawnIntervalMin);
@@ -370,7 +386,7 @@ public sealed partial class LavalandSystem
                     var distance = _random.NextFloat(min, max);
                     var spawnPos = angle.ToVec() * distance;
 
-                    var spawnCoords = new EntityCoordinates(mapUid.Value, spawnPos);
+                    var spawnCoords = new EntityCoordinates(mapUid, spawnPos);
                     if (_lookup.GetEntitiesInRange<ActorComponent>(spawnCoords, 1f).Any())
                         continue;
 
@@ -386,12 +402,12 @@ public sealed partial class LavalandSystem
 
                     if (effectRoll < 70)
                     {
-                        SpawnRockFormation(mapUid.Value, spawnPos);
+                        SpawnRockFormation(mapUid, spawnPos);
                         spawnedCount++;
                     }
                     else
                     {
-                        SpawnLavaFormation(mapUid.Value, spawnPos);
+                        SpawnLavaFormation(mapUid, spawnPos);
                         spawnedCount++;
                     }
                 }
@@ -446,13 +462,16 @@ public sealed partial class LavalandSystem
 
     private void TryKnockDown(EntityUid playerUid)
     {
+        if (HasComp<MapComponent>(playerUid) || HasComp<MapGridComponent>(playerUid))
+            return;
+
+        if (!TryComp<PhysicsComponent>(playerUid, out var physics))
+            return;
+
         var knockDirection = _random.NextAngle().ToVec();
         var knockForce = _random.NextFloat(500f, 1500f);
 
-        if (HasComp<PhysicsComponent>(playerUid))
-        {
-            _physics.ApplyLinearImpulse(playerUid, knockDirection * knockForce);
-        }
+        _physics.ApplyLinearImpulse(playerUid, knockDirection * knockForce, body: physics);
 
         if (_random.Prob(0.2f))
         {
@@ -545,42 +564,29 @@ public sealed partial class LavalandSystem
                     var spawnPos = centerPos + new Vector2(x, y);
                     var spawnCoords = new EntityCoordinates(mapUid, spawnPos);
 
-                    Spawn("FloorLavaEntity", spawnCoords);
+                    Spawn(LavaProto, spawnCoords);
                 }
             }
         }
     }
 
-    private string GetRandomRockPrototype()
+    private EntProtoId GetRandomRockPrototype()
     {
-        var rockWeights = new (string Prototype, int Weight)[]
-        {
-            ("WallRockBasalt", 50),
-            ("WallRockBasaltLavalandTin", 20),
-            ("WallRockBasaltLavalandCoal", 15),
-            ("WallRockBasaltLavalandPlasma", 8),
-            ("WallRockBasaltLavalandSilver", 4),
-            ("WallRockBasaltLavalandGold", 2),
-            ("WallRockBasaltLavalandUranium", 1),
-        };
-
         var totalWeight = 0;
-        foreach (var (_, weight) in rockWeights)
-        {
+        foreach (var (_, weight) in RockWeights)
             totalWeight += weight;
-        }
 
         var roll = _random.Next(totalWeight);
         var currentWeight = 0;
 
-        foreach (var (prototype, weight) in rockWeights)
+        foreach (var (prototype, weight) in RockWeights)
         {
             currentWeight += weight;
             if (roll < currentWeight)
                 return prototype;
         }
 
-        return "WallRockBasalt";
+        return RockWeights[0].Prototype;
     }
 
     private int GetLavaFormationSize()

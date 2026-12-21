@@ -25,6 +25,7 @@ using Robust.Shared.Enums;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Robust.Shared.Timing;
 
 namespace Content.Server.Genetics.System;
 
@@ -922,7 +923,7 @@ public sealed partial class DnaModifierSystem : SharedDnaModifierSystem
         }
 
         UpdateInstability(ent, ent.Comp, total);
-        if (messages.Count > 0) { _ = ShowMessagesWithDelay(ent, messages); }
+        if (messages.Count > 0) { ShowMessagesWithDelay(ent, messages); }
     }
 
     private void TryChangeLastBlock(EntityUid target, DnaModifierComponent component, EnzymesPrototypeInfo enzyme)
@@ -1077,15 +1078,28 @@ public sealed partial class DnaModifierSystem : SharedDnaModifierSystem
         }
     }
 
-    private async Task ShowMessagesWithDelay(EntityUid target, List<string> messages)
+    private void ShowMessagesWithDelay(EntityUid target, List<string> messages)
     {
-        if (!TryComp<ActorComponent>(target, out var actor))
-            return;
-
+        var delay = TimeSpan.Zero;
         foreach (var msg in messages)
         {
-            _prayerSystem.SendSubtleMessage(actor.PlayerSession, actor.PlayerSession, string.Empty, Loc.GetString(msg));
-            await Task.Delay(2000);
+            Timer.Spawn(delay,
+                () =>
+            {
+                if (TerminatingOrDeleted(target))
+                    return;
+
+                if (!TryComp<ActorComponent>(target, out var actor))
+                    return;
+
+                if (actor.PlayerSession.AttachedEntity != target)
+                    return;
+
+                _prayerSystem.SendSubtleMessage(actor.PlayerSession, actor.PlayerSession,
+                    string.Empty, Loc.GetString(msg));
+            });
+
+            delay += TimeSpan.FromSeconds(2);
         }
     }
 

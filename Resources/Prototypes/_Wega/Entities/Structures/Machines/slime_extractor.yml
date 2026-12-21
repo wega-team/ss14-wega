@@ -6,6 +6,8 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: GuideHelp
+    guides: [ Xenobiology ]
   - type: Sprite
     sprite: _Wega/Structures/Machines/Xenobilology/slime_extrector.rsi
     layers:
