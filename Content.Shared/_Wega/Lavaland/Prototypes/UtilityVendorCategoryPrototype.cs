@@ -1,6 +1,7 @@
 using Content.Shared.FixedPoint;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Generic;
+using Robust.Shared.Utility;
 
 namespace Content.Shared.Lavaland;
 
@@ -11,6 +12,9 @@ public sealed partial class UtilityVendorCategoryPrototype : IPrototype
 
     [DataField]
     public string Name { get; private set; } = string.Empty;
+
+    [DataField(required: true)]
+    public SpriteSpecifier Icon = default!;
 
     [DataField]
     public int Priority { get; private set; } = 0;
