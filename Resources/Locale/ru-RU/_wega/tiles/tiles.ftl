@@ -156,8 +156,6 @@ tiles-wega-whitehall-5 = белая коридорная плитка, вари�
 tiles-wega-whitehall-6 = белая коридорная плитка, вариант 6
 tiles-wega-whitehall-7 = белая коридорная плитка, вариант 7
 tiles-wega-whitehall-8 = белая коридорная плитка, вариант 8
-
-// Concrete
 tiles-concrete-gray-tile = серый бетонный пол
 tiles-concrete-gray-smooth-tile = серый гладкий бетонный пол
 tiles-concrete-gray-mono-tile = серая бетонная плита
