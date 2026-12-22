@@ -5304,6 +5304,7 @@
   - JumpsuitTurtleneckBlack
   - JumpskirtTurtleneckBlackSleeveless
   - JumpsuitTurtleneckBlackSleeveless
+  - BrigmedicJumpsuitCargo
   # Corvax-Wega-Sponsors-start
   - ClothingUniformJumpskirtElegantSecurity
   # Corvax-Wega-Sponsors-end
@@ -5324,6 +5325,20 @@
   - BrigmedicOuterClothingCoat
   - BrigmedicOuterClothingLab
   - BrigmedicOuterClothingVest
+
+- type: loadoutGroup
+  id: BrigmedicBelt
+  name: loadout-group-brigmedic-belt
+  loadouts:
+  - BrigmedicBeltAlt
+  - BrigmedicWebbing
+
+- type: loadoutGroup
+  id: BrigmedicEyes
+  name: loadout-group-brigmedic-eyes
+  loadouts:
+  - BrigmedicEyesMedSec
+  - BrigmedicEyesMedSecAlt
 
 # Other
 - type: loadoutGroup
@@ -5388,3 +5403,10 @@
   - AccessoriesBadgeComT1
   - AccessoriesBadgeComT2
   - AccessoriesBadgeComT3
+
+- type: loadoutGroup
+  id: WegaSecurityEyes
+  name: loadout-group-sec-eyes
+  loadouts:
+  - SecurityEyesDefault
+  - SecurityEyesAltVisor

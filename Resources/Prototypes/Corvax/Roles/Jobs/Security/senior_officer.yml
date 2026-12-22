@@ -35,7 +35,7 @@
   id: SeniorOfficerGear
   equipment:
     ## shoes: ClothingShoesBootsCombatFilled Corvax-Wega
-    eyes: ClothingEyesGlassesSecurity
+    # eyes: ClothingEyesGlassesSecurity # Corvax-Wega-SB-Loadouts-Edit
     id: SeniorOfficerPDA
     ears: ClothingHeadsetSecurity
     pocket1: WeaponPistolMk58
