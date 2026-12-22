@@ -69,7 +69,7 @@ public sealed partial class SharedHangedManSystem : EntitySystem
         if (args.Handled)
             return;
 
-        args.CanDrop = CanHang(args.User, args.Dragged);
+        args.CanDrop = CanHang(ent, args.User, args.Dragged);
         args.Handled = true;
     }
 
