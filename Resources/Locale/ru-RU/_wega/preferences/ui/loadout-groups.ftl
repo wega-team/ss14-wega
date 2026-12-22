@@ -4,6 +4,7 @@ loadout-group-bottom = Нижнее белье
 loadout-group-socks = Носки
 loadout-group-base-shoes = Обувь, базовая
 loadout-group-sec-badge = СБ, жетоны
+loadout-group-sec-eyes = СБ, очки
 
 # Heads
 loadout-group-sponsor-head = Спонсор, голова
@@ -70,6 +71,8 @@ loadout-group-brigmedic-head = Бригмедик, голова
 loadout-group-brigmedic-jumpsuit = Бригмедик, комбинезон
 loadout-group-brigmedic-backpack = Бригмедик, рюкзак
 loadout-group-brigmedic-outerclothing = Бригмедик, верхняя одежда
+loadout-group-brigmedic-belt = Бригмедик, пояс
+loadout-group-brigmedic-eyes = Бригмедик, очки
 loadout-group-senior-officer-item = Инструктор СБ, спец предметы
 # Medical
 loadout-group-chief-medical-officer-top = Главный врач, верхнее белье

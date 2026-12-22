@@ -622,6 +622,7 @@
   - SecurityBelt
   - HeadofSecurityOuterClothing
   - WegaDefoltBadge # Corvax-Wega-Add
+  - WegaSecurityEyes # Corvax-Wega-SB-Loadout-Add
   - SecurityShoes
   # Corvax-Wega-start
   - HeadofSecurityTop
@@ -644,6 +645,7 @@
   - SecurityBelt
   - WardenOuterClothing
   - WegaDefoltBadge # Corvax-Wega-Add
+  - WegaSecurityEyes # Corvax-Wega-SB-Loadout-Add
   - SecurityShoes
   - AssistiveItems
   - SurvivalSecurity
@@ -665,6 +667,7 @@
   - SecurityBackpack
   - SecurityOuterClothing
   - WegaDefoltBadge # Corvax-Wega-Add
+  - WegaSecurityEyes # Corvax-Wega-SB-Loadout-Add
   - SecurityShoes
   - SecurityPDA
   - SecurityBelt
@@ -689,6 +692,7 @@
   - SecurityBackpack
   - DetectiveOuterClothing
   - WegaDecBadge # Corvax-Wega-Add
+  - WegaSecurityEyes # Corvax-Wega-SB-Loadout-Add
   - SecurityShoes
   - AssistiveItems
   - SurvivalSecurity

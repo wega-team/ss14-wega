@@ -115,3 +115,99 @@
     sprite: _Wega/Clothing/Belt/webbingblueshield.rsi
   - type: Clothing
     sprite: _Wega/Clothing/Belt/webbingblueshield.rsi
+
+# Brigmedic
+
+- type: entity
+  parent: [ClothingBeltStorageBase, ContentsExplosionResistanceBase, BaseSecurityContraband]
+  id: ClothingBeltBrigmedic
+  name: brigmedic belt
+  description:  The brigmedics explosion resistant medical belt, which has been through dozens of battles and shootouts. Not a single bottle will break!
+  components:
+  - type: Sprite
+    sprite: _Wega/Clothing/Belt/brigmedic_belt.rsi
+  - type: Clothing
+    sprite: _Wega/Clothing/Belt/brigmedic_belt.rsi
+  - type: ExplosionResistance
+    damageCoefficient: 0
+  - type: Storage
+    whitelist:
+      tags:
+      - Wrench
+      - Bottle
+      - Spray
+      - Brutepack
+      - Bloodpack
+      - Gauze
+      - Ointment
+      - Tourniquet
+      - CigPack
+      - PillCanister
+      - Radio
+      - DiscreteHealthAnalyzer
+      - SurgeryTool
+      - Dropper
+      components:
+      - Injector
+      - Pill
+      - HandLabeler
+  - type: ItemMapper
+    sprite: &BeltOverlay Clothing/Belt/belt_overlay.rsi
+    mapLayers:
+      bottle:
+        whitelist:
+          tags:
+          - Bottle
+      hypo:
+        whitelist:
+          tags:
+          - Hypospray
+      pill:
+        whitelist:
+          components:
+          - Pill
+          tags:
+          - PillCanister
+      bottle_spray:
+        whitelist:
+          tags:
+          - Spray
+      wrench:
+        whitelist:
+          tags:
+          - Wrench
+  - type: Appearance
+
+- type: entity
+  parent: [ClothingBeltStorageBase, ContentsExplosionResistanceBase, BaseSecurityContraband]
+  id: ClothingBeltBrigmedicWebbing
+  name: brigmedic webbing
+  description: A medical explosion resistant utility vest with straps and a belt. Designed for experienced brigmedics.
+  components:
+  - type: Sprite
+    sprite: _Wega/Clothing/Belt/brigmedic_webbing.rsi
+  - type: Clothing
+    sprite: _Wega/Clothing/Belt/brigmedic_webbing.rsi
+  - type: ExplosionResistance
+    damageCoefficient: 0
+  - type: Storage
+    whitelist:
+      tags:
+      - Wrench
+      - Bottle
+      - Spray
+      - Brutepack
+      - Bloodpack
+      - Gauze
+      - Ointment
+      - Tourniquet
+      - CigPack
+      - PillCanister
+      - Radio
+      - DiscreteHealthAnalyzer
+      - SurgeryTool
+      - Dropper
+      components:
+      - Injector
+      - Pill
+      - HandLabeler

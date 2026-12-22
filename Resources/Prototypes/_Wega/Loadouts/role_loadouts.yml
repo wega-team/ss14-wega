@@ -27,6 +27,8 @@
   - BrigmedicJumpsuit
   - BrigmedicBackpack
   - BrigmedicOuterClothing
+  - BrigmedicBelt
+  - BrigmedicEyes
   - WegaBrigmedBadge
   - AssistiveItems
   - SurvivalMedical
@@ -183,6 +185,7 @@
   - SecurityBelt
   - WardenOuterClothing
   - WegaDefoltBadge
+  - WegaSecurityEyes
   - SecurityShoes
   - AssistiveItems
   - SurvivalSecurity
