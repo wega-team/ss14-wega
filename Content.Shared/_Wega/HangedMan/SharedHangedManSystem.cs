@@ -108,7 +108,7 @@ public sealed partial class SharedHangedManSystem : EntitySystem
 
     private void OnHangDoAfter(Entity<HangedManStructureComponent> ent, ref HangDoAfterEvent args)
     {
-        if (args.Handled || args.Cancelled || args.Target is not { } victim || !CanHang(args.Args.User, victim))
+        if (args.Handled || args.Cancelled || args.Target is not { } victim || !CanHang(ent, args.Args.User, victim))
             return;
 
         args.Handled = true;
