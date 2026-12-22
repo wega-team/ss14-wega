@@ -75,10 +75,23 @@ public sealed partial class SharedHangedManSystem : EntitySystem
 
     private void OnDragDropTarget(Entity<HangedManStructureComponent> ent, ref DragDropTargetEvent args)
     {
-        if (args.Handled || !CanHang(args.User, args.Dragged))
+        if (args.Handled || !CanHang(ent, args.User, args.Dragged))
             return;
 
         args.Handled = true;
+
+        if (!_doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager,
+            args.User,
+            ent.Comp.HangDelay,
+            new HangDoAfterEvent(),
+            ent,
+            target: args.Dragged)
+        {
+            BreakOnDamage = true,
+            BreakOnMove = true,
+            NeedHand = true,
+        }))
+            return;
 
         if (args.User == args.Dragged)
             _popup.PopupEntity(
@@ -92,18 +105,6 @@ public sealed partial class SharedHangedManSystem : EntitySystem
                     ("user", Identity.Entity(args.User, EntityManager)),
                     ("target", Identity.Entity(args.Dragged, EntityManager))),
                 ent, args.User, PopupType.LargeCaution);
-
-        _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager,
-            args.User,
-            ent.Comp.HangDelay,
-            new HangDoAfterEvent(),
-            ent,
-            target: args.Dragged)
-        {
-            BreakOnDamage = true,
-            BreakOnMove = true,
-            NeedHand = true,
-        });
     }
 
     private void OnHangDoAfter(Entity<HangedManStructureComponent> ent, ref HangDoAfterEvent args)
