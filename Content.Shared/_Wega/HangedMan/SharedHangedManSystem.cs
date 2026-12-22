@@ -131,6 +131,9 @@ public sealed partial class SharedHangedManSystem : EntitySystem
             return;
         }
 
+        if (TryComp<PullableComponent>(victim, out var pullable))
+            _pulling.TryStopPull(victim, pullable);
+
         _transform.SetCoordinates(victim, structureCoords);
         var hanged = EnsureComp<HangedManVictimComponent>(victim);
         hanged.HangedBy = args.Args.User;
