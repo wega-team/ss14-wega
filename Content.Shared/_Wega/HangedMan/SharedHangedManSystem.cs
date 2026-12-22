@@ -267,8 +267,11 @@ public sealed partial class SharedHangedManSystem : EntitySystem
         }
     }
 
-    private bool CanHang(EntityUid user, EntityUid target)
+    private bool CanHang(Entity<HangedManStructureComponent> ent, EntityUid user, EntityUid target)
     {
+        if (!Transform(ent).Anchored || EntityManager.IsQueuedForDeletion(ent))
+            return false;
+
         if (user != target && HasComp<PacifiedComponent>(user))
             return false;
 
