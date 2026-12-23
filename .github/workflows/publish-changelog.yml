@@ -3,7 +3,7 @@ name: Publish Changelog
 on:
   workflow_dispatch:
   schedule:
-  - cron: '0 13 * * *'
+    - cron: '0 13 * * *'
 
 concurrency:
   group: publish-changelog
@@ -18,49 +18,82 @@ jobs:
       pull-requests: read
 
     steps:
-    - name: Generate GitHub App Token
-      id: app-token
-      uses: actions/create-github-app-token@v3
-      with:
-        client-id: ${{ vars.APP_ID }}
-        private-key: ${{ secrets.APP_PRIVATE_KEY }}
-        permission-contents: write
+      - name: Generate GitHub App Token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-contents: write
 
-    - name: Checkout
-      uses: actions/checkout@v4
-      with:
-        ref: master
-        token: ${{ steps.app-token.outputs.token }}
-        fetch-depth: 0
-        persist-credentials: false
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          token: ${{ steps.app-token.outputs.token }}
+          fetch-depth: 0
+          persist-credentials: false
 
-    - name: Setup Python
-      uses: actions/setup-python@v5
-      with:
-        python-version: '3.12'
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
-    - name: Install dependencies
-      run: pip install pyyaml requests
+      - name: Install dependencies
+        run: pip install pyyaml requests
 
-    - name: Update changelog YAML
-      id: update
-      run: python Tools/wega/update_changelog.py
-      env:
-        GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
-        GITHUB_REPOSITORY: ${{ github.repository }}
-        GITHUB_RUN_ID: ${{ github.run_id }}
+      - name: Update changelog YAML
+        id: update
+        run: python Tools/wega/update_changelog.py
+        env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
 
-    - name: Send Discord embeds
-      if: steps.update.outputs.changed == 'true'
-      run: python Tools/wega/send_discord_embeds.py
-      env:
-        DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_CHANGELOG_WEBHOOK }}
+      - name: Send Discord embeds
+        if: steps.update.outputs.changed == 'true'
+        run: python Tools/wega/send_discord_embeds.py
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_CHANGELOG_WEBHOOK }}
 
-    - name: Commit and push changes
-      if: steps.update.outputs.changed == 'true'
-      run: |
-        git config user.name "wegabot[bot]"
-        git config user.email "wegabot[bot]@users.noreply.github.com"
-        git add Resources/Changelog/ChangelogAWega.yml
-        git commit -m "chore: auto-update changelog"
-        git push
+      - name: Commit and push changes
+        if: steps.update.outputs.changed == 'true'
+        env:
+          GH_APP_TOKEN: ${{ steps.app-token.outputs.token }}
+          GIT_TERMINAL_PROMPT: '0'
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +x
+          umask 077
+
+          CREDENTIALS_FILE=""
+
+          cleanup() {
+            if [[ -n "$CREDENTIALS_FILE" ]]; then
+              rm -f "$CREDENTIALS_FILE"
+            fi
+            unset GH_APP_TOKEN
+          }
+
+          trap cleanup EXIT
+          trap 'exit 1' INT TERM
+
+          git config user.name "wegabot[bot]"
+          git config user.email "wegabot[bot]@users.noreply.github.com"
+
+          git add Resources/Changelog/ChangelogAWega.yml
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+
+          git commit -m "chore: auto-update changelog"
+
+          CREDENTIALS_FILE="$(mktemp)"
+          chmod 600 "$CREDENTIALS_FILE"
+
+          printf 'protocol=https\nhost=github.com\nusername=x-access-token\npassword=%s\n\n' "$GH_APP_TOKEN" > "$CREDENTIALS_FILE"
+
+          git -c credential.helper="store --file=$CREDENTIALS_FILE" push origin HEAD:master
