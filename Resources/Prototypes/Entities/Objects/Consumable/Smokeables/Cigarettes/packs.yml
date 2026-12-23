@@ -52,6 +52,7 @@
     whitelist:
       tags:
       - Cigarette
+      - Lighter
     # Corvax-Wega-Edit-End
     grid:
     - 0,0,4,1
@@ -127,6 +128,7 @@
     whitelist:
       tags:
       - Cigarette
+      - Lighter
     # Corvax-Wega-Edit-End
     grid:
     - 0,0,4,1
