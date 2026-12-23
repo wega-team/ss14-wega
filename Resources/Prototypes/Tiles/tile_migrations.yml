@@ -378,6 +378,6 @@
   id: FloorDarkSquiggly
   target: FloorExoHorizontal
 
-- type: tileAlias
-  id: FloorAsphalt
-  target: FloorConcrete
+# - type: tileAlias
+#   id: FloorAsphalt
+#   target: FloorConcrete

@@ -36,6 +36,11 @@
       map: ["cigar8"]
       visible: false
   - type: Storage
+  # Corvax-Wega-Edit-Start
+    whitelist:
+      tags:
+      - Cigar
+    # Corvax-Wega-Edit-End
     grid:
     - 0,0,3,1
   - type: Item
