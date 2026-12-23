@@ -320,8 +320,8 @@
     zombificationResistanceCoefficient: 0.4
     # Corvax-Wega-Brigmedic-End
   - type: ClothingSpeedModifier
-    walkModifier: 0.9
-    sprintModifier: 0.9
+    walkModifier: 0.9 # Corvax-Wega-Brigmedic
+    sprintModifier: 0.9 # Corvax-Wega-Brigmedic
   - type: DiseaseProtection # Corvax-Wega-Disease
     protection: 0.2 # Corvax-Wega-Disease
   - type: HeldSpeedModifier
