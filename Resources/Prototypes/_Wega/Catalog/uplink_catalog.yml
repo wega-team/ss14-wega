@@ -344,7 +344,7 @@
       - NukeOpsUplink
   - !type:ListingLimitedStockCondition
     stock: 1
-  
+
 
 - type: listing
   id: UplinkPhantomLiberty
@@ -793,3 +793,13 @@
       whitelist:
         tags:
           - NukeOpsUplink
+
+- type: listing
+  id: UplinkSyndiHolster
+  name: uplink-syndi-holster-name
+  description: uplink-syndi-holster-desc
+  productEntity: ClothingBeltSyndieHolster
+  cost:
+    Telecrystal: 1
+  categories:
+    - UplinkWearables
