@@ -1,0 +1,9 @@
+hangedman-begin-hang-self = Вы засовываете голову в петлю...
+hangedman-begin-hang-self-observers = { $user } просовывает голову в петлю...
+hangedman-begin-hang-self-other = Вы пытаетесь повесить { $target }...
+hangedman-begin-hang-other = { $user } пытается повесить { $target }!
+
+hangedman-hanged-self = Петля затягивается на вашей шее!
+hangedman-hanged-other = { $target } повисает в петле!
+
+construction-step-condition-no-hanged-victim = На этом месте не должно быть повешенного
