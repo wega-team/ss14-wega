@@ -1,4 +1,5 @@
 using Robust.Shared.Audio;
+using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
@@ -13,7 +14,7 @@ public sealed partial class VoucherComponent : Component
     public SoundSpecifier SoundVend = new SoundPathSpecifier("/Audio/Machines/machine_vend.ogg");
 }
 
-[RegisterComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class VoucherCardComponent : Component
 {
     [DataField("typeVoucher", required: true)]
@@ -22,6 +23,7 @@ public sealed partial class VoucherCardComponent : Component
     [DataField("kits", required: true)]
     public List<ProtoId<VoucherKitPrototype>> Kits = new();
 
+    [DataField, AutoNetworkedField]
     public ProtoId<VoucherKitPrototype>? CurrentKit = default!;
 }
 
