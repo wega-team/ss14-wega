@@ -1,62 +1,65 @@
 {
-    "version": 1,
-    "license": "CC-BY-SA-3.0",
-    "copyright": "Taken from https://github.com/tgstation/tgstation, security by zekins3366, hallowen by gamewar816",
-    "size": {
-        "x": 32,
-        "y": 32
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from https://github.com/tgstation/tgstation, security by zekins3366, halloween by gamewar816, prosthesis by romchek23",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "chocker"
     },
-    "states": [
-        {
-            "name": "chocker"
-        },
-        {
-            "name": "clouth"
-        },
-        {
-            "name": "gloves"
-        },
-        {
-            "name": "hallowen"
-        },
-        {
-            "name": "hat"
-        },
-        {
-            "name": "otherclout"
-        },
-        {
-            "name": "salvage"
-        },
-        {
-            "name": "core"
-        },
-        {
-            "name": "scarf"
-        },
-        {
-            "name": "security"
-        },
-        {
-            "name": "blueshield"
-        },
-        {
-            "name": "shoose"
-        },
-        {
-            "name": "theather"
-        },
-        {
-            "name": "top"
-        },
-        {
-            "name": "turtleneck"
-        },
-        {
-            "name": "crash"
-        },
-        {
-            "name": "kinetic"
-        }
-    ]
+    {
+      "name": "clouth"
+    },
+    {
+      "name": "gloves"
+    },
+    {
+      "name": "hallowen"
+    },
+    {
+      "name": "hat"
+    },
+    {
+      "name": "otherclout"
+    },
+    {
+      "name": "salvage"
+    },
+    {
+      "name": "core"
+    },
+    {
+      "name": "scarf"
+    },
+    {
+      "name": "security"
+    },
+    {
+      "name": "blueshield"
+    },
+    {
+      "name": "shoose"
+    },
+    {
+      "name": "theather"
+    },
+    {
+      "name": "top"
+    },
+    {
+      "name": "turtleneck"
+    },
+    {
+      "name": "crash"
+    },
+    {
+      "name": "kinetic"
+    },
+    {
+      "name": "prosthesis"
+    }
+  ]
 }

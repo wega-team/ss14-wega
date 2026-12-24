@@ -128,3 +128,13 @@
     Plastic: 300
     Plasma: 200
     Gold: 100
+
+# ProsthesisSelector
+
+- type: latheRecipe
+  id: OtherProsthesisSelector
+  result: OtherProsthesisSelector
+  completetime: 5
+  materials:
+    Steel: 1000
+    Glass: 1000
