@@ -3,6 +3,7 @@
   name: spai-camera-access-name
   description: spai-camera-access-desc
   productAction: ActionSPAICameraAccess
+  applyToMob: true
   cost:
     SiliconMemory: 30
   categories:
@@ -16,6 +17,7 @@
   name: spai-security-hud-name
   description: spai-security-hud-desc
   productAction: ActionSPAISecurityHUD
+  applyToMob: true
   cost:
     SiliconMemory: 20
   categories:
@@ -29,6 +31,7 @@
   name: spai-security-records-name
   description: spai-security-records-desc
   productAction: ActionSPAISecurityRecords
+  applyToMob: true
   cost:
     SiliconMemory: 25
   categories:
@@ -56,6 +59,7 @@
   name: spai-chem-injector-name
   description: spai-chem-injector-desc
   productAction: ActionSPAIChemInjectorInstall
+  applyToMob: true
   cost:
     SiliconMemory: 60
   categories:
@@ -69,6 +73,7 @@
   name: spai-weak-ai-name
   description: spai-weak-ai-desc
   productAction: ActionSPAIWeakAIInstall
+  applyToMob: true
   cost:
     SiliconMemory: 60
   categories:
