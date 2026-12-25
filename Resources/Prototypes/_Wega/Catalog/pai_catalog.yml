@@ -3,6 +3,7 @@
   name: pai-borgi-form-name
   description: pai-borgi-form-desc
   productAction: ActionPAIPolymorphBorgi
+  applyToMob: true
   cost:
     SiliconMemory: 10
   categories:
