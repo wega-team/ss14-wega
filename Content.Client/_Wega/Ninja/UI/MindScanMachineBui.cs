@@ -15,8 +15,9 @@ public sealed class MindScanMachineBui : BoundUserInterface
     {
         base.Open();
         _window = this.CreateWindow<MindScanMachineWindow>();
-        _window.OnScan     += () => SendMessage(new MindScanScanMessage());
-        _window.OnEject    += () => SendMessage(new MindScanEjectMessage());
+
+        _window.OnScan += () => SendMessage(new MindScanScanMessage());
+        _window.OnEject += () => SendMessage(new MindScanEjectMessage());
         _window.OnTeleport += () => SendMessage(new MindScanTeleportMessage());
     }
 

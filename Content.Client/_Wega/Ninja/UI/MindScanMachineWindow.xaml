@@ -8,7 +8,7 @@
     <BoxContainer Orientation="Vertical" Margin="8">
 
         <!-- Occupant section -->
-        <BoxContainer Orientation="Horizontal" Margin="0 0 0 8" VerticalExpand="False">
+        <BoxContainer Orientation="Horizontal" Margin="0 0 0 8">
             <PanelContainer StyleClasses="PanelLow" Margin="0 0 6 0">
                 <SpriteView
                     Name="OccupantSprite"
@@ -37,7 +37,7 @@
         <controls:Separator StyleClasses="LowDivider" Margin="0 0 0 8"/>
 
         <!-- Action buttons -->
-        <BoxContainer Orientation="Vertical" Margin="0 0 0 8" VerticalExpand="False">
+        <BoxContainer Orientation="Vertical" Margin="0 0 0 8">
             <Button Name="ScanButton"
                     Text="{Loc 'mind-scan-machine-button-scan'}"
                     HorizontalExpand="True"

@@ -68,31 +68,13 @@ public sealed partial class HumanoidProfileSystem : EntitySystem
     }
 
     // Corvax-Wega-start
-    public void SetAge(EntityUid uid, int age, HumanoidProfileComponent? profile = null)
+    public void SetAge(Entity<HumanoidProfileComponent?> ent, int age)
     {
-        if (!Resolve(uid, ref profile, false))
+        if (!Resolve(ent, ref ent.Comp))
             return;
 
-        profile.Age = Math.Max(1, age);
-        Dirty(uid, profile);
-    }
-
-    public void SetSpecies(EntityUid uid, ProtoId<SpeciesPrototype> species, HumanoidProfileComponent? profile = null)
-    {
-        if (!Resolve(uid, ref profile, false))
-            return;
-
-        profile.Species = species;
-        Dirty(uid, profile);
-    }
-
-    public void SetHeight(EntityUid uid, float height, HumanoidProfileComponent? profile = null)
-    {
-        if (!Resolve(uid, ref profile, false))
-            return;
-
-        profile.Height = height;
-        Dirty(uid, profile);
+        ent.Comp.Age = Math.Max(1, age);
+        Dirty(ent);
     }
     // Corvax-Wega-end
 

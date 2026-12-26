@@ -21,7 +21,10 @@ public partial class ToggleableHudComponent : Component
     public TimeSpan NextChargeCheck = TimeSpan.Zero;
 
     [DataField, AutoNetworkedField]
-    public bool Enabled = false;
+    public bool Enabled;
+
+    [DataField]
+    public bool AutoAddToggleAction = true;
 
     [DataField]
     public SoundSpecifier ActivateFailSound = new SoundPathSpecifier("/Audio/Machines/button.ogg");

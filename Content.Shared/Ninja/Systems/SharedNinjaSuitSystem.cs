@@ -1,16 +1,9 @@
 using Content.Shared.Actions;
-using Content.Shared.Charges.Systems;
 using Content.Shared.Clothing;
 using Content.Shared.Clothing.Components;
-using Content.Shared.Emp;
-using Content.Shared.Examine;
-using Content.Shared.Hands.EntitySystems;
-using Content.Shared.Interaction;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Item.ItemToggle;
 using Content.Shared.Item.ItemToggle.Components;
-using Content.Shared.Movement.Pulling.Components;
-using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.Ninja.Components;
 using Content.Shared.Popups;
 using Content.Shared.Timing.Components;
@@ -25,15 +18,10 @@ namespace Content.Shared.Ninja.Systems;
 public abstract partial class SharedNinjaSuitSystem : EntitySystem
 {
     [Dependency] private ActionContainerSystem _actionContainer = default!;
-    [Dependency] private SharedChargesSystem _charges = default!;
-    [Dependency] private ExamineSystemShared _examine = default!;
-    [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private ItemToggleSystem _toggle = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] protected SharedPopupSystem Popup = default!;
     [Dependency] private SharedSpaceNinjaSystem _ninja = default!;
-    [Dependency] private PullingSystem _pulling = default!;
-    [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private UseDelaySystem _useDelay = default!;
 
     public override void Initialize()
@@ -43,7 +31,6 @@ public abstract partial class SharedNinjaSuitSystem : EntitySystem
         SubscribeLocalEvent<NinjaSuitComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<NinjaSuitComponent, ClothingGotEquippedEvent>(OnEquipped);
         SubscribeLocalEvent<NinjaSuitComponent, GetItemActionsEvent>(OnGetItemActions);
-        SubscribeLocalEvent<NinjaSuitComponent, DashEvent>(OnDash);
         SubscribeLocalEvent<NinjaSuitComponent, ToggleClothingCheckEvent>(OnCloakCheck);
         SubscribeLocalEvent<NinjaSuitComponent, CreateItemAttemptEvent>(OnCreateEquipmentAttempt);
         SubscribeLocalEvent<NinjaSuitComponent, ItemToggleActivateAttemptEvent>(OnActivateAttempt);
@@ -68,6 +55,7 @@ public abstract partial class SharedNinjaSuitSystem : EntitySystem
         var (uid, comp) = ent;
         _actionContainer.EnsureAction(uid, ref comp.RecallKatanaActionEntity, comp.RecallKatanaAction);
         _actionContainer.EnsureAction(uid, ref comp.EmpActionEntity, comp.EmpAction);
+        // Corvax-Wega-Ninja-start
         _actionContainer.EnsureAction(uid, ref comp.SpiritFormActionEntity, comp.SpiritFormAction);
         _actionContainer.EnsureAction(uid, ref comp.ChainKunaiActionEntity, comp.ChainKunaiAction);
         _actionContainer.EnsureAction(uid, ref comp.SmokeScreenActionEntity, comp.SmokeScreenAction);
@@ -78,6 +66,7 @@ public abstract partial class SharedNinjaSuitSystem : EntitySystem
         _actionContainer.EnsureAction(uid, ref comp.EnergyNetActionEntity, comp.EnergyNetAction);
         _actionContainer.EnsureAction(uid, ref comp.ChameleonScannerActionEntity, comp.ChameleonScannerAction);
         _actionContainer.EnsureAction(uid, ref comp.DashActionEntity, comp.DashAction);
+        // Corvax-Wega-Ninja-emd
         Dirty(uid, comp);
     }
 
@@ -91,85 +80,14 @@ public abstract partial class SharedNinjaSuitSystem : EntitySystem
             return;
 
         var comp = ent.Comp;
-
-        // Base abilities — always granted
         args.AddAction(ref comp.RecallKatanaActionEntity, comp.RecallKatanaAction);
+        // Corvax-Wega-Ninja-start
+        // args.AddAction(ref comp.EmpActionEntity, comp.EmpAction);
         args.AddAction(ref comp.DashActionEntity, comp.DashAction);
 
-        // If SpiderOS was already activated (e.g. re-equip), restore chosen abilities
         if (TryComp<SpiderOSComponent>(ent.Owner, out var spiderOS) && spiderOS.IsActivated)
             AddChosenActionsViaEvent(args, comp, spiderOS.AbilityChoices);
-    }
-
-    /// <summary>
-    /// Adds selectable ability actions via GetItemActionsEvent based on SpiderOS choices.
-    /// Phase Cloak (row 1, choice 0) is handled by ToggleClothing + OnCloakCheck.
-    /// </summary>
-    protected static void AddChosenActionsViaEvent(GetItemActionsEvent args, NinjaSuitComponent comp, int[] choices)
-    {
-        // Row 0: Smoke Screen (0), Chain Kunai (1), or Shurikens (2)
-        if (choices[0] == 0)      args.AddAction(ref comp.SmokeScreenActionEntity,        comp.SmokeScreenAction);
-        else if (choices[0] == 1) args.AddAction(ref comp.ChainKunaiActionEntity,          comp.ChainKunaiAction);
-        else if (choices[0] == 2) args.AddAction(ref comp.ShurikenActionEntity, comp.ShurikenAction);
-
-        // Row 1: Phase Cloak (0) is ToggleClothing-based; Healing Cocktail (1) or Adrenaline Burst (2)
-        if (choices[1] == 1)      args.AddAction(ref comp.HealingCocktailActionEntity,     comp.HealingCocktailAction);
-        else if (choices[1] == 2) args.AddAction(ref comp.AdrenalineBurstActionEntity,     comp.AdrenalineBurstAction);
-
-        // Row 2: Energy Clones (0), Emergency Teleport (1), EMP (2)
-        if (choices[2] == 0)      args.AddAction(ref comp.EnergyClonesActionEntity,        comp.EnergyClonesAction);
-        else if (choices[2] == 1) args.AddAction(ref comp.EmergencyTeleportActionEntity,   comp.EmergencyTeleportAction);
-        else if (choices[2] == 2) args.AddAction(ref comp.EmpActionEntity,                 comp.EmpAction);
-
-        // Row 3: Chameleon (col 0), Caltrop (col 1), or Energy Net (col 2)
-        if      (choices.Length > 3 && choices[3] == 0) args.AddAction(ref comp.ChameleonScannerActionEntity, comp.ChameleonScannerAction);
-        else if (choices.Length > 3 && choices[3] == 1) args.AddAction(ref comp.CaltropActionEntity,          comp.CaltropAction);
-        else if (choices.Length > 3 && choices[3] == 2) args.AddAction(ref comp.EnergyNetActionEntity,        comp.EnergyNetAction);
-
-        // Row 4: Spirit Form (0) is the only real option
-        if (choices.Length > 4 && choices[4] == 0)
-            args.AddAction(ref comp.SpiritFormActionEntity, comp.SpiritFormAction);
-    }
-
-    private void OnDash(Entity<NinjaSuitComponent> ent, ref DashEvent args)
-    {
-        var user = args.Performer;
-        if (!_ninja.NinjaQuery.TryComp(user, out var ninja) || ninja.Katana is not { } katana)
-            return;
-
-        if (!_hands.IsHolding(user, katana, out _))
-        {
-            Popup.PopupClient(Loc.GetString("dash-ability-not-held", ("item", katana)), user, user);
-            return;
-        }
-
-        var origin = _transform.GetMapCoordinates(user);
-        var target = _transform.ToMapCoordinates(args.Target);
-        if (!_examine.InRangeUnOccluded(origin, target, SharedInteractionSystem.MaxRaycastRange, null))
-        {
-            Popup.PopupClient(Loc.GetString("dash-ability-cant-see", ("item", katana)), user, user);
-            return;
-        }
-
-        if (!_charges.TryUseCharge(katana))
-        {
-            Popup.PopupClient(Loc.GetString("dash-ability-no-charges", ("item", katana)), user, user);
-            return;
-        }
-
-        if (TryComp<PullableComponent>(user, out var pull) && _pulling.IsPulled(user, pull))
-            _pulling.TryStopPull(user, pull);
-        if (TryComp<PullerComponent>(user, out var puller) && TryComp<PullableComponent>(puller.Pulling, out var pullable))
-            _pulling.TryStopPull(puller.Pulling.Value, pullable);
-
-        var xform = Transform(user);
-        _transform.SetCoordinates(user, xform, args.Target);
-        _transform.AttachToGridOrMap(user, xform);
-
-        var afterEv = new AfterDashEvent(user, origin, args.Target);
-        RaiseLocalEvent(katana, ref afterEv);
-
-        args.Handled = true;
+        // Corvax-Wega-Ninja-end
     }
 
     /// <summary>
@@ -177,6 +95,7 @@ public abstract partial class SharedNinjaSuitSystem : EntitySystem
     /// </summary>
     private void OnCloakCheck(Entity<NinjaSuitComponent> ent, ref ToggleClothingCheckEvent args)
     {
+        // Corvax-Wega-Ninja-Edit-start
         if (!_ninja.IsNinja(args.User))
         {
             args.Cancelled = true;
@@ -191,10 +110,12 @@ public abstract partial class SharedNinjaSuitSystem : EntitySystem
                 args.Cancelled = true;
                 return;
             }
+
             // Block cloaking when Phase Cloak wasn't chosen (row 1 != 0)
             if (spiderOS.AbilityChoices.Length > 1 && spiderOS.AbilityChoices[1] != 0)
                 args.Cancelled = true;
         }
+        // Corvax-Wega-Ninja-Edit-end
     }
 
     /// <summary>

@@ -86,9 +86,7 @@ public abstract partial class SharedChameleonClothingSystem : EntitySystem
     // This function is called on a server after user selected new outfit.
     // And after that on a client after state was updated.
     // This 100% makes sure that server and client have exactly same data.
-    // skipAppearance: skip AppendData and contraband/dirtable to prevent GenericVisualizer
-    // conflicts when the item's own appearance system doesn't match the target prototype.
-    protected void UpdateVisuals(EntityUid uid, ChameleonClothingComponent component, bool skipAppearance = false)
+    protected void UpdateVisuals(EntityUid uid, ChameleonClothingComponent component, bool skipAppearance = false) // Corvax-Wega-Ninja-Edit
     {
         if (string.IsNullOrEmpty(component.Default) ||
             !ProtoMan.Resolve(component.Default, out EntityPrototype? proto))
@@ -122,6 +120,7 @@ public abstract partial class SharedChameleonClothingSystem : EntitySystem
             visualsCopied = true;
         }
 
+        // Corvax-Wega-Ninja-Edit-start
         // Update contraband status even when skipAppearance is true so the ninja's
         // equipment reflects the target's contraband classification during a disguise.
         if (proto.TryComp(out ContrabandComponent? contra, Factory))
@@ -136,6 +135,7 @@ public abstract partial class SharedChameleonClothingSystem : EntitySystem
 
         if (skipAppearance)
             return;
+        // Corvax-Wega-Ninja-Edit-end
 
         // Corvax-Wega-Dirtable-start
         // dirtable logic
@@ -157,6 +157,19 @@ public abstract partial class SharedChameleonClothingSystem : EntitySystem
             _appearance.AppendData(appearanceOther, uid);
             Dirty(uid, appearance);
         }
+
+        // Corvax-Wega-Ninja-Edit-start
+        // // properly mark contraband
+        // if (proto.TryComp(out ContrabandComponent? contra, Factory))
+        // {
+        //     EnsureComp<ContrabandComponent>(uid, out var current);
+        //     _contraband.CopyDetails(uid, contra, current);
+        // }
+        // else
+        // {
+        //     RemComp<ContrabandComponent>(uid);
+        // }
+        // Corvax-Wega-Ninja-Edit-end
 
         // Refresh the held or worn appearance once all copied visual components match.
         if (visualsCopied)
@@ -299,43 +312,4 @@ public abstract partial class SharedChameleonClothingSystem : EntitySystem
     public virtual void SetSelectedPrototype(EntityUid uid, string? protoId, bool forceUpdate = false, bool validate = true,
         ChameleonClothingComponent? component = null)
     { }
-
-    /// <summary>
-    /// Forces <paramref name="uid"/> to display visuals from <paramref name="protoId"/> without
-    /// WhitelistChameleon validation. Used by the ninja disguise system.
-    /// Skips appearance/contraband/dirtable updates to avoid GenericVisualizer RSI conflicts.
-    /// </summary>
-    public void ForceApplyPrototype(EntityUid uid, string protoId, SlotFlags slot)
-    {
-        var comp = EnsureComp<ChameleonClothingComponent>(uid);
-        comp.Slot = slot;
-        comp.Default = protoId;
-        comp.ShowVerb = false;
-        UpdateVisuals(uid, comp, skipAppearance: true);
-        Dirty(uid, comp);
-    }
-
-    /// <summary>
-    /// Restores <paramref name="uid"/> to its original prototype visuals.
-    /// Keeps <see cref="ChameleonClothingComponent"/> on the entity so the client-side
-    /// <c>HandleState</c> → <c>UpdateVisuals</c> path can atomically restore both the world sprite
-    /// and the equipped sprite without a same-tick RemComp race condition.
-    /// </summary>
-    public void ForceRemovePrototype(EntityUid uid)
-    {
-        if (!TryComp<ChameleonClothingComponent>(uid, out var comp))
-            return;
-
-        var protoId = MetaData(uid).EntityPrototype?.ID;
-        if (protoId == null)
-            return;
-
-        comp.Default = protoId;
-        UpdateVisuals(uid, comp, skipAppearance: true);
-        Dirty(uid, comp);
-        // Component is intentionally kept — removing it in the same tick as Dirty
-        // causes the client to receive a removal before HandleState fires, which
-        // prevents sprite.CopyFrom from running.  The OnVerb check suppresses the
-        // chameleon UI for items that weren't originally chameleon items.
-    }
 }

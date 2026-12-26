@@ -1,5 +1,6 @@
 grab-start-grabber = Вы хватаете цель!
 grab-start-victim = Вас схватили!
+grab-while-grabbed = Вы не можете схватить кого-то, пока вас держат!
 
 grab-phase-escalated-grabber = Вы усиливаете хватку! (Фаза { $phase })
 grab-phase-escalated-victim = Хватка усилилась! (Фаза { $phase })

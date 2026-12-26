@@ -1,5 +1,4 @@
 using Content.Shared.DoAfter;
-using Robust.Shared.GameStates;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.Cargo;
@@ -8,7 +7,7 @@ namespace Content.Shared.Cargo;
 /// Added to the ninja while gloves are active. Lets the ninja hack a cargo order console
 /// to drain 75% of the cargo account into cash at their feet.
 /// </summary>
-[RegisterComponent, NetworkedComponent, Access(typeof(SharedCargoHackerSystem))]
+[RegisterComponent, Access(typeof(SharedCargoHackerSystem))]
 public sealed partial class CargoHackerComponent : Component
 {
     [DataField]

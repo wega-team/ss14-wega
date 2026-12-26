@@ -33,7 +33,7 @@ using Content.Shared.Weapons.Melee.Components;
 using Content.Shared.Weapons.Melee.Events;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
-using Content.Shared.Throwing;
+using Content.Shared.Throwing; // Corvax-Wega-Add
 using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
@@ -73,7 +73,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
     [Dependency] private SharedEntityEffectsSystem _effects = default!;
     [Dependency] private ItemToggleSystem _toggle = default!;
     [Dependency] private SharedDirtSystem _dirt = default!; // Corvax-Wega-Dirtable
-    [Dependency] private ThrowingSystem _throwing = default!;
+    [Dependency] private ThrowingSystem _throwing = default!; // Corvax-Wega-Add
 
     [Dependency] private EntityQuery<DamageableComponent> _damageQuery = default!;
 
@@ -889,6 +889,13 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         }
 
 
+        // Corvax-Wega-Edit-start
+        // if (MobState.IsIncapacitated(target.Value))
+        // {
+        //     return false;
+        // }
+        // Corvax-Wega-Edit-end
+
         if (!TryComp<CombatModeComponent>(user, out var combatMode) ||
             combatMode.CanDisarm != true)
         {
@@ -933,6 +940,8 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         if (attemptEvent.Cancelled)
             return false;
 
+        // var chance = CalculateDisarmChance(user, target.Value, inTargetHand, combatMode); // Corvax-Wega-Edit
+
         // At this point we diverge
         if (_netMan.IsClient)
         {
@@ -941,8 +950,15 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
             return true;
         }
 
-        var disarmFailChance = CalculateDisarmChance(user, target.Value, inTargetHand, combatMode);
-        var eventArgs = new DisarmedEvent(target.Value, user, 1f - disarmFailChance);
+        // Corvax-Wega-Edit-start
+        // if (_random.Prob(chance))
+        // {
+        //     return false;
+        // }
+        // Corvax-Wega-Edit-end
+
+        var disarmFailChance = CalculateDisarmChance(user, target.Value, inTargetHand, combatMode); // Corvax-Wega-Add
+        var eventArgs = new DisarmedEvent(target.Value, user, 1f - disarmFailChance); // Corvax-Wega-Edit
         RaiseLocalEvent(target.Value, ref eventArgs);
 
         // Nothing handled it so abort.
@@ -951,14 +967,18 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
             return false;
         }
 
+        // Corvax-Wega-Add-start
         _stamina.TakeStaminaDamage(target.Value, 2f, visual: true, source: user);
 
         var fromPos   = TransformSystem.GetWorldPosition(user);
         var targetPos = TransformSystem.GetWorldPosition(target.Value);
         var pushDir   = targetPos - fromPos;
-        if (pushDir == Vector2.Zero) pushDir = Vector2.UnitY;
-        else pushDir = Vector2.Normalize(pushDir);
+        pushDir = pushDir == Vector2.Zero
+            ? Vector2.UnitY
+            : Vector2.Normalize(pushDir);
+
         _throwing.TryThrow(target.Value, pushDir * 0.5f, 3f, user, pushbackRatio: 0f, recoil: false);
+        // Corvax-Wega-Add-end
 
         Interaction.DoContactInteraction(user, target);
         AdminLogger.Add(LogType.DisarmedAction, $"{ToPrettyString(user):user} used disarm on {ToPrettyString(target):target}");

@@ -15,6 +15,7 @@ public sealed class NinjaBloodScanMachineBui : BoundUserInterface
     {
         base.Open();
         _window = this.CreateWindow<NinjaBloodScanMachineWindow>();
+
         _window.OnSlotAction += idx => SendMessage(new NinjaBloodScanSlotActionMessage(idx));
         _window.OnScan += () => SendMessage(new NinjaBloodScanScanMessage());
     }
@@ -24,6 +25,7 @@ public sealed class NinjaBloodScanMachineBui : BoundUserInterface
         base.UpdateState(state);
         if (_window == null || state is not NinjaBloodScanBuiState s)
             return;
+
         _window.UpdateState(s);
     }
 }

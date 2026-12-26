@@ -155,7 +155,12 @@
       state: icon_ninja_mask_classic_green
   - type: TargetObjective
     title: objective-condition-ninja-protect-title
-  - type: PickKillTargetPerson
+  - type: PickRandomPerson
+    conditions:
+    - !type:ObjectiveTargetCondition
+      whitelist:
+        components:
+        - KillPersonCondition
   - type: KeepAliveCondition
 
 - type: entity

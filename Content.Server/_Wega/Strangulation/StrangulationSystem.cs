@@ -1,58 +1,62 @@
 using Content.Server.Body.Components;
-using Content.Shared.DoAfter;
-using Content.Shared.Ninja.Components;
-using Content.Shared.Verbs;
-using Content.Shared.Strangulation;
-using Content.Shared.Mobs.Systems;
-using Content.Shared.Hands;
-using Content.Shared.Popups;
-using Content.Shared.Garrotte;
 using Content.Server.Inventory;
-using Content.Shared.Throwing;
-using Content.Shared.Inventory.VirtualItem;
-using Content.Shared.Movement.Pulling.Systems;
-using Content.Shared.Standing;
 using Content.Shared.Alert;
-using Content.Shared.Speech.EntitySystems;
 using Content.Shared.CombatMode;
-using Robust.Shared.Input.Binding;
+using Content.Shared.Damage;
+using Content.Shared.Damage.Prototypes;
+using Content.Shared.Damage.Systems;
+using Content.Shared.DoAfter;
+using Content.Shared.Garrotte;
+using Content.Shared.Grab.Components;
+using Content.Shared.Grab.Events;
+using Content.Shared.Grab.Systems;
+using Content.Shared.Hands;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.IdentityManagement;
 using Content.Shared.Input;
+using Content.Shared.Inventory.VirtualItem;
+using Content.Shared.Mobs.Systems;
+using Content.Shared.Movement.Pulling.Systems;
+using Content.Shared.Ninja.Components;
+using Content.Shared.Popups;
+using Content.Shared.Speech.EntitySystems;
+using Content.Shared.Standing;
+using Content.Shared.StatusEffectNew;
+using Content.Shared.Strangulation;
+using Content.Shared.Throwing;
+using Content.Shared.Verbs;
+using Robust.Shared.Input.Binding;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
-using Content.Shared.IdentityManagement;
-using Content.Shared.Hands.EntitySystems;
-using Content.Shared.StatusEffectNew;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
 
 namespace Content.Server.Strangulation
 {
     public sealed partial class StrangulationSystem : SharedStrangulationSystem
     {
-        [Dependency] private SharedDoAfterSystem _doAfterSystem = default!;
-        [Dependency] private SharedPopupSystem _popupSystem = default!;
-        [Dependency] private MobStateSystem _mobStateSystem = default!;
-        [Dependency] private VirtualItemSystem _virtualItemSystem = default!;
-        [Dependency] private SharedTransformSystem _transform = default!;
-        [Dependency] private SharedHandsSystem _hands = default!;
-        [Dependency] private PullingSystem _pulling = default!;
         [Dependency] private AlertsSystem _alerts = default!;
-        [Dependency] private StutteringSystem _stutteringSystem = default!;
         [Dependency] private SharedCombatModeSystem _combatModeSystem = default!;
+        [Dependency] private DamageableSystem _damage = default!;
+        [Dependency] private SharedDoAfterSystem _doAfterSystem = default!;
+        [Dependency] private GrabSystem _grab = default!;
+        [Dependency] private SharedHandsSystem _hands = default!;
+        [Dependency] private MobStateSystem _mobStateSystem = default!;
+        [Dependency] private SharedPopupSystem _popupSystem = default!;
+        [Dependency] private PullingSystem _pulling = default!;
         [Dependency] private StatusEffectsSystem _statusEffect = default!;
+        [Dependency] private StutteringSystem _stutteringSystem = default!;
+        [Dependency] private IGameTiming _timing = default!;
+        [Dependency] private SharedTransformSystem _transform = default!;
+        [Dependency] private VirtualItemSystem _virtualItemSystem = default!;
 
+        private static readonly ProtoId<DamageTypePrototype> Asphyxiation = "Asphyxiation";
         private static readonly EntProtoId Muted = "StatusEffectMuted";
+        private const float StrangleDamagePerSecond = 2.5f;
 
         public override void Initialize()
         {
             base.Initialize();
-            SubscribeLocalEvent<RespiratorComponent, GetVerbsEvent<AlternativeVerb>>(AddStrangleVerb);
-            SubscribeLocalEvent<RespiratorComponent, StrangulationDelayDoAfterEvent>(StrangleDelayDoAfter);
-            SubscribeLocalEvent<RespiratorComponent, StrangulationDoAfterEvent>(StrangleDoAfter);
-            SubscribeLocalEvent<StrangulationComponent, BreakFreeDoAfterEvent>(BreakFreeDoAfter);
-            SubscribeLocalEvent<StrangulationComponent, VirtualItemDeletedEvent>(OnVirtualItemDeleted);
-            SubscribeLocalEvent<StrangulationComponent, BeforeThrowEvent>(OnThrow);
-            SubscribeLocalEvent<GarrotteComponent, GotUnequippedHandEvent>(OnThrowGarrotte);
-            SubscribeLocalEvent<StrangulationComponent, BreakFreeStrangleAlertEvent>(OnBreakFreeStrangleAlert);
 
             CommandBinds.Builder
                 .Bind(ContentKeyFunctions.Strangle, new PointerInputCmdHandler(BindStrangle))
@@ -63,18 +67,59 @@ namespace Content.Server.Strangulation
         {
             base.Update(frameTime);
 
+            var now = _timing.CurTime;
             var query = EntityQueryEnumerator<StrangulationComponent>();
-            while (query.MoveNext(out var uid, out _))
+            while (query.MoveNext(out var uid, out var component))
             {
                 _stutteringSystem.DoStutter(uid, TimeSpan.FromSeconds(5), refresh: true);
+                if (now < component.NextDamageTime)
+                    continue;
+
+                component.NextDamageTime = now + TimeSpan.FromSeconds(1.0);
+                _damage.TryChangeDamage(uid, component.Damage, true);
             }
         }
 
+        #region Grab integration
+
+        [SubscribeLocalEvent]
+        private void OnGrabPhaseEscalated(EntityUid uid, GrabbedComponent component, ref GrabPhaseEscalatedEvent args)
+        {
+            if (args.NewPhase == 3)
+                StartStrangulationFromGrab(args.Grabber, args.Victim);
+        }
+
+        [SubscribeLocalEvent]
+        private void OnGrabReleased(EntityUid uid, GrabbedComponent component, ref GrabReleasedEvent args)
+        {
+            if (!TryComp<StrangulationComponent>(args.Victim, out var strangle))
+                return;
+
+            if (strangle.DoAfterId != null)
+                return;
+
+            StopStrangle(args.Grabber, args.Victim);
+        }
+
+        /// <summary>
+        /// Starts strangulation instantly without DoAfter — used when grab reaches phase 3.
+        /// </summary>
+        private void StartStrangulationFromGrab(EntityUid strangler, EntityUid target)
+        {
+            if (HasComp<StrangulationComponent>(target))
+                return;
+
+            Strangle(strangler, target, doAfterId: null);
+        }
+
+        #endregion
+
+        [SubscribeLocalEvent]
         private void AddStrangleVerb(EntityUid uid, RespiratorComponent component, GetVerbsEvent<AlternativeVerb> args)
         {
             if (!args.CanInteract || !args.CanAccess)
                 return;
-            // User = strangler, target = target, uid = target
+
             if (!CanStrangle(args.User, uid, component))
                 return;
 
@@ -91,13 +136,13 @@ namespace Content.Server.Strangulation
             args.Verbs.Add(verb);
         }
 
+        [SubscribeLocalEvent]
         private void StrangleDelayDoAfter(EntityUid strangler, RespiratorComponent component, ref StrangulationDelayDoAfterEvent args)
         {
             if (args.Handled)
                 return;
 
             var target = args.Target ?? default;
-
             if (args.Cancelled)
                 return;
 
@@ -105,6 +150,7 @@ namespace Content.Server.Strangulation
             args.Handled = true;
         }
 
+        [SubscribeLocalEvent]
         private void StrangleDoAfter(EntityUid strangler, RespiratorComponent component, ref StrangulationDoAfterEvent args)
         {
             if (args.Handled)
@@ -118,10 +164,12 @@ namespace Content.Server.Strangulation
                 StopStrangle(strangler, target);
                 return;
             }
+
             args.Handled = true;
             args.Repeat = true;
         }
 
+        [SubscribeLocalEvent]
         private void BreakFreeDoAfter(EntityUid target, StrangulationComponent component, ref BreakFreeDoAfterEvent args)
         {
             if (args.Handled)
@@ -129,33 +177,48 @@ namespace Content.Server.Strangulation
 
             if (args.DoAfter.Completed)
             {
-                _doAfterSystem.Cancel(component.DoAfterId);
+                if (component.DoAfterId != null)
+                    _doAfterSystem.Cancel(component.DoAfterId.Value);
+
+                if (component.Strangler != null)
+                {
+                    if (HasComp<GrabbedComponent>(target))
+                        _grab.ReleaseGrab(component.Strangler.Value);
+                    else
+                        StopStrangle(component.Strangler.Value, target);
+                }
                 return;
             }
+
             args.Handled = true;
         }
 
+        [SubscribeLocalEvent]
         private void OnVirtualItemDeleted(EntityUid uid, StrangulationComponent component, VirtualItemDeletedEvent args)
         {
             if (!HasComp<StrangulationComponent>(args.BlockingEntity))
                 return;
+
             StopStrangle(args.User, args.BlockingEntity);
         }
 
+        [SubscribeLocalEvent]
         private void OnThrow(EntityUid uid, StrangulationComponent component, BeforeThrowEvent args)
         {
-            if (!TryComp<VirtualItemComponent>(args.ItemUid, out var virtItem))
+            if (!HasComp<VirtualItemComponent>(args.ItemUid))
                 return;
 
             StopStrangle(uid, args.ItemUid);
         }
 
+        [SubscribeLocalEvent]
         private void OnThrowGarrotte(Entity<GarrotteComponent> garrotte, ref GotUnequippedHandEvent args)
         {
             _doAfterSystem.Cancel(garrotte.Comp.DoAfterId);
             garrotte.Comp.DoAfterId = null;
         }
 
+        [SubscribeLocalEvent]
         private void OnBreakFreeStrangleAlert(EntityUid uid, StrangulationComponent component, ref BreakFreeStrangleAlertEvent args)
         {
             if (args.Handled)
@@ -168,7 +231,6 @@ namespace Content.Server.Strangulation
         private bool BindStrangle(ICommonSession? playerSession, EntityCoordinates coordinates, EntityUid target)
         {
             var strangler = playerSession?.AttachedEntity ?? default;
-
             if (!CanStrangle(strangler, target))
                 return false;
 
@@ -184,7 +246,7 @@ namespace Content.Server.Strangulation
             if (!Resolve(target, ref component, false))
                 return false;
 
-            if (HasComp<StrangulationComponent>(target)) //чтобы удушение не мог начать второй душитель во время идущего процесса
+            if (HasComp<StrangulationComponent>(target))
                 return false;
 
             if (HasComp<EnergyNettedComponent>(target))
@@ -196,7 +258,7 @@ namespace Content.Server.Strangulation
             if (!CheckDistance(strangler, target))
                 return false;
 
-            TryComp<StranglerComponent>(target, out var stranglerComp); //чтобы цель не могла начать душить душителя...
+            TryComp<StranglerComponent>(target, out var stranglerComp);
             if (stranglerComp != null && strangler == stranglerComp.Target)
                 return false;
 
@@ -217,10 +279,7 @@ namespace Content.Server.Strangulation
 
             var doAfterDelay = TimeSpan.FromSeconds(time);
             var doAfterEventArgs = new DoAfterArgs(EntityManager, strangler, doAfterDelay,
-                new StrangulationDelayDoAfterEvent(),
-                eventTarget: strangler,
-                target: target,
-                used: target)
+                new StrangulationDelayDoAfterEvent(), strangler, target, target)
             {
                 BreakOnMove = true,
                 NeedHand = true
@@ -244,16 +303,15 @@ namespace Content.Server.Strangulation
                 _popupSystem.PopupEntity(Loc.GetString("strangle-start-external", ("strangler", Identity.Entity(strangler, EntityManager)), ("target", Identity.Entity(target, EntityManager))),
                     target, Filter.PvsExcept(target), true, PopupType.MediumCaution);
             }
+
             var doAfterDelay = TimeSpan.FromSeconds(3);
             var doAfterEventArgs = new DoAfterArgs(EntityManager, strangler, doAfterDelay,
-                new StrangulationDoAfterEvent(),
-                eventTarget: strangler,
-                target: target,
-                used: target)
+                new StrangulationDoAfterEvent(), strangler, target, target)
             {
                 MovementThreshold = 0.02f,
                 RequireCanInteract = true
             };
+
             _doAfterSystem.TryStartDoAfter(doAfterEventArgs, out var doAfterId);
             Strangle(strangler, target, doAfterId);
         }
@@ -263,13 +321,13 @@ namespace Content.Server.Strangulation
             _popupSystem.PopupEntity(Loc.GetString("strangle-break-free", ("name", user)), user, PopupType.Medium);
             var doAfterDelay = component.IsStrangledGarrotte == false ? TimeSpan.FromSeconds(5) : TimeSpan.FromSeconds(15);
             var doAfterEventArgs = new DoAfterArgs(EntityManager, user, doAfterDelay,
-                new BreakFreeDoAfterEvent(),
-                eventTarget: user)
+                new BreakFreeDoAfterEvent(), user)
             {
                 MovementThreshold = 0.02f,
                 NeedHand = true,
                 RequireCanInteract = true
             };
+
             _doAfterSystem.TryStartDoAfter(doAfterEventArgs, out var doAfterId);
             component.BreakFreeDoAfterId = doAfterId;
         }
@@ -278,41 +336,62 @@ namespace Content.Server.Strangulation
         {
             EnsureComp<StranglerComponent>(strangler, out var stranglerComp);
             EnsureComp<StrangulationComponent>(target, out var strangulationComp);
+
             stranglerComp.Target = target;
             strangulationComp.DoAfterId = doAfterId;
             strangulationComp.Strangler = strangler;
-            if (CheckGarrotte(strangler, out var garrotteComp))
+
+            if (CheckGarrotte(strangler, out var garrotteComp) && garrotteComp != null)
             {
                 strangulationComp.IsStrangledGarrotte = true;
-                if (garrotteComp != null)
-                {
-                    strangulationComp.Damage = garrotteComp.GarrotteDamage;
-                    garrotteComp.DoAfterId = doAfterId;
-                }
+                strangulationComp.Damage = garrotteComp.GarrotteDamage;
+                garrotteComp.DoAfterId = doAfterId;
             }
-            if (target != strangler) //чтобы гаррота не выбрасывалась из рук, если душишь себя
+            else
+            {
+                strangulationComp.Damage = new DamageSpecifier
+                {
+                    DamageDict = { { Asphyxiation, StrangleDamagePerSecond } },
+                };
+            }
+
+            if (target != strangler)
             {
                 var dropEvent = new DropHandItemsEvent();
                 RaiseLocalEvent(target, ref dropEvent);
             }
-            _combatModeSystem.SetDisarmFailChance(target, 0.9f); //баланс: чтобы жертва не могла сразу же выбраться из удушения
-            _pulling.TryStartPull(strangler, target); //интересно же утащить жертву в техи
+
+            _combatModeSystem.SetDisarmFailChance(target, 0.9f);
+            if (!HasComp<GrabbedComponent>(target))
+            {
+                _pulling.TryStartPull(strangler, target);
+            }
             _virtualItemSystem.TrySpawnVirtualItemInHand(target, strangler);
             _virtualItemSystem.TrySpawnVirtualItemInHand(target, strangler);
+
             _alerts.ShowAlert(target, strangulationComp.StrangledAlert);
         }
 
         private void StopStrangle(EntityUid strangler, EntityUid target)
         {
-            var comp = Comp<StrangulationComponent>(target);
-            _doAfterSystem.Cancel(comp.DoAfterId);
-            _doAfterSystem.Cancel(comp.BreakFreeDoAfterId);
+            if (!TryComp<StrangulationComponent>(target, out var comp))
+                return;
+
+            if (comp.DoAfterId != null)
+                _doAfterSystem.Cancel(comp.DoAfterId.Value);
+
+            if (comp.BreakFreeDoAfterId != null)
+                _doAfterSystem.Cancel(comp.BreakFreeDoAfterId.Value);
+
             comp.Cancelled = true;
+
             _alerts.ClearAlert(target, comp.StrangledAlert);
             _stutteringSystem.DoStutter(target, TimeSpan.FromSeconds(0), true);
             _combatModeSystem.SetDisarmFailChance(target, 0.75f);
+
             RemComp<StranglerComponent>(strangler);
             RemComp<StrangulationComponent>(target);
+
             _virtualItemSystem.DeleteInHandsMatching(strangler, target);
         }
 
@@ -336,6 +415,7 @@ namespace Content.Server.Strangulation
             var distance = (stranglerPosition - targetPosition).Length();
             if (distance > 0.7f)
                 return false;
+
             return true;
         }
     }

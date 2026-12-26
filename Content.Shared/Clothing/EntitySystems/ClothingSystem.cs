@@ -176,6 +176,7 @@ public abstract partial class ClothingSystem : EntitySystem
         Dirty(uid, clothing);
     }
 
+    // Corvax-Wega-Ninja-start
     public void SetEquippedState(EntityUid uid, string? state, ClothingComponent? clothing = null)
     {
         if (!Resolve(uid, ref clothing, false))
@@ -188,6 +189,7 @@ public abstract partial class ClothingSystem : EntitySystem
         _itemSys.VisualsChanged(uid);
         Dirty(uid, clothing);
     }
+    // Corvax-Wega-Ninja-end
 
     public void SetSlots(EntityUid uid, SlotFlags slots, ClothingComponent? clothing = null)
     {
@@ -208,7 +210,7 @@ public abstract partial class ClothingSystem : EntitySystem
 
         clothing.ClothingVisuals = otherClothing.ClothingVisuals;
         clothing.EquippedPrefix = otherClothing.EquippedPrefix;
-        clothing.EquippedState = otherClothing.EquippedState;
+        clothing.EquippedState = otherClothing.EquippedState; // Corvax-Wega-Ninja
         clothing.RsiPath = otherClothing.RsiPath;
 
         if (notifyVisualsChanged)

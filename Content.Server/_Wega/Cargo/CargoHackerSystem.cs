@@ -15,6 +15,8 @@ public sealed partial class CargoHackerSystem : SharedCargoHackerSystem
     [Dependency] private SharedCargoSystem _cargo = default!;
     [Dependency] private StackSystem _stack = default!;
 
+    private static readonly ProtoId<StackPrototype> Credit = "Credit";
+
     public override void Initialize()
     {
         base.Initialize();
@@ -38,23 +40,12 @@ public sealed partial class CargoHackerSystem : SharedCargoHackerSystem
             return;
 
         _cargo.UpdateBankAccount((station, null), -stolen, cargoAccount);
-
-        _stack.SpawnAtPosition(stolen, new ProtoId<StackPrototype>("Credit"), Transform(args.User).Coordinates);
+        _stack.SpawnAtPosition(stolen, Credit, Transform(args.User).Coordinates);
 
         _chat.DispatchGlobalAnnouncement(
             Loc.GetString("ninja-cargo-hack-announcement", ("amount", stolen)),
-            playSound: true,
             colorOverride: Color.Red);
 
         RemComp<CargoHackerComponent>(ent);
-
-        var ev = new CargoHackedEvent(ent, console);
-        RaiseLocalEvent(args.User, ref ev);
     }
 }
-
-/// <summary>
-/// Raised on the user (ninja) after successfully hacking a cargo console.
-/// </summary>
-[ByRefEvent]
-public record struct CargoHackedEvent(EntityUid User, EntityUid Target);

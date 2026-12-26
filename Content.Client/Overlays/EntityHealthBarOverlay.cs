@@ -6,12 +6,12 @@ using Content.Shared.Damage.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
-using Content.Shared.Ninja.Components;
+using Content.Shared.Ninja.Components; // Corvax-Wega-Ninja
 using Content.Shared.StatusIcon;
 using Content.Shared.StatusIcon.Components;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
-using Robust.Client.Player;
+using Robust.Client.Player; // Corvax-Wega-Ninja
 using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;
 using static Robust.Shared.Maths.Color;
@@ -31,7 +31,7 @@ public sealed class EntityHealthBarOverlay : Overlay
     private readonly StatusIconSystem _statusIconSystem;
     private readonly SpriteSystem _spriteSystem;
     private readonly ProgressColorSystem _progressColor;
-    private readonly IPlayerManager _playerManager;
+    private readonly IPlayerManager _playerManager; // Corvax-Wega-Ninja
     private readonly HealthSeveritySystem _severity;
 
 
@@ -39,11 +39,11 @@ public sealed class EntityHealthBarOverlay : Overlay
     public HashSet<string> DamageContainers = new();
     public ProtoId<StatusIconPrototype>? StatusIcon;
 
-    public EntityHealthBarOverlay(IEntityManager entManager, IPrototypeManager prototype, IPlayerManager playerManager)
+    public EntityHealthBarOverlay(IEntityManager entManager, IPrototypeManager prototype, IPlayerManager playerManager) // Corvax-Wega-Ninja-Edit
     {
         _entManager = entManager;
         _prototype = prototype;
-        _playerManager = playerManager;
+        _playerManager = playerManager; // Corvax-Wega-Ninja
         _transform = _entManager.System<SharedTransformSystem>();
         _mobStateSystem = _entManager.System<MobStateSystem>();
         _statusIconSystem = _entManager.System<StatusIconSystem>();
@@ -74,10 +74,13 @@ public sealed class EntityHealthBarOverlay : Overlay
             if (statusIcon != null && !_statusIconSystem.IsVisible((uid, _entManager.GetComponent<MetaDataComponent>(uid)), statusIcon))
                 continue;
 
+            // We want the stealth user to still be able to see his health bar himself
+            // Corvax-Wega-Ninja-start
             // Hide the health bar for cloaked ninjas, but still show it to the ninja themselves
             if (_entManager.HasComponent<NinjaCloakActiveComponent>(uid) &&
                 _playerManager.LocalSession?.AttachedEntity != uid)
                 continue;
+            // Corvax-Wega-Ninja-end
 
             if (!xformQuery.TryGetComponent(uid, out var xform) ||
                 xform.MapID != args.MapId)

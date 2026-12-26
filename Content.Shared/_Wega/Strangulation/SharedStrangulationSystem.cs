@@ -5,11 +5,10 @@ namespace Content.Shared.Strangulation
 {
     public abstract partial class SharedStrangulationSystem : EntitySystem
     {
-        [Dependency] private ActionBlockerSystem _actionBlockerSystem = default!;
+        [Dependency] private ActionBlockerSystem _actionBlocker = default!;
 
         public override void Initialize()
         {
-            base.Initialize();
             SubscribeLocalEvent<StrangulationComponent, UpdateCanMoveEvent>(HandleMovementBlock);
             SubscribeLocalEvent<StrangulationComponent, ComponentStartup>(OnStartup);
             SubscribeLocalEvent<StrangulationComponent, ComponentShutdown>(OnShutdown);
@@ -17,12 +16,12 @@ namespace Content.Shared.Strangulation
 
         private void OnStartup(EntityUid uid, StrangulationComponent component, ComponentStartup args)
         {
-            _actionBlockerSystem.UpdateCanMove(uid);
+            _actionBlocker.UpdateCanMove(uid);
         }
 
         private void OnShutdown(EntityUid uid, StrangulationComponent component, ComponentShutdown args)
         {
-            _actionBlockerSystem.UpdateCanMove(uid);
+            _actionBlocker.UpdateCanMove(uid);
         }
 
         private void HandleMovementBlock(EntityUid uid, StrangulationComponent component, UpdateCanMoveEvent args)

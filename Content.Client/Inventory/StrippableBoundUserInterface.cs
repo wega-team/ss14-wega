@@ -18,7 +18,7 @@ using Content.Shared.IdentityManagement;
 using Content.Shared.Input;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.VirtualItem;
-using Content.Shared.Ninja.Components;
+using Content.Shared.Ninja.Components; // Corvax-Wega-Ninja
 using Content.Shared.Strip.Components;
 using JetBrains.Annotations;
 using Robust.Client.GameObjects;
@@ -152,16 +152,18 @@ namespace Content.Client.Inventory
             _handCount = 0;
             _inventoryDimensions = Vector2i.Zero;
 
+            // Corvax-Wega-Ninja-start
             EntityUid? chameleonSource = null;
             if (EntMan.TryGetComponent<NinjaChameleonVisualComponent>(Owner, out var chameleon)
                 && EntMan.EntityExists(chameleon!.TargetUid))
                 chameleonSource = chameleon.TargetUid;
+            // Corvax-Wega-Ninja-end
 
             if (EntMan.TryGetComponent<InventoryComponent>(Owner, out var inv))
             {
                 foreach (var slot in inv.Slots)
                 {
-                    AddInventoryButton(Owner, slot.Name, inv, chameleonSource);
+                    AddInventoryButton(Owner, slot.Name, inv, chameleonSource); // Corvax-Wega-Ninja-Edit
                 }
             }
 
@@ -297,13 +299,14 @@ namespace Content.Client.Inventory
             }
         }
 
-        private void AddInventoryButton(EntityUid invUid, string slotId, InventoryComponent inv, EntityUid? chameleonSource = null)
+        private void AddInventoryButton(EntityUid invUid, string slotId, InventoryComponent inv, EntityUid? chameleonSource = null) // Corvax-Wega-Ninja-Edit
         {
             if (!_inv.TryGetSlotContainer(invUid, slotId, out var container, out var slotDef, inv))
                 return;
 
             var entity = container.ContainedEntity;
 
+            // Corvax-Wega-Ninja-start
             // For chameleon disguise: show the target's item icon in this slot instead of the ninja's
             if (chameleonSource is { } srcUid
                 && EntMan.TryGetComponent<InventoryComponent>(srcUid, out var srcInv)
@@ -311,6 +314,7 @@ namespace Content.Client.Inventory
             {
                 entity = srcContainer.ContainedEntity;
             }
+            // Corvax-Wega-Ninja-end
 
             // If this is a full pocket, obscure the real entity
             // this does not work for modified clients because they are still sent the real entity

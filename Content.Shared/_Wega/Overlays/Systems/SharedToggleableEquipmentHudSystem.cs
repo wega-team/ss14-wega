@@ -1,6 +1,5 @@
 using Content.Shared.Actions;
 using Content.Shared.Item.ItemToggle;
-using Content.Shared.Overlays;
 using Content.Shared.Popups;
 using Content.Shared.PowerCell;
 using Content.Shared.Item.ItemToggle.Components;
@@ -8,9 +7,10 @@ using Content.Shared.Toggleable;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Timing;
 
-namespace Content.Shared.Overlay;
+namespace Content.Shared.Overlays;
 
-public abstract partial class SharedToggleableEquipmentHudSystem<T> : EntitySystem where T : ToggleableHudComponent
+public abstract partial class SharedToggleableEquipmentHudSystem<T> : EntitySystem
+    where T : ToggleableHudComponent
 {
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
@@ -53,20 +53,29 @@ public abstract partial class SharedToggleableEquipmentHudSystem<T> : EntitySyst
         }
     }
 
-    private void OnMapInit(Entity<T> ent, ref MapInitEvent args)
+    protected virtual void OnMapInit(Entity<T> ent, ref MapInitEvent args)
     {
+        if (!ent.Comp.AutoAddToggleAction)
+            return;
+
         _actionContainer.EnsureAction(ent, ref ent.Comp.ActionEntity, ent.Comp.ToggleAction);
         _actions.AddAction(ent.Owner, ref ent.Comp.ActionEntity, ent.Comp.ToggleAction);
     }
 
-    private void OnShutdown(Entity<T> ent, ref ComponentShutdown args)
+    protected virtual void OnShutdown(Entity<T> ent, ref ComponentShutdown args)
     {
+        if (!ent.Comp.AutoAddToggleAction)
+            return;
+
         _actions.RemoveAction(ent.Owner, ent.Comp.ActionEntity);
     }
 
-    private void OnGetItemActions(Entity<T> ent, ref GetItemActionsEvent args)
+    protected virtual void OnGetItemActions(Entity<T> ent, ref GetItemActionsEvent args)
     {
         if (args.InHands)
+            return;
+
+        if (!ent.Comp.AutoAddToggleAction)
             return;
 
         args.AddAction(ref ent.Comp.ActionEntity, ent.Comp.ToggleAction);
@@ -108,6 +117,9 @@ public abstract partial class SharedToggleableEquipmentHudSystem<T> : EntitySyst
         _actions.SetToggled(ent.Comp.ActionEntity, ent.Comp.Enabled);
         Dirty(ent);
 
+        var ev = new HudEnabledChangedEvent(true);
+        RaiseLocalEvent(ent.Owner, ref ev);
+
         return true;
     }
 
@@ -120,5 +132,8 @@ public abstract partial class SharedToggleableEquipmentHudSystem<T> : EntitySyst
         _actions.SetToggled(ent.Comp.ActionEntity, ent.Comp.Enabled);
         _toggle.TryDeactivate(ent.Owner);
         Dirty(ent);
+
+        var ev = new HudEnabledChangedEvent(false);
+        RaiseLocalEvent(ent.Owner, ref ev);
     }
 }

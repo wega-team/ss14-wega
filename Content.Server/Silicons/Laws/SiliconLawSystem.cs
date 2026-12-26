@@ -319,6 +319,7 @@ public sealed partial class SiliconLawSystem : SharedSiliconLawSystem
         NotifyLawsChanged((target,component), cue);
     }
 
+    // Corvax-Wega-Ninja-start
     /// <summary>
     /// Replace the entire lawset of a silicon entity, mark it as subverted,
     /// notify the player, and add the subverted-silicon mind role.
@@ -336,6 +337,7 @@ public sealed partial class SiliconLawSystem : SharedSiliconLawSystem
         if (_mind.TryGetMind(uid, out var mindId, out var mindComp) && mindComp.OwnedEntity != null)
             EnsureSubvertedSiliconRole(mindId);
     }
+    // Corvax-Wega-Ninja-end
 
     protected override void OnUpdaterInsert(Entity<SiliconLawUpdaterComponent> ent, ref EntInsertedIntoContainerMessage args)
     {

@@ -485,9 +485,7 @@ public sealed partial class PullingSystem : EntitySystem
 
         if (pullable.Comp.Puller == pullerUid)
         {
-            // Pass pullerUid so AttemptStopPullingEvent carries the initiator.
-            // Grab system intercepts this to escalate (combat mode) or release (no combat mode).
-            return TryStopPull(pullable, pullable.Comp, pullerUid);
+            return TryStopPull(pullable, pullable.Comp, pullerUid); // Corvax-Wega-Edit
         }
 
         return TryStartPull(pullerUid, pullable, pullableComp: pullable);

@@ -3,31 +3,34 @@ using Content.Shared.Damage;
 using Content.Shared.DoAfter;
 using Robust.Shared.Prototypes;
 
-namespace Content.Shared.Strangulation
+namespace Content.Shared.Strangulation;
+
+[RegisterComponent]
+public sealed partial class StrangulationComponent : Component
 {
-    [RegisterComponent]
-    public sealed partial class StrangulationComponent : Component
-    {
-        [DataField]
-        public EntityUid? Strangler;
+    [ViewVariables(VVAccess.ReadOnly)]
+    public EntityUid? Strangler;
 
-        [DataField]
-        public DoAfterId? DoAfterId;
+    [ViewVariables(VVAccess.ReadOnly)]
+    public DoAfterId? DoAfterId;
 
-        [DataField]
-        public DoAfterId? BreakFreeDoAfterId;
+    [ViewVariables(VVAccess.ReadOnly)]
+    public DoAfterId? BreakFreeDoAfterId;
 
-        [DataField]
-        public bool Cancelled = false;
+    [ViewVariables]
+    public bool Cancelled;
 
-        [DataField]
-        public bool IsStrangledGarrotte = false;
+    [ViewVariables]
+    public bool IsStrangledGarrotte;
 
-        [DataField(required: true)]
-        [ViewVariables(VVAccess.ReadWrite)]
-        public DamageSpecifier Damage = new DamageSpecifier { DamageDict = { { "Asphyxiation", 2 } } };
+    [DataField(required: true)]
+    public DamageSpecifier Damage = default!;
 
-        [DataField]
-        public ProtoId<AlertPrototype> StrangledAlert = "StrangledAlert";
-    }
+    [DataField]
+    public ProtoId<AlertPrototype> StrangledAlert = "StrangledAlert";
+
+    /// <summary>
+    /// Next time asphyxiation damage is applied.
+    /// </summary>
+    public TimeSpan NextDamageTime;
 }

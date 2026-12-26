@@ -11,5 +11,4 @@
     layers:
     - texture: Interface/Actions/eyeopen.png
   - type: InstantAction
-    event: !type:CycleNinjaVisorEvent
-  - type: NinjaAbilityBackground
+    event: !type:CycleHudModeEvent

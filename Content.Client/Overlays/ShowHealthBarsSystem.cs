@@ -1,7 +1,7 @@
 using Content.Shared.Inventory.Events;
 using Content.Shared.Overlays;
 using Robust.Client.Graphics;
-using Robust.Client.Player;
+using Robust.Client.Player; // Corvax-Wega-Ninja
 
 namespace Content.Client.Overlays;
 
@@ -11,7 +11,7 @@ namespace Content.Client.Overlays;
 public sealed partial class ShowHealthBarsSystem : EquipmentHudSystem<ShowHealthBarsComponent>
 {
     [Dependency] private IOverlayManager _overlayMan = default!;
-    [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private IPlayerManager _playerManager = default!; // Corvax-Wega-Ninja
 
     private EntityHealthBarOverlay _overlay = default!;
 
@@ -21,7 +21,7 @@ public sealed partial class ShowHealthBarsSystem : EquipmentHudSystem<ShowHealth
 
         SubscribeLocalEvent<ShowHealthBarsComponent, AfterAutoHandleStateEvent>(OnHandleState);
 
-        _overlay = new(EntityManager, ProtoMan, _playerManager);
+        _overlay = new(EntityManager, ProtoMan, _playerManager); // Corvax-Wega-Ninja
     }
 
     private void OnHandleState(Entity<ShowHealthBarsComponent> ent, ref AfterAutoHandleStateEvent args)

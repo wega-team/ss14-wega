@@ -272,6 +272,26 @@
     sprite: Clothing/Eyes/Glasses/ninjavisor.rsi
   - type: Clothing
     sprite: Clothing/Eyes/Glasses/ninjavisor.rsi
+  - type: ModeHudSwitcher
+    cycleAction: ActionCycleNinjaVisor
+    modes:
+    - name: ninja-visor-mode-flash
+      components:
+      - type: FlashImmunity
+    - name: ninja-visor-mode-nightvision
+      components:
+      - type: ClothingNightVision
+        enabled: true
+        autoAddToggleAction: false
+        brightness: 2.5
+        luminanceThreshold: 0.8
+        noiseAmount: 0.3
+        tint: "#00FF33"
+    - name: ninja-visor-mode-thermal
+      components:
+      - type: ThermalVision
+        enabled: true
+        autoAddToggleAction: false
   - type: NinjaVisor
 
 - type: entity

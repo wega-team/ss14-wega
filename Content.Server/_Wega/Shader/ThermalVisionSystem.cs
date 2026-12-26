@@ -1,6 +1,5 @@
 using Content.Shared.Overlays;
-using Content.Shared.Overlay;
 
-namespace Content.Server.Overlay;
+namespace Content.Server.Overlays;
 
 public sealed partial class ThermalVisionSystem : SharedToggleableEquipmentHudSystem<ThermalVisionComponent>;

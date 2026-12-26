@@ -1,6 +1,6 @@
 using Content.Shared.Shaders;
-using Content.Shared.Overlay;
+using Content.Shared.Overlays;
 
-namespace Content.Server.Overlay;
+namespace Content.Server.Overlays;
 
 public sealed partial class NightVisionSystem : SharedToggleableEquipmentHudSystem<ClothingNightVisionComponent>;

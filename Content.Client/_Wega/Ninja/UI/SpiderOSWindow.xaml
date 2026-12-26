@@ -1,0 +1,255 @@
+<DefaultWindow
+    xmlns="https://spacestation14.io"
+    xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+    Title="{Loc 'spider-os-window-title'}"
+    MinSize="830 580"
+    SetSize="830 580">
+
+    <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+        <PanelContainer Name="MainPanel" VerticalExpand="True" HorizontalExpand="True">
+            <PanelContainer.PanelOverride>
+                <graphics:StyleBoxFlat BackgroundColor="#080E08"/>
+            </PanelContainer.PanelOverride>
+            <BoxContainer Orientation="Horizontal" Margin="6 4">
+
+                <BoxContainer Orientation="Vertical" HorizontalExpand="True">
+
+                    <PanelContainer>
+                        <PanelContainer.PanelOverride>
+                            <graphics:StyleBoxFlat BackgroundColor="#0C1A0C"/>
+                        </PanelContainer.PanelOverride>
+                        <BoxContainer Orientation="Horizontal" Margin="6 3">
+                            <Label Text="{Loc 'spider-os-section-modules'}"
+                                   HorizontalExpand="True"
+                                   HorizontalAlignment="Center"
+                                   FontColorOverride="#00FF88"/>
+                            <ContainerButton Name="ModulesHelpButton">
+                                <Label Text=" ?" FontColorOverride="#00AA55" MouseFilter="Ignore"/>
+                            </ContainerButton>
+                        </BoxContainer>
+                    </PanelContainer>
+
+                    <BoxContainer Orientation="Horizontal" VerticalExpand="True">
+
+                        <PanelContainer Name="Col0Panel" HorizontalExpand="True">
+                            <PanelContainer.PanelOverride>
+                                <graphics:StyleBoxFlat BackgroundColor="#0D1B2B"/>
+                            </PanelContainer.PanelOverride>
+                            <BoxContainer Orientation="Vertical">
+                                <PanelContainer>
+                                    <PanelContainer.PanelOverride>
+                                        <graphics:StyleBoxFlat BackgroundColor="#1A3050"/>
+                                    </PanelContainer.PanelOverride>
+                                    <BoxContainer Orientation="Horizontal" Margin="6 3">
+                                        <Label Text="{Loc 'spider-os-column-ghost-name'}"
+                                               HorizontalExpand="True"
+                                               HorizontalAlignment="Center"
+                                               FontColorOverride="#6090D8"/>
+                                        <ContainerButton Name="Col0HelpButton">
+                                            <Label Text="?" FontColorOverride="#6090D8" MouseFilter="Ignore"/>
+                                        </ContainerButton>
+                                    </BoxContainer>
+                                </PanelContainer>
+                                <BoxContainer Name="Col0CellsBox" Orientation="Vertical"/>
+                            </BoxContainer>
+                        </PanelContainer>
+
+                        <PanelContainer MinWidth="2">
+                            <PanelContainer.PanelOverride>
+                                <graphics:StyleBoxFlat BackgroundColor="#050A05"/>
+                            </PanelContainer.PanelOverride>
+                        </PanelContainer>
+
+                        <PanelContainer Name="Col1Panel" HorizontalExpand="True">
+                            <PanelContainer.PanelOverride>
+                                <graphics:StyleBoxFlat BackgroundColor="#0D1C0D"/>
+                            </PanelContainer.PanelOverride>
+                            <BoxContainer Orientation="Vertical">
+                                <PanelContainer>
+                                    <PanelContainer.PanelOverride>
+                                        <graphics:StyleBoxFlat BackgroundColor="#193519"/>
+                                    </PanelContainer.PanelOverride>
+                                    <BoxContainer Orientation="Horizontal" Margin="6 3">
+                                        <Label Text="{Loc 'spider-os-column-snake-name'}"
+                                               HorizontalExpand="True"
+                                               HorizontalAlignment="Center"
+                                               FontColorOverride="#50B050"/>
+                                        <ContainerButton Name="Col1HelpButton">
+                                            <Label Text="?" FontColorOverride="#50B050" MouseFilter="Ignore"/>
+                                        </ContainerButton>
+                                    </BoxContainer>
+                                </PanelContainer>
+                                <BoxContainer Name="Col1CellsBox" Orientation="Vertical"/>
+                            </BoxContainer>
+                        </PanelContainer>
+
+                        <PanelContainer MinWidth="2">
+                            <PanelContainer.PanelOverride>
+                                <graphics:StyleBoxFlat BackgroundColor="#050A05"/>
+                            </PanelContainer.PanelOverride>
+                        </PanelContainer>
+
+                        <PanelContainer Name="Col2Panel" HorizontalExpand="True">
+                            <PanelContainer.PanelOverride>
+                                <graphics:StyleBoxFlat BackgroundColor="#1E0D0D"/>
+                            </PanelContainer.PanelOverride>
+                            <BoxContainer Orientation="Vertical">
+                                <PanelContainer>
+                                    <PanelContainer.PanelOverride>
+                                        <graphics:StyleBoxFlat BackgroundColor="#351515"/>
+                                    </PanelContainer.PanelOverride>
+                                    <BoxContainer Orientation="Horizontal" Margin="6 3">
+                                        <Label Text="{Loc 'spider-os-column-steel-name'}"
+                                               HorizontalExpand="True"
+                                               HorizontalAlignment="Center"
+                                               FontColorOverride="#C04040"/>
+                                        <ContainerButton Name="Col2HelpButton">
+                                            <Label Text="?" FontColorOverride="#C04040" MouseFilter="Ignore"/>
+                                        </ContainerButton>
+                                    </BoxContainer>
+                                </PanelContainer>
+                                <BoxContainer Name="Col2CellsBox" Orientation="Vertical"/>
+                            </BoxContainer>
+                        </PanelContainer>
+                    </BoxContainer>
+
+                    <PanelContainer>
+                        <PanelContainer.PanelOverride>
+                            <graphics:StyleBoxFlat BackgroundColor="#060D06" BorderColor="#00AA55" BorderThickness="0 1 0 0"/>
+                        </PanelContainer.PanelOverride>
+                        <BoxContainer Orientation="Vertical" Margin="6 4">
+                            <PanelContainer>
+                                <PanelContainer.PanelOverride>
+                                    <graphics:StyleBoxFlat BackgroundColor="#0C1A0C"/>
+                                </PanelContainer.PanelOverride>
+                                <BoxContainer Orientation="Horizontal" Margin="6 3">
+                                    <Label Text="{Loc 'spider-os-section-shuttle'}"
+                                           HorizontalExpand="True"
+                                           HorizontalAlignment="Center"
+                                           FontColorOverride="#00FF88"/>
+                                    <ContainerButton Name="ShuttleHelpButton">
+                                        <Label Text=" ?" FontColorOverride="#00AA55" MouseFilter="Ignore"/>
+                                    </ContainerButton>
+                                </BoxContainer>
+                            </PanelContainer>
+                            <Label Name="CoordLabel"
+                                   Text="{Loc 'spider-os-label-gps-empty'}"
+                                   FontColorOverride="#88BB88"
+                                   Margin="0 3 0 0"/>
+                            <Button Name="ShuttleConsoleButton"
+                                    Text="{Loc 'spider-os-button-open-shuttle'}"
+                                    HorizontalExpand="True"
+                                    Disabled="True"
+                                    Margin="0 3 0 0"/>
+                        </BoxContainer>
+                    </PanelContainer>
+                </BoxContainer>
+
+                <Control MinSize="6 0"/>
+
+                <BoxContainer Orientation="Vertical" MinWidth="305">
+                    <PanelContainer>
+                        <PanelContainer.PanelOverride>
+                            <graphics:StyleBoxFlat BackgroundColor="#0C1A0C"/>
+                        </PanelContainer.PanelOverride>
+                        <BoxContainer Orientation="Vertical" Margin="6">
+                            <PanelContainer>
+                                <PanelContainer.PanelOverride>
+                                    <graphics:StyleBoxFlat BackgroundColor="#0C1A0C"/>
+                                </PanelContainer.PanelOverride>
+                                <BoxContainer Orientation="Horizontal" Margin="6 3">
+                                    <Label Text="{Loc 'spider-os-section-tips'}"
+                                           HorizontalExpand="True"
+                                           HorizontalAlignment="Center"
+                                           FontColorOverride="#00FF88"/>
+                                    <ContainerButton Name="TipsHelpButton">
+                                        <Label Text=" ?" FontColorOverride="#00AA55" MouseFilter="Ignore"/>
+                                    </ContainerButton>
+                                </BoxContainer>
+                            </PanelContainer>
+                            <GridContainer Name="TipsGrid" Columns="8" Margin="0 4"/>
+                        </BoxContainer>
+                    </PanelContainer>
+
+                    <Control MinSize="0 4"/>
+
+                    <PanelContainer VerticalExpand="True">
+                        <PanelContainer.PanelOverride>
+                            <graphics:StyleBoxFlat BackgroundColor="#0C1A0C"/>
+                        </PanelContainer.PanelOverride>
+                        <BoxContainer Orientation="Vertical" Margin="6" VerticalExpand="True">
+                            <PanelContainer>
+                                <PanelContainer.PanelOverride>
+                                    <graphics:StyleBoxFlat BackgroundColor="#0C1A0C"/>
+                                </PanelContainer.PanelOverride>
+                                <BoxContainer Orientation="Horizontal" Margin="6 3">
+                                    <Label Text="{Loc 'spider-os-section-personalisation'}"
+                                           HorizontalExpand="True"
+                                           HorizontalAlignment="Center"
+                                           FontColorOverride="#00FF88"/>
+                                    <ContainerButton Name="PersonalisationHelpButton">
+                                        <Label Text=" ?" FontColorOverride="#00AA55" MouseFilter="Ignore"/>
+                                    </ContainerButton>
+                                </BoxContainer>
+                            </PanelContainer>
+
+                            <SpriteView Name="SuitSpriteView"
+                                        Scale="3 3"
+                                        MinSize="90 110"
+                                        HorizontalAlignment="Center"
+                                        OverrideDirection="South"
+                                        Margin="0 6 0 6"/>
+
+                            <BoxContainer Orientation="Horizontal" Margin="0 2">
+                                <Label Text="{Loc 'spider-os-label-style'}" MinWidth="130" FontColorOverride="#88BB88" VerticalAlignment="Center"/>
+                                <OptionButton Name="StyleOption" HorizontalExpand="True"/>
+                            </BoxContainer>
+                            <BoxContainer Orientation="Horizontal" Margin="0 2">
+                                <Label Text="{Loc 'spider-os-label-color'}" MinWidth="130" FontColorOverride="#88BB88" VerticalAlignment="Center"/>
+                                <OptionButton Name="ColorOption" HorizontalExpand="True"/>
+                            </BoxContainer>
+                            <BoxContainer Orientation="Horizontal" Margin="0 2">
+                                <Label Text="{Loc 'spider-os-label-gender'}" MinWidth="130" FontColorOverride="#88BB88" VerticalAlignment="Center"/>
+                                <OptionButton Name="GenderOption" HorizontalExpand="True"/>
+                            </BoxContainer>
+
+                            <Control VerticalExpand="True"/>
+
+                            <Label Name="ErrorLabel"
+                                   FontColorOverride="#FF4444"
+                                   HorizontalAlignment="Center"
+                                   Visible="False"/>
+                            <Label Name="StatusLabel"
+                                   Text="{Loc 'spider-os-status-inactive'}"
+                                   HorizontalAlignment="Center"
+                                   FontColorOverride="#00AA55"
+                                   Margin="0 4"/>
+                            <Button Name="ActivateButton"
+                                    Text="{Loc 'spider-os-button-activate'}"
+                                    HorizontalExpand="True"
+                                    Margin="0 2"/>
+                        </BoxContainer>
+                    </PanelContainer>
+                </BoxContainer>
+            </BoxContainer>
+        </PanelContainer>
+
+        <PanelContainer Name="LoadingPanel" VerticalExpand="True" HorizontalExpand="True" Visible="False">
+            <PanelContainer.PanelOverride>
+                <graphics:StyleBoxFlat BackgroundColor="#020802"/>
+            </PanelContainer.PanelOverride>
+            <BoxContainer Orientation="Vertical" Margin="12 8">
+                <Label Text="{Loc 'spider-os-terminal-title'}"
+                       FontColorOverride="#00FF88"
+                       Margin="0 0 0 6"/>
+                <ProgressBar Name="TerminalProgress"
+                             MinValue="0" MaxValue="1" Value="0"
+                             HorizontalExpand="True"
+                             Margin="0 0 0 6"/>
+                <ScrollContainer Name="TerminalScroll" VerticalExpand="True" HorizontalExpand="True">
+                    <BoxContainer Name="TerminalBox" Orientation="Vertical"/>
+                </ScrollContainer>
+            </BoxContainer>
+        </PanelContainer>
+    </BoxContainer>
+</DefaultWindow>

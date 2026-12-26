@@ -7,7 +7,6 @@
   components:
   - type: Action
     priority: -13
-  - type: NinjaAbilityBackground
 
 # suit
 - type: entity
@@ -34,7 +33,6 @@
     whitelist:
       components:
       - SpaceNinja
-  - type: NinjaAbilityBackground
 
 - type: entity
   parent: BaseAction
@@ -52,7 +50,6 @@
     - state: icon-green
   - type: InstantAction
     event: !type:RecallKatanaEvent {}
-  - type: NinjaAbilityBackground
 
 - type: entity
   parent: BaseAction
@@ -69,7 +66,6 @@
     - state: icon
   - type: InstantAction
     event: !type:NinjaEmpEvent {}
-  - type: NinjaAbilityBackground
 
 - type: entity
   parent: BaseAction
@@ -83,7 +79,6 @@
     priority: -9
   - type: InstantAction
     event: !type:ToggleActionEvent
-  - type: NinjaAbilityBackground
 
 - type: entity
   parent: BaseAction
@@ -100,7 +95,6 @@
     - state: ninja_spirit_form
   - type: InstantAction
     event: !type:ToggleSpiritFormEvent {}
-  - type: NinjaAbilityBackground
 
 - type: entity
   parent: BaseAction
@@ -118,7 +112,6 @@
     - state: smoke
   - type: InstantAction
     event: !type:NinjaSmokeScreenEvent {}
-  - type: NinjaAbilityBackground
 
 - type: entity
   parent: BaseAction
@@ -139,7 +132,6 @@
     range: 0
   - type: WorldTargetAction
     event: !type:ChainKunaiEvent {}
-  - type: NinjaAbilityBackground
 
 - type: entity
   parent: BaseAction
@@ -160,7 +152,6 @@
     range: 0
   - type: WorldTargetAction
     event: !type:NinjaShurikenThrowEvent {}
-  - type: NinjaAbilityBackground
 
 - type: entity
   parent: BaseAction
@@ -178,7 +169,6 @@
     - state: ninja_clones
   - type: InstantAction
     event: !type:NinjaEnergyClonesEvent {}
-  - type: NinjaAbilityBackground
 
 - type: entity
   parent: BaseAction
@@ -196,7 +186,6 @@
     - state: adrenal
   - type: InstantAction
     event: !type:NinjaAdrenalineBurstEvent {}
-  - type: NinjaAbilityBackground
 
 - type: entity
   parent: BaseAction
@@ -214,7 +203,6 @@
     - state: chem_injector
   - type: InstantAction
     event: !type:NinjaHealingCocktailEvent {}
-  - type: NinjaAbilityBackground
 
 - type: entity
   parent: BaseMentalAction
@@ -232,28 +220,6 @@
     - state: emergency_blink
   - type: InstantAction
     event: !type:NinjaEmergencyTeleportEvent {}
-  - type: NinjaAbilityBackground
-
-- type: entity
-  parent: BaseAction
-  id: ActionToggleNinjaJetpack
-  name: Toggle Ninja Jetpack
-  description: "Toggle suit thrusters. Drains 10 charge per second while active."
-  components:
-  - type: Action
-    itemIconStyle: NoItem
-    priority: -17
-  - type: Sprite
-    sprite: Objects/Tanks/Jetpacks/black.rsi
-    layers:
-    - state: icon
-      map: ["enum.ActionVisuals.Icon"]
-    - state: icon-on
-      map: ["enum.ActionVisuals.IconToggled"]
-      visible: false
-  - type: InstantAction
-    event: !type:ToggleNinjaJetpackEvent {}
-  - type: NinjaAbilityBackground
 
 - type: entity
   parent: BaseAction
@@ -274,7 +240,6 @@
     range: 0
   - type: WorldTargetAction
     event: !type:NinjaEnergyNetEvent {}
-  - type: NinjaAbilityBackground
 
 - type: entity
   parent: BaseAction
@@ -291,7 +256,6 @@
     - state: chameleon
   - type: InstantAction
     event: !type:NinjaGetChameleonScannerEvent {}
-  - type: NinjaAbilityBackground
 
 - type: entity
   parent: BaseAction
@@ -308,7 +272,6 @@
     - state: dust
   - type: InstantAction
     event: !type:ToggleAutoDustEvent {}
-  - type: NinjaAbilityBackground
 
 - type: entity
   parent: BaseAction
@@ -326,7 +289,6 @@
     - state: caltrop
   - type: InstantAction
     event: !type:NinjaCaltropEvent {}
-  - type: NinjaAbilityBackground
 
 - type: entity
   parent: BaseAction
@@ -378,4 +340,3 @@
     range: 0
   - type: WorldTargetAction
     event: !type:DashEvent
-  - type: NinjaAbilityBackground

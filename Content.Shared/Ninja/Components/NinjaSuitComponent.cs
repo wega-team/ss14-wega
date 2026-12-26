@@ -56,6 +56,7 @@ public sealed partial class NinjaSuitComponent : Component
     [DataField]
     public float EmpCharge = 180f;
 
+    // Corvax-Wega-Ninja-start
     /// <summary>
     /// The action id for toggling Spirit Form (wall phasing).
     /// </summary>
@@ -168,7 +169,7 @@ public sealed partial class NinjaSuitComponent : Component
 
     [DataField, AutoNetworkedField]
     public EntityUid? ShurikenActionEntity;
-
+    // Corvax-Wega-Ninja-end
 
     // TODO: EmpOnTrigger bruh
     /// <summary>
@@ -194,6 +195,7 @@ public sealed partial class RecallKatanaEvent : InstantActionEvent;
 
 public sealed partial class NinjaEmpEvent : InstantActionEvent;
 
+// Corvax-Wega-Ninja-start
 public sealed partial class ToggleSpiritFormEvent : InstantActionEvent;
 
 public sealed partial class ChainKunaiEvent : WorldTargetActionEvent;
@@ -215,3 +217,4 @@ public sealed partial class NinjaGetChameleonScannerEvent : InstantActionEvent;
 public sealed partial class NinjaCaltropEvent : InstantActionEvent;
 
 public sealed partial class NinjaShurikenThrowEvent : WorldTargetActionEvent;
+// Corvax-Wega-Ninja-end

@@ -1,12 +1,12 @@
-using System.Linq;
+using System.Linq; // Corvax-Wega-Grab
 using System.Numerics;
-using Content.Server.Grab.Systems;
 using Content.Server.Stack;
 using Content.Server.Stunnable;
 using Content.Shared.ActionBlocker;
 using Content.Shared.CombatMode;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Explosion;
+using Content.Shared.Grab.Systems; // Corvax-Wega-Grab
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Input;
@@ -29,7 +29,7 @@ namespace Content.Server.Hands.Systems
     {
         [Dependency] private IGameTiming _timing = default!;
         [Dependency] private IRobustRandom _random = default!;
-        [Dependency] private GrabSystem _grabSystem = default!;
+        [Dependency] private GrabSystem _grabSystem = default!; // Corvax-Wega-Grab
         [Dependency] private StackSystem _stackSystem = default!;
         [Dependency] private ActionBlockerSystem _actionBlockerSystem = default!;
         [Dependency] private SharedTransformSystem _transformSystem = default!;
@@ -115,10 +115,17 @@ namespace Content.Server.Hands.Systems
             if (TryComp(uid, out PullerComponent? puller) && TryComp(puller.Pulling, out PullableComponent? pullable))
                 _pullingSystem.TryStopPull(puller.Pulling.Value, pullable);
 
+            // Corvax-Wega-Grab-Edit-start
+            // var offsetRandomCoordinates = _transformSystem.GetMoverCoordinates(args.Target).Offset(_random.NextVector2(1f, 1.5f));
+            // if (!ThrowHeldItem(args.Target, offsetRandomCoordinates))
+            //     return;
+
             // Chance to knock an item loose depends on disarm success probability (from CalculateDisarmChance).
             if (!_random.Prob(args.PushProbability))
                 return;
+            // Corvax-Wega-Grab-Edit-end
 
+            // Corvax-Wega-Grab-start
             var held = EnumerateHeld((uid, component)).ToList();
             if (held.Count == 0)
                 return;
@@ -137,6 +144,7 @@ namespace Content.Server.Hands.Systems
                 direction *= distance / length;
                 _throwingSystem.TryThrow(item, direction, component.BaseThrowspeed, uid);
             }
+            // Corvax-Wega-Grab-end
 
             args.PopupPrefix = "disarm-action-";
             args.Handled = true; // no shove/stun.
@@ -149,8 +157,10 @@ namespace Content.Server.Hands.Systems
             if (playerSession?.AttachedEntity is not {Valid: true} player || !Exists(player) || !coordinates.IsValid(EntityManager))
                 return false;
 
+            // Corvax-Wega-Grab-start
             if (_grabSystem.TryThrowGrabbed(player, coordinates))
                 return true;
+            // Corvax-Wega-Grab-end
 
             return ThrowHeldItem(player, coordinates);
         }

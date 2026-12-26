@@ -135,7 +135,6 @@
     - Back
     - Belt
   - type: DisarmMalus
-  - type: NoMartialArtsCombo
 
 - type: entity
   name: energy katana
@@ -187,7 +186,6 @@
     reflectProb: 0.1
     slotFlags:
     - NONE
-  - type: NoMartialArtsCombo
   # Corvax-Wega-Start
   - type: BonusMeleeDamage
     heavyDamageMultiplier: 1.3

@@ -1,4 +1,4 @@
-using Content.Shared._Wega.Ninja;
+using Content.Shared.Ninja;
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;
 
@@ -15,6 +15,7 @@ public sealed class NinjaTeleConsoleBui : BoundUserInterface
     {
         base.Open();
         _window = this.CreateWindow<NinjaTeleConsoleWindow>();
+
         _window.OnConfirm += () => SendMessage(new NinjaTeleConsoleConfirmMessage());
         _window.OnCancel  += Close;
     }

@@ -24,10 +24,9 @@ public sealed partial class ChameleonClothingSystem : SharedChameleonClothingSys
             PrepareAllVariants();
     }
 
-    // Caches visualizers temporarily stripped from ninja-disguised items so their own
-    // visualizers don't fight sprite.CopyFrom (e.g. ninja glove toggle states or PDA base-state).
+    // Corvax-Wega-Ninja-Edit-start
     private readonly Dictionary<EntityUid, GenericVisualizerComponent> _suppressedVisualizers = new();
-    private readonly Dictionary<EntityUid, Content.Client.PDA.PdaVisualsComponent> _suppressedPdaVisuals = new();
+    private readonly Dictionary<EntityUid, PdaVisualsComponent> _suppressedPdaVisuals = new();
 
     private void HandleState(EntityUid uid, ChameleonClothingComponent component, ref AfterAutoHandleStateEvent args)
     {
@@ -68,6 +67,7 @@ public sealed partial class ChameleonClothingSystem : SharedChameleonClothingSys
 
         UpdateVisuals(uid, component, skipAppearance: ninjaManaged);
     }
+    // Corvax-Wega-Ninja-Edit-end
 
     protected override void UpdateSprite(EntityUid uid, EntityPrototype proto)
     {

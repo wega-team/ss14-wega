@@ -76,7 +76,6 @@ entities:
     - type: Transform
       pos: -11.028373,22.269718
       parent: 1
-    - type: NinjaFacility
     - type: MapGrid
       chunks:
         0,0:

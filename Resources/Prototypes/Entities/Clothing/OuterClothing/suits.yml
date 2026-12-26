@@ -185,8 +185,12 @@
     drawRate: 1.8 # 200 seconds on the default cell
   - type: ToggleCellDraw
   # jetpack powered by suit charge
+  - type: Jetpack
+    moleUsage: 10
+    gasUsageInterval: 1
   - type: NinjaJetpack
-    chargePerSecond: 10
+  - type: ParticleEmitter
+    effectPrototype: NinjaJetpackEffectGreen
   - type: ClothingSpeedModifier
     walkModifier: 1.0
     sprintModifier: 1.0

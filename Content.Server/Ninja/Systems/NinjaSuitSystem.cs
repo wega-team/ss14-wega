@@ -4,6 +4,7 @@ using Content.Shared.Charges.Systems;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Emp;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Ninja;
 using Content.Shared.Ninja.Components;
 using Content.Shared.Ninja.Systems;
 using Content.Shared.Power.Components;
@@ -193,77 +194,111 @@ public sealed partial class NinjaSuitSystem : SharedNinjaSuitSystem
 
     /// <summary>
     /// Grant the abilities chosen via SpiderOS to the ninja.
-    /// Called from SpiderOSSystem when activation completes.
+    /// Called from <c>SpiderOSSystem</c> when activation completes.
     /// </summary>
-    public void GrantChosenAbilities(EntityUid suitUid, EntityUid user, int[] choices)
+    public void GrantChosenAbilities(EntityUid suitUid, EntityUid user, NinjaAbilityChoice[] choices)
     {
         if (!TryComp<NinjaSuitComponent>(suitUid, out var comp))
             return;
 
-        // Row 0: Smoke Screen (0), Chain Kunai (1), or Shurikens (2)
-        if (choices[0] == 0)
-            _actions.AddAction(user, ref comp.SmokeScreenActionEntity,       comp.SmokeScreenAction,       suitUid);
-        else if (choices[0] == 1)
-            _actions.AddAction(user, ref comp.ChainKunaiActionEntity,        comp.ChainKunaiAction,        suitUid);
-        else if (choices[0] == 2)
-            _actions.AddAction(user, ref comp.ShurikenActionEntity, comp.ShurikenAction, suitUid);
-
-        // Row 1: Phase Cloak (0), Healing Cocktail (1), or Adrenaline Burst (2)
-        if (choices[1] == 0)
+        // Row 0: Ghost=Smoke Screen, Snake=Chain Kunai, Steel=Shurikens
+        switch (GetChoice(choices, 0))
         {
-            // Phase Cloak action lives on ToggleClothingComponent; grant the pre-existing action entity
-            if (TryComp<ToggleClothingComponent>(suitUid, out var toggle) && toggle.ActionEntity.HasValue)
-                _actions.AddActionDirect(user, toggle.ActionEntity.Value);
+            case NinjaAbilityChoice.Ghost:
+                _actions.AddAction(user, ref comp.SmokeScreenActionEntity, comp.SmokeScreenAction, suitUid);
+                break;
+            case NinjaAbilityChoice.Snake:
+                _actions.AddAction(user, ref comp.ChainKunaiActionEntity, comp.ChainKunaiAction, suitUid);
+                break;
+            case NinjaAbilityChoice.Steel:
+                _actions.AddAction(user, ref comp.ShurikenActionEntity, comp.ShurikenAction, suitUid);
+                break;
         }
-        else if (choices[1] == 1)
-            _actions.AddAction(user, ref comp.HealingCocktailActionEntity,   comp.HealingCocktailAction,   suitUid);
-        else if (choices[1] == 2)
-            _actions.AddAction(user, ref comp.AdrenalineBurstActionEntity,   comp.AdrenalineBurstAction,   suitUid);
 
-        // Row 2: Energy Clones (0), Emergency Teleport (1), EMP (2)
-        if (choices[2] == 0)
-            _actions.AddAction(user, ref comp.EnergyClonesActionEntity,      comp.EnergyClonesAction,      suitUid);
-        else if (choices[2] == 1)
-            _actions.AddAction(user, ref comp.EmergencyTeleportActionEntity, comp.EmergencyTeleportAction, suitUid);
-        else if (choices[2] == 2)
-            _actions.AddAction(user, ref comp.EmpActionEntity,               comp.EmpAction,               suitUid);
-
-        // Row 3: Chameleon (col 0), Caltrop (col 1), or Energy Net (col 2)
-        if (choices.Length > 3 && choices[3] == 1)
-            _actions.AddAction(user, ref comp.CaltropActionEntity, comp.CaltropAction, suitUid);
-        else if (choices.Length > 3 && choices[3] == 0)
+        // Row 1: Ghost=Phase Cloak, Snake=Healing Cocktail, Steel=Adrenaline Burst
+        switch (GetChoice(choices, 1))
         {
-            var chameleon = EnsureComp<NinjaChameleonComponent>(suitUid);
-            // Suit is already equipped at this point, so ClothingGotEquippedEvent won't fire — set wearer manually
-            chameleon.WearerEntity = user;
-            _actions.AddAction(user, ref comp.ChameleonScannerActionEntity, comp.ChameleonScannerAction, suitUid);
+            case NinjaAbilityChoice.Ghost:
+                // Phase Cloak action lives on ToggleClothingComponent; grant the pre-existing action entity.
+                if (TryComp<ToggleClothingComponent>(suitUid, out var toggle) && toggle.ActionEntity.HasValue)
+                    _actions.AddActionDirect(user, toggle.ActionEntity.Value);
+                break;
+            case NinjaAbilityChoice.Snake:
+                _actions.AddAction(user, ref comp.HealingCocktailActionEntity, comp.HealingCocktailAction, suitUid);
+                break;
+            case NinjaAbilityChoice.Steel:
+                _actions.AddAction(user, ref comp.AdrenalineBurstActionEntity, comp.AdrenalineBurstAction, suitUid);
+                break;
         }
-        else if (choices.Length > 3 && choices[3] == 2)
-            _actions.AddAction(user, ref comp.EnergyNetActionEntity, comp.EnergyNetAction, suitUid);
 
-        // Row 4: Spirit Form (0), Cloning (1), or Widow's Martial Art (2)
-        if (choices.Length > 4 && choices[4] == 0)
-            _actions.AddAction(user, ref comp.SpiritFormActionEntity, comp.SpiritFormAction, suitUid);
-        else if (choices.Length > 4 && choices[4] == 1)
+        // Row 2: Ghost=Energy Clones, Snake=Emergency Teleport, Steel=EMP
+        switch (GetChoice(choices, 2))
         {
-            if (!HasComp<NinjaCloningComponent>(user))
+            case NinjaAbilityChoice.Ghost:
+                _actions.AddAction(user, ref comp.EnergyClonesActionEntity, comp.EnergyClonesAction, suitUid);
+                break;
+            case NinjaAbilityChoice.Snake:
+                _actions.AddAction(user, ref comp.EmergencyTeleportActionEntity, comp.EmergencyTeleportAction, suitUid);
+                break;
+            case NinjaAbilityChoice.Steel:
+                _actions.AddAction(user, ref comp.EmpActionEntity, comp.EmpAction, suitUid);
+                break;
+        }
+
+        // Row 3: Ghost=Chameleon Scanner, Snake=Caltrop, Steel=Energy Net
+        switch (GetChoice(choices, 3))
+        {
+            case NinjaAbilityChoice.Ghost:
             {
+                var chameleon = EnsureComp<NinjaChameleonComponent>(suitUid);
+                // Suit is already equipped at this point, so ClothingGotEquippedEvent won't fire — set wearer manually.
+                chameleon.WearerEntity = user;
+                _actions.AddAction(user, ref comp.ChameleonScannerActionEntity, comp.ChameleonScannerAction, suitUid);
+                break;
+            }
+            case NinjaAbilityChoice.Snake:
+                _actions.AddAction(user, ref comp.CaltropActionEntity, comp.CaltropAction, suitUid);
+                break;
+            case NinjaAbilityChoice.Steel:
+                _actions.AddAction(user, ref comp.EnergyNetActionEntity, comp.EnergyNetAction, suitUid);
+                break;
+        }
+
+        // Row 4: Ghost=Spirit Form, Snake=Cloning, Steel=Widow's Martial Art
+        switch (GetChoice(choices, 4))
+        {
+            case NinjaAbilityChoice.Ghost:
+                _actions.AddAction(user, ref comp.SpiritFormActionEntity, comp.SpiritFormAction, suitUid);
+                break;
+            case NinjaAbilityChoice.Snake:
+            {
+                if (HasComp<NinjaCloningComponent>(user))
+                    break;
+
                 var cloningComp = AddComp<NinjaCloningComponent>(user);
-                cloningComp.SavedChoices = (int[]) choices.Clone();
+                cloningComp.SavedChoices = (NinjaAbilityChoice[]) choices.Clone();
                 if (TryComp<SpiderOSComponent>(suitUid, out var spiderOS))
                 {
                     cloningComp.SavedSuitColor = spiderOS.SuitColor;
                     cloningComp.SavedSuitGender = spiderOS.SuitGender;
                     cloningComp.SavedSuitStyleVariant = spiderOS.SuitStyleVariant;
                 }
-                // Bind the capsule on the same map so cloning respawns at the right planet
+                // Bind the capsule on the same map so cloning respawns at the right planet.
                 _ninjaCloning.BindCapsule(user, cloningComp);
                 Dirty(user, cloningComp);
+                break;
             }
+            case NinjaAbilityChoice.Steel:
+                _widowArt.GrantWidowArt(suitUid, user);
+                break;
         }
-        else if (choices.Length > 4 && choices[4] == 2)
-            _widowArt.GrantWidowArt(suitUid, user);
 
         Dirty(suitUid, comp);
     }
+
+    /// <summary>
+    /// Returns the choice at <paramref name="index"/>, or null if that row is not configured.
+    /// </summary>
+    private static NinjaAbilityChoice? GetChoice(NinjaAbilityChoice[] choices, int index)
+        => (uint)index < (uint)choices.Length ? choices[index] : null;
 }
