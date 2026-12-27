@@ -1,0 +1,67 @@
+- type: entity
+  id: SyringeCaseBlue
+  parent: [ BaseStorageItem, BaseBagOpenClose ]
+  name: syringe case
+  description: A compact case for storing syringes, bottles, and medipens. It even fits in a pocket.
+  components:
+  - type: Sprite
+    sprite: _Wega/Objects/Storage/syringecase.rsi
+    layers:
+    - state: closed
+      map: ["closeLayer"]
+    - state: open
+      map: ["openLayer"]
+    - state: bot1
+      map: ["bot1"]
+      visible: false
+    - state: bot2
+      map: ["bot2"]
+      visible: false
+    - state: pen1
+      map: ["pen1"]
+      visible: false
+    - state: pen2
+      map: ["pen2"]
+      visible: false
+    - state: syr1
+      map: ["syr1"]
+      visible: false
+    - state: syr2
+      map: ["syr2"]
+      visible: false
+  - type: Storage
+    whitelist:
+      tags:
+      - Chemicalmedipen
+      - Bottle
+      - Syringe
+    grid:
+    - 0,0,3,1
+  - type: Item
+    sprite: _Wega/Objects/Storage/syringecase.rsi
+    size: Small
+  - type: ItemCounter
+    count:
+      tags: [Chemicalmedipen, Bottle, Syringe]
+    composite: true
+    layerStates:
+    - bot1
+    - pen1
+    - syr1
+    - bot2
+    - pen2
+    - syr2
+  - type: Appearance
+
+- type: entity
+  id: SyringeCaseBlack
+  parent: SyringeCaseBlue
+  name: syringe case
+  description: A compact case for storing syringes, bottles, and medipens. It even fits in a pocket.
+  components:
+    - type: Sprite
+      sprite: _Wega/Objects/Storage/syringecase_alt.rsi
+    - type: Item
+      sprite: _Wega/Objects/Storage/syringecase_alt.rsi
+      size: Small
+    - type: Appearance

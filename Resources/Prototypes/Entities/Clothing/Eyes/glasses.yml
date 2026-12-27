@@ -261,6 +261,7 @@
       tags:
       - PetWearable
       - WhitelistChameleon
+      - ChemGlasses # Corvax-Wega-MedStuff-Edit
 
 - type: entity
   parent: [ClothingEyesBase, BaseHighlyIllegalContraband]

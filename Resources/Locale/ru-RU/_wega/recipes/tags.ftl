@@ -11,3 +11,5 @@ construction-graph-tag-android-part = часть андроида
 construction-graph-tag-ice-crystal = кристалл ледяной энергии
 construction-graph-tag-wendigo-skull = череп вендиго
 construction-graph-tag-brain-upgraded = апгрейдер мозгов
+construction-graph-tag-chem-glasses = очки химического анализа
+construction-graph-tag-medchem-hud = мед-химический визор

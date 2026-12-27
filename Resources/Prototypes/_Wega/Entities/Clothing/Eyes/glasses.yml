@@ -161,3 +161,23 @@
     soundDeactivate: /Audio/_Wega/Items/deactivate.ogg
     onUse: false
     onActivate: false
+
+- type: entity
+  parent: ClothingEyesHudMedChem
+  id: ClothingEyesGlassesMedChemSunglasses
+  name: med-chem sun glasses
+  description: A pair of black sunglasses with chemical and medical HUD.
+  components:
+  - type: FlashImmunity
+  - type: EyeProtection
+    protectionTime: 5
+  - type: Sprite
+    sprite: _Wega/Clothing/Eyes/Glasses/medchemglasses.rsi
+  - type: Clothing
+    sprite: _Wega/Clothing/Eyes/Glasses/medchemglasses.rsi
+  - type: Construction
+    graph: GlassesMedChem
+    node: medchemGlasses
+  - type: Tag
+    tags:
+    - WhitelistChameleon

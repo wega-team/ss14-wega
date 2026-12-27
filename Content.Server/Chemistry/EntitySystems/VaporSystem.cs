@@ -36,11 +36,18 @@ namespace Content.Server.Chemistry.EntitySystems
 
         private void HandleCollide(Entity<VaporComponent> entity, ref StartCollideEvent args)
         {
+            // Corvax-Wega-Medstuff-Start
+            if (!entity.Comp.ReactedEntities.Add(args.OtherEntity))
+                return;
+            // Corvax-Wega-Medstuff-End
+
             var solution = Comp<SolutionComponent>(entity).Solution;
             _reactive.DoEntityReaction(args.OtherEntity, solution, ReactionMethod.Touch);
 
-            // Check for collision with a impassable object (e.g. wall) and stop
-            if ((args.OtherFixture.CollisionLayer & (int)CollisionGroup.Impassable) != 0 && args.OtherFixture.Hard)
+            // Corvax-Wega-Medstuff-Edit-Start
+            if ((args.OtherFixture.CollisionLayer & (int)CollisionGroup.Impassable) != 0
+                && args.OtherFixture.Hard)
+            // Corvax-Wega-Medstuff-Edit-End
             {
                 QueueDel(entity);
             }
@@ -52,11 +59,15 @@ namespace Content.Server.Chemistry.EntitySystems
             float speed,
             MapCoordinates target,
             float aliveTime,
-            EntityUid? user = null)
+            // Corvax-Wega-Medstuff-Start
+            EntityUid? user = null,
+            HashSet<EntityUid>? reactedEntities = null)
+            // Corvax-Wega-Medstuff-End
         {
             if (!Resolve(vapor, ref vapor.Comp))
                 return;
 
+            vapor.Comp.ReactedEntities = reactedEntities ?? new HashSet<EntityUid>(); // Corvax-Wega-Medstuff
             vapor.Comp.Active = true;
             var despawn = EnsureComp<TimedDespawnComponent>(vapor);
             despawn.Lifetime = aliveTime;

@@ -80,3 +80,22 @@
     sprite: _Wega/Clothing/Eyes/secvisor.rsi
   - type: Clothing
     sprite: _Wega/Clothing/Eyes/secvisor.rsi
+
+- type: entity
+  parent: [ClothingEyesHudBase, ShowMedicalIcons, BaseCorvaxContraband431DepartmentsMedical]
+  id: ClothingEyesHudMedChem
+  name: medchem hud
+  description: An eyepiece with an indicator on the glass, resembling a combination of a medical visor and chemical analysis glasses.
+  components:
+  - type: Sprite
+    sprite: _Wega/Clothing/Eyes/medchemhud.rsi
+  - type: Clothing
+    sprite: _Wega/Clothing/Eyes/medchemhud.rsi
+  - type: SolutionScanner
+  - type: Construction
+    graph: HudMedChem
+    node: medchemHud
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+    - HudMedChem

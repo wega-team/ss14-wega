@@ -125,6 +125,7 @@
   physicalDesc: reagent-physical-desc-pungent
   flavor: sharp
   color: "#a88867"
+  worksOnTheDead: true
   metabolisms:
     Bloodstream:
       metabolismRate: 0.25 # It's basically pure energy so it metabolizes very fast
@@ -138,3 +139,64 @@
             Slash: -1.5
             Piercing: -1.5
             Heat: -1.5
+
+- type: reagent
+  id: BloodPowder
+  name: reagent-name-blood-powder
+  group: Medicine
+  desc: reagent-desc-blood-powder
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: sharp
+  color: "#bb89b8"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.5
+      effects:
+        - !type:HealthChange
+          damage:
+            types:
+              Poison: 0.5
+  reactiveEffects:
+    Acidic:
+      methods: [Touch]
+      effects:
+        - !type:HealthChange
+          damage:
+            types:
+              Blunt: -1
+              Slash: -1
+              Piercing: -1
+        - !type:ModifyBleed
+          amount: -1
+        - !type:AdjustTemperature
+          amount: 5000
+
+- type: reagent
+  id: Sulfadiazine
+  name: reagent-name-sulfadiazine
+  group: Medicine
+  desc: reagent-desc-sulfadiazine
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: sweet
+  color: "#bfd16c"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.5
+      effects:
+        - !type:HealthChange
+          damage:
+            types:
+              Poison: 0.5
+  reactiveEffects:
+    Acidic:
+      methods: [Touch]
+      effects:
+        - !type:HealthChange
+          damage:
+            types:
+              Heat: -1.5
+              Cold: -1
+              Shock: -1
+              Caustic: -0.5
+        - !type:AdjustTemperature
+          amount: -5000
