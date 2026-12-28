@@ -7,7 +7,9 @@ using Content.Shared.Mining.Components;
 using Content.Shared.Stacks;
 using Robust.Server.GameObjects;
 using Robust.Shared.Prototypes;
-
+using Content.Shared.Damage.Systems;
+using Content.Shared.DeviceConfigurator;
+using Content.Shared.DeviceConfigurator.Systems;
 namespace Content.Server.Mining;
 
 public sealed partial class MiningConsoleSystem : EntitySystem
@@ -16,6 +18,8 @@ public sealed partial class MiningConsoleSystem : EntitySystem
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private StackSystem _stack = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private DeviceListSystem _deviceList = default!;
 
     private static readonly ProtoId<StackPrototype> Credit = "Credit";
     private static readonly EntProtoId Disk = "ResearchDisk";
@@ -24,20 +28,16 @@ public sealed partial class MiningConsoleSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<MiningConsoleComponent, MapInitEvent>(OnInit);
         SubscribeLocalEvent<MiningConsoleComponent, BoundUIOpenedEvent>(OnUIOpened);
-
-        SubscribeLocalEvent<MiningConsoleComponent, MiningConsoleToggleActivationMessage>(OnToggleActivation);
         SubscribeLocalEvent<MiningConsoleComponent, MiningConsoleToggleServerActivationMessage>(OnToggleServerActivation);
         SubscribeLocalEvent<MiningConsoleComponent, MiningConsoleChangeServerStageMessage>(OnChangeServerStage);
-        SubscribeLocalEvent<MiningConsoleComponent, MiningConsoleToggleModeMessage>(OnToggleMode);
+        SubscribeLocalEvent<MiningConsoleComponent, MiningConsoleChangeAllStagesMessage>(OnChangeAllStages);
+        SubscribeLocalEvent<MiningConsoleComponent, MiningConsoleSetGlobalActivationMessage>(OnSetGlobalActivation);
+        SubscribeLocalEvent<MiningConsoleComponent, MiningConsoleSetGlobalModeMessage>(OnSetGlobalMode);
         SubscribeLocalEvent<MiningConsoleComponent, MiningConsoleToggleUpdateMessage>(OnUpdate);
         SubscribeLocalEvent<MiningConsoleComponent, MiningConsoleWithdrawMessage>(OnWithdraw);
-    }
-
-    private void OnInit(EntityUid uid, MiningConsoleComponent comp, MapInitEvent args)
-    {
-        comp.LinkedServer = EnsureAccount();
+        SubscribeLocalEvent<MiningConsoleComponent, DeviceListUpdateEvent>(OnDeviceListUpdate);
+        SubscribeLocalEvent<MiningConsoleComponent, MiningConsoleToggleServerModeMessage>(OnToggleServerMode);
     }
 
     private void OnUIOpened(Entity<MiningConsoleComponent> entity, ref BoundUIOpenedEvent args)
@@ -45,34 +45,24 @@ public sealed partial class MiningConsoleSystem : EntitySystem
         UpdateUi(entity);
     }
 
-    private void OnToggleActivation(Entity<MiningConsoleComponent> entity, ref MiningConsoleToggleActivationMessage args)
-    {
-        if (entity.Comp.LinkedServer == null || !TryComp<MiningAccountComponent>(entity.Comp.LinkedServer.Value, out var account))
-            return;
-
-        SetGlobalActivation(entity.Owner, !account.GlobalActivation);
-    }
-
     private void OnToggleServerActivation(Entity<MiningConsoleComponent> entity, ref MiningConsoleToggleServerActivationMessage args)
     {
         var serverUid = GetEntity(args.ServerUid);
-        ToggleServerActivation(serverUid);
-        UpdateUi(entity);
-    }
-
-    private void OnToggleMode(Entity<MiningConsoleComponent> entity, ref MiningConsoleToggleModeMessage args)
-    {
-        if (entity.Comp.LinkedServer == null || !TryComp<MiningAccountComponent>(entity.Comp.LinkedServer.Value, out var account))
+        if (!entity.Comp.LinkedServers.Contains(serverUid))
             return;
-
-        var newMode = account.GlobalMode == MiningMode.Credits ? MiningMode.Research : MiningMode.Credits;
-        SwitchGlobalMode(entity.Owner, newMode);
+        ToggleServerActivation(entity.Owner, serverUid);
         UpdateUi(entity);
     }
 
+    private void OnSetGlobalMode(Entity<MiningConsoleComponent> entity, ref MiningConsoleSetGlobalModeMessage args)
+    {
+        SwitchGlobalMode(entity, args.Mode);
+    }
     private void OnChangeServerStage(Entity<MiningConsoleComponent> entity, ref MiningConsoleChangeServerStageMessage args)
     {
         var serverUid = GetEntity(args.ServerUid);
+        if (!entity.Comp.LinkedServers.Contains(serverUid))
+            return;
         if (TryComp<MiningServerComponent>(serverUid, out var server))
         {
             var newStage = Math.Clamp(server.MiningStage + args.Delta, 1, 3);
@@ -81,25 +71,46 @@ public sealed partial class MiningConsoleSystem : EntitySystem
         }
     }
 
+    private void OnChangeAllStages(Entity<MiningConsoleComponent> entity, ref MiningConsoleChangeAllStagesMessage args)
+    {
+        foreach (var serverUid in entity.Comp.LinkedServers)
+        {
+            if (!TryComp<MiningServerComponent>(serverUid, out var server))
+                continue;
+
+            var target = args.Stage ?? server.MiningStage + args.Delta;
+            SetServerStage(serverUid, target, server);
+        }
+
+        UpdateUi(entity);
+    }
+
     private void OnUpdate(Entity<MiningConsoleComponent> entity, ref MiningConsoleToggleUpdateMessage arg)
         => UpdateUi(entity);
 
     private void OnWithdraw(Entity<MiningConsoleComponent> entity, ref MiningConsoleWithdrawMessage args)
     {
-        if (entity.Comp.LinkedServer == null || !TryComp<MiningAccountComponent>(entity.Comp.LinkedServer.Value, out var account))
-            return;
+        float credits = 0f;
+        float research = 0f;
 
-        if (account.Credits >= 1)
+        foreach (var serverUid in entity.Comp.LinkedServers)
         {
-            _stack.SpawnAtPosition((int)account.Credits, Credit, Transform(entity).Coordinates);
-            account.Credits = 0;
+            if (!TryComp<MiningServerComponent>(serverUid, out var server))
+                continue;
+
+            credits += server.StoredCredits;
+            research += server.StoredResearch;
+            server.StoredCredits = 0f;
+            server.StoredResearch = 0f;
         }
 
-        if (account.ResearchPoints >= 1)
+        if (credits >= 1)
+            _stack.SpawnAtPosition((int)credits, Credit, Transform(entity).Coordinates);
+
+        if (research >= 1)
         {
-            var disk = Spawn(Disk, Transform(entity).Coordinates);
-            EnsureComp<ResearchDiskComponent>(disk).Points = (int)account.ResearchPoints;
-            account.ResearchPoints = 0;
+            var disk = SpawnAtPosition(Disk, Transform(entity).Coordinates);
+            EnsureComp<ResearchDiskComponent>(disk).Points = (int)research;
         }
 
         UpdateUi(entity);
@@ -107,52 +118,58 @@ public sealed partial class MiningConsoleSystem : EntitySystem
 
     public void UpdateUi(Entity<MiningConsoleComponent> entity)
     {
-        if (entity.Comp.LinkedServer == null || !TryComp<MiningAccountComponent>(entity.Comp.LinkedServer.Value, out var account))
-            return;
-
         var servers = new List<MiningServerData>();
-        var query = EntityQueryEnumerator<MiningServerComponent>();
-        while (query.MoveNext(out var serverUid, out var server))
+        float credits = 0f, research = 0f;
+
+        foreach (var serverUid in entity.Comp.LinkedServers)
         {
+            if (!TryComp<MiningServerComponent>(serverUid, out var server))
+                continue;
+
+            credits += server.StoredCredits;
+            research += server.StoredResearch;
+
             servers.Add(new MiningServerData(
                 GetNetEntity(serverUid),
                 server.MiningStage,
                 server.CurrentTemperature,
                 server.IsBroken,
-                server.IsActive
+                server.IsActive,
+#pragma warning disable CS0618
+                (float) _damageable.GetTotalDamage(serverUid),
+#pragma warning restore CS0618
+                server.StoredCredits,
+                server.StoredResearch,
+                server.Mode
             ));
         }
 
+        var mode = entity.Comp.GlobalMode;
+        var globalActivation = entity.Comp.GlobalActivation;
+
         var state = new MiningConsoleBoundInterfaceState(
-            account.Credits,
-            account.ResearchPoints,
-            account.GlobalMode,
-            account.GlobalActivation,
+            credits,
+            research,
+            mode,
+            globalActivation,
             servers
         );
 
         _ui.SetUiState(entity.Owner, MiningConsoleUiKey.Key, state);
     }
 
-    private EntityUid? EnsureAccount()
-    {
-        var query = EntityQueryEnumerator<MiningAccountComponent>();
-        if (query.MoveNext(out var uid, out _))
-            return uid;
-
-        return null;
-    }
-
     public void SwitchGlobalMode(EntityUid console, MiningMode mode)
     {
-        if (!TryComp<MiningConsoleComponent>(console, out var miningConsole) || miningConsole.LinkedServer == null
-            || !TryComp<MiningAccountComponent>(miningConsole.LinkedServer, out var account))
+        if (!TryComp<MiningConsoleComponent>(console, out var miningConsole))
             return;
 
-        account.GlobalMode = mode;
-        var query = EntityQueryEnumerator<MiningServerComponent>();
-        while (query.MoveNext(out _, out var server))
-            server.Mode = mode;
+        miningConsole.GlobalMode = mode;
+        foreach (var serverUid in miningConsole.LinkedServers)
+        {
+            if (TryComp<MiningServerComponent>(serverUid, out var server))
+                server.Mode = mode;
+        }
+        UpdateUi((console, miningConsole));
     }
 
     public void SetServerStage(EntityUid uid, int stage, MiningServerComponent? comp = null)
@@ -169,34 +186,46 @@ public sealed partial class MiningConsoleSystem : EntitySystem
 
     public void SetGlobalActivation(EntityUid console, bool activate)
     {
-        if (!TryComp<MiningConsoleComponent>(console, out var miningConsole) || miningConsole.LinkedServer == null
-            || !TryComp<MiningAccountComponent>(miningConsole.LinkedServer, out var account))
+        if (!TryComp<MiningConsoleComponent>(console, out var miningConsole))
             return;
 
-        account.GlobalActivation = activate;
-        var query = EntityQueryEnumerator<MiningServerComponent, PowerConsumerComponent>();
-        while (query.MoveNext(out var serverUid, out var server, out var consumer))
+        miningConsole.GlobalActivation = activate;
+        foreach (var serverUid in miningConsole.LinkedServers)
         {
-            if (!server.IsBroken && consumer.ReceivedPower >= server.ActualPowerConsumption)
+            if (!TryComp<MiningServerComponent>(serverUid, out var server) || server.IsBroken)
+                continue;
+
+            if (activate)
             {
-                server.IsActive = activate;
-                UpdateAppearance(serverUid, server);
-                _ambient.SetAmbience(serverUid, activate);
+                server.IsActive = true;
+                _ambient.SetAmbience(serverUid, true);
             }
+            else
+            {
+                server.IsActive = false;
+                _ambient.SetAmbience(serverUid, false);
+            }
+
+            UpdateAppearance(serverUid, server);
         }
 
         UpdateUi((console, miningConsole));
     }
 
-    public void ToggleServerActivation(EntityUid serverUid)
+    private void ToggleServerActivation(EntityUid consoleUid, EntityUid serverUid)
     {
-        if (!TryComp<MiningServerComponent>(serverUid, out var server) || server.IsBroken
-            || !TryComp<PowerConsumerComponent>(serverUid, out var consumer) || consumer.ReceivedPower < server.ActualPowerConsumption)
+        if (!TryComp<MiningConsoleComponent>(consoleUid, out var consoleComp)
+            || !consoleComp.LinkedServers.Contains(serverUid))
+            return;
+
+        if (!TryComp<MiningServerComponent>(serverUid, out var server) || server.IsBroken)
             return;
 
         server.IsActive = !server.IsActive;
-        UpdateAppearance(serverUid, server);
         _ambient.SetAmbience(serverUid, server.IsActive);
+
+        UpdateAppearance(serverUid, server);
+        UpdateUi((consoleUid, consoleComp));
     }
 
     private void UpdateAppearance(EntityUid uid, MiningServerComponent? server = null)
@@ -210,4 +239,49 @@ public sealed partial class MiningConsoleSystem : EntitySystem
             _appearance.SetData(uid, MiningServerVisuals.IsActive, server.IsActive, appearance);
         }
     }
+
+    private void OnDeviceListUpdate(EntityUid uid, MiningConsoleComponent comp, ref DeviceListUpdateEvent args)
+    {
+        comp.LinkedServers.Clear();
+
+        foreach (var device in _deviceList.GetAllDevices(uid))
+        {
+            if (HasComp<MiningServerComponent>(device))
+                comp.LinkedServers.Add(device);
+        }
+
+        UpdateUi((uid, comp));
+    }
+
+    private void OnToggleServerMode(Entity<MiningConsoleComponent> entity, ref MiningConsoleToggleServerModeMessage args)
+    {
+        var serverUid = GetEntity(args.ServerUid);
+
+        if (!entity.Comp.LinkedServers.Contains(serverUid))
+            return;
+
+        if (!TryComp<MiningServerComponent>(serverUid, out var server))
+            return;
+
+        server.Mode = server.Mode == MiningMode.Credits
+            ? MiningMode.Research
+            : MiningMode.Credits;
+
+        UpdateUi(entity);
+    }
+
+    private void OnSetGlobalActivation(Entity<MiningConsoleComponent> entity, ref MiningConsoleSetGlobalActivationMessage args)
+    {
+        SetGlobalActivation(entity, args.Active);
+    }
+    public void NotifyServerStateChanged(EntityUid serverUid)
+    {
+        var query = EntityQueryEnumerator<MiningConsoleComponent>();
+        while (query.MoveNext(out var consoleUid, out var comp))
+        {
+            if (comp.LinkedServers.Contains(serverUid))
+                UpdateUi((consoleUid, comp));
+        }
+    }
+
 }

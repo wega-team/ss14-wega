@@ -1,11 +1,20 @@
-using System.Linq;
-using System.Diagnostics.CodeAnalysis;
 using Content.Server.Power.Components;
 using Content.Shared.Mining.Components;
-using Content.Shared.Power;
 using Content.Server.Atmos.EntitySystems;
 using Content.Shared.Audio;
 using Content.Shared.Examine;
+using Content.Shared.Damage;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Damage.Prototypes;
+using Content.Shared.Damage.Components;
+using Robust.Shared.Prototypes;
+using Content.Server.Electrocution;
+using Content.Shared.Popups;
+using Content.Server.Stack;
+using Content.Shared.Stacks;
+using Content.Shared.Interaction;
+using Content.Shared.DoAfter;
+using Content.Shared.Mining;
 
 namespace Content.Server.Mining;
 
@@ -14,15 +23,25 @@ public sealed partial class MiningServerSystem : EntitySystem
     [Dependency] private SharedAmbientSoundSystem _ambient = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private AtmosphereSystem _atmosphereSystem = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private SharedTransformSystem _xform = default!;
+    [Dependency] private ElectrocutionSystem _electrocution = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private StackSystem _stack = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private MiningConsoleSystem _consoles = default!;
+
+    private static readonly ProtoId<DamageTypePrototype> StructuralDamage = "Structural";
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<MiningServerComponent, ComponentInit>(OnInit);
         SubscribeLocalEvent<MiningServerComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<MiningServerComponent, PowerChangedEvent>(OnPowerChanged);
         SubscribeLocalEvent<MiningServerComponent, ExaminedEvent>(OnExamined);
+        SubscribeLocalEvent<MiningServerComponent, InteractUsingEvent>(OnInteractUsing);
+        SubscribeLocalEvent<MiningServerComponent, MiningServerRepairDoAfterEvent>(OnRepairDoAfter);
     }
 
     public override void Update(float frameTime)
@@ -31,125 +50,260 @@ public sealed partial class MiningServerSystem : EntitySystem
 
         while (query.MoveNext(out var uid, out var server, out var consumer))
         {
-            if (server.IsBroken || consumer.ReceivedPower < server.ActualPowerConsumption)
+            // Thermal exchange — server temp drifts toward surrounding tiles,
+            // not its own exhaust tile.
+            if (GetSurroundingTemperature(uid) is { } ambient)
             {
-                server.CurrentTemperature = Math.Max(server.CurrentTemperature - 0.145f * frameTime, 293f);
-                continue;
+                server.CurrentTemperature += (ambient - server.CurrentTemperature)
+                    * server.ThermalExchangeRate * frameTime;
             }
 
-            float ambientTemperature = 293f;
-            if (_atmosphereSystem.GetContainingMixture(uid, excite: true) is { } atmosphere)
-                ambientTemperature = atmosphere.Temperature;
+            var chargeDemand = server.BatteryCharge < server.BatteryCapacity
+                ? server.BatteryRechargeRate
+                : 0f;
 
-            var baseHeatGeneration = server.ActualHeatGeneration * frameTime;
+            var targetDraw = server.IsBroken
+                ? 0f
+                : (server.IsActive ? server.ActualPowerConsumption : 0f) + chargeDemand;
 
-            float ambientHeatMultiplier = 1f;
-            if (ambientTemperature > server.BreakdownTemperature * 0.7f)
+            if (consumer.DrawRate != targetDraw)
+                consumer.DrawRate = targetDraw;
+
+            var serverDraw = server.IsActive ? server.ActualPowerConsumption : 0f;
+            var surplus = consumer.ReceivedPower - serverDraw;
+
+            if (surplus > 0)
             {
-                ambientHeatMultiplier = 1f + (ambientTemperature - server.BreakdownTemperature * 0.7f) / (server.BreakdownTemperature * 0.3f);
+                // grid covers the server — leftover goes into the battery
+                var charge = Math.Min(surplus, server.BatteryRechargeRate);
+                server.BatteryCharge = Math.Min(server.BatteryCapacity,
+                    server.BatteryCharge + charge * frameTime);
+            }
+            else if (server.IsActive)
+            {
+                // grid under-supplies — battery covers the shortfall
+                server.BatteryCharge = Math.Max(0f,
+                    server.BatteryCharge + surplus * frameTime); // surplus is negative
             }
 
-            var heatGeneration = baseHeatGeneration * ambientHeatMultiplier;
-            if (consumer.DrawRate != server.ActualPowerConsumption)
-                consumer.DrawRate = server.ActualPowerConsumption;
+            var powered = surplus >= 0 || server.BatteryCharge > 0;
 
-            if (server.IsActive)
+            if (server.IsActive && !powered)
             {
-                server.CurrentTemperature += heatGeneration;
-                HeatSurroundingAtmosphere(uid, heatGeneration);
+                server.IsActive = false;
+                _ambient.SetAmbience(uid, false);
+                UpdateAppearance(uid, server);
+                _consoles.NotifyServerStateChanged(uid);
+            }
 
-                if (TryGetAccount(out var account))
+            // Self-heat and mining output — only when powered and not broken.
+            if (powered && !server.IsBroken)
+            {
+                if (server.IsActive)
                 {
-                    var efficiency = GetEfficiency(server.Mode, server.MiningStage);
+                    var heatGeneration = server.ActualHeatGeneration * frameTime;
+                    server.CurrentTemperature += heatGeneration;
+                    HeatSurroundingAtmosphere(uid, server, heatGeneration);
+
+                    var efficiency = GetEfficiency(server);
                     if (server.Mode == MiningMode.Credits)
-                    {
-                        account.Credits += efficiency * frameTime;
-                    }
+                        server.StoredCredits += efficiency * frameTime;
                     else
-                    {
-                        account.ResearchPoints += efficiency * frameTime;
-                    }
+                        server.StoredResearch += efficiency * frameTime;
                 }
             }
-            else
-            {
-                server.CurrentTemperature += heatGeneration * 0.2f;
-            }
 
-            server.CurrentTemperature -= 0.145f * frameTime;
-            server.CurrentTemperature = Math.Max(server.CurrentTemperature, 293f);
+            if (server.IsActive)
+                ApplyTemperatureDamage(uid, server, frameTime);
 
-            if (server.CurrentTemperature >= server.BreakdownTemperature && !server.IsBroken)
-            {
-                UpdateAppearance(uid, server);
-                _ambient.SetAmbience(uid, false);
-                server.IsBroken = true;
-            }
+            UpdateBrokenState(uid, server);
         }
     }
 
-    private void OnInit(Entity<MiningServerComponent> ent, ref ComponentInit args)
+    /// <summary>
+    /// Applies structural damage when the server's own temperature leaves the
+    /// safe band — the further outside, the faster it takes damage.
+    /// </summary>
+    private void ApplyTemperatureDamage(EntityUid uid, MiningServerComponent server, float frameTime)
     {
-        var account = EntityQuery<MiningAccountComponent>().FirstOrDefault();
-        if (account == default)
+        float damagePerSecond;
+        if (server.CurrentTemperature < server.MinSafeTemperature)
+            damagePerSecond = (server.MinSafeTemperature - server.CurrentTemperature) * server.ColdDamageFactor;
+        else if (server.CurrentTemperature > server.MaxSafeTemperature)
+            damagePerSecond = (server.CurrentTemperature - server.MaxSafeTemperature) * server.HeatDamageFactor;
+        else
             return;
 
-        ent.Comp.Mode = account.GlobalMode;
+        var damage = new DamageSpecifier(_proto.Index(StructuralDamage), damagePerSecond * frameTime);
+        _damageable.TryChangeDamage(uid, damage, ignoreResistances: true);
+    }
+
+    /// <summary>
+    /// Latches <see cref="MiningServerComponent.IsBroken"/> once accumulated damage
+    /// crosses the threshold; clears it if the machine is repaired below it.
+    /// </summary>
+    private void UpdateBrokenState(EntityUid uid, MiningServerComponent server)
+    {
+        if (!TryComp<DamageableComponent>(uid, out var dmgComp))
+            return;
+
+        var overThreshold = _damageable.TryGetDamageGreaterThan(
+            (uid, dmgComp), server.BrokenDamageThreshold, out _);
+
+        if (overThreshold == server.IsBroken)
+            return;
+
+        server.IsBroken = overThreshold;
+
+        if (overThreshold)
+        {
+            server.IsActive = false;
+            _ambient.SetAmbience(uid, false);
+            _consoles.NotifyServerStateChanged(uid);
+        }
+        UpdateAppearance(uid, server);
     }
 
     private void OnMapInit(Entity<MiningServerComponent> ent, ref MapInitEvent args)
         => ent.Comp.MiningStage = 1;
 
-    private void OnPowerChanged(Entity<MiningServerComponent> ent, ref PowerChangedEvent args)
+    private void OnExamined(EntityUid uid, MiningServerComponent server, ExaminedEvent args)
     {
-        if (args.Powered == false)
-        {
-            ent.Comp.IsActive = args.Powered;
-            UpdateAppearance(ent.Owner, ent.Comp);
-            _ambient.SetAmbience(ent, args.Powered);
-        }
-    }
-
-    private void OnExamined(Entity<MiningServerComponent> entity, ref ExaminedEvent args)
-    {
-        if (!args.IsInDetailsRange || !TryComp<PowerConsumerComponent>(entity, out var consumer))
+        if (!args.IsInDetailsRange)
             return;
 
-        float chargePercent = 0f;
-        if (entity.Comp.ActualPowerConsumption > 0f)
+        args.PushMarkup(Loc.GetString("mining-server-examined-id",
+            ("id", uid.Id)));
+
+        var chargePercent = server.BatteryCapacity > 0
+            ? server.BatteryCharge / server.BatteryCapacity * 100f
+            : 0f;
+
+        args.PushMarkup(Loc.GetString("mining-server-examined-charge",
+            ("percent", chargePercent.ToString("F0"))));
+    }
+
+    private void OnInteractUsing(EntityUid uid, MiningServerComponent server, InteractUsingEvent args)
+    {
+        if (args.Handled)
+            return;
+
+        // must be LV cable stack
+        if (!TryComp<StackComponent>(args.Used, out var stack) ||
+            stack.StackTypeId != "Cable")
+            return;
+
+        // nothing to repair
+        if (!TryComp<DamageableComponent>(uid, out var dmgComp)
+            || !_damageable.TryGetDamageGreaterThan((uid, dmgComp), 0f, out _))
+            return;
+
+        // live server: shock check — insulated gloves block the shock and allow hot-repair
+        if (server.IsActive
+            && _electrocution.TryDoElectrocution(args.User, uid, 10, TimeSpan.FromSeconds(1), true))
         {
-            chargePercent = (consumer.ReceivedPower / entity.Comp.ActualPowerConsumption) * 100f;
-            chargePercent = Math.Clamp(chargePercent, 0f, 100f);
+            args.Handled = true;
+            _popup.PopupEntity(Loc.GetString("mining-server-repair-shocked"), uid, args.User);
+            return;
         }
 
-        args.PushMarkup(Loc.GetString("mining-server-examined", ("percent", chargePercent.ToString("F0"))));
-    }
-
-    private bool TryGetAccount([NotNullWhen(true)] out MiningAccountComponent? account)
-    {
-        account = null;
-        var station = EntityQuery<MiningAccountComponent>().FirstOrDefault();
-        if (station == default)
-            return false;
-
-        account = station;
-        return true;
-    }
-
-    private float GetEfficiency(MiningMode mode, int stage)
-    {
-        return mode switch
+        var doAfterArgs = new DoAfterArgs(EntityManager,
+            args.User,
+            TimeSpan.FromSeconds(3),
+            new MiningServerRepairDoAfterEvent(),
+            uid,
+            target: uid,
+            used: args.Used)
         {
-            MiningMode.Credits => stage * 0.35f, // ~500к за 2 часа для 50 серверов
-            MiningMode.Research => stage * 0.17f, // ~250к за 2 часа
+            BreakOnMove = true,
+            BreakOnDamage = true,
+            NeedHand = true,
+        };
+
+        args.Handled = _doAfter.TryStartDoAfter(doAfterArgs);
+    }
+
+    private void OnRepairDoAfter(EntityUid uid, MiningServerComponent server, ref MiningServerRepairDoAfterEvent args)
+    {
+        if (args.Cancelled || args.Handled)
+            return;
+
+        if (args.Used is not { } used || !TryComp<StackComponent>(used, out var stack))
+            return;
+
+        // re-check: still damaged, and if the server is still live the shock check applies again
+        if (!TryComp<DamageableComponent>(uid, out var dmgComp)
+            || !_damageable.TryGetDamageGreaterThan((uid, dmgComp), 0f, out _))
+            return;
+
+        if (server.IsActive
+            && _electrocution.TryDoElectrocution(args.User, uid, 10, TimeSpan.FromSeconds(1), true))
+        {
+            _popup.PopupEntity(Loc.GetString("mining-server-repair-shocked"), uid, args.User);
+            args.Handled = true;
+            return;
+        }
+
+        args.Handled = true;
+        _stack.SetCount((used, stack), stack.Count - 1);
+        var heal = new DamageSpecifier(_proto.Index(StructuralDamage), -50);
+        _damageable.TryChangeDamage(uid, heal, ignoreResistances: true);
+        _popup.PopupEntity(Loc.GetString("mining-server-repaired"), uid, args.User);
+    }
+
+    private float GetEfficiency(MiningServerComponent server)
+    {
+        return server.Mode switch
+        {
+            MiningMode.Credits => server.MiningStage * server.CreditsPerStage,
+            MiningMode.Research => server.MiningStage * server.ResearchPerStage,
             _ => 0f
         };
     }
 
-    private void HeatSurroundingAtmosphere(EntityUid uid, float heatEnergy)
+    private void HeatSurroundingAtmosphere(EntityUid uid, MiningServerComponent server, float heatEnergy)
     {
         if (_atmosphereSystem.GetContainingMixture(uid, excite: true) is { } atmosphere)
-            _atmosphereSystem.AddHeat(atmosphere, heatEnergy * 500f);
+            _atmosphereSystem.AddHeat(atmosphere, heatEnergy * server.AmbientHeatTransfer);
+    }
+
+    /// <summary>
+    /// Average temperature of own tile plus the 4 adjacent tiles. Returns null if none have gas.
+    /// </summary>
+    private float? GetSurroundingTemperature(EntityUid uid)
+    {
+        var xform = Transform(uid);
+        var center = _xform.GetGridTilePositionOrDefault((uid, xform));
+
+        float sum = 0f;
+        var count = 0;
+
+        // the server's own tile
+        var centerMix = _atmosphereSystem.GetContainingMixture(uid);
+        if (centerMix != null && centerMix.TotalMoles > 0f)
+        {
+            sum += centerMix.Temperature;
+            count++;
+        }
+
+        // 4 adjacent tiles
+        foreach (var offset in new[]
+        {
+            new Vector2i(1, 0), new Vector2i(-1, 0),
+            new Vector2i(0, 1), new Vector2i(0, -1)
+        })
+        {
+            var mixture = _atmosphereSystem.GetTileMixture(
+                xform.GridUid, xform.MapUid, center + offset);
+
+            if (mixture == null || mixture.TotalMoles <= 0f)
+                continue;
+
+            sum += mixture.Temperature;
+            count++;
+        }
+
+        return count > 0 ? sum / count : null;
     }
 
     private void UpdateAppearance(EntityUid uid, MiningServerComponent? server = null)

@@ -34,16 +34,6 @@ public sealed partial class MiningConsoleBoundInterfaceState : BoundUserInterfac
 }
 
 [Serializable, NetSerializable]
-public sealed partial class MiningConsoleToggleModeMessage : BoundUserInterfaceMessage
-{
-}
-
-[Serializable, NetSerializable]
-public sealed partial class MiningConsoleToggleActivationMessage : BoundUserInterfaceMessage
-{
-}
-
-[Serializable, NetSerializable]
 public sealed partial class MiningConsoleToggleServerActivationMessage : BoundUserInterfaceMessage
 {
     public NetEntity ServerUid;
@@ -68,6 +58,19 @@ public sealed partial class MiningConsoleChangeServerStageMessage : BoundUserInt
 }
 
 [Serializable, NetSerializable]
+public sealed partial class MiningConsoleChangeAllStagesMessage : BoundUserInterfaceMessage
+{
+    public int? Stage;
+    public int Delta;
+
+    public MiningConsoleChangeAllStagesMessage(int? stage, int delta)
+    {
+        Stage = stage;
+        Delta = delta;
+    }
+}
+
+[Serializable, NetSerializable]
 public sealed partial class MiningConsoleToggleUpdateMessage : BoundUserInterfaceMessage
 {
 }
@@ -77,11 +80,49 @@ public sealed partial class MiningConsoleWithdrawMessage : BoundUserInterfaceMes
 {
 }
 
+
 [Serializable, NetSerializable]
 public sealed record MiningServerData(
     NetEntity Uid,
     int Stage,
     float Temperature,
     bool IsBroken,
-    bool IsActive
+    bool IsActive,
+    float Damage,
+    float StoredCredits,
+    float StoredResearch,
+    MiningMode Mode
 );
+
+[Serializable, NetSerializable]
+public sealed partial class MiningConsoleToggleServerModeMessage : BoundUserInterfaceMessage
+{
+    public NetEntity ServerUid;
+
+    public MiningConsoleToggleServerModeMessage(NetEntity serverUid)
+    {
+        ServerUid = serverUid;
+    }
+}
+
+[Serializable, NetSerializable]
+public sealed partial class MiningConsoleSetGlobalModeMessage : BoundUserInterfaceMessage
+{
+    public MiningMode Mode;
+
+    public MiningConsoleSetGlobalModeMessage(MiningMode mode)
+    {
+        Mode = mode;
+    }
+}
+
+[Serializable, NetSerializable]
+public sealed partial class MiningConsoleSetGlobalActivationMessage : BoundUserInterfaceMessage
+{
+    public bool Active;
+
+    public MiningConsoleSetGlobalActivationMessage(bool active)
+    {
+        Active = active;
+    }
+}
