@@ -14,22 +14,36 @@
       - !type:GroupSelector
         weight: 7
         children:
+        # Corvax-Wega-SantaAnomaly-Start
         - id: AnomalyPyroclastic
+          weight: 0.8
         - id: AnomalyGravity
+          weight: 0.8
         - id: AnomalyElectricity
+          weight: 0.8
         - id: AnomalyFlesh
+          weight: 0.8
         - id: AnomalyBluespace
+          weight: 0.8
         - id: AnomalyIce
+          weight: 0.8
         - !type:NestedSelector
           tableId: RandomRockAnomalyTable
+          weight: 0.8
         - id: AnomalyLiquid
+          weight: 0.8
         - id: AnomalyFlora
+          weight: 0.8
         - id: AnomalyShadow
+          weight: 0.8
         - id: AnomalyTech
+          weight: 0.8
         - id: AnomalySanta
+          weight: 2
           conditions:
           - !type:HolidayCondition
             holiday: FestiveSeason
+        # Corvax-Wega-SantaAnomaly-End
       - !type:NestedSelector
         tableId: RandomAnomalyInjectorTable
         weight: 3
@@ -79,17 +93,30 @@
   id: RandomAnomalyInjectorTable
   table: !type:GroupSelector
     children:
+    # Corvax-Wega-SantaAnomaly-Start
     - id: AnomalyTrapPyroclastic
+      weight: 0.8
     - id: AnomalyTrapElectricity
+      weight: 0.8
     - id: AnomalyTrapShadow
+      weight: 0.8
     - id: AnomalyTrapIce
+      weight: 0.8
     - id: AnomalyTrapFlora
+      weight: 0.8
     - id: AnomalyTrapBluespace
+      weight: 0.8
     - id: AnomalyTrapFlesh
+      weight: 0.8
     - id: AnomalyTrapGravity
+      weight: 0.8
     - id: AnomalyTrapTech
+      weight: 0.8
     - id: AnomalyTrapRock
+      weight: 0.8
     - id: AnomalyTrapSanta
+      weight: 2
       conditions:
       - !type:HolidayCondition
         holiday: FestiveSeason
+    # Corvax-Wega-SantaAnomaly-End
