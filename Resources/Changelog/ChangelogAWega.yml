@@ -2054,3 +2054,62 @@ Entries:
   id: 259
   time: '2026-12-23T17:35:15Z'
   url: https://github.com/wega-team/ss14-wega/pull/629
+- author: ivawchik
+  changes:
+  - type: Tweak
+    message: На время праздников шанс появления праздничной аномалии увеличен в два раза. Шанс на другие аномалии уменьшен на 20%. Тоже самое касается аномалий-инъекторов.
+  id: 260
+  time: '2026-12-30T15:08:56Z'
+  url: https://github.com/wega-team/ss14-wega/pull/635
+- author: romchek23
+  changes:
+  - type: Fix
+    message: Исправлена пропажа способностей пИИ.
+  id: 261
+  time: '2026-12-30T15:19:49Z'
+  url: https://github.com/wega-team/ss14-wega/pull/631
+- author: Kirill2253
+  changes:
+  - type: Add
+    message: Добавлена возможность брать людей в захваты
+  - type: Add
+    message: Толкание теперь отбрасывает
+  - type: Add
+    message: Додзё Клана Паука
+  - type: Add
+    message: Шаттл Клана Паука
+  - type: Add
+    message: Новые цели ниндзи
+  - type: Add
+    message: Радиочастота Клана Паука
+  - type: Add
+    message: Боевое искусство Ниндзюцу
+  - type: Add
+    message: Новые способности ниндзя.
+  - type: Remove
+    message: Удален мгновенный стан у перчаток ниндзя
+  - type: Remove
+    message: Убрано замедление от костюма ниндзя
+  - type: Remove
+    message: Ботинки ниндзя больше не ускоряют.
+  - type: Tweak
+    message: Перчатки ниндзя наносят повышенный урон по стамине.
+  id: 262
+  time: '2026-12-30T14:33:43Z'
+  url: https://github.com/wega-team/ss14-wega/pull/431
+- author: ElusiveTheDrake
+  changes:
+  - type: Tweak
+    message: Переработаны майнинг сервера. Они теперь обмениваются температурой с атмосферой, и ломаются если их температура выходит за 15-25с.
+  - type: Tweak
+    message: Майнинг сервера можно чинить НВ, но осторожней с работающим оборудованием.
+  id: 263
+  time: '2026-12-30T15:52:56Z'
+  url: https://github.com/wega-team/ss14-wega/pull/633
+- author: Zekins3366
+  changes:
+  - type: Add
+    message: Добавлены праздничные предметы по соответствующим для них праздникам лодауты
+  id: 264
+  time: '2026-12-30T16:25:40Z'
+  url: https://github.com/wega-team/ss14-wega/pull/636
