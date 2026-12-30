@@ -10,6 +10,7 @@ using Robust.Shared.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.DeviceConfigurator;
 using Content.Shared.DeviceConfigurator.Systems;
+
 namespace Content.Server.Mining;
 
 public sealed partial class MiningConsoleSystem : EntitySystem
@@ -274,6 +275,7 @@ public sealed partial class MiningConsoleSystem : EntitySystem
     {
         SetGlobalActivation(entity, args.Active);
     }
+
     public void NotifyServerStateChanged(EntityUid serverUid)
     {
         var query = EntityQueryEnumerator<MiningConsoleComponent>();

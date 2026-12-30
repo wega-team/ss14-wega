@@ -6,7 +6,6 @@ namespace Content.Client._Wega.Mining;
 public sealed class ThresholdProgressBar : ProgressBar
 {
     public float[] Thresholds = Array.Empty<float>();
-
     public Color ThresholdColor = Color.White.WithAlpha(0.7f);
 
     protected override void Draw(DrawingHandleScreen handle)
@@ -21,6 +20,7 @@ public sealed class ThresholdProgressBar : ProgressBar
         {
             var fraction = Math.Clamp((threshold - MinValue) / range, 0f, 1f);
             var x = fraction * PixelWidth;
+
             handle.DrawRect(new UIBox2(x - 1, 0, x + 1, PixelHeight), ThresholdColor);
         }
     }
