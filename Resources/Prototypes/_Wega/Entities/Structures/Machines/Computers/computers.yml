@@ -56,8 +56,11 @@
   components:
   - type: MiningConsole
   - type: DeviceList
+    deviceLimit: 100
   - type: DeviceNetwork
     deviceNetId: Wired
+    prefix: device-address-prefix-mining-console
+  - type: WiredNetwork
   - type: ComputerVisuals
     stateScreen: mining_screen
     stateKeys: power_key

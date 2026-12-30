@@ -11,32 +11,39 @@
                 <BoxContainer Orientation="Horizontal" Margin="2">
                     <Label Text="{Loc 'mining-console-mode'}" StyleClasses="LabelBig" MinWidth="120"/>
                     <Control HorizontalExpand="True"/>
-                    <Label Name="ModeLabel"/>
-                    <Button Name="ToggleMode" Text="{Loc 'mining-console-toggle-mode'}" HorizontalExpand="True"/>
+                    <Button Name="ModeCreditsButton" Text="{Loc 'mining-console-mode-credits'}"/>
+                    <Control MinWidth="5"/>
+                    <Button Name="ModeResearchButton" Text="{Loc 'mining-console-mode-research'}"/>
                 </BoxContainer>
 
                 <BoxContainer Orientation="Horizontal" Margin="2">
-                    <Label Text="{Loc 'mining-console-global-activation'}" StyleClasses="LabelBig" MinWidth="120"/>
+                    <Label Text="{Loc 'mining-console-activation'}" StyleClasses="LabelBig" MinWidth="120"/>
                     <Control HorizontalExpand="True"/>
-                    <Button Name="ToggleActivation" HorizontalExpand="True"/>
+                    <Button Name="ActivateAllButton" Text="{Loc 'mining-console-activate-all'}"/>
+                    <Control MinWidth="5"/>
+                    <Button Name="DeactivateAllButton" Text="{Loc 'mining-console-deactivate-all'}"/>
                 </BoxContainer>
 
                 <BoxContainer Orientation="Horizontal" Margin="2">
-                    <Label Text="{Loc 'mining-console-credits'}" MinWidth="100"/>
+                    <Label Text="{Loc 'mining-console-global-stage'}" StyleClasses="LabelBig" MinWidth="120"/>
                     <Control HorizontalExpand="True"/>
-                    <Label Name="CreditsLabel"/>
+                    <Button Name="StageDown" Text="-" MinWidth="30"/>
+                    <Button Name="Stage1" Text="1" MinWidth="30"/>
+                    <Button Name="Stage2" Text="2" MinWidth="30"/>
+                    <Button Name="Stage3" Text="3" MinWidth="30"/>
+                    <Button Name="StageUp" Text="+" MinWidth="30"/>
                 </BoxContainer>
 
                 <BoxContainer Orientation="Horizontal" Margin="2">
-                    <Label Text="{Loc 'mining-console-research'}" MinWidth="100"/>
+                    <Label Text="{Loc 'mining-console-credits'}" StyleClasses="LabelBig" MinWidth="120"/>
                     <Control HorizontalExpand="True"/>
-                    <Label Name="ResearchLabel"/>
+                    <Label Name="CreditsLabel" FontColorOverride="#4CAF50"/>
                 </BoxContainer>
 
                 <BoxContainer Orientation="Horizontal" Margin="2">
-                    <Label Text="{Loc 'mining-console-efficiency'}" MinWidth="100"/>
+                    <Label Text="{Loc 'mining-console-research'}" StyleClasses="LabelBig" MinWidth="120"/>
                     <Control HorizontalExpand="True"/>
-                    <Label Name="EfficiencyLabel"/>
+                    <Label Name="ResearchLabel" FontColorOverride="#9C59D1"/>
                 </BoxContainer>
             </BoxContainer>
 

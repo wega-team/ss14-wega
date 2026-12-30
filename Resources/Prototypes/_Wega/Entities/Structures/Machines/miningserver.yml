@@ -36,6 +36,10 @@
   - type: PowerConsumer
     drawRate: 1000
     voltage: Medium
+  - type: DeviceNetwork
+    deviceNetId: Wired
+    prefix: device-address-prefix-mining-server
+  - type: WiredNetwork
   - type: NodeContainer
     examinable: true
     nodes:
