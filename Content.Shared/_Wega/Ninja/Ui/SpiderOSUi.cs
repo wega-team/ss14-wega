@@ -21,6 +21,8 @@ public sealed class SpiderOSBoundUserInterfaceState : BoundUserInterfaceState
     public readonly int CoordX;
     public readonly int CoordY;
     public readonly bool InNullspace;
+    public readonly int ShuttleCoordX;
+    public readonly int ShuttleCoordY;
     public readonly bool IsLoading;
     public readonly string? TerminalLine;
     public readonly bool TerminalFinished;
@@ -30,6 +32,7 @@ public sealed class SpiderOSBoundUserInterfaceState : BoundUserInterfaceState
         bool isActivated, int[] abilityChoices, string[]? consoleErrors = null,
         bool shuttleLinked = false,
         int coordX = 0, int coordY = 0, bool inNullspace = true,
+        int shuttleCoordX = 0, int shuttleCoordY = 0,
         bool isLoading = false, string? terminalLine = null, bool terminalFinished = false)
     {
         SuitGender       = suitGender;
@@ -42,6 +45,8 @@ public sealed class SpiderOSBoundUserInterfaceState : BoundUserInterfaceState
         CoordX           = coordX;
         CoordY           = coordY;
         InNullspace      = inNullspace;
+        ShuttleCoordX    = shuttleCoordX;
+        ShuttleCoordY    = shuttleCoordY;
         IsLoading        = isLoading;
         TerminalLine     = terminalLine;
         TerminalFinished = terminalFinished;
@@ -82,3 +87,9 @@ public sealed class SpiderOSSetAbilityMessage : BoundUserInterfaceMessage
 
 [Serializable, NetSerializable]
 public sealed class SpiderOSOpenShuttleConsoleMessage : BoundUserInterfaceMessage;
+
+[Serializable, NetSerializable]
+public sealed class SpiderOSFTLToPlayerMessage : BoundUserInterfaceMessage;
+
+[Serializable, NetSerializable]
+public sealed class SpiderOSFTLToFacilityMessage : BoundUserInterfaceMessage;

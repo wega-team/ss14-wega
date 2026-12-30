@@ -266,14 +266,42 @@
   parent: [ClothingEyesBase, BaseHighlyIllegalContraband]
   id: ClothingEyesVisorNinja
   name: ninja visor
-  description: "An advanced visor with switchable modes: flash protection, night vision, and thermal sight."
+  description: An advanced visor protecting a ninja's eyes from flashing lights.
   components:
   - type: Sprite
     sprite: Clothing/Eyes/Glasses/ninjavisor.rsi
+    # Corvax-Wega-Ninja-start
+    layers:
+    - state: base
+    - state: icon-light
+      map: [ "light", "enum.ToggleableVisuals.Color" ]
+      shader: unshaded
+      color: "#00FF33"
+    # Corvax-Wega-Ninja-end
   - type: Clothing
     sprite: Clothing/Eyes/Glasses/ninjavisor.rsi
+  # Corvax-Wega-Ninja-start
+  - type: ToggleableVisuals
+    spriteLayer: "light"
+    clothingVisuals:
+      eyes:
+      - state: equipped-EYES
+      - state: visor-unshaded
+        map: [ "enum.ToggleableVisuals.Color" ]
+        shader: unshaded
+      eyes-arachnid:
+      - state: equipped-EYES-arachnid
+      - state: visor-unshaded-arachnid
+        map: [ "enum.ToggleableVisuals.Color" ]
+        shader: unshaded
+    inhandVisuals:
+      left:
+      - state: inhand-left-light
+        map: [ "enum.ToggleableVisuals.Color" ]
+      right:
+      - state: inhand-right-light
+        map: [ "enum.ToggleableVisuals.Color" ]
   - type: ModeHudSwitcher
-    cycleAction: ActionCycleNinjaVisor
     modes:
     - name: ninja-visor-mode-flash
       components:
@@ -283,9 +311,6 @@
       - type: ClothingNightVision
         enabled: true
         autoAddToggleAction: false
-        brightness: 2.5
-        luminanceThreshold: 0.8
-        noiseAmount: 0.3
         tint: "#00FF33"
     - name: ninja-visor-mode-thermal
       components:
@@ -293,6 +318,13 @@
         enabled: true
         autoAddToggleAction: false
   - type: NinjaVisor
+  - type: ItemToggle
+    soundActivate: /Audio/_Wega/Items/activate.ogg
+    soundDeactivate: /Audio/_Wega/Items/deactivate.ogg
+    onUse: false
+    onActivate: false
+  - type: Appearance
+  # Corvax-Wega-Ninja-end
 
 - type: entity
   parent: [ClothingEyesSunglassesBase, ShowSecurityIcons, BaseSecurityContraband]

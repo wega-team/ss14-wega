@@ -6,6 +6,7 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.NPC.Components;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Ninja.Components;
+using Content.Shared.Popups;
 using Content.Shared.Timing.Components;
 using Content.Shared.Timing.Systems;
 using Content.Shared.Weapons.Melee;
@@ -19,11 +20,12 @@ namespace Content.Server.Ninja.Systems;
 
 public sealed partial class NinjaEnergyClonesSystem : EntitySystem
 {
+    [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private NinjaCloakSystem _cloak = default!;
     [Dependency] private SpaceNinjaSystem _ninja = default!;
     [Dependency] private NpcFactionSystem _faction = default!;
-    [Dependency] private IRobustRandom _random = default!;
     [Dependency] private UseDelaySystem _useDelay = default!;
+    [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IGameTiming _timing = default!;
 
     // Spawns queued by melee-swing detection inside Update. Flushed after the main loop
@@ -71,7 +73,10 @@ public sealed partial class NinjaEnergyClonesSystem : EntitySystem
             return;
 
         if (!_ninja.TryUseCharge(user, EnergyClonesCharge))
+        {
+            _popup.PopupEntity(Loc.GetString("ninja-no-power"), user, user);
             return;
+        }
 
         SpawnInitialClones(user);
     }

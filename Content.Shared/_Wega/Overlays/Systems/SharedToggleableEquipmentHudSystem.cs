@@ -87,6 +87,9 @@ public abstract partial class SharedToggleableEquipmentHudSystem<T> : EntitySyst
         if (args.Handled)
             return;
 
+        if (!ent.Comp.AutoAddToggleAction)
+            return;
+
         args.Handled = true;
 
         if (!ent.Comp.Enabled)

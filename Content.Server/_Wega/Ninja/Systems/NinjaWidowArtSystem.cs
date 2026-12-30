@@ -63,6 +63,7 @@ public sealed partial class NinjaWidowArtSystem : EntitySystem
     [Dependency] private ThrowingSystem _throwing = default!;
     [Dependency] private SharedTransformSystem _xform = default!;
     [Dependency] private SharedCombatModeSystem _combatMode = default!;
+    [Dependency] private StandingStateSystem _standing = default!;
 
     private const float PushSpeed = 8f;
     private const float TornadoRange = 1.5f;
@@ -233,7 +234,6 @@ public sealed partial class NinjaWidowArtSystem : EntitySystem
         if (comp.ComboHistory.Count > MaxComboHistory)
             comp.ComboHistory.RemoveAt(0);
 
-        Dirty(user, comp);
         CheckCombos(user, target, comp, now);
     }
 
@@ -347,7 +347,7 @@ public sealed partial class NinjaWidowArtSystem : EntitySystem
 
     private void ExecuteNeckSlice(EntityUid user, EntityUid target, NinjaConcentrationComponent comp, TimeSpan now)
     {
-        if (!IsDown(target))
+        if (_standing.IsDown(target))
         {
             _popup.PopupEntity(Loc.GetString("widow-art-neck-slice-fail-standing"), user, user);
             return;
@@ -485,9 +485,6 @@ public sealed partial class NinjaWidowArtSystem : EntitySystem
         return dropped;
     }
 
-    private bool IsDown(EntityUid uid)
-        => TryComp<StandingStateComponent>(uid, out var s) && !s.Standing;
-
     private bool HasKatanaInHand(EntityUid uid)
     {
         foreach (var held in _hands.EnumerateHeld(uid))
@@ -542,7 +539,6 @@ public sealed partial class NinjaWidowArtSystem : EntitySystem
     {
         comp.ComboHistory.Clear();
         comp.ComboTarget = null;
-        Dirty(uid, comp);
     }
 
     #endregion

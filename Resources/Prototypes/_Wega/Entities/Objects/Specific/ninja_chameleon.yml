@@ -1,5 +1,3 @@
-# Ninja Chameleon ability items
-
 - type: entity
   parent: BaseItem
   id: NinjaChameleonScanner
@@ -18,7 +16,6 @@
     size: Small
   - type: ChameleonScanner
 
-# Internal holographic ID card embedded inside the PDA
 - type: entity
   parent: IDCardStandard
   id: HolographicNinjaInternalId
@@ -33,11 +30,10 @@
       shader: unshaded
       color: "#88EEFF"
 
-# Holographic PDA with embedded ID card — equips in the "id" slot
 - type: entity
   id: HolographicNinjaIdCard
-  name: holographic КПК
-  description: A fragile holographic КПК projected by a ninja suit. Fools security sensors, but a single hit will shatter it.
+  name: holographic PDA
+  description: A fragile holographic PDA projected by a ninja suit. Fools security sensors, but a single hit will shatter it.
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -68,7 +64,6 @@
     idSlot:
       name: access-id-card-component-default
       startingItem: HolographicNinjaInternalId
-      # Sealed: the holographic ID is permanent — nothing can be inserted or ejected.
       locked: true
       disableEject: true
       insertOnInteract: false

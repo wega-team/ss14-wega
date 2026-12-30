@@ -193,7 +193,7 @@
     layers:
     - state: green
     - sprite: Objects/Weapons/Melee/energykatana.rsi
-      state: icon-green
+      state: icon-green # Corvax-Wega-Ninja-Edit
 
 - type: entity
   categories: [ HideSpawnMenu, Spawner ]

@@ -166,8 +166,10 @@ public sealed partial class NinjaSpiritFormSystem : EntitySystem
     /// </summary>
     private bool HasCharge(EntityUid user)
     {
-        return _ninja.GetNinjaBattery(user, out _, out var battComp)
-            && _battery.GetChargeLevel((default, battComp)) > 0;
+        if (!_ninja.GetNinjaBattery(user, out var battUid, out var battComp))
+            return false;
+
+        return _battery.GetChargeLevel((battUid.Value, battComp)) > 0;
     }
 
     /// <summary>

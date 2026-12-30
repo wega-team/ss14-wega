@@ -10,3 +10,6 @@
     radius: 2.5
     energy: 3
     color: "#55ff00"
+  - type: Tag
+    tags:
+    - HideContextMenu

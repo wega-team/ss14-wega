@@ -12,4 +12,4 @@
     layers:
     - state: chameleon
   - type: InstantAction
-    event: !type:NinjaBorgToggleChameleonEvent {}
+    event: !type:NinjaBorgToggleChameleonEvent

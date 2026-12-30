@@ -1,5 +1,14 @@
 - type: entity
-  parent: Smoke
+  abstract: true
+  id: BaseNinjaEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  parent: [ Smoke, BaseNinjaEffect ]
   id: NinjaSmoke
   categories: [ HideSpawnMenu ]
   components:
@@ -7,6 +16,7 @@
     id: NinjaSmoke
 
 - type: entity
+  parent: BaseNinjaEffect
   id: NinjaJetpackEffectRed
   categories: [ HideSpawnMenu ]
   components:
@@ -22,12 +32,10 @@
       state: frezon_old
       color: "#FF6060"
   - type: EffectVisuals
-  - type: Tag
-    tags:
-      - HideContextMenu
   - type: AnimationPlayer
 
 - type: entity
+  parent: BaseNinjaEffect
   id: NinjaJetpackEffectBlue
   categories: [ HideSpawnMenu ]
   components:
@@ -41,14 +49,12 @@
       map: ["enum.EffectLayers.Unshaded"]
       sprite: Effects/atmospherics.rsi
       state: frezon_old
-      color: "#6060FF"
+      color: "#0066FF"
   - type: EffectVisuals
-  - type: Tag
-    tags:
-      - HideContextMenu
   - type: AnimationPlayer
 
 - type: entity
+  parent: BaseNinjaEffect
   id: NinjaJetpackEffectGreen
   categories: [ HideSpawnMenu ]
   components:
@@ -64,27 +70,21 @@
       state: frezon_old
       color: "#60FF60"
   - type: EffectVisuals
-  - type: Tag
-    tags:
-      - HideContextMenu
   - type: AnimationPlayer
 
-# ── One-shot animated ninja effects (play their RSI animation once, then despawn) ──
 - type: entity
   abstract: true
+  parent: BaseNinjaEffect
   id: BaseNinjaVisualEffect
   categories: [ HideSpawnMenu ]
   components:
   - type: EffectVisuals
   - type: AnimationPlayer
-  - type: Tag
-    tags:
-      - HideContextMenu
 
-# Phase cloak: spawned on the ninja when entering/leaving invisibility.
 - type: entity
   parent: BaseNinjaVisualEffect
   id: NinjaCloakEffect
+  categories: [ HideSpawnMenu ]
   components:
   - type: TimedDespawn
     lifetime: 0.8
@@ -100,6 +100,7 @@
 - type: entity
   parent: BaseNinjaVisualEffect
   id: NinjaUncloakEffect
+  categories: [ HideSpawnMenu ]
   components:
   - type: TimedDespawn
     lifetime: 0.8
@@ -112,10 +113,10 @@
       sprite: _Wega/Effects/ninja-effect.rsi
       state: uncloak
 
-# Katana dash: phase-in at the destination, phase-out at the previous position.
 - type: entity
   parent: BaseNinjaVisualEffect
   id: NinjaPhaseInEffect
+  categories: [ HideSpawnMenu ]
   components:
   - type: TimedDespawn
     lifetime: 0.8
@@ -131,6 +132,7 @@
 - type: entity
   parent: BaseNinjaVisualEffect
   id: NinjaPhaseOutEffect
+  categories: [ HideSpawnMenu ]
   components:
   - type: TimedDespawn
     lifetime: 0.8
@@ -143,42 +145,38 @@
       sprite: _Wega/Effects/ninja-effect.rsi
       state: phaseout
 
-# Holo self-scan effect (shown while the ninja scans themselves). Centered on the ninja; both
-# halves render at once and loop until the system removes them: alpha draws over the ninja, beta
-# under. Colour matches the ninja's chosen suit colour. No EffectVisuals/TimedDespawn so the RSI
-# state animates continuously; the chameleon system deletes them when the scan ends.
 - type: entity
   abstract: true
+  parent: BaseNinjaEffect
   id: BaseNinjaScanEffect
   categories: [ HideSpawnMenu ]
-  components:
-  - type: Tag
-    tags:
-      - HideContextMenu
 
 - type: entity
   abstract: true
   parent: BaseNinjaScanEffect
-  id: BaseNinjaScanAlpha # renders over the ninja
+  id: BaseNinjaScanAlpha
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     drawdepth: OverMobs
     noRot: true
-    offset: 0,0.2 # raise the scan effect; increase Y to move it higher
+    offset: 0,0.2
 
 - type: entity
   abstract: true
   parent: BaseNinjaScanEffect
-  id: BaseNinjaScanBeta # renders under the ninja
+  id: BaseNinjaScanBeta
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     drawdepth: BelowMobs
     noRot: true
-    offset: 0,0.2 # raise the scan effect; increase Y to move it higher
+    offset: 0,0.2
 
 - type: entity
   parent: BaseNinjaScanAlpha
   id: NinjaScanAlphaRed
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     layers:
@@ -190,6 +188,7 @@
 - type: entity
   parent: BaseNinjaScanBeta
   id: NinjaScanBetaRed
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     layers:
@@ -201,6 +200,7 @@
 - type: entity
   parent: BaseNinjaScanAlpha
   id: NinjaScanAlphaBlue
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     layers:
@@ -212,6 +212,7 @@
 - type: entity
   parent: BaseNinjaScanBeta
   id: NinjaScanBetaBlue
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     layers:
@@ -223,6 +224,7 @@
 - type: entity
   parent: BaseNinjaScanAlpha
   id: NinjaScanAlphaGreen
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     layers:
@@ -234,6 +236,7 @@
 - type: entity
   parent: BaseNinjaScanBeta
   id: NinjaScanBetaGreen
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     layers:
@@ -241,3 +244,31 @@
       map: ["enum.EffectLayers.Unshaded"]
       sprite: _Wega/Effects/holoscal.rsi
       state: scan_beta_green
+
+- type: entity
+  id: EnergyNet
+  name: energy net
+  description: An energy net holding its victim in place.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: false
+  - type: Sprite
+    drawdepth: Effects
+    layers:
+    - state: energynet
+      sprite: _Wega/Actions/ninja.rsi
+  - type: EnergyNet
+  - type: Damageable
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 75
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: TimedDespawn
+    lifetime: 20

@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Server._Wega.AutoDust;
+using Content.Server.Ghost;
 using Content.Server.Ninja.Components;
 using Content.Server.Preferences.Managers;
 using Content.Shared._Wega.AutoDust;
@@ -81,15 +82,11 @@ public sealed partial class NinjaCloningSystem : EntitySystem
         }
     }
 
-    #region Lifecycle
-
     [SubscribeLocalEvent]
     private void OnCapsuleInit(Entity<NinjaCloningCapsuleComponent> ent, ref ComponentInit args)
     {
         ent.Comp.BodyContainer = _container.EnsureContainer<ContainerSlot>(ent.Owner, CapsuleBodyContainerId);
     }
-
-    #endregion
 
     #region Capsule binding
 
@@ -131,8 +128,8 @@ public sealed partial class NinjaCloningSystem : EntitySystem
         // When OnCrit auto-dust is active the body will be dusted at Critical,
         // so trigger cloning immediately at that point instead of waiting for Dead.
         if (!shouldClone && args.NewMobState == MobState.Critical
-                         && TryComp<AutoDustComponent>(ent.Owner, out var dust)
-                         && dust.Trigger == AutoDustTrigger.OnCrit)
+            && TryComp<AutoDustComponent>(ent.Owner, out var dust)
+            && dust.Trigger == AutoDustTrigger.OnCrit)
         {
             shouldClone = true;
         }
@@ -141,6 +138,27 @@ public sealed partial class NinjaCloningSystem : EntitySystem
             return;
 
         StartCloning(ent);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnGhostAttemptHandle(GhostAttemptHandleEvent args)
+    {
+        if (args.Handled)
+            return;
+
+        if (args.Mind.OwnedEntity is not { } body)
+            return;
+
+        if (!TryComp<NinjaCloningComponent>(body, out var cloning) || cloning.Used)
+            return;
+
+        if (cloning.CapsuleEntity == null || !Exists(cloning.CapsuleEntity.Value))
+            return;
+
+        StartCloning((body, cloning));
+
+        args.Handled = true;
+        args.Result = false;
     }
 
     #endregion
@@ -175,7 +193,6 @@ public sealed partial class NinjaCloningSystem : EntitySystem
 
         var cloneDust = EnsureComp<AutoDustComponent>(newEntity);
         cloneDust.Trigger = savedDustTrigger;
-        Dirty(newEntity, cloneDust);
 
         var cloneComp = EnsureComp<NinjaCloningComponent>(newEntity);
         cloneComp.Used = true;
@@ -184,7 +201,7 @@ public sealed partial class NinjaCloningSystem : EntitySystem
         cloneComp.CapsuleEntity = capsuleUid;
         Dirty(newEntity, cloneComp);
 
-        _mind.TransferTo(mindId, newEntity, ghostCheckOverride: true, createGhost: false);
+        _mind.TransferTo(mindId, newEntity, true, false, mindComp);
         _container.Insert(newEntity, capsuleComp.BodyContainer);
         EnsureComp<AdminFrozenComponent>(newEntity);
     }

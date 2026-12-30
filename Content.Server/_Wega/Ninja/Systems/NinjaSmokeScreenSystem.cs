@@ -3,6 +3,7 @@ using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.FixedPoint;
 using Content.Shared.Ninja.Components;
+using Content.Shared.Popups;
 using Content.Shared.Timing.Components;
 using Content.Shared.Timing.Systems;
 using Robust.Shared.Audio;
@@ -18,6 +19,7 @@ public sealed partial class NinjaSmokeScreenSystem : EntitySystem
     [Dependency] private SmokeSystem _smoke = default!;
     [Dependency] private UseDelaySystem _useDelay = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
 
     private const string SuitDisableDelayId = "suit_powers";
     private const float SmokeScreenCharge = 95f;
@@ -54,7 +56,10 @@ public sealed partial class NinjaSmokeScreenSystem : EntitySystem
             return;
 
         if (!_ninja.TryUseCharge(user, SmokeScreenCharge))
+        {
+            _popup.PopupEntity(Loc.GetString("ninja-no-power"), user, user);
             return;
+        }
 
         var smokeEnt = SpawnAtPosition(SmokeProto, Transform(user).Coordinates);
         _smoke.StartSmoke(smokeEnt, BuildSmokeSolution(ent), SmokeDuration, SmokeSpreadAmount);

@@ -24,15 +24,28 @@ public sealed partial class SpiderOSBui : BoundUserInterface
 
     protected override void Open()
     {
+        if (_window != null)
+            return;
+
         base.Open();
         _window = this.CreateWindow<SpiderOSWindow>();
-        _window.OnStyleChanged       += (slot, index) => SendMessage(new SpiderOSSetStyleMessage(slot, index));
-        _window.OnAbilityChanged     += (row, choice) => SendMessage(new SpiderOSSetAbilityMessage(row, choice));
-        _window.OnActivate           += ShowActivationConfirm;
+        _window.OnClose += OnWindowClosed;
+
+        _window.OnStyleChanged += (slot, index) => SendMessage(new SpiderOSSetStyleMessage(slot, index));
+        _window.OnAbilityChanged += (row, choice) => SendMessage(new SpiderOSSetAbilityMessage(row, choice));
+        _window.OnActivate += ShowActivationConfirm;
         _window.OnOpenShuttleConsole += () => SendMessage(new SpiderOSOpenShuttleConsoleMessage());
+        _window.OnFTLToPlayer += () => SendMessage(new SpiderOSFTLToPlayerMessage());
+        _window.OnFTLToFacility += () => SendMessage(new SpiderOSFTLToFacilityMessage());
 
         if (_player.LocalEntity is { } player)
             _window.SetPlayerEntity(player);
+    }
+
+    private void OnWindowClosed()
+    {
+        _window = null;
+        Close();
     }
 
     private void ShowActivationConfirm()
@@ -64,7 +77,8 @@ public sealed partial class SpiderOSBui : BoundUserInterface
         if (s.TerminalFinished && _showingLoadingScreen && !_transitionScheduled)
         {
             _transitionScheduled = true;
-            Timer.Spawn(3000, () =>
+            Timer.Spawn(3000,
+                () =>
             {
                 if (_window == null)
                     return;
@@ -78,8 +92,19 @@ public sealed partial class SpiderOSBui : BoundUserInterface
         }
 
         if (!_showingLoadingScreen)
-            _window.UpdateState(s.SuitGender, s.SuitStyleVariant, s.SuitColor,
-                                s.IsActivated, s.AbilityChoices, s.ConsoleErrors,
-                                s.ShuttleLinked, s.CoordX, s.CoordY, s.InNullspace);
+        {
+            _window.UpdateState(s.SuitGender,
+                s.SuitStyleVariant,
+                s.SuitColor,
+                s.IsActivated,
+                s.AbilityChoices,
+                s.ConsoleErrors,
+                s.ShuttleLinked,
+                s.CoordX,
+                s.CoordY,
+                s.InNullspace,
+                s.ShuttleCoordX,
+                s.ShuttleCoordY);
+        }
     }
 }

@@ -4,6 +4,7 @@ using Content.Server.Ninja.Components;
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Systems;
 using Content.Shared._Wega.NinjaVisor;
+using Content.Shared.Actions.Components;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Clothing.EntitySystems;
 using Content.Shared.Hands;
@@ -15,11 +16,16 @@ using Content.Shared.Inventory.Events;
 using Content.Shared.Item;
 using Content.Shared.Ninja;
 using Content.Shared.Ninja.Components;
+using Content.Shared.Popups;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Throwing;
+using Content.Shared.Toggleable;
 using Robust.Server.GameObjects;
 using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
+using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using Robust.Shared.Utility;
 
 namespace Content.Server.Ninja.Systems;
 
@@ -34,9 +40,14 @@ public sealed partial class SpiderOSSystem : EntitySystem
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private NinjaSuitSystem _ninjaSuit = default!;
     [Dependency] private ShuttleConsoleSystem _consoleSystem = default!;
+    [Dependency] private ShuttleSystem _shuttle = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private MapSystem _map = default!;
     [Dependency] private NinjaJetpackSystem _jetpack = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
 
+    private const string NinjaActionsRsi = "_Wega/Actions/ninja.rsi";
     private float _coordTimer;
 
     /// <summary>
@@ -45,6 +56,7 @@ public sealed partial class SpiderOSSystem : EntitySystem
     /// </summary>
     private static readonly (string Slot, string Name)[] NinjaSlots =
     [
+        ("jumpsuit", "Ninja Jumpsuit"),
         ("outerClothing", "Ninja Suit"),
         ("mask", "Ninja Mask"),
         ("head", "Ninja Helmet"),
@@ -58,6 +70,22 @@ public sealed partial class SpiderOSSystem : EntitySystem
     /// </summary>
     private static readonly int[] InitPhaseDelays =
     [
+#if DEBUG
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        500,
+#else
         1500,
         2500,
         2000,
@@ -72,6 +100,7 @@ public sealed partial class SpiderOSSystem : EntitySystem
         1500,
         1500,
         1000,
+#endif
     ];
 
     /// <summary>
@@ -246,6 +275,104 @@ public sealed partial class SpiderOSSystem : EntitySystem
         SendState(ent.Owner, comp, user: msg.Actor);
     }
 
+    [SubscribeLocalEvent]
+    private void OnFTLToPlayer(Entity<SpiderOSComponent> ent, ref SpiderOSFTLToPlayerMessage msg)
+    {
+        var comp = ent.Comp;
+        var user = msg.Actor;
+
+        if (comp.LinkedShuttle == null || TerminatingOrDeleted(comp.LinkedShuttle.Value))
+            return;
+
+        if (!Exists(user))
+            return;
+
+        var shuttleUid = comp.LinkedShuttle.Value;
+        if (!TryComp<ShuttleComponent>(shuttleUid, out var shuttleComp))
+            return;
+
+        if (!TryComp<MapGridComponent>(shuttleUid, out var shuttleGrid))
+        {
+            SendState(ent.Owner, comp, new[] { Loc.GetString("ninja-spider-os-error-ftl-blocked", ("reason", Loc.GetString("ninja-spider-os-error-ftl-reason-no-grid"))) }, user);
+            return;
+        }
+
+        if (!_shuttle.CanFTL(shuttleUid, out var reason))
+        {
+            SendState(ent.Owner, comp, new[] { Loc.GetString("ninja-spider-os-error-ftl-blocked", ("reason", reason)) }, user);
+            return;
+        }
+
+        var userMapUid = Transform(user).MapUid;
+        if (userMapUid == null)
+            return;
+
+        var userWorldPos = _transform.GetWorldPosition(user);
+        var shuttleAABB = shuttleGrid.LocalAABB;
+
+        var grids = new List<Entity<MapGridComponent>>();
+        for (var i = 0; i < 20; i++)
+        {
+            var offsetAngle = _random.NextAngle();
+            var offset = offsetAngle.ToVec() * _random.NextFloat(5f, 10f);
+            var targetPos = userWorldPos + offset;
+
+            var box2 = Box2.CenteredAround(targetPos, shuttleAABB.Size);
+            var box2Rot = new Box2Rotated(box2, Angle.Zero, targetPos);
+
+            grids.Clear();
+            _map.FindGridsIntersecting(userMapUid.Value, box2Rot, ref grids);
+            if (grids.Count == 0)
+            {
+                _shuttle.FTLToCoordinates(shuttleUid, shuttleComp,
+                    new EntityCoordinates(userMapUid.Value, targetPos), Angle.Zero);
+                return;
+            }
+        }
+
+        SendState(ent.Owner, comp, new[] { Loc.GetString("ninja-spider-os-error-ftl-no-space", ("reason", Loc.GetString("ninja-spider-os-error-ftl-reason-surrounded"))) }, user);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnFTLToFacility(Entity<SpiderOSComponent> ent, ref SpiderOSFTLToFacilityMessage msg)
+    {
+        var comp = ent.Comp;
+        var user = msg.Actor;
+
+        if (comp.LinkedShuttle == null || TerminatingOrDeleted(comp.LinkedShuttle.Value))
+            return;
+
+        if (comp.LinkedFacility == null || TerminatingOrDeleted(comp.LinkedFacility.Value))
+            return;
+
+        if (!Exists(user))
+            return;
+
+        var shuttleUid = comp.LinkedShuttle.Value;
+        if (!TryComp<ShuttleComponent>(shuttleUid, out var shuttleComp))
+            return;
+
+        if (!_shuttle.CanFTL(shuttleUid, out var reason))
+        {
+            SendState(ent.Owner, comp, new[] { Loc.GetString("ninja-spider-os-error-ftl-blocked", ("reason", reason)) }, user);
+            return;
+        }
+
+        var facilityUid = comp.LinkedFacility.Value;
+        var facilityMapUid = Transform(facilityUid).MapUid;
+        if (facilityMapUid == null)
+            return;
+
+        var facilityWorldPos = _transform.GetWorldPosition(facilityUid);
+
+        var offsetAngle = _random.NextAngle();
+        var offset = offsetAngle.ToVec() * _random.NextFloat(80f, 100f);
+        var targetPos = facilityWorldPos + offset;
+
+        _shuttle.FTLToCoordinates(shuttleUid, shuttleComp,
+            new EntityCoordinates(facilityMapUid.Value, targetPos), Angle.Zero);
+    }
+
     #endregion
 
     #region Activation
@@ -321,6 +448,7 @@ public sealed partial class SpiderOSSystem : EntitySystem
                 break;
             case 9:
                 _ninjaSuit.GrantChosenAbilities(suitUid, user, comp.AbilityChoices);
+                UpdateActionBackgrounds(user, comp);
                 comp.IsActivated = true;
                 Dirty(suitUid, comp);
                 break;
@@ -356,6 +484,7 @@ public sealed partial class SpiderOSSystem : EntitySystem
         ApplyKatanaStyle(user, comp);
         ApplyHeadsetStyle(user, comp);
         ApplyVisorStyle(user, comp);
+        UpdateActionBackgrounds(user, comp);
     }
 
     private void ApplyApparelStyles(EntityUid user, SpiderOSComponent comp)
@@ -407,9 +536,30 @@ public sealed partial class SpiderOSSystem : EntitySystem
             _ => "green",
         };
 
-        _clothing.SetEquippedState(katana, SpiderOSComponent.GetKatanaEquippedBeltState(comp.SuitColor));
-        _appearance.SetData(katana, NinjaColorVisuals.KatanaColor, (int) comp.SuitColor);
+        var slot = _clothing.GetClothingSlot(katana);
+        var state = slot == "back"
+            ? SpiderOSComponent.GetKatanaEquippedBackState(comp.SuitColor)
+            : SpiderOSComponent.GetKatanaEquippedBeltState(comp.SuitColor);
+
+        _clothing.SetEquippedState(katana, state);
+        _appearance.SetData(katana, NinjaColorVisuals.KatanaColor, (int)comp.SuitColor);
         _item.SetHeldPrefix(katana, colorName);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnKatanaEquipped(EntityUid uid, EnergyKatanaComponent katana, GotEquippedEvent args)
+    {
+        if (!_inventory.TryGetSlotEntity(args.EquipTarget, "outerClothing", out var suit))
+            return;
+
+        if (!TryComp<SpiderOSComponent>(suit.Value, out var spider))
+            return;
+
+        var state = args.Slot == "back"
+            ? SpiderOSComponent.GetKatanaEquippedBackState(spider.SuitColor)
+            : SpiderOSComponent.GetKatanaEquippedBeltState(spider.SuitColor);
+
+        _clothing.SetEquippedState(uid, state);
     }
 
     private void ApplyHeadsetStyle(EntityUid user, SpiderOSComponent comp)
@@ -428,13 +578,45 @@ public sealed partial class SpiderOSSystem : EntitySystem
             || !TryComp<NinjaVisorComponent>(visor.Value, out var visorComp))
             return;
 
-        visorComp.NightVisionColor = comp.SuitColor switch
+        var color = comp.SuitColor switch
         {
             NinjaSuitColor.Red => Color.FromHex("#FF2200"),
             NinjaSuitColor.Blue => Color.FromHex("#0066FF"),
             _ => Color.FromHex("#00FF33"), // Green
         };
-        Dirty(visor.Value, visorComp);
+
+        visorComp.NightVisionColor = color;
+        _appearance.SetData(visor.Value, ToggleableVisuals.Color, color);
+    }
+
+    /// <summary>
+    /// Pushes the current suit color into <see cref="ActionBackgroundComponent"/> on every ninja
+    /// ability attached to <paramref name="user"/>. The client <c>ActionButton</c> reads that component
+    /// to draw the per-color background and (optionally) animated "ready" state.
+    /// </summary>
+    private void UpdateActionBackgrounds(EntityUid user, SpiderOSComponent comp)
+    {
+        if (!TryComp<ActionsComponent>(user, out var actionsComp))
+            return;
+
+        var colorName = comp.SuitColor switch
+        {
+            NinjaSuitColor.Red => "red",
+            NinjaSuitColor.Blue => "blue",
+            _ => "green",
+        };
+
+        var bg = new SpriteSpecifier.Rsi(new ResPath(NinjaActionsRsi), $"background_{colorName}");
+        var bgActive = new SpriteSpecifier.Rsi(new ResPath(NinjaActionsRsi), $"background_{colorName}_active");
+        foreach (var actionUid in actionsComp.Actions)
+        {
+            if (!TryComp<ActionBackgroundComponent>(actionUid, out var bgComp))
+                continue;
+
+            bgComp.Background = bg;
+            bgComp.BackgroundActive = bgActive;
+            Dirty(actionUid, bgComp);
+        }
     }
 
     #endregion
@@ -460,6 +642,16 @@ public sealed partial class SpiderOSSystem : EntitySystem
                 continue;
 
             comp.LinkedShuttle = uid;
+            break;
+        }
+
+        var facQ = EntityQueryEnumerator<NinjaFacilityComponent>();
+        while (facQ.MoveNext(out var uid, out _))
+        {
+            if (Transform(uid).MapID != userMap)
+                continue;
+
+            comp.LinkedFacility = uid;
             break;
         }
     }
@@ -606,6 +798,14 @@ public sealed partial class SpiderOSSystem : EntitySystem
     {
         var state = BuildState(comp, errors, user);
         _ui.SetUiState(uid, SpiderOSUiKey.Key, state);
+
+        if (errors is not { Length: > 0 } || user is not { } recipient)
+            return;
+
+        foreach (var error in errors)
+        {
+            _popup.PopupCursor(error, recipient);
+        }
     }
 
     /// <summary>
@@ -619,16 +819,24 @@ public sealed partial class SpiderOSSystem : EntitySystem
         EntityUid? user)
     {
         var (coordX, coordY, inNullspace) = ResolveCoords(user);
+
+        int shuttleCoordX = 0, shuttleCoordY = 0;
         var shuttleLinked = comp.LinkedShuttle != null && !TerminatingOrDeleted(comp.LinkedShuttle.Value);
+        if (shuttleLinked)
+        {
+            var shuttPos = _transform.GetMapCoordinates(comp.LinkedShuttle!.Value);
+            shuttleCoordX = (int)shuttPos.Position.X;
+            shuttleCoordY = (int)shuttPos.Position.Y;
+        }
 
         var abilityChoices = new int[comp.AbilityChoices.Length];
         for (var i = 0; i < comp.AbilityChoices.Length; i++)
             abilityChoices[i] = (int)comp.AbilityChoices[i];
 
         var state = new SpiderOSBoundUserInterfaceState(
-            (int) comp.SuitGender,
-            (int) comp.SuitStyleVariant,
-            (int) comp.SuitColor,
+            (int)comp.SuitGender,
+            (int)comp.SuitStyleVariant,
+            (int)comp.SuitColor,
             comp.IsActivated,
             abilityChoices,
             errors,
@@ -636,6 +844,8 @@ public sealed partial class SpiderOSSystem : EntitySystem
             coordX,
             coordY,
             inNullspace,
+            shuttleCoordX,
+            shuttleCoordY,
             comp.IsInitializing,
             comp.CurrentTerminalLine,
             comp.TerminalFinished);

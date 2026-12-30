@@ -20,6 +20,7 @@ using Content.Shared.Throwing;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
+using Robust.Shared.Network;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
@@ -54,6 +55,7 @@ public sealed partial class GrabSystem : EntitySystem
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private ThrowingSystem _throwing = default!;
+    [Dependency] private INetManager _net = default!;
 
     private static readonly SoundSpecifier GrabSound = new SoundPathSpecifier("/Audio/Effects/thudswoosh.ogg");
     private static readonly float[] EscapeChances = { 1.0f, 0.25f, 0.05f };
@@ -132,7 +134,7 @@ public sealed partial class GrabSystem : EntitySystem
         // A grabbed entity can't initiate its own grab on someone else.
         if (HasComp<GrabbedComponent>(args.Puller))
         {
-            _popup.PopupEntity(Loc.GetString("grab-while-grabbed"), args.Puller, args.Puller);
+            PopupGrab("grab-while-grabbed", args.Puller, args.Puller);
             args.Cancel();
             return;
         }
@@ -187,9 +189,9 @@ public sealed partial class GrabSystem : EntitySystem
         _pulling.TryStartPull(grabber, victim);
         grabbed.IsInitiating = false;
 
-        _audio.PlayPvs(GrabSound, grabber, AudioParams.Default.WithVariation(0.025f).WithVolume(5f));
-        _popup.PopupEntity(Loc.GetString("grab-start-grabber"), grabber, grabber);
-        _popup.PopupEntity(Loc.GetString("grab-start-victim"), victim, victim);
+        PlayGrabSound(grabber);
+        PopupGrab("grab-start-grabber", grabber, grabber);
+        PopupGrab("grab-start-victim", victim, victim);
     }
 
     /// <summary>
@@ -206,13 +208,13 @@ public sealed partial class GrabSystem : EntitySystem
     {
         if (now < grabbing.NextPhaseChangeTime)
         {
-            _popup.PopupEntity(Loc.GetString("grab-escalate-cooldown"), grabber, grabber);
+            PopupGrab("grab-escalate-cooldown", grabber, grabber);
             return true;
         }
 
         if (grabbed.Phase >= 3)
         {
-            _popup.PopupEntity(Loc.GetString("grab-max-phase"), grabber, grabber);
+            PopupGrab("grab-max-phase", grabber, grabber);
             return false;
         }
 
@@ -224,10 +226,10 @@ public sealed partial class GrabSystem : EntitySystem
         RaiseLocalEvent(victim, ref ev);
 
         _color.RaiseEffect(new Color(1f, 0.8f, 0f), new List<EntityUid> { victim }, Filter.Pvs(victim, entityManager: EntityManager));
-        _audio.PlayPvs(GrabSound, grabber, AudioParams.Default.WithVariation(0.025f).WithVolume(5f));
 
-        _popup.PopupEntity(Loc.GetString("grab-phase-escalated-grabber", ("phase", grabbed.Phase)), grabber, grabber);
-        _popup.PopupEntity(Loc.GetString("grab-phase-escalated-victim", ("phase", grabbed.Phase)), victim, victim);
+        PlayGrabSound(grabber);
+        PopupGrab("grab-phase-escalated-grabber", grabber, grabber, ("phase", grabbed.Phase));
+        PopupGrab("grab-phase-escalated-victim", victim, victim, ("phase", grabbed.Phase));
 
         UpdateGrabSpeed(grabber, grabbed.Phase);
 
@@ -280,13 +282,13 @@ public sealed partial class GrabSystem : EntitySystem
         var grabber = grabbed.Grabber;
         if (_random.Prob(EscapeChances[grabbed.Phase - 1]))
         {
-            _popup.PopupEntity(Loc.GetString("grab-escaped-grabber"), grabber, grabber);
-            _popup.PopupEntity(Loc.GetString("grab-escaped-victim"), victim, victim);
+            PopupGrab("grab-escaped-grabber", grabber, grabber);
+            PopupGrab("grab-escaped-victim", victim, victim);
             ReleaseGrab(grabber);
         }
         else
         {
-            _popup.PopupEntity(Loc.GetString("grab-escape-failed"), victim, victim);
+            PopupGrab("grab-escape-failed", victim, victim);
         }
     }
 
@@ -442,8 +444,8 @@ public sealed partial class GrabSystem : EntitySystem
         var thrown = EnsureComp<GrabThrownComponent>(victim);
         thrown.ExpiresAt = _timing.CurTime + TimeSpan.FromSeconds(GrabThrownDuration);
 
-        _audio.PlayPvs(GrabSound, grabber, AudioParams.Default.WithVariation(0.025f).WithVolume(5f));
-        _popup.PopupEntity(Loc.GetString("grab-throw-victim"), victim, victim);
+        PlayGrabSound(grabber);
+        PopupGrab("grab-throw-victim", victim, victim);
         return true;
     }
 
@@ -459,7 +461,7 @@ public sealed partial class GrabSystem : EntitySystem
             _physics.SetLinearVelocity(uid, Vector2.Zero, body: body);
 
         _stun.TryKnockdown(uid, TimeSpan.FromSeconds(WallKnockdownSeconds), true);
-        _popup.PopupEntity(Loc.GetString("grab-throw-wall-hit"), uid, uid);
+        PopupGrab("grab-throw-wall-hit", uid, uid);
     }
 
     #endregion
@@ -514,6 +516,44 @@ public sealed partial class GrabSystem : EntitySystem
         // and immediate removal would corrupt the component storage iterator.
         if (TryComp<GrabbedComponent>(component.Victim, out var grabbed) && grabbed.Grabber == uid)
             RemCompDeferred<GrabbedComponent>(component.Victim);
+    }
+
+    #endregion
+
+    #region Helpers
+
+    /// <summary>
+    /// Plays the grab thud sound. Server only, because PlayPvs from a shared system
+    /// would also fire locally on the client and double the sound.
+    /// </summary>
+    private void PlayGrabSound(EntityUid grabber)
+    {
+        if (!_net.IsServer)
+            return;
+
+        _audio.PlayPvs(GrabSound, grabber, AudioParams.Default.WithVariation(0.025f).WithVolume(5f));
+    }
+
+    /// <summary>
+    /// Shows a localized popup to the given recipient. Server only, because PopupEntity
+    /// from a shared system would also fire locally on the client and double the popup.
+    /// </summary>
+    private void PopupGrab(string locKey, EntityUid target, EntityUid recipient)
+    {
+        if (!_net.IsServer)
+            return;
+
+        _popup.PopupEntity(Loc.GetString(locKey), target, recipient);
+    }
+
+    /// <inheritdoc cref="PopupGrab(string, EntityUid, EntityUid)"/>
+    /// <param name="args">Localization arguments for the key.</param>
+    private void PopupGrab(string locKey, EntityUid target, EntityUid recipient, params (string Key, object Value)[] args)
+    {
+        if (!_net.IsServer)
+            return;
+
+        _popup.PopupEntity(Loc.GetString(locKey, args), target, recipient);
     }
 
     #endregion

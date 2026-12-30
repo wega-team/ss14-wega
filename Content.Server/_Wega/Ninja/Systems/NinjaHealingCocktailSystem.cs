@@ -1,6 +1,8 @@
-using Content.Shared.Body.Systems;
+using Content.Shared.Body.Components;
 using Content.Server.Ninja.Components;
+using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.Components;
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.FixedPoint;
 using Content.Shared.Ninja.Components;
@@ -14,12 +16,12 @@ namespace Content.Server.Ninja.Systems;
 public sealed partial class NinjaHealingCocktailSystem : EntitySystem
 {
     [Dependency] private NinjaCloakSystem _cloak = default!;
-    [Dependency] private BloodstreamSystem _blood = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private UseDelaySystem _useDelay = default!;
+    [Dependency] private SharedSolutionContainerSystem _solution = default!;
+    [Dependency] private ReactiveSystem _reactiveSystem = default!;
 
     private static readonly ProtoId<ReagentPrototype> ChiurizinReagent = "Chiurizin";
-
     private const float ChiurizinDose = 20f;
     private const string SuitDisableDelayId = "suit_powers";
 
@@ -49,20 +51,39 @@ public sealed partial class NinjaHealingCocktailSystem : EntitySystem
         }
 
         tank.UraniumStored -= tank.UraniumBurstCost;
-        Dirty(suit, tank);
 
-        InjectCocktail(user);
+        var solution = new Solution();
+        solution.AddReagent(ChiurizinReagent, FixedPoint2.New(ChiurizinDose));
+        if (!TryInjectIntoSelf(user, solution))
+            return;
+
         _popup.PopupEntity(Loc.GetString("ninja-healing-cocktail-activate"), user, user, PopupType.Medium);
     }
 
+    #endregion
+
+    #region Helpers
+
     /// <summary>
-    /// Builds the healing cocktail solution and injects it into <paramref name="user"/>'s bloodstream.
+    /// Injects <paramref name="solution"/> into <paramref name="user"/>'s bloodstream the
+    /// same way <see cref="InjectorSystem"/> does: trigger immediate injection-method
+    /// reactions first, then add the (possibly reaction-modified) reagents to the
+    /// bloodstream solution. Returns false if the user has no bloodstream or the
+    /// injection cannot be resolved.
     /// </summary>
-    private void InjectCocktail(EntityUid user)
+    private bool TryInjectIntoSelf(EntityUid user, Solution solution)
     {
-        var inject = new Solution();
-        inject.AddReagent(ChiurizinReagent, FixedPoint2.New(ChiurizinDose));
-        _blood.TryAddToBloodstream(user, inject);
+        if (!TryComp<BloodstreamComponent>(user, out var bloodstream))
+            return false;
+
+        if (!_solution.ResolveSolution(user, bloodstream.BloodSolutionName,
+                ref bloodstream.BloodSolution, out _))
+            return false;
+
+        _reactiveSystem.DoEntityReaction(user, solution, ReactionMethod.Injection);
+        _solution.Inject(user, bloodstream.BloodSolution.Value, solution);
+
+        return true;
     }
 
     #endregion

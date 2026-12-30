@@ -10,31 +10,10 @@
   - AllHostile
   - Wizard
   - Xenoborg
-  - Ninja
   - Vampire # Corvax-Wega-Vampire
   - BloodCult # Corvax-Wega-Blood-Cult
   - LavalandFauna # Corvax-Wega-Lavaland
-
-- type: npcFaction
-  id: Ninja
-  hostile:
-  - NanoTrasen
-  - Dragon
-  - Mouse
-  - Passive
-  - PetsNT
-  - SimpleHostile
-  - SimpleNeutral
-  - Syndicate
-  - Xeno
-  - Zombie
-  - Revolutionary
-  - Wizard
-  - Xenoborg
-  - Vampire # Corvax-Wega-Vampire
-  - BloodCult # Corvax-Wega-Blood-Cult
-  - LavalandFauna # Corvax-Wega-Lavaland
-  - IcemoonFauna # Corvax-Wega-Lavaland
+  - Ninja # Corvax-Wega-Ninja
 
 - type: npcFaction
   id: NanoTrasen
@@ -48,11 +27,11 @@
   - AllHostile
   - Wizard
   - Xenoborg
-  - Ninja
   - Vampire # Corvax-Wega-Vampire
   - BloodCult # Corvax-Wega-Blood-Cult
   - LavalandFauna # Corvax-Wega-Lavaland
   - IcemoonFauna # Corvax-Wega-Lavaland
+  - Ninja # Corvax-Wega-Ninja
 
 - type: npcFaction
   id: Mouse
@@ -60,6 +39,7 @@
   - PetsNT
   - AllHostile
   - Wizard
+  - Ninja # Corvax-Wega-Ninja
 
 - type: npcFaction
   id: Passive
@@ -75,11 +55,11 @@
   - Xeno
   - AllHostile
   - Dragon
+  - Ninja # Corvax-Wega-Ninja
 
 - type: npcFaction
   id: SimpleHostile
   hostile:
-  - Ninja
   - NanoTrasen
   - Syndicate
   - Passive
@@ -96,6 +76,7 @@
   - BloodCult # Corvax-Wega-Blood-Cult
   - LavalandFauna # Corvax-Wega-Lavaland
   - IcemoonFauna # Corvax-Wega-Lavaland
+  - Ninja # Corvax-Wega-Ninja
 
 - type: npcFaction
   id: SimpleNeutral
@@ -103,7 +84,6 @@
 - type: npcFaction
   id: Syndicate
   hostile:
-  - Ninja
   - NanoTrasen
   - SimpleHostile
   - Xeno
@@ -117,11 +97,11 @@
   - BloodCult # Corvax-Wega-Blood-Cult
   - LavalandFauna # Corvax-Wega-Lavaland
   - IcemoonFauna # Corvax-Wega-Lavaland
+  - Ninja # Corvax-Wega-Ninja
 
 - type: npcFaction
   id: Xeno
   hostile:
-  - Ninja
   - NanoTrasen
   - Syndicate
   - Passive
@@ -136,11 +116,11 @@
   - BloodCult # Corvax-Wega-Blood-Cult
   - LavalandFauna # Corvax-Wega-Lavaland
   - IcemoonFauna # Corvax-Wega-Lavaland
+  - Ninja # Corvax-Wega-Ninja
 
 - type: npcFaction
   id: Zombie
   hostile:
-  - Ninja
   - NanoTrasen
   - SimpleNeutral
   - SimpleHostile
@@ -156,11 +136,11 @@
   - BloodCult # Corvax-Wega-Blood-Cult
   - LavalandFauna # Corvax-Wega-Lavaland
   - IcemoonFauna # Corvax-Wega-Lavaland
+  - Ninja # Corvax-Wega-Ninja
 
 - type: npcFaction
   id: Revolutionary
   hostile:
-  - Ninja
   - NanoTrasen
   - Zombie
   - SimpleHostile
@@ -172,11 +152,11 @@
   - BloodCult # Corvax-Wega-Blood-Cult
   - LavalandFauna # Corvax-Wega-Lavaland
   - IcemoonFauna # Corvax-Wega-Lavaland
+  - Ninja # Corvax-Wega-Ninja
 
 - type: npcFaction
   id: AllHostile
   hostile:
-  - Ninja
   - NanoTrasen
   - Dragon
   - Mouse
@@ -194,11 +174,11 @@
   - BloodCult # Corvax-Wega-Blood-Cult
   - LavalandFauna # Corvax-Wega-Lavaland
   - IcemoonFauna # Corvax-Wega-Lavaland
+  - Ninja # Corvax-Wega-Ninja
 
 - type: npcFaction
   id: Wizard
   hostile:
-  - Ninja
   - NanoTrasen
   - Dragon
   - Mouse
@@ -216,11 +196,11 @@
   - BloodCult # Corvax-Wega-Blood-Cult
   - LavalandFauna # Corvax-Wega-Lavaland
   - IcemoonFauna # Corvax-Wega-Lavaland
+  - Ninja # Corvax-Wega-Ninja
 
 - type: npcFaction
   id: Xenoborg
   hostile:
-  - Ninja
   # they have brains
   - NanoTrasen
   - Syndicate
@@ -229,7 +209,7 @@
   - Wizard
   - Vampire # Corvax-Wega-Vampire
   - BloodCult # Corvax-Wega-Blood-Cult
-
+  - Ninja # Corvax-Wega-Ninja
   - Xeno # rivalry
 
   # cause they are hostile to them

@@ -9,7 +9,7 @@
     drawdepth: Mobs
   - type: NpcFactionMember
     factions:
-    - SimpleHostile
+    - Ninja
   - type: HTN
     rootTask:
       task: SimpleHostileCompound

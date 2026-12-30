@@ -135,6 +135,7 @@
   components:
   - type: Sprite
     sprite: Clothing/OuterClothing/Suits/spaceninja.rsi
+    # Corvax-Wega-Ninja-start
     layers:
     - state: icon-ninja_suit_classic_green
       map: ["enum.NinjaColorLayer.SuitBase"]
@@ -155,9 +156,10 @@
           9: {state: icon-ninja_suit_new_red_f}
           10: {state: icon-ninja_suit_new_blue_f}
           11: {state: icon-ninja_suit_new_green_f}
+    # Corvax-Wega-Ninja-end
   - type: Clothing
     sprite: Clothing/OuterClothing/Suits/spaceninja.rsi
-    equippedState: equipped_ninja_suit_classic_green
+    equippedState: equipped_ninja_suit_classic_green # Corvax-Wega-Ninja
   # hardsuit stuff
   - type: PressureProtection
     highPressureMultiplier: 0.6
@@ -169,42 +171,34 @@
         Slash: 0.8
         Piercing: 0.8
         Heat: 0.8
-  # phase cloak — only the action button can toggle; block ContextMenu verb and hotkey
-  - type: ItemToggle
-    onUse: false
-    onActivate: false
+  # phase cloak
   - type: ToggleClothing
     action: ActionTogglePhaseCloak
     disableOnUnequip: true
-  - type: ComponentToggler
-    parent: true
-    components:
-    - type: NinjaCloakActive
-  - type: NinjaCloakHeat
+  # Corvax-Wega-Ninja-Edit-start
+  # - type: TogglableStealth
+  # - type: Stealth
+  #   enabled: false
+  #   innate: false # We grant the stealth to the ninja, not the suit.
+  #   prioritized: true
+  #   data:
+  #     minVisibility: 0.1
+  #     visibility: 0.1
+  #     shimmerFrequency: 0.05
+  #     changeOnMovement: false
+  # Corvax-Wega-Ninja-Edit-end
   - type: PowerCellDraw
     drawRate: 1.8 # 200 seconds on the default cell
   - type: ToggleCellDraw
-  # jetpack powered by suit charge
-  - type: Jetpack
-    moleUsage: 10
-    gasUsageInterval: 1
-  - type: NinjaJetpack
-  - type: ParticleEmitter
-    effectPrototype: NinjaJetpackEffectGreen
-  - type: ClothingSpeedModifier
-    walkModifier: 1.0
-    sprintModifier: 1.0
+  # throwing star & nanocuff ability
   - type: ActionGrant
     actions:
+    # - ActionCreateThrowingStar # Corvax-Wega-Ninja-Edit
     - ActionCreateNanostraps
   - type: ItemActionGrant
     activeIfWorn: true
   # core ninja suit stuff
   - type: NinjaSuit
-  - type: NinjaUraniumTank
-  - type: SpiritForm
-    drainRate: 0.06
-    speedModifier: 0.8
   - type: EmpResistance
     strengthMultiplier: 0
   - type: UseDelay
@@ -228,6 +222,28 @@
   - type: HideLayerClothing
     slots:
     - Tail
+  # Corvax-Wega-Ninja-start
+  - type: ItemToggle
+    onUse: false
+    onActivate: false
+  - type: ComponentToggler
+    parent: true
+    components:
+    - type: NinjaCloakActive
+  - type: NinjaCloakHeat
+  - type: Jetpack
+    moleUsage: 10
+    gasUsageInterval: 1
+  - type: NinjaJetpack
+  - type: ParticleEmitter
+    effectPrototype: NinjaJetpackEffectGreen
+  - type: ClothingSpeedModifier
+    walkModifier: 1.0
+    sprintModifier: 1.0
+  - type: NinjaUraniumTank
+  - type: SpiritForm
+    drainRate: 0.06
+    speedModifier: 0.8
   - type: SpiderOS
   - type: ActivatableUI
     key: enum.SpiderOSUiKey.Key
@@ -236,6 +252,7 @@
     interfaces:
       enum.SpiderOSUiKey.Key:
         type: SpiderOSBui
+  # Corvax-Wega-Ninja-end
 
 - type: entity
   parent: ClothingOuterBase

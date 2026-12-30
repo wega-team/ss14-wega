@@ -299,14 +299,25 @@
     earliestStart: 30
     reoccurrenceDelay: 20
     minimumPlayers: 30
+  # Corvax-Wega-Ninja-start
+  # - type: SpaceSpawnRule
   - type: RuleGrids
   - type: LoadMapRule
     mapPath: /Maps/_Wega/Nonstations/ninja_planet.yml
+  # Corvax-Wega-Ninja-end
   - type: AntagLoadProfileRule
   - type: AntagObjectives
     objectives:
+  # Corvax-Wega-Ninja-Edit-start
+  #    - StealResearchObjective
+  #    - DoorjackObjective
+  #    - SpiderChargeObjective
+  #    - TerrorObjective
+  #    - MassArrestObjective
+  # Corvax-Wega-Ninja-Edit-end
     - NinjaSurviveObjective
     - NinjaKillLimitObjective
+  # Corvax-Wega-Ninja-start
   - type: AntagRandomObjectives
     maxDifficulty: 8
     sets:
@@ -319,6 +330,7 @@
       maxPicks: 1
     - groups: NinjaSpawnSets4
       maxPicks: 1
+  # Corvax-Wega-Ninja-end
   - type: AntagSelection
     agentName: ninja-round-end-agent-name
     antags:

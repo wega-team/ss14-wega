@@ -1,6 +1,8 @@
 using Content.Shared.Body;
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.Chat.TypingIndicator;
+using Content.Shared.DisplacementMap;
+using Content.Shared.Inventory;
 using Content.Shared.Preferences;
 using Content.Shared.Speech;
 using Robust.Shared.GameStates;
@@ -21,6 +23,14 @@ public sealed partial class NinjaChameleonComponent : Component
     /// </summary>
     [DataField]
     public bool IsDisguised;
+
+    /// <summary>
+    /// The entity the current disguise is mimicking, if any. Null while not disguised.
+    /// Used to detect "re-scan on self while already disguised as this target" and toggle
+    /// the disguise off instead of reapplying it.
+    /// </summary>
+    [ViewVariables(VVAccess.ReadOnly)]
+    public EntityUid? CurrentDisguiseTarget;
 
     /// <summary>
     /// Tracks the entity currently wearing the suit.
@@ -70,12 +80,6 @@ public sealed partial class NinjaChameleonComponent : Component
     /// </summary>
     [DataField]
     public EntProtoId ChameleonScannerAction = "ActionNinjaGetChameleonScanner";
-
-    /// <summary>
-    /// Runtime entity for the granted scanner toggle action.
-    /// </summary>
-    [ViewVariables(VVAccess.ReadOnly)]
-    public EntityUid? ChameleonScannerActionEntity;
 
     /// <summary>
     /// Passive charge drain per second while this module is active.
@@ -178,15 +182,17 @@ public sealed partial class NinjaChameleonComponent : Component
     public List<EntityUid> HiddenOwnClothing = new();
 
     /// <summary>
-    /// Ninja's own clothing items that had their visuals modified for the disguise.
-    /// Restored from prototype on removal.
+    /// Saves the original displacement data for slots touched by the chameleon disguise,
+    /// so it can be restored when the disguise is removed.
     /// </summary>
-    /// <remarks>
-    /// Not referenced by <c>NinjaChameleonSystem</c> — kept for backward compatibility.
-    /// Consider removing if no other system writes to it.
-    /// </remarks>
     [ViewVariables(VVAccess.ReadOnly)]
-    public List<EntityUid> ModifiedClothing = new();
+    public Dictionary<string, DisplacementData> SavedDisplacements = new();
+
+    [ViewVariables(VVAccess.ReadOnly)]
+    public Dictionary<string, DisplacementData> SavedFemaleDisplacements = new();
+
+    [ViewVariables(VVAccess.ReadOnly)]
+    public Dictionary<string, DisplacementData> SavedMaleDisplacements = new();
 }
 
 /// <summary>

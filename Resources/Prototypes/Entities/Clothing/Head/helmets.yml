@@ -233,6 +233,7 @@
   components:
   - type: Sprite
     sprite: Clothing/Head/Helmets/spaceninja.rsi
+    # Corvax-Wega-Ninja-start
     layers:
     - state: icon-ninja_hood_classic
       map: ["enum.NinjaColorLayer.HelmetBase"]
@@ -243,9 +244,10 @@
         enum.NinjaColorLayer.HelmetBase:
           0: {state: icon-ninja_hood_classic}
           1: {state: icon-ninja_hood_new}
+    # Corvax-Wega-Ninja-end
   - type: Clothing
     sprite: Clothing/Head/Helmets/spaceninja.rsi
-    equippedState: equipped-ninja_hood_classic
+    equippedState: equipped-ninja_hood_classic # Corvax-Wega-Ninja
   - type: Tag
     tags:
     - WhitelistChameleon

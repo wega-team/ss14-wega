@@ -189,6 +189,14 @@ public abstract partial class ClothingSystem : EntitySystem
         _itemSys.VisualsChanged(uid);
         Dirty(uid, clothing);
     }
+
+    public string? GetClothingSlot(EntityUid uid, ClothingComponent? clothing = null)
+    {
+        if (!Resolve(uid, ref clothing, false))
+            return null;
+
+        return clothing.InSlot;
+    }
     // Corvax-Wega-Ninja-end
 
     public void SetSlots(EntityUid uid, SlotFlags slots, ClothingComponent? clothing = null)

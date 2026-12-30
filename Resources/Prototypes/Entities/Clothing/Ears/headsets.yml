@@ -330,17 +330,22 @@
 - type: entity
   parent: [ClothingHeadset, BaseHighlyIllegalContraband]
   id: ClothingHeadsetNinja
-  name: ninja headset
+  name: ninja headset # Corvax-Wega-Ninja-Edit
   description: Who could refuse to wear this stylish black and green headset?
   components:
   - type: Sprite
     sprite: Clothing/Ears/Headsets/ninja.rsi
+    # Corvax-Wega-Ninja-start
     layers:
     - state: icon_classic
       map: ["enum.NinjaColorLayer.HeadsetBase"]
+    # Corvax-Wega-Ninja-end
   - type: Clothing
     sprite: Clothing/Ears/Headsets/ninja.rsi
-    equippedState: equipped_classic-EARS
+    equippedState: equipped_classic-EARS # Corvax-Wega-Ninja
+  - type: EmpResistance
+    strengthMultiplier: 0
+  # Corvax-Wega-Ninja-start
   - type: Appearance
   - type: GenericVisualizer
     visuals:
@@ -352,18 +357,16 @@
           3: {state: icon_headset_new_red}
           4: {state: icon_headset_new_blue}
           5: {state: icon_headset_new_green}
-  - type: EmpResistance
-    strengthMultiplier: 0
   - type: NinjaHeadset
   - type: EncryptionKeyHolder
     keySlots: 10
     keysUnlocked: false
     keysExtractionMethod: null
-  # Built-in clan (Ninja) + Binary channels from the start, instead of the inherited common key.
   - type: ContainerFill
     containers:
       key_slots:
       - EncryptionKeyNinja
+  # Corvax-Wega-Ninja-end
 
 
 - type: entity

@@ -2,6 +2,7 @@ using System.Numerics;
 using Content.Server.Weapons.Ranged.Systems;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Ninja.Components;
+using Content.Shared.Popups;
 using Content.Shared.Projectiles;
 using Content.Shared.Stunnable;
 using Content.Shared.Timing.Components;
@@ -28,6 +29,7 @@ public sealed partial class NinjaChainKunaiSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private UseDelaySystem _useDelay = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
 
     private static readonly EntProtoId Kunai = "ChainKunaiNinja";
     private const string SuitDisableDelayId = "suit_powers";
@@ -58,7 +60,10 @@ public sealed partial class NinjaChainKunaiSystem : EntitySystem
             return;
 
         if (!_ninja.TryUseCharge(user, ChainKunaiCharge))
+        {
+            _popup.PopupCursor(Loc.GetString("ninja-no-power"), user);
             return;
+        }
 
         _audio.PlayPvs(KunaiThrowSound, user);
 

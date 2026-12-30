@@ -152,6 +152,20 @@ public sealed partial class SpiderOSComponent : Component
     }
 
     /// <summary>
+    /// Returns the <c>ClothingComponent.EquippedState</c> suffix for the energy katana
+    /// on the back, matching the given colour.
+    /// </summary>
+    public static string GetKatanaEquippedBackState(NinjaSuitColor color)
+    {
+        return color switch
+        {
+            NinjaSuitColor.Red => "equipped-BACKPACK-red",
+            NinjaSuitColor.Blue => "equipped-BACKPACK-blue",
+            _ => "equipped-BACKPACK-green",
+        };
+    }
+
+    /// <summary>
     /// Combined style+colour index for the headset's icon <c>GenericVisualizer</c> (0-5).
     /// </summary>
     public static int GetHeadsetVariant(NinjaSuitStyle styleVariant, NinjaSuitColor color)

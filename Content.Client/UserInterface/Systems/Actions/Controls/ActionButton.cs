@@ -9,6 +9,7 @@ using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
+using Robust.Shared.Graphics.RSI; // Corvax-Wega-Add
 using Robust.Shared.Input;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
@@ -29,6 +30,16 @@ public sealed class ActionButton : Control, IEntityControl
     private bool _depressed;
     private bool _toggled;
     private Texture? _slotBackground;
+
+    // Corvax-Wega-Add-start
+    private IGameTiming _gameTiming;
+    private SpriteSystem? _spriteSys;
+    private SpriteSpecifier? _bgCurrentSpec;
+    private IRsiStateLike? _bgCurrentState;
+    private int _bgCurFrame;
+    private float _bgCurFrameTime;
+    private Texture? _buttonBackgroundTexture;
+    // Corvax-Wega-Add-end
 
     public BoundKeyFunction? KeyBind
     {
@@ -66,6 +77,7 @@ public sealed class ActionButton : Control, IEntityControl
 
         _entities = entities;
         _player = IoCManager.Resolve<IPlayerManager>();
+        _gameTiming = IoCManager.Resolve<IGameTiming>(); // Corvax-Wega-Add
         _controller = controller;
 
         MouseFilter = MouseFilterMode.Pass;
@@ -282,6 +294,11 @@ public sealed class ActionButton : Control, IEntityControl
     {
         UpdateItemIcon();
         UpdateActionIcon();
+        // Corvax-Wega-Add-start
+        _bgCurrentSpec = null;
+        _bgCurrentState = null;
+        _buttonBackgroundTexture = null;
+        // Corvax-Wega-Add-end
         UpdateBackground();
     }
 
@@ -291,7 +308,7 @@ public sealed class ActionButton : Control, IEntityControl
         if (Action != null ||
             _controller.IsDragging && GetPositionInParent() == Parent?.ChildCount - 1)
         {
-            Button.Texture = _slotBackground;
+            Button.Texture = _buttonBackgroundTexture ?? _slotBackground; // Corvax-Wega-Edit
         }
         else
         {
@@ -322,12 +339,35 @@ public sealed class ActionButton : Control, IEntityControl
         Cooldown.Visible = false;
         Cooldown.Progress = 1;
         Label.Visible = false;
+        // Corvax-Wega-Add-start
+        _bgCurrentSpec = null;
+        _bgCurrentState = null;
+        _buttonBackgroundTexture = null;
+        // Corvax-Wega-Add-end
         UpdateIcons();
     }
 
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
+
+        // Corvax-Wega-Add-start
+        if (Action is { } current)
+        {
+            if (_entities.HasComponent<ActionBackgroundComponent>(current.Owner))
+            {
+                TickBackgroundAnimation(current.Comp, args.DeltaSeconds);
+                UpdateBackground();
+            }
+            else if (_bgCurrentSpec != null)
+            {
+                _bgCurrentSpec = null;
+                _bgCurrentState = null;
+                _buttonBackgroundTexture = null;
+                UpdateBackground();
+            }
+        }
+        // Corvax-Wega-Add-end
 
         Cooldown.Visible = Action?.Comp.Cooldown != null;
         if (Action?.Comp is not {} action)
@@ -339,6 +379,55 @@ public sealed class ActionButton : Control, IEntityControl
         if (_toggled != action.Toggled)
             _toggled = action.Toggled;
     }
+
+    // Corvax-Wega-Add-start
+    private void TickBackgroundAnimation(ActionComponent action, float deltaSeconds)
+    {
+        _spriteSys ??= _entities.System<SpriteSystem>();
+        if (!_entities.TryGetComponent(action.Owner, out ActionBackgroundComponent? bg)
+            || bg.Background == null && bg.BackgroundActive == null)
+        {
+            _bgCurrentSpec = null;
+            _bgCurrentState = null;
+            _buttonBackgroundTexture = null;
+            return;
+        }
+
+        var isReady = action.Cooldown == null || _gameTiming.CurTime >= action.Cooldown.Value.End;
+        var spec = isReady && bg.BackgroundActive != null ? bg.BackgroundActive : bg.Background;
+
+        if (spec == null)
+        {
+            _bgCurrentSpec = null;
+            _bgCurrentState = null;
+            _buttonBackgroundTexture = null;
+            return;
+        }
+
+        if (!Equals(_bgCurrentSpec, spec))
+        {
+            _bgCurrentSpec = spec;
+            _bgCurrentState = _spriteSys.RsiStateLike(spec);
+            _bgCurFrame = 0;
+            _bgCurFrameTime = _bgCurrentState.GetDelay(0);
+        }
+
+        if (_bgCurrentState == null)
+            return;
+
+        if (_bgCurrentState.IsAnimated)
+        {
+            _bgCurFrameTime -= deltaSeconds;
+            while (_bgCurFrameTime <= 0)
+            {
+                _bgCurFrame = (_bgCurFrame + 1) % _bgCurrentState.AnimationFrameCount;
+                _bgCurFrameTime += _bgCurrentState.GetDelay(_bgCurFrame);
+            }
+        }
+
+        _buttonBackgroundTexture = _bgCurrentState.GetFrame(RsiDirection.South, _bgCurFrame);
+    }
+    // Corvax-Wega-Add-end
 
     protected override void MouseEntered()
     {

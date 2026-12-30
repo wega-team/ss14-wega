@@ -1,3 +1,4 @@
+using Robust.Shared.GameStates; // Corvax-Wega-Ninja
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Effects.Components;
@@ -5,10 +6,10 @@ namespace Content.Shared.Effects.Components;
 /// <summary>
 /// Configures an effect emitted while this entity is moving and active.
 /// </summary>
-[RegisterComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)] // Corvax-Wega-Ninja-Edit
 public sealed partial class ParticleEmitterComponent : Component
 {
-    [DataField(required: true)]
+    [DataField(required: true), AutoNetworkedField] // Corvax-Wega-Ninja-Edit
     public EntProtoId EffectPrototype;
 
     /// <summary>

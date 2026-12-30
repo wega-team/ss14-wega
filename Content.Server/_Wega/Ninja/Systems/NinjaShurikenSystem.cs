@@ -3,6 +3,7 @@ using Content.Server.Ninja.Components;
 using Content.Server.Weapons.Ranged.Systems;
 using Content.Shared.Ninja.Components;
 using Content.Shared.Physics;
+using Content.Shared.Popups;
 using Content.Shared.Throwing;
 using Content.Shared.Timing.Components;
 using Content.Shared.Timing.Systems;
@@ -29,6 +30,7 @@ public sealed partial class NinjaShurikenSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private UseDelaySystem _useDelay = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private IGameTiming _timing = default!;
 
     private const float ShurikenThrowSpeed = 22f;
@@ -114,7 +116,10 @@ public sealed partial class NinjaShurikenSystem : EntitySystem
             return;
 
         if (!_ninja.TryUseCharge(user, ShurikenAbilityCharge))
+        {
+            _popup.PopupCursor(Loc.GetString("ninja-no-power"), user);
             return;
+        }
 
         var baseDir = GetThrowDirection(user, args.Target);
         if (baseDir == null)

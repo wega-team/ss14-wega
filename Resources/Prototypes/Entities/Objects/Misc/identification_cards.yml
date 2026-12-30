@@ -1174,8 +1174,10 @@
   - type: Access
     tags:
     - Maintenance
+    # Corvax-Wega-Ninja-start
     - NuclearOperative
     - SyndicateAgent
+    # Corvax-Wega-Ninja-end
 
 - type: entity
   parent: [ IDCardStandard, BaseMajorContraband ]

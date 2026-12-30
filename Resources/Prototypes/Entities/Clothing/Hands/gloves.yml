@@ -271,16 +271,19 @@
   components:
   - type: Sprite
     sprite: Clothing/Hands/Gloves/spaceninja.rsi
+    # Corvax-Wega-Ninja-Edit-start
     layers:
     - state: icon
       map: ["enum.ToggleableVisuals.Layer"]
     - state: icon_ninja_gloves_classic_green
       map: ["enum.NinjaColorLayer.GlovesBase"]
       visible: false
+    # Corvax-Wega-Ninja-Edit-end
   - type: Clothing
     sprite: Clothing/Hands/Gloves/spaceninja.rsi
-    equippedState: equipped_ninja_gloves_classic_green
+    equippedState: equipped_ninja_gloves_classic_green # Corvax-Wega-Ninja
   - type: Appearance
+  # Corvax-Wega-Ninja-Edit-start
   - type: GenericVisualizer
     visuals:
       enum.ToggleableVisuals.Enabled:
@@ -298,6 +301,7 @@
           3: {state: icon_ninja_gloves_new_red}
           4: {state: icon_ninja_gloves_new_blue}
           5: {state: icon_ninja_gloves_new_green}
+  # Corvax-Wega-Ninja-Edit-start
   - type: Insulated
   - type: Fiber
     fiberMaterial: fibers-nanomachines
@@ -312,7 +316,15 @@
     abilities:
     - components:
       - type: BatteryDrainer
+      # Corvax-Wega-Ninja-Edit-start
+      # - type: StunProvider
+      #   cooldown: 10
+      #   noPowerPopup: ninja-no-power
+      #   whitelist:
+      #     components:
+      #     - Stamina
       - type: NinjaGloveElectric
+      # Corvax-Wega-Ninja-Edit-end
       - type: EmagProvider
         whitelist:
           components:
@@ -327,6 +339,7 @@
     - objective: MassArrestObjective
       components:
       - type: CriminalRecordsHacker
+    # Corvax-Wega-Ninja-start
     - objective: CargoHackObjective
       components:
       - type: CargoHacker
@@ -336,6 +349,7 @@
     - objective: AiSabotageObjective
       components:
       - type: AiLawHacker
+    # Corvax-Wega-Ninja-end
 
 - type: entity
   parent: [ ClothingHandsGlovesColorBlack, BaseSecurityEngineeringContraband ]

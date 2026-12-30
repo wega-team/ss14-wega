@@ -744,6 +744,7 @@
   components:
   - type: Sprite
     sprite: Clothing/Mask/ninja.rsi
+    # Corvax-Wega-Ninja-start
     layers:
     - state: icon_ninja_mask_classic_green
       map: ["enum.NinjaColorLayer.MaskBase"]
@@ -758,9 +759,10 @@
           3: {state: icon_ninja_mask_new_red}
           4: {state: icon_ninja_mask_new_blue}
           5: {state: icon_ninja_mask_new_green}
+    # Corvax-Wega-Ninja-end
   - type: Clothing
     sprite: Clothing/Mask/ninja.rsi
-    equippedState: equipped-ninja_mask_classic_red
+    equippedState: equipped-ninja_mask_classic_red # Corvax-Wega-Ninja
   - type: Item
     storedRotation: -90
   - type: EyeProtection

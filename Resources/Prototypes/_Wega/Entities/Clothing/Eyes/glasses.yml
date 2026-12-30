@@ -73,14 +73,6 @@
           False: { state: "icon-off" }
 
 - type: entity
-  parent: ClothingEyesGlassesNightVision
-  id: ClothingEyesGlassesNightVisionNinja
-  name: night vision goggles pavuk
-  description: a pair of goggles that allows you to see through dark.
-  components:
-  - type: FlashImmunity
-
-- type: entity
   parent: ClothingEyesBase
   id: ClothingEyesGlassesMonocle
   name: monocle

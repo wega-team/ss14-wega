@@ -1,6 +1,7 @@
 using Content.Shared.Damage.Systems;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Ninja.Components;
+using Content.Shared.Ninja.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Timing.Components;
 using Content.Shared.Timing.Systems;
@@ -18,7 +19,7 @@ namespace Content.Server.Ninja.Systems;
 /// - Redirects non-caster melee damage from the netted target to the net entity.
 /// - Cleans up EnergyNettedComponent when the net is destroyed.
 /// </summary>
-public sealed partial class NinjaEnergyNetSystem : EntitySystem
+public sealed partial class NinjaEnergyNetSystem : SharedEnergyNetSystem
 {
     [Dependency] private NinjaCloakSystem _cloak = default!;
     [Dependency] private SpaceNinjaSystem _ninja = default!;
@@ -44,7 +45,6 @@ public sealed partial class NinjaEnergyNetSystem : EntitySystem
     private void OnEnergyNet(Entity<NinjaSuitComponent> ent, ref NinjaEnergyNetEvent args)
     {
         var user = args.Performer;
-
         if (_cloak.TryRevealCloak(user))
             return;
 
@@ -64,7 +64,7 @@ public sealed partial class NinjaEnergyNetSystem : EntitySystem
 
         if (!_ninja.TryUseCharge(user, EnergyNetCharge))
         {
-            _popup.PopupEntity(Loc.GetString("ninja-no-power"), user, user);
+            _popup.PopupCursor(Loc.GetString("ninja-no-power"), user);
             return;
         }
 
@@ -105,12 +105,10 @@ public sealed partial class NinjaEnergyNetSystem : EntitySystem
 
         var netComp = EnsureComp<EnergyNetComponent>(net);
         netComp.Target = target;
-        Dirty(net, netComp);
 
         var nettedComp = EnsureComp<EnergyNettedComponent>(target);
         nettedComp.Caster = user;
         nettedComp.NetEntity = net;
-        Dirty(target, nettedComp);
 
         ApplyBeam(user, target);
 

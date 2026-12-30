@@ -1,8 +1,9 @@
 using Content.Shared.Actions;
+using Content.Shared.Overlays;
 using Content.Shared.Popups;
 using JetBrains.Annotations;
 
-namespace Content.Shared.Overlays;
+namespace Content.Server.Overlays;
 
 public sealed partial class ModeHudSwitcherSystem : SharedToggleableEquipmentHudSystem<ModeHudSwitcherComponent>
 {
@@ -45,7 +46,10 @@ public sealed partial class ModeHudSwitcherSystem : SharedToggleableEquipmentHud
         args.Handled = true;
 
         if (!ent.Comp.Enabled)
+        {
+            _popup.PopupEntity(Loc.GetString("hud-mode-disabled"), args.Performer, args.Performer);
             return;
+        }
 
         var next = (ent.Comp.CurrentIndex + 1) % ent.Comp.Modes.Count;
         SetMode(ent, next, args.Performer);

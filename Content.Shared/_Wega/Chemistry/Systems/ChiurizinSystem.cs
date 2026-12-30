@@ -80,9 +80,13 @@ public sealed partial class ChiurizinSystem : EntitySystem
                 Del(stasis.VisualEntity.Value);
 
             if (stasis.AddedStealth)
+            {
                 RemComp<StealthComponent>(uid);
-            else
+            }
+            else if (HasComp<InStealthComponent>(uid))
+            {
                 _stealth.SetVisibility(uid, stasis.OriginalVisibility);
+            }
 
             if (TryComp<ChiurizinStateComponent>(uid, out var state) && state.SavedPosition.HasValue)
                 _xform.SetMapCoordinates(uid, state.SavedPosition.Value);

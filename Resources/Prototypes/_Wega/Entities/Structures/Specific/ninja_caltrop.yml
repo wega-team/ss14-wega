@@ -1,4 +1,3 @@
-# Electro-caltrop trap deployed by the ninja caltrop ability.
 - type: entity
   id: NinjaCaltrop
   name: electro-caltrop

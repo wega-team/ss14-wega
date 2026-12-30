@@ -192,7 +192,6 @@ public sealed partial class NinjaBorgStealSystem : EntitySystem
         ninjaComp.NinjaOwner = ninja;
         ninjaComp.OriginalPrototype = originalPrototype;
         ninjaComp.OriginalName = originalName;
-        Dirty(newChassis, ninjaComp);
 
         _npcFaction.RemoveFaction(newChassis, NanoTrasenFaction, false);
         _npcFaction.AddFaction(newChassis, SyndicateFaction);

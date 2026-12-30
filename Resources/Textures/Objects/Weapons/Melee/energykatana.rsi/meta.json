@@ -45,6 +45,18 @@
       "directions": 4
     },
     {
+      "name": "equipped-BACKPACK-green",
+      "directions": 4
+    },
+    {
+      "name": "equipped-BACKPACK-blue",
+      "directions": 4
+    },
+    {
+      "name": "equipped-BACKPACK-red",
+      "directions": 4
+    },
+    {
       "name": "equipped-BELT-green",
       "directions": 4
     },

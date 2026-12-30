@@ -1,3 +1,4 @@
+using Content.Server.Overlays;
 using Content.Shared._Wega.NinjaVisor;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Overlays;

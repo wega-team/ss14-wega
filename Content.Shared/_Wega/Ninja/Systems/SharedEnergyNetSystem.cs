@@ -1,4 +1,5 @@
 using Content.Shared.ActionBlocker;
+using Content.Shared.Buckle.Components;
 using Content.Shared.Movement.Events;
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Movement.Pulling.Events;
@@ -15,7 +16,7 @@ namespace Content.Shared.Ninja.Systems;
 /// - Blocks input-driven movement and pull attempts.
 /// - Freezes the physics body to Static so physics impulses (e.g. chain kunai) can't move the target.
 /// </summary>
-public sealed partial class SharedEnergyNetSystem : EntitySystem
+public abstract partial class SharedEnergyNetSystem : EntitySystem
 {
     [Dependency] private ActionBlockerSystem _blocker = default!;
     [Dependency] private PullingSystem _pulling = default!;
@@ -58,7 +59,13 @@ public sealed partial class SharedEnergyNetSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
-    private static void OnPullAttempt(EntityUid uid, EnergyNettedComponent _, PullAttemptEvent args)
+    private static void OnPullAttempt(Entity<EnergyNettedComponent> ent, ref PullAttemptEvent args)
+    {
+        args.Cancelled = true;
+    }
+
+    [SubscribeLocalEvent]
+    private void OnBuckleAttempt(Entity<EnergyNettedComponent> ent, ref BuckleAttemptEvent args)
     {
         args.Cancelled = true;
     }

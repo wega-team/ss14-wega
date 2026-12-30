@@ -98,8 +98,6 @@ public sealed partial class NinjaChameleonSystem : EntitySystem
         (SlotFlags.BACK, "ClothingBackpackChameleon"),
     };
 
-    #region Lifecycle
-
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -114,8 +112,6 @@ public sealed partial class NinjaChameleonSystem : EntitySystem
         }
     }
 
-    #endregion
-
     #region Scanner
 
     [SubscribeLocalEvent]
@@ -128,7 +124,6 @@ public sealed partial class NinjaChameleonSystem : EntitySystem
         }
 
         var user = args.Performer;
-
         if (!_hands.TryGetEmptyHand(user, out _))
         {
             _popup.PopupEntity(Loc.GetString("ninja-hands-full"), user, user);
@@ -148,7 +143,6 @@ public sealed partial class NinjaChameleonSystem : EntitySystem
         EnsureComp<UnremoveableComponent>(scanner);
 
         ent.Comp.ScannerEntity = scanner;
-
         _hands.TryPickupAnyHand(user, scanner);
     }
 
@@ -209,12 +203,9 @@ public sealed partial class NinjaChameleonSystem : EntitySystem
 
         // Also persist on the suit so data survives scanner toggles.
         if (TryComp<NinjaChameleonComponent>(scanner.Comp.SuitEntity, out var chameleonComp))
-        {
             chameleonComp.StoredScanTarget = target;
-            Dirty(scanner.Comp.SuitEntity, chameleonComp);
-        }
 
-        var targetName = MetaData(target).EntityName;
+        var targetName = Identity.Name(target, EntityManager);
         _popup.PopupEntity(
             Loc.GetString("chameleon-scanner-scan-complete", ("target", targetName)),
             args.User,
@@ -245,6 +236,13 @@ public sealed partial class NinjaChameleonSystem : EntitySystem
             return;
 
         args.Handled = true;
+        if (chameleon.IsDisguised && chameleon.CurrentDisguiseTarget == scannedTarget.Value)
+        {
+            RemoveDisguise(suitUid, chameleon, ninja);
+            _popup.PopupEntity(Loc.GetString("chameleon-disguise-removed"), ninja, ninja);
+            return;
+        }
+
         ApplyDisguise(suitUid, chameleon, ninja, scannedTarget.Value);
     }
 
@@ -329,7 +327,7 @@ public sealed partial class NinjaChameleonSystem : EntitySystem
 
         ApplyDetailExaminable(target, ninja);
 
-        var idSlotEmpty = !_inventory.TryGetSlotEntity(ninja, "id", out var existingId) || existingId == null;
+        var idSlotEmpty = !_inventory.TryGetSlotEntity(ninja, "id", out _);
         var makeFakeId = idSlotEmpty && TargetHasIdCard(target);
 
         var voiceMask = EnsureComp<VoiceMaskComponent>(suitUid);
@@ -342,7 +340,6 @@ public sealed partial class NinjaChameleonSystem : EntitySystem
             voiceMask.VoiceMaskSpeechVerb = tgtSpeech.SpeechVerb;
         else
             voiceMask.VoiceMaskSpeechVerb = null;
-        Dirty(suitUid, voiceMask);
 
         if (makeFakeId)
         {
@@ -403,8 +400,7 @@ public sealed partial class NinjaChameleonSystem : EntitySystem
         Dirty(ninja, disguiseVisual);
 
         chameleon.IsDisguised = true;
-        Dirty(suitUid, chameleon);
-
+        chameleon.CurrentDisguiseTarget = target;
         _popup.PopupEntity(Loc.GetString("chameleon-disguise-applied", ("target", targetName)), ninja, ninja);
     }
 
@@ -470,8 +466,8 @@ public sealed partial class NinjaChameleonSystem : EntitySystem
         _identity.QueueIdentityUpdate(ninja);
         _jobStatus.UpdateStatus(ninja);
 
+        chameleon.CurrentDisguiseTarget = null;
         chameleon.IsDisguised = false;
-        Dirty(suitUid, chameleon);
     }
 
     private void RestoreNameFallback(EntityUid ninja, NinjaChameleonComponent chameleon)
@@ -482,7 +478,7 @@ public sealed partial class NinjaChameleonSystem : EntitySystem
 
     #endregion
 
-    #region Scan effects
+     #region Scan effects
 
     /// <summary>
     /// Spawns the looping holographic self-scan effect, centered on and parented to the ninja, so it
@@ -710,6 +706,42 @@ public sealed partial class NinjaChameleonSystem : EntitySystem
     /// </summary>
     private void ApplyClothingDisguise(EntityUid suitUid, NinjaChameleonComponent chameleon, EntityUid ninja, EntityUid target)
     {
+        // Save & strip displacement maps for all slots we may touch, so the substituted
+        // sprites aren't offset by the original clothing's displacement data.
+        if (TryComp<InventoryComponent>(ninja, out var ninjaInventory))
+        {
+            var ninjaInv = (ninja, ninjaInventory);
+            foreach (var slotDef in ninjaInventory.Slots)
+            {
+                if ((slotDef.SlotFlags & HideSlotMask) == 0)
+                    continue;
+
+                var displacements = ninjaInventory.Displacements;
+                if (displacements.TryGetValue(slotDef.Name, out var disp)
+                    && !chameleon.SavedDisplacements.ContainsKey(slotDef.Name))
+                {
+                    chameleon.SavedDisplacements[slotDef.Name] = disp;
+                    _inventory.RemoveDisplacement(ninjaInv, slotDef.Name);
+                }
+
+                var fDisplacements = ninjaInventory.FemaleDisplacements;
+                if (fDisplacements.TryGetValue(slotDef.Name, out var femaleDisp)
+                    && !chameleon.SavedFemaleDisplacements.ContainsKey(slotDef.Name))
+                {
+                    chameleon.SavedFemaleDisplacements[slotDef.Name] = femaleDisp;
+                    _inventory.RemoveFemaleDisplacement(ninjaInv, slotDef.Name);
+                }
+
+                var mDisplacements = ninjaInventory.MaleDisplacements;
+                if (mDisplacements.TryGetValue(slotDef.Name, out var maleDisp)
+                    && !chameleon.SavedMaleDisplacements.ContainsKey(slotDef.Name))
+                {
+                    chameleon.SavedMaleDisplacements[slotDef.Name] = maleDisp;
+                    _inventory.RemoveMaleDisplacement(ninjaInv, slotDef.Name);
+                }
+            }
+        }
+
         var ninjaEnum = _inventory.GetSlotEnumerator(ninja, HideSlotMask);
         while (ninjaEnum.MoveNext(out _, out var slotDef))
         {
@@ -767,7 +799,7 @@ public sealed partial class NinjaChameleonSystem : EntitySystem
         }
 
         // Force the client to re-render worn equipment so newly hidden items disappear.
-        if (HasComp<InventoryComponent>(ninja))
+        if (ninjaInventory != null)
         {
             var ev = new InventoryTemplateUpdated();
             RaiseLocalEvent(ninja, ref ev);
@@ -795,8 +827,10 @@ public sealed partial class NinjaChameleonSystem : EntitySystem
 
         foreach (var item in chameleon.DisguisedOwnClothing)
         {
-            if (Exists(item))
-                _chameleonClothing.ForceRemovePrototype(item);
+            if (!Exists(item))
+                continue;
+
+            _chameleonClothing.ForceRemovePrototype(item);
         }
         chameleon.DisguisedOwnClothing.Clear();
 
@@ -808,9 +842,24 @@ public sealed partial class NinjaChameleonSystem : EntitySystem
         }
         chameleon.HiddenOwnClothing.Clear();
 
-        // Re-render worn equipment so restored items become visible again.
-        if (HasComp<InventoryComponent>(ninja))
+        // Restore displacement maps for slots we touched during disguise.
+        if (TryComp<InventoryComponent>(ninja, out var ninjaInventory))
         {
+            var ninjaInv = (ninja, ninjaInventory);
+            foreach (var (slotName, disp) in chameleon.SavedDisplacements)
+                _inventory.SetDisplacement(ninjaInv, slotName, disp);
+
+            foreach (var (slotName, disp) in chameleon.SavedFemaleDisplacements)
+                _inventory.SetFemaleDisplacement(ninjaInv, slotName, disp);
+
+            foreach (var (slotName, disp) in chameleon.SavedMaleDisplacements)
+                _inventory.SetMaleDisplacement(ninjaInv, slotName, disp);
+
+            chameleon.SavedDisplacements.Clear();
+            chameleon.SavedFemaleDisplacements.Clear();
+            chameleon.SavedMaleDisplacements.Clear();
+
+            // Re-render worn equipment so restored items become visible again.
             var ev = new InventoryTemplateUpdated();
             RaiseLocalEvent(ninja, ref ev);
         }
@@ -821,13 +870,13 @@ public sealed partial class NinjaChameleonSystem : EntitySystem
     #region Damage reveal
 
     [SubscribeLocalEvent]
-    private void OnNinjaDamaged(Entity<SpaceNinjaComponent> ninja, ref DamageChangedEvent args)
+    private void OnNinjaDamaged(Entity<SpaceNinjaComponent> ninja, ref DamageDealtEvent args)
     {
-        if (!args.DamageIncreased)
+        if (!args.AnyPositive)
             return;
 
         // Ignore minor environmental/reagent damage (puddles, etc.)
-        if (args.DamageDelta != null && args.DamageDelta.GetTotal() < FixedPoint2.New(5))
+        if (args.Total < FixedPoint2.New(5))
             return;
 
         if (ninja.Comp.Suit is not { } suitUid)

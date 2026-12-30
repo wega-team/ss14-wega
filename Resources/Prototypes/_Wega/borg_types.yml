@@ -109,21 +109,21 @@
   blacklist:
     components:
 
-# Ninja borg (locked type — no chassis selection)
+# Ninja borg
 - type: borgType
   id: ninja
 
   dummyPrototype: BorgChassisNinja
 
-  # No extra modules — all set via ContainerFill on the chassis
+  # No extra modules
   extraModuleCount: 0
   moduleWhitelist:
     tags:
     - BorgModuleNinja
 
-  # Visual — matches the ninja chassis sprite
+  # Visual
   inventoryTemplateId: borgShort
-  spriteBodyRsi: _Wega/Mobs/Silicon/ninja.rsi
+  spriteBodyRsi: _Wega/Mobs/Silicon/Chassis/ninja.rsi
   spriteBodyState: ninja
   spriteToggleLightState: ninja_e
   spriteHasMindState: ninja_e

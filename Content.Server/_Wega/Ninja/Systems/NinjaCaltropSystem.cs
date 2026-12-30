@@ -1,6 +1,7 @@
 using Content.Server.Ninja.Components;
 using Content.Shared.Maps;
 using Content.Shared.Ninja.Components;
+using Content.Shared.Popups;
 using Content.Shared.StepTrigger.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -16,6 +17,7 @@ namespace Content.Server.Ninja.Systems;
 /// </summary>
 public sealed partial class NinjaCaltropSystem : EntitySystem
 {
+    [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private NinjaCloakSystem _cloak = default!;
     [Dependency] private SpaceNinjaSystem _ninja = default!;
     [Dependency] private SharedMapSystem _mapSystem = default!;
@@ -36,7 +38,10 @@ public sealed partial class NinjaCaltropSystem : EntitySystem
 
         args.Handled = true;
         if (!_ninja.TryUseCharge(user, CaltropCharge))
+        {
+            _popup.PopupEntity(Loc.GetString("ninja-no-power"), user, user);
             return;
+        }
 
         var xform = Transform(user);
         if (xform.GridUid is not { } gridUid || !TryComp<MapGridComponent>(gridUid, out var mapGrid))

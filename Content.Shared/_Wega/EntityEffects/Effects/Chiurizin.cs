@@ -90,7 +90,9 @@ public sealed partial class ChiurizinEffectSystem : EntityEffectSystem<MetaDataC
 
             if (HasComp<StealthComponent>(uid))
             {
-                stasis.OriginalVisibility = _stealth.GetVisibility(uid);
+                if (HasComp<InStealthComponent>(uid))
+                    stasis.OriginalVisibility = _stealth.GetVisibility(uid);
+
                 stasis.AddedStealth = false;
             }
             else
@@ -99,7 +101,9 @@ public sealed partial class ChiurizinEffectSystem : EntityEffectSystem<MetaDataC
                 stasis.AddedStealth = true;
             }
 
-            _stealth.SetVisibility(uid, -1f);
+            _stealth.RefreshStealth(uid);
+            if (HasComp<InStealthComponent>(uid))
+                _stealth.SetVisibility(uid, -1f);
         }
 
         if (_random.Prob(0.25f))
