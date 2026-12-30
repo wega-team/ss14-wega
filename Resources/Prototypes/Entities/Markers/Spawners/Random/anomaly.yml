@@ -27,6 +27,7 @@
         - id: AnomalyShadow
         - id: AnomalyTech
         - id: AnomalySanta
+          weight: 2.75 # Corvax-Wega-SantaAnomaly-Edit
           conditions:
           - !type:HolidayCondition
             holiday: FestiveSeason
@@ -90,6 +91,7 @@
     - id: AnomalyTrapTech
     - id: AnomalyTrapRock
     - id: AnomalyTrapSanta
+      weight: 2 # Corvax-Wega-SantaAnomaly-Edit
       conditions:
       - !type:HolidayCondition
         holiday: FestiveSeason
