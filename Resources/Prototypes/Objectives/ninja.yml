@@ -67,7 +67,7 @@
   - type: Objective
     icon:
       sprite: Clothing/Mask/ninja.rsi
-      state: icon
+      state: icon_ninja_mask_classic_green # Corvax-Wega-Ninja-Edit
 
 - type: entity
   parent: [BaseNinjaObjective, BaseCodeObjective]
@@ -98,7 +98,7 @@
   - type: Objective
     icon:
       sprite: Objects/Weapons/Melee/energykatana.rsi
-      state: icon
+      state: icon-green # Corvax-Wega-Ninja-Edit
   - type: KillLimitCondition
     killLimit:
       min: 3

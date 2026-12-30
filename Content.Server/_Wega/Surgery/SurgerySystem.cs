@@ -16,6 +16,7 @@ using Content.Shared.Modular.Suit;
 using Content.Shared.Popups;
 using Content.Shared.Rejuvenate;
 using Content.Shared.Stunnable;
+using Content.Shared.Surgery;
 using Content.Shared.Surgery.Components;
 using Content.Shared.Tag;
 using Content.Shared.Tools;
@@ -27,7 +28,7 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Surgery;
 
-public sealed partial class SurgerySystem : EntitySystem
+public sealed partial class SurgerySystem : SharedSurgerySystem
 {
     [Dependency] private IAdminLogManager _admin = default!;
     [Dependency] private ChatSystem _chat = default!;
@@ -216,7 +217,7 @@ public sealed partial class SurgerySystem : EntitySystem
         _initialbody.CreateRelate(initialBody, spawned);
     }
 
-    private void RegenerateMissingLimbs(Entity<OperatedComponent> entity)
+    public override void RegenerateMissingLimbs(Entity<OperatedComponent> entity)
     {
         if (!TryComp<BodyComponent>(entity, out var body) || body.Organs == null)
             return;
@@ -244,7 +245,7 @@ public sealed partial class SurgerySystem : EntitySystem
             .Take(entity.Comp.MaxLimbsPerCycle)
             .ToList();
 
-        foreach (var (organCategory, organProto) in limbsToRegenerate)
+        foreach (var (_, organProto) in limbsToRegenerate)
         {
             var newOrgan = Spawn(organProto, Transform(entity).Coordinates);
             _container.Insert(newOrgan, body.Organs);

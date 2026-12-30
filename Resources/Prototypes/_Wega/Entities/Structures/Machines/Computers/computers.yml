@@ -137,3 +137,27 @@
     radius: 1.5
     energy: 1.6
     color: "#b53ca1"
+
+- type: entity
+  parent: BaseComputerShuttle
+  id: ComputerShuttleNinja
+  name: ninja shuttle console
+  description: Used to pilot a ninja shuttle.
+  components:
+  - type: ComputerVisuals
+    stateScreen: shuttle
+  - type: UserInterface
+    interfaces:
+      enum.ShuttleConsoleUiKey.Key:
+        type: ShuttleConsoleBoundUserInterface
+        requireInputValidation: False
+        interactionRange: -1
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: RadarConsole
+    maxRange: 384
+  - type: Computer
+    board: NinjaShuttleConsoleCircuitboard
+  - type: Tag
+    tags:
+    - Ninja

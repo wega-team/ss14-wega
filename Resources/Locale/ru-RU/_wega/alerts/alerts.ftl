@@ -10,3 +10,5 @@ alerts-eternaldarkness-name = [color=purple]Вечная темнота[/color]
 alerts-eternaldarkness-desc = Жертвы в радиусе 6 тайлов замерзают. Отображает статус способности [color=purple]Вечная темнота[/color].
 alerts-heal-aura-name = Лечащая аура
 alerts-heal-aura-desc = В этой области вы чувствуете лечение от ауры!
+alerts-ninja-concentration-name = Концентрация
+alerts-ninja-concentration-desc = Боевое искусство ползучей вдовы. Позволяет выполнять комбо-удары и отражать снаряды.

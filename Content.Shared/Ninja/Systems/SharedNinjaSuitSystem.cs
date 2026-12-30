@@ -55,11 +55,24 @@ public abstract partial class SharedNinjaSuitSystem : EntitySystem
         var (uid, comp) = ent;
         _actionContainer.EnsureAction(uid, ref comp.RecallKatanaActionEntity, comp.RecallKatanaAction);
         _actionContainer.EnsureAction(uid, ref comp.EmpActionEntity, comp.EmpAction);
+        // Corvax-Wega-Ninja-start
+        _actionContainer.EnsureAction(uid, ref comp.SpiritFormActionEntity, comp.SpiritFormAction);
+        _actionContainer.EnsureAction(uid, ref comp.ChainKunaiActionEntity, comp.ChainKunaiAction);
+        _actionContainer.EnsureAction(uid, ref comp.SmokeScreenActionEntity, comp.SmokeScreenAction);
+        _actionContainer.EnsureAction(uid, ref comp.EnergyClonesActionEntity, comp.EnergyClonesAction);
+        _actionContainer.EnsureAction(uid, ref comp.EmergencyTeleportActionEntity, comp.EmergencyTeleportAction);
+        _actionContainer.EnsureAction(uid, ref comp.AdrenalineBurstActionEntity, comp.AdrenalineBurstAction);
+        _actionContainer.EnsureAction(uid, ref comp.HealingCocktailActionEntity, comp.HealingCocktailAction);
+        _actionContainer.EnsureAction(uid, ref comp.EnergyNetActionEntity, comp.EnergyNetAction);
+        _actionContainer.EnsureAction(uid, ref comp.ChameleonScannerActionEntity, comp.ChameleonScannerAction);
+        _actionContainer.EnsureAction(uid, ref comp.DashActionEntity, comp.DashAction);
+        // Corvax-Wega-Ninja-emd
         Dirty(uid, comp);
     }
 
     /// <summary>
-    /// Add all the actions when a suit is equipped by a ninja.
+    /// Add base abilities on equip. Selectable abilities are granted via SpiderOS activation.
+    /// If SpiderOS is already activated (re-equip after activation), restore chosen abilities immediately.
     /// </summary>
     private void OnGetItemActions(Entity<NinjaSuitComponent> ent, ref GetItemActionsEvent args)
     {
@@ -68,16 +81,41 @@ public abstract partial class SharedNinjaSuitSystem : EntitySystem
 
         var comp = ent.Comp;
         args.AddAction(ref comp.RecallKatanaActionEntity, comp.RecallKatanaAction);
-        args.AddAction(ref comp.EmpActionEntity, comp.EmpAction);
+        // Corvax-Wega-Ninja-start
+        // args.AddAction(ref comp.EmpActionEntity, comp.EmpAction);
+        args.AddAction(ref comp.DashActionEntity, comp.DashAction);
+
+        if (TryComp<SpiderOSComponent>(ent.Owner, out var spiderOS) && spiderOS.IsActivated)
+            AddChosenActionsViaEvent(args, comp, spiderOS.AbilityChoices);
+        // Corvax-Wega-Ninja-end
     }
 
     /// <summary>
-    /// Only add toggle cloak action when equipped by a ninja.
+    /// Only allow Phase Cloak when ninja has activated SpiderOS and chose Phase Cloak (row 1, choice 0).
     /// </summary>
     private void OnCloakCheck(Entity<NinjaSuitComponent> ent, ref ToggleClothingCheckEvent args)
     {
+        // Corvax-Wega-Ninja-Edit-start
         if (!_ninja.IsNinja(args.User))
+        {
             args.Cancelled = true;
+            return;
+        }
+
+        if (TryComp<SpiderOSComponent>(ent.Owner, out var spiderOS))
+        {
+            // Block cloaking before SpiderOS activation
+            if (!spiderOS.IsActivated)
+            {
+                args.Cancelled = true;
+                return;
+            }
+
+            // Block cloaking when Phase Cloak wasn't chosen (row 1 != 0)
+            if (spiderOS.AbilityChoices.Length > 1 && spiderOS.AbilityChoices[1] != 0)
+                args.Cancelled = true;
+        }
+        // Corvax-Wega-Ninja-Edit-end
     }
 
     /// <summary>

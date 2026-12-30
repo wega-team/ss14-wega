@@ -224,6 +224,53 @@
       - BorgModuleAdvancedClowning
       - BorgModuleServiceRare
 
+- type: entity
+  id: BorgChassisNinja
+  parent: [BaseBorgChassisNinja, BaseBorgTransponder]
+  name: ninja borg
+  description: A cyborg chassis with a smuggled neural chip. Loyal only to the shadows.
+  components:
+  - type: BorgSwitchableType
+    selectedBorgType: ninja
+    inherentRadioChannels:
+    - Common
+    - Binary
+    - Ninja
+  - type: BorgChassis
+    maxModules: 10
+    hasMindState: ninja_e
+    noMindState: ninja_e
+  - type: BorgTransponder
+    sprite:
+      sprite: _Wega/Mobs/Silicon/Chassis/ninja.rsi
+      state: ninja
+    name: ninja cyborg
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default
+        startingItem: PowerCellMedium
+      gps_slot:
+        name: gps-slot-name
+        insertSound: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/pistol_magout.ogg
+        startingItem: HandheldGPSBasicBorgOn
+        whitelist:
+          components:
+          - HandheldGPS
+  - type: ContainerFill
+    containers:
+      borg_module:
+      - BorgModuleSurgery
+      - BorgModuleCommonFight
+      - BorgModuleNinjaThermal
+      - BorgModuleNinjaChameleon
+      - BorgModuleNinjaJetpack
+      - BorgModuleNinjaPinpointer
+      - BorgModuleNinjaKatana
+      - BorgModuleNinjaShurikenLauncher
+      - BorgModuleCommonRepeir
+
 ## Xenoborg proded
 - type: entity
   parent: XenoborgScout

@@ -4,6 +4,7 @@ using Content.Shared.Gravity;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Events;
+using Content.Shared.Ninja.Components; // Corvax-Wega-Ninja
 using Content.Shared.Popups;
 using Robust.Shared.Containers;
 using Robust.Shared.Physics.Components;
@@ -155,9 +156,25 @@ public abstract partial class SharedJetpackSystem : EntitySystem
         if (!Resolve(ent, ref ent.Comp, false))
             return;
 
-        if (IsEnabled(ent.Owner) == enabled ||
-            enabled && !CanEnable((ent.Owner, ent.Comp)))
+        // Corvax-Wega-Ninja-Edit-start
+        if (IsEnabled(ent.Owner) == enabled)
             return;
+
+        if (enabled)
+        {
+            if (HasComp<NinjaJetpackComponent>(ent.Owner))
+            {
+                var ev = new JetpackCanEnableEvent();
+                RaiseLocalEvent(ent.Owner, ref ev);
+                if (ev.Cancelled)
+                    return;
+            }
+            else if (!CanEnable((ent.Owner, ent.Comp)))
+            {
+                return;
+            }
+        }
+        // Corvax-Wega-Ninja-Edit-emd
 
         if (user == null)
         {

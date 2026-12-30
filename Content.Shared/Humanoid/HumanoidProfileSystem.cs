@@ -67,6 +67,17 @@ public sealed partial class HumanoidProfileSystem : EntitySystem
         }
     }
 
+    // Corvax-Wega-start
+    public void SetAge(Entity<HumanoidProfileComponent?> ent, int age)
+    {
+        if (!Resolve(ent, ref ent.Comp))
+            return;
+
+        ent.Comp.Age = Math.Max(1, age);
+        Dirty(ent);
+    }
+    // Corvax-Wega-end
+
     private void OnExamined(Entity<HumanoidProfileComponent> ent, ref ExaminedEvent args)
     {
         if (!ent.Comp.Examinable)

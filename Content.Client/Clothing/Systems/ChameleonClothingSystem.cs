@@ -24,10 +24,13 @@ public sealed partial class ChameleonClothingSystem : SharedChameleonClothingSys
             PrepareAllVariants();
     }
 
+    // Corvax-Wega-Ninja-Edit-start
     private void HandleState(EntityUid uid, ChameleonClothingComponent component, ref AfterAutoHandleStateEvent args)
     {
-        UpdateVisuals(uid, component);
+        var ninjaManaged = MetaData(uid).EntityPrototype?.HasComp<ChameleonClothingComponent>(Factory) != true;
+        UpdateVisuals(uid, component, skipAppearance: ninjaManaged);
     }
+    // Corvax-Wega-Ninja-Edit-end
 
     protected override void UpdateSprite(EntityUid uid, EntityPrototype proto)
     {

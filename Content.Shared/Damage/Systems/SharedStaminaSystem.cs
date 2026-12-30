@@ -194,8 +194,8 @@ public abstract partial class SharedStaminaSystem : EntitySystem
         {
             if (!_stamQuery.TryGetComponent(ent, out var stam))
                 continue;
-			
-			// Corvax-Wega-Start
+
+            // Corvax-Wega-Start
 			if (_whitelistSystem.IsWhitelistFail(component.Whitelist, ent) || _whitelistSystem.IsWhitelistPass(component.Blacklist, ent))
                 continue;
 			// Corvax-Wega-End

@@ -7,6 +7,7 @@
   - SimpleHostile
   - Xeno
   - Dragon
+  - Ninja
 
 - type: npcFaction
   id: BloodCult
@@ -17,6 +18,7 @@
   - SimpleHostile
   - Xeno
   - Dragon
+  - Ninja
 
 - type: npcFaction
   id: LavalandFauna
@@ -35,9 +37,10 @@
   - Wizard
   - Xenoborg
   - AllHostile
-  - Vampire # Corvax-Wega-Vampire
-  - BloodCult # Corvax-Wega-Blood-Cult
-  - IcemoonFauna # Corvax-Wega-Lavaland
+  - Vampire
+  - BloodCult
+  - IcemoonFauna
+  - Ninja
 
 - type: npcFaction
   id: IcemoonFauna
@@ -56,10 +59,11 @@
   - Wizard
   - Xenoborg
   - AllHostile
-  - Vampire # Corvax-Wega-Vampire
-  - BloodCult # Corvax-Wega-Blood-Cult
-  - LavalandFauna # Corvax-Wega-Lavaland
-  - VeilCult # Corvax-Wega-Veil-Cult
+  - Vampire
+  - BloodCult
+  - LavalandFauna
+  - VeilCult
+  - Ninja
 
 - type: npcFaction
   id: VeilCult
@@ -70,3 +74,26 @@
   - SimpleHostile
   - Xeno
   - Dragon
+  - Ninja
+
+- type: npcFaction
+  id: Ninja
+  hostile:
+  - NanoTrasen
+  - Dragon
+  - Mouse
+  - Passive
+  - PetsNT
+  - SimpleHostile
+  - SimpleNeutral
+  - Syndicate
+  - Xeno
+  - Zombie
+  - Revolutionary
+  - Wizard
+  - Xenoborg
+  - Vampire
+  - BloodCult
+  - VeilCult
+  - LavalandFauna
+  - IcemoonFauna

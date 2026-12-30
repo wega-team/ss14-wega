@@ -1,0 +1,274 @@
+- type: entity
+  abstract: true
+  id: BaseNinjaEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  parent: [ Smoke, BaseNinjaEffect ]
+  id: NinjaSmoke
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: EdgeSpreader
+    id: NinjaSmoke
+
+- type: entity
+  parent: BaseNinjaEffect
+  id: NinjaJetpackEffectRed
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 2
+  - type: Sprite
+    drawdepth: SmallMobs
+    noRot: true
+    layers:
+    - shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+      sprite: Effects/atmospherics.rsi
+      state: frezon_old
+      color: "#FF6060"
+  - type: EffectVisuals
+  - type: AnimationPlayer
+
+- type: entity
+  parent: BaseNinjaEffect
+  id: NinjaJetpackEffectBlue
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 2
+  - type: Sprite
+    drawdepth: SmallMobs
+    noRot: true
+    layers:
+    - shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+      sprite: Effects/atmospherics.rsi
+      state: frezon_old
+      color: "#0066FF"
+  - type: EffectVisuals
+  - type: AnimationPlayer
+
+- type: entity
+  parent: BaseNinjaEffect
+  id: NinjaJetpackEffectGreen
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 2
+  - type: Sprite
+    drawdepth: SmallMobs
+    noRot: true
+    layers:
+    - shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+      sprite: Effects/atmospherics.rsi
+      state: frezon_old
+      color: "#60FF60"
+  - type: EffectVisuals
+  - type: AnimationPlayer
+
+- type: entity
+  abstract: true
+  parent: BaseNinjaEffect
+  id: BaseNinjaVisualEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: EffectVisuals
+  - type: AnimationPlayer
+
+- type: entity
+  parent: BaseNinjaVisualEffect
+  id: NinjaCloakEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.8
+  - type: Sprite
+    drawdepth: OverMobs
+    noRot: false
+    layers:
+    - shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+      sprite: _Wega/Effects/ninja-effect.rsi
+      state: cloak
+
+- type: entity
+  parent: BaseNinjaVisualEffect
+  id: NinjaUncloakEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.8
+  - type: Sprite
+    drawdepth: OverMobs
+    noRot: false
+    layers:
+    - shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+      sprite: _Wega/Effects/ninja-effect.rsi
+      state: uncloak
+
+- type: entity
+  parent: BaseNinjaVisualEffect
+  id: NinjaPhaseInEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.8
+  - type: Sprite
+    drawdepth: OverMobs
+    noRot: false
+    layers:
+    - shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+      sprite: _Wega/Effects/ninja-effect.rsi
+      state: phasein
+
+- type: entity
+  parent: BaseNinjaVisualEffect
+  id: NinjaPhaseOutEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.8
+  - type: Sprite
+    drawdepth: OverMobs
+    noRot: false
+    layers:
+    - shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+      sprite: _Wega/Effects/ninja-effect.rsi
+      state: phaseout
+
+- type: entity
+  abstract: true
+  parent: BaseNinjaEffect
+  id: BaseNinjaScanEffect
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  abstract: true
+  parent: BaseNinjaScanEffect
+  id: BaseNinjaScanAlpha
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: OverMobs
+    noRot: true
+    offset: 0,0.2
+
+- type: entity
+  abstract: true
+  parent: BaseNinjaScanEffect
+  id: BaseNinjaScanBeta
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: BelowMobs
+    noRot: true
+    offset: 0,0.2
+
+- type: entity
+  parent: BaseNinjaScanAlpha
+  id: NinjaScanAlphaRed
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    layers:
+    - shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+      sprite: _Wega/Effects/holoscal.rsi
+      state: scan_alpha_red
+
+- type: entity
+  parent: BaseNinjaScanBeta
+  id: NinjaScanBetaRed
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    layers:
+    - shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+      sprite: _Wega/Effects/holoscal.rsi
+      state: scan_beta_red
+
+- type: entity
+  parent: BaseNinjaScanAlpha
+  id: NinjaScanAlphaBlue
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    layers:
+    - shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+      sprite: _Wega/Effects/holoscal.rsi
+      state: scan_alpha_blue
+
+- type: entity
+  parent: BaseNinjaScanBeta
+  id: NinjaScanBetaBlue
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    layers:
+    - shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+      sprite: _Wega/Effects/holoscal.rsi
+      state: scan_beta_blue
+
+- type: entity
+  parent: BaseNinjaScanAlpha
+  id: NinjaScanAlphaGreen
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    layers:
+    - shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+      sprite: _Wega/Effects/holoscal.rsi
+      state: scan_alpha_green
+
+- type: entity
+  parent: BaseNinjaScanBeta
+  id: NinjaScanBetaGreen
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    layers:
+    - shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+      sprite: _Wega/Effects/holoscal.rsi
+      state: scan_beta_green
+
+- type: entity
+  id: EnergyNet
+  name: energy net
+  description: An energy net holding its victim in place.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: false
+  - type: Sprite
+    drawdepth: Effects
+    layers:
+    - state: energynet
+      sprite: _Wega/Actions/ninja.rsi
+  - type: EnergyNet
+  - type: Damageable
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 75
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: TimedDespawn
+    lifetime: 20

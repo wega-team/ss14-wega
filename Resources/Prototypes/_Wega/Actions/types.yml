@@ -51,6 +51,22 @@
     event: !type:ToggleActionEvent
 
 - type: entity
+  id: ActionCycleMode
+  parent: BaseAction
+  name: switch mode
+  description: "Switches between the available modes."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    priority: -19
+  - type: Sprite
+    sprite: Interface/Actions/actions_mecha.rsi
+    layers:
+    - state: mech_cycle_equip_off
+  - type: InstantAction
+    event: !type:CycleHudModeEvent
+
+- type: entity
   parent: BaseSuicideAction
   id: ActionActivateBluespaceLifeline
   name: Activate Bluespace Lifeline

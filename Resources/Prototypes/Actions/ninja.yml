@@ -7,6 +7,11 @@
   components:
   - type: Action
     priority: -13
+  # Corvax-Wega-Ninja-start
+  - type: ActionBackground
+    background: { sprite: _Wega/Actions/ninja.rsi, state: background_green }
+    backgroundActive: { sprite: _Wega/Actions/ninja.rsi, state: background_green_active }
+  # Corvax-Wega-Ninja-end
 
 # suit
 - type: entity
@@ -33,6 +38,11 @@
     whitelist:
       components:
       - SpaceNinja
+  # Corvax-Wega-Ninja-start
+  - type: ActionBackground
+    background: { sprite: _Wega/Actions/ninja.rsi, state: background_green }
+    backgroundActive: { sprite: _Wega/Actions/ninja.rsi, state: background_green_active }
+  # Corvax-Wega-Ninja-end
 
 - type: entity
   parent: BaseAction
@@ -47,9 +57,14 @@
   - type: Sprite
     sprite: Objects/Weapons/Melee/energykatana.rsi
     layers:
-    - state: icon
+    - state: icon-green # Corvax-Wega-Ninja
   - type: InstantAction
     event: !type:RecallKatanaEvent {}
+  # Corvax-Wega-Ninja-start
+  - type: ActionBackground
+    background: { sprite: _Wega/Actions/ninja.rsi, state: background_green }
+    backgroundActive: { sprite: _Wega/Actions/ninja.rsi, state: background_green_active }
+  # Corvax-Wega-Ninja-end
 
 - type: entity
   parent: BaseAction
@@ -66,6 +81,11 @@
     - state: icon
   - type: InstantAction
     event: !type:NinjaEmpEvent {}
+  # Corvax-Wega-Ninja-start
+  - type: ActionBackground
+    background: { sprite: _Wega/Actions/ninja.rsi, state: background_green }
+    backgroundActive: { sprite: _Wega/Actions/ninja.rsi, state: background_green_active }
+  # Corvax-Wega-Ninja-end
 
 - type: entity
   parent: BaseAction
@@ -79,6 +99,11 @@
     priority: -9
   - type: InstantAction
     event: !type:ToggleActionEvent
+  # Corvax-Wega-Ninja-start
+  - type: ActionBackground
+    background: { sprite: _Wega/Actions/ninja.rsi, state: background_green }
+    backgroundActive: { sprite: _Wega/Actions/ninja.rsi, state: background_green_active }
+  # Corvax-Wega-Ninja-end
 
 - type: entity
   parent: BaseAction
@@ -104,6 +129,11 @@
     whitelist:
       components:
       - SpaceNinja
+  # Corvax-Wega-Ninja-start
+  - type: ActionBackground
+    background: { sprite: _Wega/Actions/ninja.rsi, state: background_green }
+    backgroundActive: { sprite: _Wega/Actions/ninja.rsi, state: background_green_active }
+  # Corvax-Wega-Ninja-end
 
 # katana
 - type: entity
@@ -119,26 +149,19 @@
       params:
         volume: 5
     priority: -12
+  # Corvax-Wega-Ninja-Edit-start
   - type: Sprite
-    sprite: Objects/Magic/magicactions.rsi
+    sprite: _Wega/Actions/ninja.rsi
     layers:
-    - state: blink
+    - state: arrows_3
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     checkCanAccess: false
     checkCanSee: true
     range: 0
   - type: WorldTargetAction
-    event: !type:TeleportActionEvent
-      stopBeingPulled: true
-      stopPulling: true
-  - type: ActionUserWhitelist
-    whitelist:
-      components:
-      - SpaceNinja
-  - type: ActionProviderHeld
-    onFailPopup: dash-ability-not-held
-  - type: LimitedCharges
-    maxCharges: 3
-    onFailPopup: limited-charges-no-charges
-  - type: AutoRecharge
-    rechargeDuration: 20
+    event: !type:DashEvent
+  - type: ActionBackground
+    background: { sprite: _Wega/Actions/ninja.rsi, state: background_green }
+    backgroundActive: { sprite: _Wega/Actions/ninja.rsi, state: background_green_active }
+  # Corvax-Wega-Ninja-Edit-end

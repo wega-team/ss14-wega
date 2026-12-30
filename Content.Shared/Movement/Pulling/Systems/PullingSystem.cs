@@ -485,7 +485,7 @@ public sealed partial class PullingSystem : EntitySystem
 
         if (pullable.Comp.Puller == pullerUid)
         {
-            return TryStopPull(pullable, pullable.Comp);
+            return TryStopPull(pullable, pullable.Comp, pullerUid); // Corvax-Wega-Edit
         }
 
         return TryStartPull(pullerUid, pullable, pullableComp: pullable);

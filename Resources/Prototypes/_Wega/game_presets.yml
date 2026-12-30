@@ -135,6 +135,30 @@
   - BasicRoundstartVariation
 
 - type: gamePreset
+  id: SubNinjaHacker
+  alias:
+  - sub-ninja-hacker
+  name: sub-ninja-hacker-title
+  description: sub-ninja-hacker-description
+  showInVote: false
+  rules:
+  - SubNinja
+  - SubNinjaExtraVampire
+  - Vampire
+
+- type: gamePreset
+  id: SubNinjaDefender
+  alias:
+  - sub-ninja-defender
+  name: sub-ninja-defender-title
+  description: sub-ninja-defender-description
+  showInVote: false
+  rules:
+  - SubNinjaDefender
+  - SubNinjaExtraTraitor
+  - Traitor
+
+- type: gamePreset
   id: SecretLight
   alias:
     - secretlight

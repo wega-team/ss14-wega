@@ -7,6 +7,7 @@ using Content.Shared.Atmos.Components;
 using Content.Shared.Disposal.Tube;
 using Content.Shared.Input;
 using Content.Shared.Inventory;
+using Content.Shared.Ninja.Components;
 using Content.Shared.Item.ItemToggle;
 using Content.Shared.Item.ItemToggle.Components;
 using Content.Shared.SubFloor;
@@ -101,6 +102,8 @@ public sealed partial class TRayScannerSystem : SharedTRayScannerSystem
                     EnsureComp<TrayRevealedComponent>(uid);
             }
         }
+
+        UpdateNinjaReveal(player, playerMap, playerPos, range, canSee); // Corvax-Wega-Ninja
 
         var revealedQuery = AllEntityQuery<TrayRevealedComponent, SpriteComponent>();
 

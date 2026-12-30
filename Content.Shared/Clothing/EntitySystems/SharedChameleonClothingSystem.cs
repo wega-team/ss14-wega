@@ -86,7 +86,7 @@ public abstract partial class SharedChameleonClothingSystem : EntitySystem
     // This function is called on a server after user selected new outfit.
     // And after that on a client after state was updated.
     // This 100% makes sure that server and client have exactly same data.
-    protected void UpdateVisuals(EntityUid uid, ChameleonClothingComponent component)
+    protected void UpdateVisuals(EntityUid uid, ChameleonClothingComponent component, bool skipAppearance = false) // Corvax-Wega-Ninja-Edit
     {
         if (string.IsNullOrEmpty(component.Default) ||
             !ProtoMan.Resolve(component.Default, out EntityPrototype? proto))
@@ -120,6 +120,23 @@ public abstract partial class SharedChameleonClothingSystem : EntitySystem
             visualsCopied = true;
         }
 
+        // Corvax-Wega-Ninja-Edit-start
+        // Update contraband status even when skipAppearance is true so the ninja's
+        // equipment reflects the target's contraband classification during a disguise.
+        if (proto.TryComp(out ContrabandComponent? contra, Factory))
+        {
+            EnsureComp<ContrabandComponent>(uid, out var current);
+            _contraband.CopyDetails(uid, contra, current);
+        }
+        else
+        {
+            RemComp<ContrabandComponent>(uid);
+        }
+
+        if (skipAppearance)
+            return;
+        // Corvax-Wega-Ninja-Edit-end
+
         // Corvax-Wega-Dirtable-start
         // dirtable logic
         if (TryComp(uid, out DirtableComponent? dirtable) &&
@@ -141,16 +158,18 @@ public abstract partial class SharedChameleonClothingSystem : EntitySystem
             Dirty(uid, appearance);
         }
 
-        // properly mark contraband
-        if (proto.TryComp(out ContrabandComponent? contra, Factory))
-        {
-            EnsureComp<ContrabandComponent>(uid, out var current);
-            _contraband.CopyDetails(uid, contra, current);
-        }
-        else
-        {
-            RemComp<ContrabandComponent>(uid);
-        }
+        // Corvax-Wega-Ninja-Edit-start
+        // // properly mark contraband
+        // if (proto.TryComp(out ContrabandComponent? contra, Factory))
+        // {
+        //     EnsureComp<ContrabandComponent>(uid, out var current);
+        //     _contraband.CopyDetails(uid, contra, current);
+        // }
+        // else
+        // {
+        //     RemComp<ContrabandComponent>(uid);
+        // }
+        // Corvax-Wega-Ninja-Edit-end
 
         // Refresh the held or worn appearance once all copied visual components match.
         if (visualsCopied)

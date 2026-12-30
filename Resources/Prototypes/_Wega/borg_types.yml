@@ -108,3 +108,26 @@
 
   blacklist:
     components:
+
+# Ninja borg
+- type: borgType
+  id: ninja
+
+  dummyPrototype: BorgChassisNinja
+
+  # No extra modules
+  extraModuleCount: 0
+  moduleWhitelist:
+    tags:
+    - BorgModuleNinja
+
+  # Visual
+  inventoryTemplateId: borgShort
+  spriteBodyRsi: _Wega/Mobs/Silicon/Chassis/ninja.rsi
+  spriteBodyState: ninja
+  spriteToggleLightState: ninja_e
+  spriteHasMindState: ninja_e
+  spriteNoMindState: ninja_e
+
+  petSuccessString: petting-success-generic-cyborg
+  petFailureString: petting-failure-generic-cyborg

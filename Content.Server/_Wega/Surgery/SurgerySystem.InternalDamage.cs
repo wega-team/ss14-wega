@@ -217,7 +217,7 @@ public sealed partial class SurgerySystem
         _admin.Add(LogType.Damaged, LogImpact.High, $"{ToPrettyString(damager):user} cuts off a {Name(limbToRemove)} from {ToPrettyString(patient):target}");
     }
 
-    private void TryDecapitate(EntityUid patient, EntityUid damager)
+    public void TryDecapitate(EntityUid patient, EntityUid damager)
     {
         if (!TryComp<BodyComponent>(patient, out var body) || body.Organs == null)
             return;
@@ -374,7 +374,7 @@ public sealed partial class SurgerySystem
         return Name(organ).ToLower();
     }
 
-    public bool TryAddInternalDamage(EntityUid target, string damageId, OperatedComponent? component = null, string? bodyPart = null)
+    public override bool TryAddInternalDamage(EntityUid target, string damageId, OperatedComponent? component = null, string? bodyPart = null)
     {
         if (!Resolve(target, ref component))
             return false;
@@ -420,7 +420,30 @@ public sealed partial class SurgerySystem
             bodyParts.Add(bodyPart.ToLower());
     }
 
-    public bool TryRemoveInternalDamage(EntityUid target, string damageId, string bodyPart, OperatedComponent? component = null)
+    public override bool TryRemoveInternalDamage(EntityUid target, DamageCategory category, OperatedComponent? component = null)
+    {
+        if (!Resolve(target, ref component, true))
+            return false;
+
+        var toRemove = new List<ProtoId<InternalDamagePrototype>>();
+        foreach (var (proto, _) in component.InternalDamages)
+        {
+            if (!ProtoMan.TryIndex(proto, out var dmgProto))
+                continue;
+            if (dmgProto.Category == category)
+                toRemove.Add(proto);
+        }
+
+        if (toRemove.Count == 0)
+            return false;
+
+        foreach (var id in toRemove)
+            component.InternalDamages.Remove(id);
+
+        return true;
+    }
+
+    public override bool TryRemoveInternalDamage(EntityUid target, string damageId, string bodyPart, OperatedComponent? component = null)
     {
         if (!Resolve(target, ref component, false))
             return false;
@@ -439,7 +462,7 @@ public sealed partial class SurgerySystem
         return true;
     }
 
-    public bool TryRemoveInternalDamage(EntityUid target, string damageId, OperatedComponent? component = null)
+    public override bool TryRemoveInternalDamage(EntityUid target, string damageId, OperatedComponent? component = null)
     {
         if (!Resolve(target, ref component, false))
             return false;

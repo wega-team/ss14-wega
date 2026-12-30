@@ -29,3 +29,5 @@ ent-BorgChassisServicePlayer = { ent-BorgChassisService }
 ent-XenoborgAllmodule = { ent-XenoborgScoutPrinted }
     .desc = { ent-XenoborgScoutPrinted.desc }
     .suffix = Ксеноборг, Все модули, НЕ МАППИТЬ
+ent-BorgChassisNinja = борг-ниндзя
+    .desc = Шасси киборга с контрабандным нейронным чипом. Лояльно только теням.

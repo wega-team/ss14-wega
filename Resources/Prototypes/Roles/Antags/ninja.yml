@@ -2,9 +2,20 @@
   id: SpaceNinja
   name: roles-antag-space-ninja-name
   antagonist: true
-  setPreference: false
+  setPreference: true # Corvax-Wega-Ninja-Edit
   objective: roles-antag-space-ninja-objective
   guides: [ SpaceNinja ]
+  # Corvax-Wega-Ninja-start
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 50h
+  - !type:DepartmentTimeRequirement
+    department: Security
+    time: 25h
+  - !type:DepartmentTimeRequirement
+    department: Science
+    time: 10h
+  # Corvax-Wega-Ninja-end
   tags:
   - OffStation
   - Midround
@@ -25,10 +36,41 @@
   - type: SpaceNinja
   - type: NpcFactionMember
     factions:
+    - Ninja # Corvax-Wega-Ninja-Edit
+  # Corvax-Wega-Ninja-Edit-start
+  #  - type: AutoImplant
+  #    implants:
+  #    - DeathAcidifierImplant
+  - type: AutoDust
+  - type: RandomMetadata
+    nameSegments:
+    - NamesNinjaTitle
+    - NamesNinja
+    nameFormat: name-format-ninja
+  # Corvax-Wega-Ninja-Edit-end
+  mindRoles:
+  - MindRoleNinja
+
+# Corvax-Wega-Ninja-start
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: SpaceNinjaRoundstart
+  prefRoles:
+  - SpaceNinja
+  spawnerPrototype: SpawnPointGhostSpaceNinja
+  startingGear: SpaceNinjaGear
+  roleLoadout:
+  - RoleSurvivalSpaceNinja
+  briefing:
+    text: ninja-role-greeting
+    color: Green
+    sound: /Audio/Misc/ninja_greeting.ogg
+  components:
+  - type: SpaceNinja
+  - type: NpcFactionMember
+    factions:
     - Syndicate
-  - type: AutoImplant
-    implants:
-    - DeathAcidifierImplant
+  - type: AutoDust
   - type: RandomMetadata
     nameSegments:
     - NamesNinjaTitle
@@ -41,6 +83,7 @@
     deleteItems: true
   mindRoles:
   - MindRoleNinja
+# Corvax-Wega-Ninja-end
 
 #Ninja Gear
 - type: startingGear
@@ -50,7 +93,7 @@
     back: ClothingBackpackSatchelNinja
     mask: ClothingMaskNinja
     head: ClothingHeadHelmetSpaceNinja
-    eyes: ClothingEyesGlassesNightVisionNinja # Corvax-Wega-Edit
+    eyes: ClothingEyesVisorNinja
     gloves: ClothingHandsGlovesSpaceNinja
     outerClothing: ClothingOuterSuitSpaceNinja
     shoes: ClothingShoesSpaceNinja
@@ -60,8 +103,8 @@
     pocket2: PinpointerStation
     belt: EnergyKatana
     underwearbottom: ClothingUnderBottomNinja # Corvax-Wega
-  inhand:
-    - JetpackBlackFilled
+#  inhand: # Corvax-Wega-Ninja-Edit
+#  - JetpackBlackFilled # Corvax-Wega-Ninja-Edit
   storage:
     back: # belt holds katana so satchel has the tools for sabotaging things
     - Crowbar
@@ -74,6 +117,26 @@
     - Flare
     - FoodSnackNutribrick
     - DrinkWaterBottleFull
+
+# Corvax-Wega-Ninja-start
+- type: startingGear
+  id: SpaceNinjaGearRespawn
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitNinja
+    back: ClothingBackpackSatchelNinja
+    mask: ClothingMaskNinja
+    head: ClothingHeadHelmetSpaceNinja
+    eyes: ClothingEyesVisorNinja
+    gloves: ClothingHandsGlovesSpaceNinja
+    outerClothing: ClothingOuterSuitSpaceNinja
+    shoes: ClothingShoesSpaceNinja
+    id: NinjaPDA
+    ears: ClothingHeadsetNinja
+    pocket1: SpiderCharge
+    pocket2: PinpointerStation
+    belt: EnergyKatana
+    underwearbottom: ClothingUnderBottomNinja
+# Corvax-Wega-Ninja-end
 
 - type: chameleonOutfit
   id: NinjaChameleonOutfit

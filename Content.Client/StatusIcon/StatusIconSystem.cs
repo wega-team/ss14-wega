@@ -1,5 +1,6 @@
 using Content.Shared.CCVar;
 using Content.Shared.Ghost.Components;
+using Content.Shared.Ninja.Components; // Corvax-Wega-Ninja
 using Content.Shared.StatusIcon;
 using Content.Shared.StatusIcon.Components;
 using Content.Shared.Stealth.Components;
@@ -85,6 +86,11 @@ public sealed partial class StatusIconSystem : SharedStatusIconSystem
 
         if (data.HideOnStealth && HasComp<InStealthComponent>(ent))
             return false;
+
+        // Corvax-Wega-Ninja-start
+        if (HasComp<NinjaCloakActiveComponent>(ent))
+            return false;
+        // Corvax-Wega-Ninja-end
 
         if (TryComp<SpriteComponent>(ent, out var sprite) && !sprite.Visible)
             return false;
