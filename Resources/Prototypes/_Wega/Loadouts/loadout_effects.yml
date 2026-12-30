@@ -21,6 +21,7 @@
     species:
     - Android
 
+#region Achievements
 - type: loadoutEffectGroup
   id: SalvageVeterancy
   effects:
@@ -41,3 +42,18 @@
   - !type:AchievementLoadoutEffect
     requiredAchievements:
     - BloodCult
+#endregion
+
+#region Holidays
+- type: loadoutEffectGroup
+  id: FestiveSeason
+  effects:
+  - !type:HolidayLoadoutEffect
+    holiday: FestiveSeason
+
+- type: loadoutEffectGroup
+  id: Halloween
+  effects:
+  - !type:HolidayLoadoutEffect
+    holiday: Halloween
+#endregion

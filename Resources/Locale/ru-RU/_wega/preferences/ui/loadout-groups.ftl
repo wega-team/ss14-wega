@@ -86,6 +86,7 @@ loadout-group-surgeon-jumpsuit = Хирург, комбинезон
 
 # Effects
 loadout-group-allowed-sex-restriction = Этот предмет недоступен для вашего текущего пола.
+loadout-group-holiday-restriction = Этот предмет доступен только во время {$holiday}.
 loadout-group-achievement-restriction-any = Требуется достичь хотя бы одной из следующих ачивок:
     {$achievements}
 loadout-group-achievement-restriction-all = Требуется достичь всех следующих ачивок:
