@@ -10,6 +10,7 @@ using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using System.Numerics;
+using Content.Shared.Damage.Prototypes;
 using JetBrains.Annotations;
 
 namespace Content.Server.Ninja.Systems;
@@ -33,6 +34,11 @@ public sealed partial class NinjaCloakSystem : EntitySystem
     private static readonly SoundSpecifier SparksSound =
         new SoundCollectionSpecifier("sparks", AudioParams.Default.WithVolume(-4f));
 
+    private static readonly List<ProtoId<DamageTypePrototype>> SkipDamages = new()
+    {
+        "Asphyxiation", "Bloodloss",
+    };
+
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -42,33 +48,36 @@ public sealed partial class NinjaCloakSystem : EntitySystem
         {
             if (heat.IsCloaked)
             {
-                heat.SparkChance = MathF.Min(
-                    heat.SparkChance + NinjaCloakHeatComponent.HeatRate * frameTime,
-                    NinjaCloakHeatComponent.MaxChance);
-
-                heat.SparkTimer += frameTime;
-                if (heat.SparkTimer >= NinjaCloakHeatComponent.SparkCheckInterval)
-                {
-                    heat.SparkTimer = 0f;
-                    if (_random.Prob(heat.SparkChance))
-                    {
-                        var wearer = Transform(suitUid).ParentUid;
-                        if (wearer.IsValid() && !TerminatingOrDeleted(wearer))
-                            SpawnSparks(wearer);
-                    }
-                }
+                heat.Heat = MathF.Min(
+                    heat.Heat + NinjaCloakHeatComponent.HeatRate * frameTime,
+                    NinjaCloakHeatComponent.MaxHeat);
             }
             else
             {
-                heat.SparkTimer = 0f;
-                heat.SparkChance = MathF.Max(
-                    heat.SparkChance - NinjaCloakHeatComponent.CoolRate * frameTime,
-                    NinjaCloakHeatComponent.MinChance);
+                heat.Heat = MathF.Max(
+                    heat.Heat - NinjaCloakHeatComponent.CoolRate * frameTime,
+                    0f);
             }
+
+            if (heat.Heat <= NinjaCloakHeatComponent.SparkThreshold)
+            {
+                heat.SparkTimer = 0f;
+                continue;
+            }
+
+            heat.SparkTimer += frameTime;
+            if (heat.SparkTimer < NinjaCloakHeatComponent.SparkCheckInterval)
+                continue;
+
+            heat.SparkTimer = 0f;
+            if (!_random.Prob(heat.SparkChance))
+                continue;
+
+            var wearer = Transform(suitUid).ParentUid;
+            if (wearer.IsValid() && !TerminatingOrDeleted(wearer))
+                SpawnSparks(wearer);
         }
     }
-
-    #region Lifecycle
 
     [SubscribeLocalEvent]
     private void OnCloakInit(Entity<NinjaCloakActiveComponent> ent, ref ComponentInit args)
@@ -89,8 +98,6 @@ public sealed partial class NinjaCloakSystem : EntitySystem
         RemComp<FootstepModifierComponent>(ent.Owner);
         SpawnCloakEffect(ent.Owner, NinjaUncloakEffectProto);
     }
-
-    #endregion
 
     #region Examine
 
@@ -118,13 +125,13 @@ public sealed partial class NinjaCloakSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnHeatExamined(Entity<NinjaCloakHeatComponent> ent, ref ExaminedEvent args)
     {
-        var pct = (int)MathF.Round(ent.Comp.SparkChance * 100f);
-        var (color, labelKey) = ent.Comp.SparkChance switch
+        var pct = (int)MathF.Round(ent.Comp.Heat);
+        var (color, labelKey) = ent.Comp.Heat switch
         {
-            < 0.10f => ("green", "ninja-cloak-thermostat-nominal"),
-            < 0.25f => ("yellow", "ninja-cloak-thermostat-light"),
-            < 0.40f => ("orange", "ninja-cloak-thermostat-moderate"),
-            _ => ("red", "ninja-cloak-thermostat-critical")
+            <= NinjaCloakHeatComponent.SparkThreshold => ("green",  "ninja-cloak-thermostat-nominal"),
+            < 75f => ("yellow", "ninja-cloak-thermostat-light"),
+            < 90f => ("orange", "ninja-cloak-thermostat-moderate"),
+            _ => ("red",    "ninja-cloak-thermostat-critical")
         };
 
         var label = Loc.GetString(labelKey);
@@ -139,9 +146,25 @@ public sealed partial class NinjaCloakSystem : EntitySystem
     #region Damage reveal
 
     [SubscribeLocalEvent]
-    private void OnCloakedDamaged(Entity<NinjaCloakActiveComponent> ent, ref DamageChangedEvent args)
+    private void OnCloakedDamaged(Entity<NinjaCloakActiveComponent> ent, ref DamageDealtEvent args)
     {
-        if (!args.DamageIncreased)
+        if (!args.AnyPositive)
+            return;
+
+        var onlySkip = true;
+        foreach (var (type, amount) in args.Damage.DamageDict)
+        {
+            if (amount <= 0f)
+                continue;
+
+            if (!SkipDamages.Contains(type))
+            {
+                onlySkip = false;
+                break;
+            }
+        }
+
+        if (onlySkip)
             return;
 
         if (!_inventory.TryGetSlotEntity(ent.Owner, OuterClothingSlot, out var suitUid))

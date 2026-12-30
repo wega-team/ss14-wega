@@ -90,7 +90,7 @@
     lifetime: 0.8
   - type: Sprite
     drawdepth: OverMobs
-    noRot: false
+    noRot: true
     layers:
     - shader: unshaded
       map: ["enum.EffectLayers.Unshaded"]
@@ -106,7 +106,7 @@
     lifetime: 0.8
   - type: Sprite
     drawdepth: OverMobs
-    noRot: false
+    noRot: true
     layers:
     - shader: unshaded
       map: ["enum.EffectLayers.Unshaded"]
@@ -122,7 +122,7 @@
     lifetime: 0.8
   - type: Sprite
     drawdepth: OverMobs
-    noRot: false
+    noRot: true
     layers:
     - shader: unshaded
       map: ["enum.EffectLayers.Unshaded"]
@@ -138,7 +138,7 @@
     lifetime: 0.8
   - type: Sprite
     drawdepth: OverMobs
-    noRot: false
+    noRot: true
     layers:
     - shader: unshaded
       map: ["enum.EffectLayers.Unshaded"]
@@ -179,6 +179,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
+    noRot: true
     layers:
     - shader: unshaded
       map: ["enum.EffectLayers.Unshaded"]
@@ -191,6 +192,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
+    noRot: true
     layers:
     - shader: unshaded
       map: ["enum.EffectLayers.Unshaded"]
@@ -203,6 +205,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
+    noRot: true
     layers:
     - shader: unshaded
       map: ["enum.EffectLayers.Unshaded"]
@@ -215,6 +218,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
+    noRot: true
     layers:
     - shader: unshaded
       map: ["enum.EffectLayers.Unshaded"]
@@ -227,6 +231,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
+    noRot: true
     layers:
     - shader: unshaded
       map: ["enum.EffectLayers.Unshaded"]
@@ -239,6 +244,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
+    noRot: true
     layers:
     - shader: unshaded
       map: ["enum.EffectLayers.Unshaded"]
@@ -254,6 +260,7 @@
   - type: Transform
     anchored: false
   - type: Sprite
+    noRot: true
     drawdepth: Effects
     layers:
     - state: energynet

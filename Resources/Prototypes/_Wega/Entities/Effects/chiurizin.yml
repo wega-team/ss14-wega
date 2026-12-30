@@ -6,6 +6,7 @@
     sprite: _Wega/Effects/rift.rsi
     state: green_rift
     drawdepth: Overlays
+    noRot: true
   - type: PointLight
     radius: 2.5
     energy: 3

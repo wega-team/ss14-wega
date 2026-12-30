@@ -1,6 +1,7 @@
 using Content.Server.Objectives.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Mind;
+using Content.Shared.Ninja.Components;
 using Content.Shared.Objectives.Components;
 using Content.Shared.Roles.Jobs;
 using Robust.Shared.Random;
@@ -60,6 +61,9 @@ public sealed partial class NinjaIntimidateConditionSystem : EntitySystem
             return;
 
         if (!TryComp<NinjaIntimidateConditionComponent>(tracker.ConditionEntity, out var cond))
+            return;
+
+        if (!HasComp<SpaceNinjaComponent>(args.Origin))
             return;
 
         cond.AccumulatedDamage += args.Total.Float();

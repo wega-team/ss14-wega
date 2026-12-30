@@ -226,14 +226,14 @@
 
 #Space Ninja Helmet
 - type: entity
-  parent: [ClothingHeadEVAHelmetBase, BaseHighlyIllegalContraband]
+  parent: [ClothingHeadHelmetBase, BaseHighlyIllegalContraband] # Corvax-Wega-Ninja-Edit
   id: ClothingHeadHelmetSpaceNinja
   name: space ninja helmet
   description: What may appear to be a simple black garment is in fact a highly sophisticated nano-weave helmet. Standard issue ninja gear.
   components:
   - type: Sprite
     sprite: Clothing/Head/Helmets/spaceninja.rsi
-    # Corvax-Wega-Ninja-start
+  # Corvax-Wega-Ninja-start
     layers:
     - state: icon-ninja_hood_classic
       map: ["enum.NinjaColorLayer.HelmetBase"]
@@ -244,14 +244,19 @@
         enum.NinjaColorLayer.HelmetBase:
           0: {state: icon-ninja_hood_classic}
           1: {state: icon-ninja_hood_new}
-    # Corvax-Wega-Ninja-end
+  - type: PressureProtection
+    highPressureMultiplier: 0.6
+    lowPressureMultiplier: 1000
+  - type: DiseaseProtection # Corvax-Wega-Disease
+    protection: 0.05 # Corvax-Wega-Disease
+  # Corvax-Wega-Ninja-end
   - type: Clothing
     sprite: Clothing/Head/Helmets/spaceninja.rsi
     equippedState: equipped-ninja_hood_classic # Corvax-Wega-Ninja
   - type: Tag
     tags:
     - WhitelistChameleon
-  - type: IngestionBlocker
+  # - type: IngestionBlocker # Corvax-Wega-Ninja-Edit
   - type: IdentityBlocker
   - type: HideLayerClothing
     layers:

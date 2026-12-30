@@ -17,12 +17,7 @@ public sealed partial class CargoHackerSystem : SharedCargoHackerSystem
 
     private static readonly ProtoId<StackPrototype> Credit = "Credit";
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<CargoHackerComponent, CargoHackDoAfterEvent>(OnDoAfter);
-    }
-
+    [SubscribeLocalEvent]
     private void OnDoAfter(Entity<CargoHackerComponent> ent, ref CargoHackDoAfterEvent args)
     {
         if (args.Cancelled || args.Handled || args.Target == null)

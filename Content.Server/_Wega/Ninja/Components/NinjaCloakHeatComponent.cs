@@ -2,52 +2,74 @@ namespace Content.Server.Ninja.Components;
 
 /// <summary>
 /// Tracks phase-cloak heat on the ninja suit.
-/// Heat builds while cloaked (causing sparks) and passively cools when uncloaked.
+/// Heat builds while cloaked and passively cools when uncloaked.
+/// Once heat exceeds <see cref="SparkThreshold"/>, sparks are rolled
+/// regardless of whether the cloak is active, with a probability
+/// proportional to how far heat is above the threshold.
 /// </summary>
 [RegisterComponent]
 public sealed partial class NinjaCloakHeatComponent : Component
 {
     /// <summary>
-    /// Starting spark probability when the suit cools down to its minimum.
+    /// Heat value below which no sparks appear. Reached in ~4 minutes while cloaked.
     /// </summary>
-    public const float MinChance = 0.02f;
+    public const float SparkThreshold = 50f;
 
     /// <summary>
-    /// Cap on spark probability. Heat buildup stops here.
+    /// Maximum heat value. At this heat the spark chance equals <see cref="MaxSparkChance"/>.
     /// </summary>
-    public const float MaxChance = 0.50f;
+    public const float MaxHeat = 100f;
 
     /// <summary>
-    /// Spark probability gained per second while cloaked (~4 min from <see cref="MinChance"/> to <see cref="MaxChance"/>).
+    /// Spark chance at <see cref="MaxHeat"/> (50%).
     /// </summary>
-    public const float HeatRate = 0.002f;
+    public const float MaxSparkChance = 0.50f;
 
     /// <summary>
-    /// Spark probability lost per second while uncloaked (~1.5 min to cool from max back to min).
+    /// Heat gained per second while cloaked (~4 min from 0 to <see cref="SparkThreshold"/>).
     /// </summary>
-    public const float CoolRate = 0.005f;
+    public const float HeatRate = SparkThreshold / 240f;
 
     /// <summary>
-    /// Seconds between spark roll attempts while cloaked.
+    /// Heat lost per second while uncloaked.
+    /// </summary>
+    public const float CoolRate = SparkThreshold / 240f;
+
+    /// <summary>
+    /// Seconds between spark roll attempts while above <see cref="SparkThreshold"/>.
     /// </summary>
     public const float SparkCheckInterval = 3f;
 
     /// <summary>
-    /// Current probability (0..1) that a spark is rolled on each <see cref="SparkCheckInterval"/> tick.
+    /// Current heat (0..<see cref="MaxHeat"/>).
     /// </summary>
     [DataField]
-    public float SparkChance = MinChance;
+    public float Heat;
 
     /// <summary>
-    /// True while the suit's phase cloak is active; drives heat buildup in
-    /// <c>NinjaCloakSystem.Update</c> and the "thermostat" examine line.
+    /// True while the suit's phase cloak is active; drives heat buildup.
     /// </summary>
     [DataField]
     public bool IsCloaked;
 
     /// <summary>
-    /// Accumulated seconds since the last spark roll. Reset to 0 on each roll and when
-    /// the cloak is turned off.
+    /// Accumulated seconds since the last spark roll. Reset to 0 on each roll
+    /// and while heat is at or below <see cref="SparkThreshold"/>.
     /// </summary>
     public float SparkTimer;
+
+    /// <summary>
+    /// Probability of a spark on each roll: 0 at <see cref="SparkThreshold"/>,
+    /// linear up to <see cref="MaxSparkChance"/> at <see cref="MaxHeat"/>.
+    /// </summary>
+    public float SparkChance
+    {
+        get
+        {
+            if (Heat <= SparkThreshold)
+                return 0f;
+
+            return (Heat - SparkThreshold) / (MaxHeat - SparkThreshold) * MaxSparkChance;
+        }
+    }
 }
