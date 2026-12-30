@@ -104,12 +104,15 @@
     - PlushieSharkBlue
   groupBy: "wegatoyload"
 
-#region Hallowen
+#region Halloween
 - type: loadout
-  id: HallowenVoucherCard
+  id: HalloweenVoucherCard
   storage:
     back:
-    - HallowenVoucherCard
+    - HalloweenVoucherCard
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: Halloween
 #endregion
 
 #region New Year Gear
@@ -119,6 +122,9 @@
     back:
     - ClothingHeadHatNewYearRed
   groupBy: "weganewyearhats"
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: FestiveSeason
 
 - type: loadout
   id: HatNewYearBlue
@@ -126,6 +132,9 @@
     back:
     - ClothingHeadHatNewYearBlue
   groupBy: "weganewyearhats"
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: FestiveSeason
 
 - type: loadout
   id: HatNewYearCyan
@@ -133,6 +142,9 @@
     back:
     - ClothingHeadHatNewYearCyan
   groupBy: "weganewyearhats"
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: FestiveSeason
 
 - type: loadout
   id: HatNewYearWega
@@ -140,6 +152,9 @@
     back:
     - ClothingHeadHatNewYearWega
   groupBy: "weganewyearhats"
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: FestiveSeason
 #endregion
 
 #region Achievements

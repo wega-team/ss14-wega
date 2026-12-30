@@ -25,7 +25,12 @@ public sealed partial class HolidaySystem : SharedHolidaySystem
     /// </summary>
     public override bool IsCurrentlyHoliday(ProtoId<HolidayPrototype>? holiday)
     {
-        return false;
+        // Corvax-Wega-Holydaysёпта-Edit-start
+        if (!ProtoMan.TryIndex(holiday, out var prototype))
+            return false;
+
+        return prototype.ShouldCelebrate(DateTime.Now);
+        // Corvax-Wega-Holydaysёпта-Edit-end
     }
 
     private void OnAppearanceChange(Entity<HolidayRsiSwapComponent> ent, ref AppearanceChangeEvent args)

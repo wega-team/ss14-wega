@@ -28,8 +28,12 @@
   - Hairflower
   - Headphones
   - ThreeCandles # Corvax-Wega-group
-  # - HallowenVoucherCard # No Halloween
   # Corvax-Wega-start
+  - HalloweenVoucherCard # Corvax-Wega-Halloween
+  - HatNewYearRed # Corvax-Wega-NewYear
+  - HatNewYearBlue # Corvax-Wega-NewYear
+  - HatNewYearCyan # Corvax-Wega-NewYear
+  - HatNewYearWega # Corvax-Wega-NewYear
   - ToyBloodDagger # Achievements
   - OtherClouthSelector
   - ScarfSelector
