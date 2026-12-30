@@ -60,8 +60,9 @@
   - type: Action
     priority: -19
   - type: Sprite
+    sprite: Interface/Actions/actions_mecha.rsi
     layers:
-    - texture: Interface/Actions/actions_mecha.rsi/mech_cycle_equip_off.png
+    - state: mech_cycle_equip_off
   - type: InstantAction
     event: !type:CycleHudModeEvent
 

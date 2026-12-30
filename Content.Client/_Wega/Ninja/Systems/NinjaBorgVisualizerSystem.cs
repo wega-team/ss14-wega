@@ -15,7 +15,7 @@ public sealed partial class NinjaBorgVisualizerSystem : EntitySystem
     [Dependency] private BorgSystem _borgSystem = default!;
     [Dependency] private SpriteSystem _sprite = default!;
 
-    private static readonly ResPath NinjaRsi = new("_Wega/Mobs/Silicon/ninja.rsi");
+    private static readonly ResPath NinjaRsi = new("_Wega/Mobs/Silicon/Chassis/ninja.rsi");
     private static readonly ResPath ChassisRsi = new("Mobs/Silicon/Chassis/service.rsi");
 
     // Cached original Body/Light layer states + borg mind states, keyed by entity.

@@ -148,7 +148,7 @@
   components:
   - type: Objective
     icon:
-      sprite: _Wega/Mobs/Silicon/ninja.rsi
+      sprite: _Wega/Mobs/Silicon/Chassis/ninja.rsi
       state: ninja
 
 - type: weightedRandom
