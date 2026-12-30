@@ -39,10 +39,8 @@
   equipment:
     shoes: ClothingShoesBootsJackSecFilled
     gloves: ClothingHandsGlovesLatexSurgeon
-    eyes: ClothingEyesHudMedSec
     id: BrigmedicPDA
     ears: ClothingHeadsetBrigmedic
-    belt: ClothingBeltMedicalFilled
     pocket1: WeaponDisabler
   storage:
     back:
@@ -55,7 +53,7 @@
   hasMindShield: true
   equipment:
     head: ClothingHeadHatBeretSecurityMedic
-    eyes: ClothingEyesHudMedSec
+    eyes: ClothingEyesGlassesMedSecSunglasses
     mask: ClothingMaskBreathMedicalSecurity
     outerClothing: ClothingUniformJumpsuitBrigmedic
     neck: ClothingNeckScarfStripedRed

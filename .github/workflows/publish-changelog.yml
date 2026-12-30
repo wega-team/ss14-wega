@@ -58,9 +58,57 @@ jobs:
 
     - name: Commit and push changes
       if: steps.update.outputs.changed == 'true'
+      env:
+        GH_APP_TOKEN: ${{ steps.app-token.outputs.token }}
+        GIT_TERMINAL_PROMPT: '0'
+      shell: bash
       run: |
+        set -euo pipefail
+        set +x
+        umask 077
+
+        ASKPASS_FILE=""
+
+        cleanup() {
+          if [[ -n "$ASKPASS_FILE" ]]; then
+            rm -f "$ASKPASS_FILE"
+          fi
+          unset GH_APP_TOKEN GIT_ASKPASS
+        }
+
+        trap cleanup EXIT
+        trap 'exit 1' INT TERM
+
         git config user.name "wegabot[bot]"
         git config user.email "wegabot[bot]@users.noreply.github.com"
+
         git add Resources/Changelog/ChangelogAWega.yml
+
+        if git diff --cached --quiet; then
+          echo "No changes to commit."
+          exit 0
+        fi
+
         git commit -m "chore: auto-update changelog"
-        git push
+
+        ASKPASS_FILE="$(mktemp)"
+        chmod 700 "$ASKPASS_FILE"
+
+        cat > "$ASKPASS_FILE" <<'ASKPASS'
+        #!/bin/sh
+        case "$1" in
+          *Username*)
+            printf '%s\n' 'x-access-token'
+            ;;
+          *Password*)
+            printf '%s\n' "$GH_APP_TOKEN"
+            ;;
+          *)
+            exit 1
+            ;;
+        esac
+        ASKPASS
+
+        export GIT_ASKPASS="$ASKPASS_FILE"
+
+        git -c credential.helper= push origin HEAD:master

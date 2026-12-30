@@ -847,3 +847,17 @@
   suffix: Vent Crawler
   components:
   - type: VentCrawlerClothing
+
+- type: entity
+  parent: [BaseCorvaxContraband431JobsBrigmedic, ClothingUniformToggleableBase, ClothingSecurityUniformBase] # Corvax-Contraband + Corvax-Wega
+  id: ClothingUniformJumpsuitBrigmedicCargo
+  name: brigmedic cargo jumpsuit
+  description: A form issued only to the resilient and stern doctors of the Security. What does it mean that it is almost indistinguishable from the regular one?
+  components:
+  - type: Sprite
+    sprite: _Wega/Clothing/Uniforms/Jumpsuit/alt_brigmedic.rsi
+  - type: Clothing
+    sprite: _Wega/Clothing/Uniforms/Jumpsuit/alt_brigmedic.rsi
+  - type: ClothingSterility
+  - type: DiseaseProtection
+    protection: 0.1

@@ -52,3 +52,31 @@
     - Silicon
     - Android #Corvax-Wega-android-health-display
     - Biological
+
+- type: entity
+  parent: ClothingEyesHudMedSec
+  id: ClothingEyesHudMedSecAlt
+  name: med-sec visor
+  description: A professional visor with a chic design, combining a security visor and a medical visor. It has a sun protective coating.
+  components:
+  - type: FlashImmunity
+  - type: EyeProtection
+    protectionTime: 5
+  - type: Sprite
+    sprite: _Wega/Clothing/Eyes/medsecvisor.rsi
+  - type: Clothing
+    sprite: _Wega/Clothing/Eyes/medsecvisor.rsi
+
+- type: entity
+  parent: ClothingEyesHudSecurity
+  id: ClothingEyesHudSecurityAlt
+  name: security visor
+  description: A professional visor with a chic design and an SB indicator on the glass. It has a sun protective coating.
+  components:
+  - type: FlashImmunity
+  - type: EyeProtection
+    protectionTime: 5
+  - type: Sprite
+    sprite: _Wega/Clothing/Eyes/secvisor.rsi
+  - type: Clothing
+    sprite: _Wega/Clothing/Eyes/secvisor.rsi

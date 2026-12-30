@@ -65,3 +65,5 @@ ent-ClothingUniformJumpsuitExplorerKhaki = комбинезон исследов
 ent-ClothingUniformJumpsuitVentCrawler = { ent-ClothingUniformJumpsuitAtmos }
     .desc = { ent-ClothingUniformJumpsuitAtmos.desc }
     .suffix = Акробат, Синдикат
+ent-ClothingUniformJumpsuitBrigmedicCargo = грузовой комбинезон бригмедика
+    .desc = Форма, выдаваемая только стойким и суровым врачам Службы Безопасности. Что значит она почти не отличается от обычной?

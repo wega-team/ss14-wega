@@ -1,0 +1,22 @@
+# For Sec Alt Visor
+- type: loadoutEffectGroup
+  id: SecAltVisorRequirment
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:DepartmentTimeRequirement
+      department: Security
+      time: 100h
+
+- type: loadout
+  id: SecurityEyesDefault
+  equipment:
+    eyes: ClothingEyesGlassesSecurity
+
+- type: loadout
+  id: SecurityEyesAltVisor
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: SecAltVisorRequirment
+  equipment:
+    eyes: ClothingEyesHudSecurityAlt
