@@ -1,4 +1,3 @@
-
 using System.Diagnostics.CodeAnalysis;
 using Content.Shared.Holiday;
 using Robust.Shared.Player;
