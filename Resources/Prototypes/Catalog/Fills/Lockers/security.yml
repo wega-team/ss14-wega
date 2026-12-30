@@ -160,8 +160,6 @@
       prob: 0.5
     - id: ClothingOuterCoatLabSecurityMedic # Corvax-Resprite
       prob: 0.5
-    - id: SyringeCaseBlack
-      amount: 2
     # Corvax-Wega-Brigmedic-start
     - id: ClothingMaskBreathMedicalSecurity
     - id: BoxBodyBag
@@ -169,6 +167,8 @@
     - id: PowerCellHigh
       amount: 2
     - id: SurgerykitFilled
+    - id: SyringeCaseBlack
+      amount: 2
     # Corvax-Wega-Brigmedic-end
 
 - type: entity
