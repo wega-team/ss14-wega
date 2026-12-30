@@ -14,7 +14,7 @@ public sealed partial class VoucherComponent : Component
     public SoundSpecifier SoundVend = new SoundPathSpecifier("/Audio/Machines/machine_vend.ogg");
 }
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
 public sealed partial class VoucherCardComponent : Component
 {
     [DataField("typeVoucher", required: true)]
