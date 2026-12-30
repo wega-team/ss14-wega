@@ -15,10 +15,10 @@ namespace Content.Server.Chemistry.Components
 
         /// <summary>
         /// Percentage of the reagent that is reacted with the TileReaction.
-        /// </summary>
         /// <example>
         /// 0.5 = 50% of the reagent is reacted.
         /// </example>
+        /// </summary>
         [DataField]
         public float TransferAmountPercentage;
 

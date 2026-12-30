@@ -58,7 +58,7 @@ namespace Content.Server.Chemistry.EntitySystems
             MapCoordinates target,
             float aliveTime,
             EntityUid? user = null,
-            HashSet<EntityUid>? reactedEntities = null) // Corvax-Wega-Medstuff
+            HashSet<EntityUid>? reactedEntities = null) // Corvax-Wega-Medstuff-Edit
         {
             if (!Resolve(vapor, ref vapor.Comp))
                 return;
