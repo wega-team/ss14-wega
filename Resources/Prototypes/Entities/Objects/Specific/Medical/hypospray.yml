@@ -234,6 +234,11 @@
     price: 75 # These are limited supply items.
   - type: TrashOnSolutionEmpty
     solution: hypospray
+  # Corvax-Wega-MedStuff-Start
+  - type: Tag
+    tags:
+    - Chemicalmedipen
+  # Corvax-Wega-MedStuff-End
 
 - type: entity
   parent: ChemicalMedipen

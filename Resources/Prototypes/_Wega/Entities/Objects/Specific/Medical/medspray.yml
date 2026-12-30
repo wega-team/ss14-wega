@@ -1,0 +1,43 @@
+- type: entity
+  parent: SprayBottle
+  id: MedicalSprayBottleBrute
+  name: medical brute spray bottle
+  description: A sealed spray bottle containing a medication that, when it comes into contact with the skin, evenly treats mechanical injuries and stops the patients bleeding. It is not recommended to administer this medication via the standard route.
+  suffix: Brute
+  components:
+  - type: Sprite
+    sprite: _Wega/Objects/Specific/Medical/medspray_red.rsi
+    layers:
+    - state: icon
+  - type: Item
+    sprite: _Wega/Objects/Specific/Medical/medspray_red.rsi
+  - type: Tag
+    tags:
+    - Spray
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: BloodPowder
+        Quantity: 60
+
+- type: entity
+  parent: SprayBottle
+  id: MedicalSprayBottleBurn
+  name: medical burn spray bottle
+  description: A sealed sprayer, the medicine in which, upon contact with the skin, evenly treats physical injuries and slightly cools the patient. It is not recommended to administer this medicine via the standard route.
+  suffix: Burn
+  components:
+  - type: Sprite
+    sprite: _Wega/Objects/Specific/Medical/medspray_orange.rsi
+    layers:
+    - state: icon
+  - type: Item
+    sprite: _Wega/Objects/Specific/Medical/medspray_orange.rsi
+  - type: Tag
+    tags:
+    - Spray
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Sulfadiazine
+        Quantity: 60

@@ -237,7 +237,8 @@
     - id: ClothingHandsGlovesLatexSurgeon # Corvax-Wega-Surgery
     - id: UniformScrubsColorCmo # Corvax-Wega-Surgery
     - id: ClothingHeadHatSurgcapCmo # Corvax-Wega-Surgery
-    - id: ClothingEyesHudMedical
+    - id: ClothingEyesHudMedChem # Corvax-Wega-MedStuff-Edit
+    - id: SyringeCaseBlue # Corvax-Wega-MedStuff-Edit
     - id: ClothingBeltMedicalFilled
     - id: HandheldCrewMonitor
     - id: Hypospray

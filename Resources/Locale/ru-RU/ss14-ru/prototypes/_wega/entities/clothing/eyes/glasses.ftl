@@ -8,3 +8,5 @@ ent-ClothingEyesGlassesNightVision = очки ночного зрения
     .desc = Очки, позволяющие вам видеть сквозь тьму.
 ent-ClothingEyesGlassesThermalVision = инженерные очки
     .desc = Очки, позволяющие видеть тепловые сигнатуры живых существ сквозь стены и темноту. Замаскированы под обычные инженерные очки.
+ent-ClothingEyesGlassesMedChemSunglasses = мед-химические очки
+    .desc = Пара солнцезащитных очков с мед-химическим интерфейсом.

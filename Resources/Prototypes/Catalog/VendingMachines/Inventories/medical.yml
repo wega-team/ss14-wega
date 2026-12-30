@@ -69,6 +69,8 @@
     icon: { entity: PillCanisterTricordrazine }
     startingInventory:
       Syringe: 4
+      MedicalSprayBottleBrute: 1 # Corvax-Wega-MedStuff
+      MedicalSprayBottleBurn: 1 # Corvax-Wega-MedStuff
       PillCanisterTricordrazine: 4
       PillCanisterMutadon: 2 # Corvax-Wega-Genetics
     contrabandInventory:

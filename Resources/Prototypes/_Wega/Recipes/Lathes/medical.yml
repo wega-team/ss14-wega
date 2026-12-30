@@ -128,3 +128,19 @@
     Plastic: 300
     Plasma: 200
     Gold: 100
+
+# Utility stuff
+
+- type: latheRecipe
+  id: SyringeCaseBlue
+  result: SyringeCaseBlue
+  completetime: 2
+  materials:
+    Plastic: 150
+
+- type: latheRecipe
+  id: SyringeCaseBlack
+  result: SyringeCaseBlack
+  completetime: 2
+  materials:
+    Plastic: 150

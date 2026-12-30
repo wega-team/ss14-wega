@@ -25,6 +25,7 @@
         children:
         - id: Ointment
           amount: 2
+        - id: MedicalSprayBottleBurn # Corvax-Wega-MedStaff-Edit
         - id: PillCanisterKelotane
         - id: PillCanisterDermaline
 
@@ -39,6 +40,7 @@
         children:
         - id: Brutepack
         - id: Gauze
+        - id: MedicalSprayBottleBrute # Corvax-Wega-MedStaff-Edit
         - id: PillCanisterIron
         - id: PillCanisterCopper
 
@@ -113,7 +115,7 @@
         - id: MedicatedSuture
         - id: RegenerativeMesh
         - id: SyringeEphedrine
-        - id: SyringeSaline
+        - id: AirlossAutoInjector # Corvax-Wega-MedStuff-Edit
         - id: BruteAutoInjector
         - id: BurnAutoInjector
 

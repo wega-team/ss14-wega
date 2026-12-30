@@ -1,0 +1,34 @@
+- type: constructionGraph
+  id: HudMedChem
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: medchemHud
+          steps:
+            - tag: HudMedical
+              name: construction-graph-tag-medical-hud
+              icon:
+                sprite: Clothing/Eyes/Hud/med.rsi
+                state: icon
+              doAfter: 5
+            - tag: ChemGlasses
+              name: construction-graph-tag-chem-glasses
+              icon:
+                sprite: Clothing/Eyes/Glasses/science.rsi
+                state: icon
+              doAfter: 5
+            - material: Cable
+              amount: 5
+              doAfter: 5
+            - tag: Radio
+              name: construction-graph-tag-radio
+              icon:
+                sprite: Objects/Devices/communication.rsi
+                state: walkietalkie
+              doAfter: 5
+            - material: Manipulator
+              amount: 2
+              doAfter: 5
+    - node: medchemHud
+      entity: ClothingEyesHudMedChem
