@@ -106,6 +106,7 @@
   # Corvax-Wega-start
   - type: SoundInsulation # Corvax-Wega-SoundInsolation
     absorptionFactor: 0.05
+    passEmotes: true
   - type: StylishSprite # Corvax-Wega-Stylish
   # Corvax-Wega-end
 
@@ -258,6 +259,7 @@
   # Corvax-Wega-SoundInsolation-start
   - type: SoundInsulation
     absorptionFactor: 0.05
+    passEmotes: true
   # Corvax-Wega-SoundInsolation-end
 
 - type: entity
