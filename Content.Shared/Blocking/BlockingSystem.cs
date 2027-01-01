@@ -186,6 +186,14 @@ public sealed partial class BlockingSystem : EntitySystem
             }
         }
 
+        // Corvax-Wega-HangedMan-start
+        if (xform.Anchored)
+        {
+            CantBlockError(user);
+            return false;
+        }
+        // Corvax-Wega-HangedMan-end
+
         //Don't allow someone to block if they're somehow not anchored.
         _transformSystem.AnchorEntity(user, xform);
         if (!xform.Anchored)
