@@ -17,6 +17,9 @@ public sealed partial class DnaModifierComponent : Component
     public HashSet<Type> InitialAbilities { get; set; } = new();
 
     [ViewVariables(VVAccess.ReadOnly), DataField]
+    public HashSet<EntProtoId> InitialPermanentEffects { get; set; } = new();
+
+    [ViewVariables(VVAccess.ReadOnly), DataField]
     public int Instability { get; set; } = 0;
 
     [ViewVariables(VVAccess.ReadOnly), DataField]

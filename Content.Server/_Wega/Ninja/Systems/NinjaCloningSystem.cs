@@ -187,7 +187,7 @@ public sealed partial class NinjaCloningSystem : EntitySystem
         var spawnCoords = Transform(capsuleUid).Coordinates;
 
         var profile = ResolveProfile(mindComp, out var species);
-        var newEntity = SpawnClone(profile, species, spawnCoords);
+        var newEntity = SpawnClone(uid, profile, species, spawnCoords);
 
         EquipClone(newEntity, comp);
 
@@ -224,13 +224,17 @@ public sealed partial class NinjaCloningSystem : EntitySystem
         return profile.WithSpecies(species.ID);
     }
 
-    private EntityUid SpawnClone(HumanoidCharacterProfile profile, SpeciesPrototype species, EntityCoordinates coords)
+    private EntityUid SpawnClone(
+        EntityUid uid,
+        HumanoidCharacterProfile profile,
+        SpeciesPrototype species,
+        EntityCoordinates coords)
     {
         var newEntity = SpawnAtPosition(species.Prototype, coords);
 
         _visualBody.ApplyProfileTo(newEntity, profile);
         _humanoidProfile.ApplyProfileTo(newEntity, profile);
-        _metaData.SetEntityName(newEntity, profile.Name);
+        _metaData.SetEntityName(newEntity, Name(uid));
 
         EnsureComp<SpaceNinjaComponent>(newEntity);
         if (TryComp<NpcFactionMemberComponent>(newEntity, out var factionComp))

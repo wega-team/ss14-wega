@@ -1,11 +1,11 @@
 # Disease / 8 0 2
-- type: structuralEnzymes
-  id: GeneticsPermanentBlindnessDisease
-  message: genetics-permanent-blindness-message
-  typeDeviation: Disease
-  costInstability: -15
-  addComponent:
-  - type: PermanentBlindness
+#- type: structuralEnzymes
+#  id: GeneticsPermanentBlindnessDisease
+#  message: genetics-permanent-blindness-message
+#  typeDeviation: Disease
+#  costInstability: -15
+#  addComponent:
+#  - type: PermanentBlindness
 
 - type: structuralEnzymes
   id: GeneticsAuldImperialDisease
@@ -19,10 +19,8 @@
   message: genetics-clumsiness-message
   typeDeviation: Disease
   costInstability: -5
-  addComponent:
-  - type: PermanentStatusEffects
-    statusEffects:
-    - StatusEffectClumsyClown
+  permanentEffects:
+  - StatusEffectClumsyClown
 
 - type: structuralEnzymes
   id: GeneticsColourblindnessDisease
@@ -106,19 +104,17 @@
   message: genetics-muted-message
   typeDeviation: Disease
   costInstability: -10
-  addComponent:
-  - type: PermanentStatusEffects
-    statusEffects:
-    - StatusEffectMuted
+  permanentEffects:
+  - StatusEffectMuted
 
-- type: structuralEnzymes
-  id: GeneticsBlindnessDisease
-  message: genetics-blindness-message
-  typeDeviation: Disease
-  costInstability: -10
-  addComponent:
-  - type: PermanentBlindness
-    blindness: 4
+#- type: structuralEnzymes
+#  id: GeneticsBlindnessDisease
+#  message: genetics-blindness-message
+#  typeDeviation: Disease
+#  costInstability: -10
+#  addComponent:
+#  - type: PermanentBlindness
+#    blindness: 4
 
 - type: structuralEnzymes
   id: GeneticsStutteringDisease

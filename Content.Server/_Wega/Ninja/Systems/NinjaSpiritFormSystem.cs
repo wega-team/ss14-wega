@@ -190,8 +190,8 @@ public sealed partial class NinjaSpiritFormSystem : EntitySystem
         form.OriginalCollisionMask = pair.Value.CollisionMask;
         form.OriginalCollisionLayer = pair.Value.CollisionLayer;
 
-        _physics.SetCollisionMask(user, pair.Key, pair.Value, (int)CollisionGroup.GhostImpassable, fixtures, physics);
-        _physics.SetCollisionLayer(user, pair.Key, pair.Value, (int)CollisionGroup.GhostImpassable, fixtures, physics);
+        _physics.SetCollisionMask(user, pair.Key, pair.Value, (int)CollisionGroup.None, fixtures, physics);
+        _physics.SetCollisionLayer(user, pair.Key, pair.Value, (int)CollisionGroup.None, fixtures, physics);
     }
 
     /// <summary>

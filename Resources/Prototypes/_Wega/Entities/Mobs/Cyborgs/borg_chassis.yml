@@ -230,12 +230,6 @@
   name: ninja borg
   description: A cyborg chassis with a smuggled neural chip. Loyal only to the shadows.
   components:
-  - type: BorgSwitchableType
-    selectedBorgType: ninja
-    inherentRadioChannels:
-    - Common
-    - Binary
-    - Ninja
   - type: BorgChassis
     maxModules: 10
     hasMindState: ninja_e
@@ -263,7 +257,6 @@
       borg_module:
       - BorgModuleSurgery
       - BorgModuleCommonFight
-      - BorgModuleNinjaThermal
       - BorgModuleNinjaChameleon
       - BorgModuleNinjaJetpack
       - BorgModuleNinjaPinpointer

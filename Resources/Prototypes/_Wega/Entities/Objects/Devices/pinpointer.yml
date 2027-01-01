@@ -1,0 +1,11 @@
+- type: entity
+  id: PinpointerNinja
+  parent: PinpointerBase
+  name: ninja pinpointer
+  description: A pinpointer locked onto space ninja signatures.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Pinpointer
+    component: SpaceNinja
+    updateTargetName: true
+  - type: Unremoveable

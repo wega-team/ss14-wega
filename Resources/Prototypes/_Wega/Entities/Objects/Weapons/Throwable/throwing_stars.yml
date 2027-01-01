@@ -32,3 +32,19 @@
   - type: ChainKunaiProjectile
   - type: TimedDespawn
     lifetime: 0.1
+
+- type: entity
+  id: NinjaBorgShuriken
+  parent: ThrowingStar
+  name: borg shuriken
+  description: A throwing star produced by a ninja borg's launcher.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Heat: 5
+  - type: StaminaDamageOnCollide
+    damage: 15
+  - type: StaminaDamageOnEmbed
+    damage: 8

@@ -26,3 +26,5 @@ ent-MiniSyringeStimulants = заряд Гиперзина
     .desc = { ent-BaseBullet.desc }
 ent-MiniSyringeImpedrezeneNoDamage = заряд Импедрезина
     .desc = { ent-BaseBullet.desc }
+ent-NinjaShurikenProjectile = сюрикен
+    .desc = Метательная звёздочка, выпущенная пусковой установкой борга-ниндзя.

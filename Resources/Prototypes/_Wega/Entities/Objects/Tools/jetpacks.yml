@@ -97,3 +97,10 @@
       moles:
         - 2.05 # oxygen
         - 2.05 # nitrogen
+
+- type: entity
+  id: JetpackNinjaBorg
+  parent: JetpackXenoborg
+  name: ninja borg jetpack
+  suffix: Infinite
+  categories: [ HideSpawnMenu ]

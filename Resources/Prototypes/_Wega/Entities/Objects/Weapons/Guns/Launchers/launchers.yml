@@ -87,3 +87,46 @@
     isAlternate: true
   - type: StaticPrice
     price: 10000
+
+- type: entity
+  id: WeaponNinjaBorgShurikenLauncher
+  parent: BaseItem
+  name: shuriken launcher
+  description: A wrist-mounted launcher that fires throwing stars in bursts of three. Recharges over time.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Wega/Objects/Weapons/Guns/Battery/borggun.rsi
+    layers:
+    - state: icon
+  - type: Item
+    size: Normal
+    sprite: _Wega/Objects/Weapons/Guns/Battery/borggun.rsi
+    inhandVisuals:
+      left:
+      - state: icon
+      right:
+      - state: icon
+  - type: Gun
+    shotsPerBurst: 3
+    burstCooldown: 1
+    fireRate: 8
+    selectedMode: Burst
+    availableModes:
+    - Burst
+    angleDecay: 45
+    minAngle: 0
+    maxAngle: 8
+    soundGunshot:
+      path: /Audio/Weapons/star_hit.ogg
+  - type: BasicEntityAmmoProvider
+    proto: NinjaShurikenProjectile
+    capacity: 9
+    count: 9
+  - type: RechargeBasicEntityAmmo
+    rechargeCooldown: 2.0
+    rechargeSound: null
+  - type: Unremoveable
+  - type: Tag
+    tags:
+    - Itemborg
