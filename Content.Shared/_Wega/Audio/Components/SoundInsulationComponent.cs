@@ -23,8 +23,7 @@ public sealed partial class SoundInsulationComponent : Component
     public bool BlocksTransmission;
 
     /// <summary>
-    /// Если true, эмоции (ChatChannel.Emotes) проходят через этот объект,
-    /// даже если он изолирует звук (Isolates == true).
+    /// If true, emotes (ChatChannel.Emotes) pass through this object even when it insulates sound.
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool PassEmotes;
