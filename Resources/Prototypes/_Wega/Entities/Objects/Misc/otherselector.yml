@@ -93,3 +93,24 @@
     - RockModuleSuitModuleSelector
     - TechVisorSuitModuleSelector
     - FleshSuitModuleSelector
+
+- type: entity
+  parent: BaseOtherSelector
+  id: OtherProsthesisSelector
+  name: prosthesis selector
+  description: Converts to prosthetic limb!
+  components:
+  - type: Sprite
+    sprite: _Wega/Objects/Misc/vouchers.rsi
+    state: prosthesis
+    scale: 0.7, 0.7
+  - type: ItemSelector
+    items:
+    - OrganProsthesisArmLeft
+    - OrganProsthesisArmRight
+    - OrganProsthesisHandLeft
+    - OrganProsthesisHandRight
+    - OrganProsthesisLegLeft
+    - OrganProsthesisLegRight
+    - OrganProsthesisFootLeft
+    - OrganProsthesisFootRight

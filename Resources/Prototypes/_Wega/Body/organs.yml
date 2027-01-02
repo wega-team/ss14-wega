@@ -18,3 +18,125 @@
   - type: Tag
     tags:
     - Core
+
+# Prostheses
+- type: entity
+  parent: OrganBase
+  id: OrganProsthesisExternal
+  abstract: true
+  components:
+    - type: Sprite
+      sprite: Mobs/Species/Human/parts.rsi
+      color: "#C2CDD7"
+    - type: Prosthesis
+    - type: VisualOrgan
+      data:
+        sprite: Mobs/Species/Human/parts.rsi
+    - type: VisualOrganMarkings
+      markingData:
+        group: Human
+    - type: ActivatableUI
+      key: enum.ProsthesisUiKey.Key
+    - type: UserInterface
+      interfaces:
+        enum.ProsthesisUiKey.Key:
+          type: ProsthesisBoundUserInterface
+
+
+
+- type: entity
+  parent: [ OrganBaseArmLeft, OrganProsthesisExternal ]
+  id: OrganProsthesisArmLeft
+  components:
+  - type: Tag
+    tags:
+    - BaseBodyPart
+    - LeftArmSynthetic
+    - LeftArm
+    - DwarfLeftArm
+    - ResomiLeftArm
+
+- type: entity
+  parent: [ OrganBaseArmRight, OrganProsthesisExternal ]
+  id: OrganProsthesisArmRight
+  components:
+  - type: Tag
+    tags:
+    - BaseBodyPart
+    - RightArmSynthetic
+    - RightArm
+    - DwarfRightArm
+    - ResomiRightArm
+
+
+- type: entity
+  parent: [ OrganBaseHandLeft, OrganProsthesisExternal ]
+  id: OrganProsthesisHandLeft
+  components:
+  - type: Tag
+    tags:
+    - BaseBodyPart
+    - LeftHandSynthetic
+    - LeftHand
+    - DwarfLeftHand
+    - ResomiLeftHand
+
+- type: entity
+  parent: [ OrganBaseHandRight, OrganProsthesisExternal ]
+  id: OrganProsthesisHandRight
+  components:
+  - type: Tag
+    tags:
+    - BaseBodyPart
+    - RightHandSynthetic
+    - RightHand
+    - DwarfRightHand
+    - ResomiRightHand
+
+- type: entity
+  parent: [ OrganBaseLegLeft, OrganProsthesisExternal ]
+  id: OrganProsthesisLegLeft
+  components:
+  - type: Tag
+    tags:
+    - BaseBodyPart
+    - LeftLegSynthetic
+    - LeftLeg
+    - DwarfLeftLeg
+    - ResomiLeftLeg
+
+- type: entity
+  parent: [ OrganBaseLegRight, OrganProsthesisExternal ]
+  id: OrganProsthesisLegRight
+  components:
+  - type: Tag
+    tags:
+    - BaseBodyPart
+    - RightLegSynthetic
+    - RightLeg
+    - DwarfRightLeg
+    - ResomiRightLeg
+
+- type: entity
+  parent: [ OrganBaseFootLeft, OrganProsthesisExternal ]
+  id: OrganProsthesisFootLeft
+  components:
+  - type: Tag
+    tags:
+    - BaseBodyPart
+    - LeftFootSynthetic
+    - LeftFoot
+    - DwarfLeftFoot
+    - ResomiLeftFoot
+
+- type: entity
+  parent: [ OrganBaseFootRight, OrganProsthesisExternal ]
+  id: OrganProsthesisFootRight
+  components:
+  - type: Tag
+    tags:
+    - BaseBodyPart
+    - RightFootSynthetic
+    - RightFoot
+    - DwarfRightFoot
+    - ResomiRightFoot

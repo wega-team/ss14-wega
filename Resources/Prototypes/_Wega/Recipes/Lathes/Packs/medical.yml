@@ -27,5 +27,5 @@
   - MindShieldImplant
   - EyesImplantMedHud
   - EyesImplantDiagnosticHud
-  - AndroidBodyPart
+  # - AndroidBodyPart 
   - ArmSyntheticPry
