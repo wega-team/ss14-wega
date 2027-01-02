@@ -799,6 +799,10 @@
   id: AirlockCaptainGlassLocked
   suffix: Command, Locked Captain
   components:
+  # Corvax-Wega-Doors-Sprite-Start
+  - type: Sprite
+    sprite: _Wega/Structures/Doors/Airlocks/Glass/cap.rsi
+  # Corvax-Wega-Doors-Sprite-End
   - type: ContainerFill
     containers:
       board: [ DoorElectronicsCaptain ]
@@ -860,6 +864,10 @@
   id: AirlockHeadOfPersonnelGlassLocked
   suffix: Command, Locked HeadOfPersonnel
   components:
+  # Corvax-Wega-Doors-Sprite-Start
+  - type: Sprite
+    sprite: _Wega/Structures/Doors/Airlocks/Glass/hop.rsi
+  # Corvax-Wega-Doors-Sprite-End
   - type: ContainerFill
     containers:
       board: [ DoorElectronicsHeadOfPersonnel ]
