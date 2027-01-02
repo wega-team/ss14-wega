@@ -157,6 +157,7 @@
   parent: BaseAlcohol
   desc: reagent-desc-gin-sonic
   physicalDesc: reagent-physical-desc-fizzy
+  contrabandSeverity: Major
   flavor: ginsonic
   color: "#c0e8d5"
   metamorphicSprite:
@@ -172,6 +173,8 @@
       - !type:AdjustReagent
         reagent: Ethanol
         amount: 0.07
+    Bloodstream:
+      effects:
       - !type:HealthChange
         damage:
           types:
@@ -185,11 +188,9 @@
           types:
             Poison: 2
             Asphyxiation: 2
-    Bloodstream:
-      effects:
       - !type:MovementSpeedModifier
-        walkSpeedModifier: 1.35
-        sprintSpeedModifier: 1.35
+        walkSpeedModifier: 1.25
+        sprintSpeedModifier: 1.25
       - !type:GenericStatusEffect
         key: Stutter
         component: StutteringAccent
