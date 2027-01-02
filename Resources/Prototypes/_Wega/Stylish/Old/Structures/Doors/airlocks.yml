@@ -131,13 +131,62 @@
   - AirlockCommand
   - AirlockCommandLocked
   - AirlockEVALocked
-#  - AirlockCaptainLocked
-#  - AirlockChiefMedicalOfficerLocked
-#  - AirlockChiefEngineerLocked
-#  - AirlockHeadOfSecurityLocked
-#  - AirlockResearchDirectorLocked
-#  - AirlockHeadOfPersonnelLocked
-#  - AirlockQuartermasterLocked
+
+- type: stylishPreset
+  parent: BaseStylishAirlockOld
+  id: StylishAirlocksCaptainOld
+  rsiPath: _Wega/Stylish/Old/Doors/Airlocks/Standard/cap.rsi
+  entities:
+  - AirlockCaptainLocked
+
+- type: stylishPreset
+  parent: BaseStylishAirlockOld
+  id: StylishAirlocksChiefMedicalOfficerOld
+  rsiPath: _Wega/Stylish/Old/Doors/Airlocks/Standard/cmo.rsi
+  entities:
+  - AirlockChiefMedicalOfficerLocked
+
+- type: stylishPreset
+  parent: BaseStylishAirlockOld
+  id: StylishAirlocksChiefEngineerOld
+  rsiPath: _Wega/Stylish/Old/Doors/Airlocks/Standard/ce.rsi
+  entities:
+  - AirlockChiefEngineerLocked
+
+- type: stylishPreset
+  parent: BaseStylishAirlockOld
+  id: StylishAirlocksHeadOfSecurityOld
+  rsiPath: _Wega/Stylish/Old/Doors/Airlocks/Standard/hos.rsi
+  entities:
+  - AirlockHeadOfSecurityLocked
+
+- type: stylishPreset
+  parent: BaseStylishAirlockOld
+  id: StylishAirlocksResearchDirectorOld
+  rsiPath: _Wega/Stylish/Old/Doors/Airlocks/Standard/rd.rsi
+  entities:
+  - AirlockResearchDirectorLocked
+
+- type: stylishPreset
+  parent: BaseStylishAirlockOld
+  id: StylishAirlocksHeadOfPersonnelOld
+  rsiPath: _Wega/Stylish/Old/Doors/Airlocks/Standard/hop.rsi
+  entities:
+  - AirlockHeadOfPersonnelLocked
+
+- type: stylishPreset
+  parent: BaseStylishAirlockOld
+  id: StylishAirlocksQuartermasterOld
+  rsiPath: _Wega/Stylish/Old/Doors/Airlocks/Standard/qm.rsi
+  entities:
+  - AirlockQuartermasterLocked
+
+- type: stylishPreset
+  parent: BaseStylishAirlockOld
+  id: StylishAirlocksBlueShieldOfficerOld
+  rsiPath: _Wega/Stylish/Old/Doors/Airlocks/Standard/blueshield.rsi
+  entities:
+  - AirlockBlueShieldOfficerLocked
 
 - type: stylishPreset
   parent: BaseStylishAirlockOld
@@ -466,13 +515,43 @@
   - AirlockCommandGlass
   - AirlockCommandGlassLocked
   - AirlockEVAGlassLocked
-#  - AirlockCaptainGlassLocked
-#  - AirlockChiefMedicalOfficerGlassLocked
-#  - AirlockChiefEngineerGlassLocked
-#  - AirlockHeadOfSecurityGlassLocked
-#  - AirlockResearchDirectorGlassLocked
-#  - AirlockHeadOfPersonnelGlassLocked
-#  - AirlockQuartermasterGlassLocked
+  - AirlockCaptainGlassLocked
+  - AirlockHeadOfPersonnelGlassLocked
+
+- type: stylishPreset
+  parent: BaseStylishAirlockOld
+  id: StylishAirlocksChiefMedicalOfficerGlassOld
+  rsiPath: _Wega/Stylish/Old/Doors/Airlocks/Glass/cmo.rsi
+  entities:
+  - AirlockChiefMedicalOfficerGlassLocked
+
+- type: stylishPreset
+  parent: BaseStylishAirlockOld
+  id: StylishAirlocksChiefEngineerGlassOld
+  rsiPath: _Wega/Stylish/Old/Doors/Airlocks/Glass/ce.rsi
+  entities:
+  - AirlockChiefEngineerGlassLocked
+
+- type: stylishPreset
+  parent: BaseStylishAirlockOld
+  id: StylishAirlocksHeadOfSecurityGlassOld
+  rsiPath: _Wega/Stylish/Old/Doors/Airlocks/Glass/hos.rsi
+  entities:
+  - AirlockHeadOfSecurityGlassLocked
+
+- type: stylishPreset
+  parent: BaseStylishAirlockOld
+  id: StylishAirlocksResearchDirectorGlassOld
+  rsiPath: _Wega/Stylish/Old/Doors/Airlocks/Glass/rd.rsi
+  entities:
+  - AirlockResearchDirectorGlassLocked
+
+- type: stylishPreset
+  parent: BaseStylishAirlockOld
+  id: StylishAirlocksQuartermasterGlassOld
+  rsiPath: _Wega/Stylish/Old/Doors/Airlocks/Glass/qm.rsi
+  entities:
+  - AirlockQuartermasterGlassLocked
 
 - type: stylishPreset
   parent: BaseStylishAirlockOld

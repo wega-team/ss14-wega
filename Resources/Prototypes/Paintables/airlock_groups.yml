@@ -50,12 +50,11 @@
     security: AirlockSecurityGlass
     virology: AirlockVirologyGlass
     # Corvax-Wega-Door-Sprite-Start
-    captain: AirlockCommandGlass 
+    captain: AirlockCommandGlass
     headofpersonal: AirlockCommandGlass
     headofsecurity: AirlockHeadOfSecurityGlassLocked
     chiefmedicalofficer: AirlockChiefMedicalOfficerGlassLocked
     chiefengineer: AirlockChiefEngineerGlassLocked
     researchdirector: AirlockResearchDirectorGlassLocked
     quartermaster: AirlockQuartermasterGlassLocked
-    blueshield: AirlockBlueShieldOfficerGlassLocked
     # Corvax-Wega-Door-Sprite-End

@@ -72,6 +72,15 @@
       ]
     },
     {
+      "name": "display-tripped",
+      "delays": [
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
       "name": "emag-unlit",
       "delays": [
         [
