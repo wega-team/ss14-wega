@@ -1,0 +1,345 @@
+- type: entity
+  parent: BaseNinjaObjective
+  id: CargoHackObjective
+  components:
+  - type: Objective
+    icon:
+      sprite: Objects/Economy/cash.rsi
+      state: cash
+  - type: HoldCreditsCondition
+    min: 6000
+    max: 10000
+
+- type: entity
+  parent: BaseNinjaObjective
+  id: NinjaFrameObjective
+  name: Frame a target
+  description: Make security give the chosen crew member a criminal record by any means.
+  components:
+  - type: Objective
+    icon:
+      sprite: Objects/Misc/id_cards.rsi
+      state: default
+  - type: TargetObjective
+    title: objective-condition-ninja-frame-title
+  - type: PickRandomPerson
+    conditions:
+    - !type:BodyWhitelistCondition
+      blacklist:
+        components:
+        - MindShield
+    - !type:RoleCondition
+      whitelist:
+        components:
+        - JobRole
+  - type: NinjaFrameCondition
+
+- type: entity
+  parent: BaseNinjaObjective
+  id: NinjaProtectObjective
+  name: Protect a target
+  description: Ensure the chosen crew member survives the round. Another antagonist is hunting them.
+  components:
+  - type: Objective
+    icon:
+      sprite: Clothing/Mask/ninja.rsi
+      state: icon_ninja_mask_classic_green
+  - type: TargetObjective
+    title: objective-condition-ninja-protect-title
+  - type: PickRandomPerson
+    conditions:
+    - !type:ObjectiveTargetCondition
+      whitelist:
+        components:
+        - KillPersonCondition
+  - type: KeepAliveCondition
+
+- type: entity
+  parent: BaseNinjaObjective
+  id: NinjaIntimidateObjective
+  name: Intimidate a target
+  description: Deal significant damage to the chosen crew member without killing them.
+  components:
+  - type: Objective
+    icon:
+      sprite: Objects/Weapons/Melee/e_sword.rsi
+      state: icon
+  - type: TargetObjective
+    title: objective-condition-ninja-intimidate-title-short
+  - type: PickRandomPerson
+    conditions: []
+  - type: NinjaIntimidateCondition
+    minDamage: 80
+    maxDamage: 200
+
+- type: entity
+  parent: BaseNinjaObjective
+  id: KidnapObjective
+  name: Kidnap a person of interest
+  description: You have received intelligence on crew members with valuable knowledge. Lure them to your base and scan their minds. You will learn your targets' roles, but not their names — identify them yourself.
+  components:
+  - type: Objective
+    icon:
+      sprite: Clothing/Mask/ninja.rsi
+      state: icon_ninja_mask_classic_green
+  - type: KidnapCondition
+    allowedJobs:
+    - Captain
+    - HeadOfPersonnel
+    - Quartermaster
+    - ChiefEngineer
+    - ChiefMedicalOfficer
+    - ResearchDirector
+    - HeadOfSecurity
+    - StationEngineer
+    - AtmosphericTechnician
+    - TechnicalAssistant
+    - MedicalDoctor
+    - Paramedic
+    - Chemist
+    - MedicalIntern
+    - Psychologist
+    - Scientist
+    - ResearchAssistant
+    - Detective
+    - Warden
+    - SecurityOfficer
+    - SecurityCadet
+    - CargoTechnician
+    - SalvageSpecialist
+    - Janitor
+    - Bartender
+    - Chef
+    - Botanist
+    - ServiceWorker
+    - Chaplain
+    - Clown
+    - Librarian
+    - Musician
+    - Reporter
+
+- type: entity
+  parent: [BaseNinjaObjective, BaseCodeObjective]
+  id: CollectBloodObjective
+  name: Collect vampire blood
+  description: Extract blood samples from 3 different vampires and scan them in the Blood-Scan Machine on the clan's planet.
+  components:
+  - type: Objective
+    icon:
+      sprite: Objects/Specific/Chemistry/vial.rsi
+      state: fill-6
+
+- type: entity
+  parent: [BaseNinjaObjective, BaseCodeObjective]
+  id: AiSabotageObjective
+  name: Sabotage the AI
+  description: Use your gloves on an AI upload console to wipe the AI's laws and replace them with ion storm laws, driving borgs and the AI haywire.
+  components:
+  - type: Objective
+    icon:
+      sprite: Structures/Machines/computers.rsi
+      state: aiupload
+
+- type: entity
+  parent: [BaseNinjaObjective, BaseCodeObjective]
+  id: StealBorgObjective
+  name: Steal a cyborg
+  description: Use your gloves to interface with a station cyborg (not a xenoborg or an active Syndicate borg) and spend 6 seconds converting it into your ninja borg.
+  components:
+  - type: Objective
+    icon:
+      sprite: _Wega/Mobs/Silicon/Chassis/ninja.rsi
+      state: ninja
+
+- type: weightedRandom
+  id: NinjaSpecialObjectiveGroup
+  weights:
+    NinjaFrameObjective: 1
+    NinjaProtectObjective: 1
+    NinjaIntimidateObjective: 1
+
+- type: weightedRandom
+  id: NinjaSpecialObjectiveSets
+  weights:
+    NinjaSpecialObjectiveGroup: 1
+
+# Group 1
+- type: weightedRandom
+  id: NinjaSpawnSets1
+  weights:
+    NinjaSpawnGroup1: 1
+
+- type: weightedRandom
+  id: NinjaSpawnGroup1
+  weights:
+    StealBorgObjective: 1
+
+# Group 2
+- type: weightedRandom
+  id: NinjaSpawnSets2
+  weights:
+    NinjaSpawnGroup2: 1
+
+- type: weightedRandom
+  id: NinjaSpawnGroup2
+  weights:
+    AiSabotageObjective: 1
+    StealResearchObjective: 1
+
+# Group 3
+- type: weightedRandom
+  id: NinjaSpawnSets3
+  weights:
+    NinjaSpawnGroup3: 1
+
+- type: weightedRandom
+  id: NinjaSpawnGroup3
+  weights:
+    SpiderChargeObjective: 1
+    NinjaFrameObjective: 1
+    NinjaIntimidateObjective: 2
+
+# Group 4
+- type: weightedRandom
+  id: NinjaSpawnSets4
+  weights:
+    NinjaSpawnGroup4: 1
+
+- type: weightedRandom
+  id: NinjaSpawnGroup4
+  weights:
+    CargoHackObjective: 1
+    KidnapObjective: 1
+
+- type: entity
+  parent: [BaseNinjaObjective, BaseKillObjective]
+  id: NinjaKillObjective
+  name: Eliminate a target
+  description: The chosen crew member must not escape the station alive.
+  components:
+  - type: Objective
+    difficulty: 2.0
+    icon:
+      sprite: Objects/Weapons/Melee/e_sword.rsi
+      state: icon
+  - type: TargetObjective
+    title: objective-condition-maroon-person-title
+  - type: PickRandomPerson
+    conditions:
+    - !type:ObjectiveTargetCondition
+      inverted: true
+      whitelist:
+        components:
+        - KillPersonCondition
+  - type: KillPersonCondition
+    requireMaroon: false
+
+- type: weightedRandom
+  id: NinjaHackerKillSets
+  weights:
+    NinjaHackerKillGroup: 1
+
+- type: weightedRandom
+  id: NinjaHackerKillGroup
+  weights:
+    NinjaKillObjective: 1
+
+- type: entity
+  abstract: true
+  parent: [BaseNinjaObjective, BaseStealObjective]
+  id: BaseNinjaStealObjective
+  components:
+  - type: StealCondition
+    verifyMapExistence: false
+  - type: Objective
+    difficulty: 2.0
+  - type: ObjectiveLimit
+    limit: 2
+
+- type: entity
+  parent: BaseNinjaStealObjective
+  id: NinjaStealHandTeleporterObjective
+  components:
+  - type: StealCondition
+    stealGroup: HandTeleporter
+
+- type: entity
+  parent: BaseNinjaStealObjective
+  id: NinjaStealCaptainGunObjective
+  components:
+  - type: StealCondition
+    stealGroup: WeaponAntiqueLaser
+    owner: job-name-captain
+
+- type: entity
+  parent: BaseNinjaStealObjective
+  id: NinjaStealCaptainIDObjective
+  components:
+  - type: StealCondition
+    stealGroup: CaptainIDCard
+
+- type: entity
+  parent: BaseNinjaStealObjective
+  id: NinjaStealCaptainJetpackObjective
+  components:
+  - type: Objective
+    difficulty: 2.5
+  - type: StealCondition
+    stealGroup: JetpackCaptainFilled
+    owner: job-name-captain
+
+- type: entity
+  parent: BaseNinjaStealObjective
+  id: NinjaStealEnergyMagnumObjective
+  components:
+  - type: Objective
+    difficulty: 2.5
+  - type: StealCondition
+    stealGroup: WeaponEnergyMagnum
+    owner: job-name-hos
+
+- type: entity
+  parent: BaseNinjaStealObjective
+  id: NinjaStealKravMagaObjective
+  components:
+  - type: Objective
+    difficulty: 2.5
+  - type: StealCondition
+    stealGroup: GlovesKravMaga
+    owner: job-name-warden
+
+- type: entity
+  parent: BaseNinjaStealObjective
+  id: NinjaStealBlueLaserPistolObjective
+  components:
+  - type: Objective
+    difficulty: 2.5
+  - type: StealCondition
+    stealGroup: WeaponBlueLaserPistol
+
+- type: entity
+  parent: BaseNinjaStealObjective
+  id: NinjaStealRDHardsuitObjective
+  components:
+  - type: Objective
+    difficulty: 2.5
+  - type: StealCondition
+    stealGroup: ClothingOuterHardsuitRd
+    owner: job-name-rd
+
+- type: weightedRandom
+  id: NinjaStealSets
+  weights:
+    NinjaStealGroup: 1
+
+- type: weightedRandom
+  id: NinjaStealGroup
+  weights:
+    NinjaStealHandTeleporterObjective: 1
+    NinjaStealCaptainGunObjective: 1
+    NinjaStealCaptainIDObjective: 1
+    NinjaStealCaptainJetpackObjective: 1
+    NinjaStealEnergyMagnumObjective: 1
+    NinjaStealKravMagaObjective: 1
+    NinjaStealBlueLaserPistolObjective: 1
+    NinjaStealRDHardsuitObjective: 1

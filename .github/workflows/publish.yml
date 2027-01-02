@@ -25,6 +25,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    environment: publish
     env:
       DRY_RUN: ${{ github.event.inputs.dry_run == 'true' }}
     permissions:

@@ -70,6 +70,15 @@
 - type: Tag
   id: BasicGlassShard
 
+- type: Tag
+  id: ChemGlasses
+
+- type: Tag
+  id: HudMedChem
+
+- type: Tag
+  id: Chemicalmedipen
+
 # Surgery / DONT TOUCH!
 - type: Tag
   id: BaseBodyPart
@@ -584,6 +593,12 @@
 
 - type: Tag
   id: Bola
+
+- type: Tag
+  id: Ninja # To FTLDestination sempaiii~
+
+- type: Tag
+  id: BorgModuleNinja # Cyborg module category for ninja borgs
 
 - type: Tag
   id: Morgue

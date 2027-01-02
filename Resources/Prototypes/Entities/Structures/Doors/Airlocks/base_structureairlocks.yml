@@ -281,4 +281,5 @@
   # Corvax-Wega-SoundInsolation-start
   - type: SoundInsulation
     absorptionFactor: 0.08
+    passEmotes: true
   # Corvax-Wega-SoundInsolation-end

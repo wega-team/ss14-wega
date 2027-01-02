@@ -5,11 +5,6 @@ namespace Content.Client.Overlays;
 
 public abstract partial class ToggleableEquipmentHudSystem<T> : EquipmentHudSystem<T> where T : ToggleableHudComponent
 {
-    public override void Initialize()
-    {
-        base.Initialize();
-    }
-
     protected override void OnRefreshComponentHud(Entity<T> ent, ref RefreshEquipmentHudEvent<T> args)
     {
         if (!ent.Comp.Enabled)

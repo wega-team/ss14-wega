@@ -41,14 +41,16 @@
       prob: 0.05
     - id: SubXenoborgs
       prob: 0.1 # Corvax-Wega-Edit
-# Corvax-Wega-Start
+    - id: Changeling
+      prob: 0.25
+    # Corvax-Wega-Start
     - id: SubVampire
       prob: 0.25
     - id: SubBloodBrothers
       prob: 0.15
-# Corvax-Wega-End
-    - id: Changeling
-      prob: 0.25
+    - id: SubNinjaOptional
+      prob: 0.1
+    # Corvax-Wega-End
 
 - type: entity
   parent: BaseGameRule
@@ -60,15 +62,16 @@
       prob: 0.5
     - id: SubXenoborgs
       prob: 0.1 # Corvax-Wega-Edit
-# Corvax-Wega-Start
+    - id: Changeling
+      prob: 0.25
+    # Corvax-Wega-Start
     - id: SubVampire
       prob: 0.25
     - id: SubBloodBrothers
       prob: 0.15
-# Corvax-Wega-End
-    - id: Changeling
-      prob: 0.25
-
+    - id: SubNinjaOptional
+      prob: 0.1
+    # Corvax-Wega-End
 
 - type: entity
   parent: BaseGameRule
@@ -82,6 +85,10 @@
       prob: 0.05
     - id: Changeling
       prob: 0.25
+    # Corvax-Wega-Ninja-start
+    - id: SubNinjaOptional
+      prob: 0.1
+    # Corvax-Wega-Ninja-end
 
 - type: entity
   parent: BaseGameRule
@@ -93,6 +100,10 @@
       prob: 0.5
     - id: Changeling
       prob: 0.25
+    # Corvax-Wega-Ninja-start
+    - id: SubNinjaOptional
+      prob: 0.1
+    # Corvax-Wega-Ninja-end
 
 - type: entity
   parent: BaseGameRule
@@ -245,7 +256,7 @@
     antags:
     - !type:LinearAntagCount
       proto: HeadRev
-      playerRatio: 15
+      playerRatio: 7 # Corvax-Wega-Edit
       range:
         min: 1
         max: 3

@@ -13,7 +13,7 @@
   - Vampire # Corvax-Wega-Vampire
   - BloodCult # Corvax-Wega-Blood-Cult
   - LavalandFauna # Corvax-Wega-Lavaland
-  - IcemoonFauna # Corvax-Wega-Lavaland
+  - Ninja # Corvax-Wega-Ninja
 
 - type: npcFaction
   id: NanoTrasen
@@ -31,6 +31,7 @@
   - BloodCult # Corvax-Wega-Blood-Cult
   - LavalandFauna # Corvax-Wega-Lavaland
   - IcemoonFauna # Corvax-Wega-Lavaland
+  - Ninja # Corvax-Wega-Ninja
 
 - type: npcFaction
   id: Mouse
@@ -38,6 +39,7 @@
   - PetsNT
   - AllHostile
   - Wizard
+  - Ninja # Corvax-Wega-Ninja
 
 - type: npcFaction
   id: Passive
@@ -53,6 +55,7 @@
   - Xeno
   - AllHostile
   - Dragon
+  - Ninja # Corvax-Wega-Ninja
 
 - type: npcFaction
   id: SimpleHostile
@@ -73,6 +76,7 @@
   - BloodCult # Corvax-Wega-Blood-Cult
   - LavalandFauna # Corvax-Wega-Lavaland
   - IcemoonFauna # Corvax-Wega-Lavaland
+  - Ninja # Corvax-Wega-Ninja
 
 - type: npcFaction
   id: SimpleNeutral
@@ -93,6 +97,7 @@
   - BloodCult # Corvax-Wega-Blood-Cult
   - LavalandFauna # Corvax-Wega-Lavaland
   - IcemoonFauna # Corvax-Wega-Lavaland
+  - Ninja # Corvax-Wega-Ninja
 
 - type: npcFaction
   id: Xeno
@@ -111,6 +116,7 @@
   - BloodCult # Corvax-Wega-Blood-Cult
   - LavalandFauna # Corvax-Wega-Lavaland
   - IcemoonFauna # Corvax-Wega-Lavaland
+  - Ninja # Corvax-Wega-Ninja
 
 - type: npcFaction
   id: Zombie
@@ -130,6 +136,7 @@
   - BloodCult # Corvax-Wega-Blood-Cult
   - LavalandFauna # Corvax-Wega-Lavaland
   - IcemoonFauna # Corvax-Wega-Lavaland
+  - Ninja # Corvax-Wega-Ninja
 
 - type: npcFaction
   id: Revolutionary
@@ -145,6 +152,7 @@
   - BloodCult # Corvax-Wega-Blood-Cult
   - LavalandFauna # Corvax-Wega-Lavaland
   - IcemoonFauna # Corvax-Wega-Lavaland
+  - Ninja # Corvax-Wega-Ninja
 
 - type: npcFaction
   id: AllHostile
@@ -166,6 +174,7 @@
   - BloodCult # Corvax-Wega-Blood-Cult
   - LavalandFauna # Corvax-Wega-Lavaland
   - IcemoonFauna # Corvax-Wega-Lavaland
+  - Ninja # Corvax-Wega-Ninja
 
 - type: npcFaction
   id: Wizard
@@ -187,6 +196,7 @@
   - BloodCult # Corvax-Wega-Blood-Cult
   - LavalandFauna # Corvax-Wega-Lavaland
   - IcemoonFauna # Corvax-Wega-Lavaland
+  - Ninja # Corvax-Wega-Ninja
 
 - type: npcFaction
   id: Xenoborg
@@ -199,7 +209,7 @@
   - Wizard
   - Vampire # Corvax-Wega-Vampire
   - BloodCult # Corvax-Wega-Blood-Cult
-
+  - Ninja # Corvax-Wega-Ninja
   - Xeno # rivalry
 
   # cause they are hostile to them

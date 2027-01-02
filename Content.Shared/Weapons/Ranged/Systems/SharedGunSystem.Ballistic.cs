@@ -12,6 +12,7 @@ using Content.Shared.Mind.Components; //Corvax-Wega-Add
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
 using Robust.Shared.Serialization;
+using Robust.Shared.Player; //Corvax-Wega-Add
 
 namespace Content.Shared.Weapons.Ranged.Systems;
 
@@ -20,6 +21,7 @@ public abstract partial class SharedGunSystem
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedStackSystem _stack = null!;
+    [Dependency] private ISharedPlayerManager _playerManager = default!; //Corvax-Wega-Add
 
     [MustCallBase]
     protected virtual void InitializeBallistic()
@@ -467,9 +469,9 @@ public abstract partial class SharedGunSystem
             break;
         }
 
-        if (user.HasValue)
+        if (user.HasValue && (_netManager.IsServer || user == _playerManager.LocalEntity))
             Audio.PlayPredicted(entity.Comp2.RechargeSound, entity, user);
-        else if (_netManager.IsServer)
+        else if (!user.HasValue && _netManager.IsServer)
             Audio.PlayPvs(entity.Comp2.RechargeSound, entity);
         //Corvax-Wega-Edit-End
 

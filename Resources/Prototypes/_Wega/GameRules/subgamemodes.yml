@@ -68,3 +68,129 @@
         max: 4
   - type: DynamicRuleCost
     cost: 75
+
+#region Ninja
+- type: entity
+  parent: BaseGameRule
+  id: SubNinja
+  components:
+  - type: GameRule
+    minPlayers: 40
+  - type: LoadMapRule
+    mapPath: /Maps/_Wega/Nonstations/ninja_planet.yml
+  - type: RuleGrids
+  - type: AntagLoadProfileRule
+  - type: AntagObjectives
+    objectives:
+    - CollectBloodObjective
+    - NinjaSurviveObjective
+  - type: AntagRandomObjectives
+    maxDifficulty: 12
+    sets:
+    - groups: NinjaSpawnSets1
+      prob: 0.75
+      maxPicks: 1
+    - groups: NinjaSpawnSets2
+      maxPicks: 1
+    - groups: NinjaSpawnSets4
+      maxPicks: 1
+    - groups: NinjaStealSets
+      maxPicks: 1
+  - type: NinjaDelayedObjectives
+    sets:
+    - groups: NinjaHackerKillSets
+      maxPicks: 1
+  - type: AntagSelection
+    selectionTime: PrePlayerSpawn
+    agentName: ninja-round-end-agent-name
+    antags:
+    - !type:FixedAntagCount
+      proto: SpaceNinjaRoundstart
+      playerRatio: 1
+
+- type: entity
+  parent: SubNinja
+  id: SubNinjaOptional
+  components:
+  - type: GameRule
+    cancelPresetOnTooFewPlayers: false
+
+- type: entity
+  parent: BaseGameRule
+  id: SubNinjaDefender
+  components:
+  - type: GameRule
+    minPlayers: 40
+  - type: LoadMapRule
+    mapPath: /Maps/_Wega/Nonstations/ninja_planet.yml
+  - type: RuleGrids
+  - type: AntagLoadProfileRule
+  - type: AntagObjectives
+    objectives:
+    - NinjaSurviveObjective
+  - type: AntagRandomObjectives
+    maxDifficulty: 7
+    sets:
+    - groups: NinjaSpawnSets1
+      prob: 0.5
+      maxPicks: 1
+    - groups: NinjaStealSets
+      maxPicks: 2
+  - type: NinjaDelayedObjectives
+    fixedObjectives:
+    - NinjaProtectObjective
+    - NinjaFrameObjective
+    - NinjaIntimidateObjective
+  - type: AntagSelection
+    selectionTime: PrePlayerSpawn
+    agentName: ninja-round-end-agent-name
+    antags:
+    - !type:FixedAntagCount
+      proto: SpaceNinjaRoundstart
+      playerRatio: 1
+
+- type: entity
+  parent: BaseGameRule
+  id: SubNinjaExtraVampire
+  components:
+  - type: GameRule
+    minPlayers: 1
+    cancelPresetOnTooFewPlayers: false
+  - type: VampireRule
+  - type: AntagObjectives
+    objectives:
+    - VampireBloodObjectiveBase
+    - EscapeVampirefShuttleObjective
+  - type: AntagRandomObjectives
+    sets:
+    - groups: VampireObjectiveGroups
+      maxPicks: 2
+    maxDifficulty: 5
+  - type: AntagSelection
+    agentName: vampire-round-end-name
+    lateJoinAdditional: true
+    antags:
+    - !type:FixedAntagCount
+      proto: Vampire
+      playerRatio: 1
+
+- type: entity
+  parent: BaseGameRule
+  id: SubNinjaExtraTraitor
+  components:
+  - type: GameRule
+    minPlayers: 1
+    cancelPresetOnTooFewPlayers: false
+  - type: TraitorRule
+  - type: AntagRandomObjectives
+    sets:
+    - groups: TraitorObjectiveGroups
+    maxDifficulty: 5
+  - type: AntagSelection
+    agentName: traitor-round-end-agent-name
+    lateJoinAdditional: true
+    antags:
+    - !type:FixedAntagCount
+      proto: Traitor
+      playerRatio: 1
+#endregion

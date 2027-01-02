@@ -144,6 +144,19 @@
   components:
   - type: Sprite
     sprite: Objects/Weapons/Melee/energykatana.rsi
+  # Corvax-Wega-Ninja-start
+    layers:
+    - state: icon-green
+      map: ["enum.NinjaColorLayer.KatanaBase"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.NinjaColorVisuals.KatanaColor:
+        enum.NinjaColorLayer.KatanaBase:
+          0: {state: icon-red}
+          1: {state: icon-blue}
+          2: {state: icon-green}
+  # Corvax-Wega-Ninja-end
   - type: MeleeWeapon
     wideAnimationRotation: -60
     damage:
@@ -155,17 +168,30 @@
       sprite: Objects/Weapons/Melee/energykatana_storage_64x.rsi #Done in 64x64 because it looks way too puny in 32x32
     shape:
     - 0,0,0,3
+    heldPrefix: green # Corvax-Wega-Ninja
+  - type: EnergyKatana # Corvax-Wega-Ninja
   - type: BindItemOnEquip
-  - type: ActionGrant
-    actions:
-    - ActionEnergyKatanaDash
-  - type: ItemActionGrant
+  # Corvax-Wega-Ninja-start
+  # - type: ActionGrant
+  #   actions:
+  #   - ActionEnergyKatanaDash
+  # - type: ItemActionGrant
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/_Wega/Effects/katana-unsheath.ogg
+  - type: LimitedCharges
+    maxCharges: 3
+  - type: AutoRecharge
+    rechargeDuration: 20
+  # Corvax-Wega-Ninja-end
   - type: Clothing
     sprite: Objects/Weapons/Melee/energykatana.rsi
+    equippedState: equipped-BELT-green # Corvax-Wega-Ninja
     slots:
     - Back
     - Belt
   - type: Reflect
+    reflectProb: 0.1 # Corvax-Wega-Ninja
     slotFlags:
     - NONE
   # Corvax-Wega-Start

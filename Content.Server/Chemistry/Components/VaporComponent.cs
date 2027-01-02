@@ -1,4 +1,6 @@
 using Robust.Shared.Map;
+using System.Collections.Generic; // Corvax-Wega-Medstuff
+using Robust.Shared.GameObjects; // Corvax-Wega-Medstuff
 
 namespace Content.Server.Chemistry.Components
 {
@@ -31,5 +33,14 @@ namespace Content.Server.Chemistry.Components
 
         [DataField]
         public bool Active;
+
+        // Corvax-Wega-Medstuff-Start
+        /// <summary>
+        /// Entities that have already received reagent during this spray.
+        /// Shared between all vapor clouds of one spray.
+        /// </summary>
+        [ViewVariables]
+        public HashSet<EntityUid> ReactedEntities = new();
+        // Corvax-Wega-Medstuff-End
     }
 }

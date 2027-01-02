@@ -67,7 +67,8 @@ public sealed partial class ChatSystem
     /// </summary>
     private void SendInVoiceRange(ChatChannel channel, string message, string wrappedMessage, EntityUid source, ChatTransmitRange range, NetUserId? author = null)
     {
-        foreach (var (session, data) in GetRecipients(source, VoiceRange))
+        var forEmotes = channel == ChatChannel.Emotes;  // Corvax-Wega-SoundInsolation
+        foreach (var (session, data) in GetRecipients(source, VoiceRange, forEmotes: forEmotes))  // Corvax-Wega-SoundInsolation-Edit
         {
             var entRange = MessageRangeCheck(session, data, range);
             if (entRange == MessageRangeCheckResult.Disallowed)
@@ -200,7 +201,8 @@ public sealed partial class ChatSystem
     /// <summary>
     ///     Returns list of players and ranges for all players withing some range. Also returns observers with a range of -1.
     /// </summary>
-    private Dictionary<ICommonSession, ICChatRecipientData> GetRecipients(EntityUid source, float voiceGetRange, bool ignoreInsulation = false) // Corvax-Wega-SoundInsolation-Edit
+    private Dictionary<ICommonSession, ICChatRecipientData> GetRecipients(EntityUid source, float voiceGetRange,
+        bool ignoreInsulation = false, bool forEmotes = false) // Corvax-Wega-SoundInsolation-Edit
     {
         // TODO proper speech occlusion
 
@@ -226,7 +228,7 @@ public sealed partial class ChatSystem
             var insulation = 0f;
             if (!observer && !ignoreInsulation)
             {
-                insulation = _soundInsulation.GetSoundInsulation(source, playerEntity);
+                insulation = _soundInsulation.GetSoundInsulation(source, playerEntity, forEmotes);
                 if (insulation >= 0.95f)
                     continue;
             }

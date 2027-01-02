@@ -1,3 +1,38 @@
+# For BM Webbing
+- type: loadoutEffectGroup
+  id: BrigmedicWebbingRequirement
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobBrigmedic
+      time: 20h
+
+# For Cargo Jumpsuit
+- type: loadoutEffectGroup
+  id: BrigmedicCargoJumpsuitRequirement
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobBrigmedic
+      time: 25h
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:DepartmentTimeRequirement
+      department: Cargo
+      time: 25h
+
+# For MedSecVisor
+- type: loadoutEffectGroup
+  id: BrigmedicMedSecVisorRequirement
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobBrigmedic
+      time: 100h
+
 # Jumpsuit
 - type: loadout
   id: BrigmedicJumpsuit
@@ -10,6 +45,14 @@
   equipment:
     jumpsuit: ClothingUniformJumpskirtBrigmedic
   groupBy: "wegaJJ"
+
+- type: loadout
+  id: BrigmedicJumpsuitCargo
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: BrigmedicCargoJumpsuitRequirement
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitBrigmedicCargo
 
 # Head
 - type: loadout
@@ -58,3 +101,31 @@
   id: BrigmedicOuterClothingVest
   equipment:
     outerClothing: ClothingOuterVestSecurityMedic
+
+# Belt
+- type: loadout
+  id: BrigmedicBeltAlt
+  equipment:
+    belt: ClothingBeltBrigmedicFilled
+
+- type: loadout
+  id: BrigmedicWebbing
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: BrigmedicWebbingRequirement
+  equipment:
+    belt: ClothingBeltBrigmedicWebbingFilled
+
+# Eyes
+- type: loadout
+  id: BrigmedicEyesMedSec
+  equipment:
+    eyes: ClothingEyesGlassesMedSecSunglasses
+
+- type: loadout
+  id: BrigmedicEyesMedSecAlt
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: BrigmedicMedSecVisorRequirement
+  equipment:
+    eyes: ClothingEyesHudMedSecAlt

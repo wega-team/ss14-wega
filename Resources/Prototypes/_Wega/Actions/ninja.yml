@@ -1,0 +1,245 @@
+- type: entity
+  parent: BaseAction
+  id: ActionToggleSpiritForm
+  name: Spirit Form
+  description: "Makes your body more ghostly, allowing you to walk through walls. Drains 6% of max charge per second. Unfortunate if the energy runs out in a closed room, isn't it? Cooldown: 25 seconds."
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    priority: -15
+  - type: Sprite
+    sprite: _Wega/Actions/ninja.rsi
+    layers:
+    - state: ninja_spirit_form
+  - type: InstantAction
+    event: !type:ToggleSpiritFormEvent {}
+  - type: ActionBackground
+    background: { sprite: _Wega/Actions/ninja.rsi, state: background_green }
+    backgroundActive: { sprite: _Wega/Actions/ninja.rsi, state: background_green_active }
+
+- type: entity
+  parent: BaseAction
+  id: ActionNinjaSmokeScreen
+  name: Smoke Screen
+  description: "Deploy a volumetric smoke screen to cover your escape. Costs 95 charge. Cooldown: 10 seconds. Lasts 6 seconds."
+  components:
+  - type: Action
+    useDelay: 10
+    itemIconStyle: NoItem
+    priority: -16
+  - type: Sprite
+    sprite: _Wega/Actions/ninja.rsi
+    layers:
+    - state: smoke
+  - type: InstantAction
+    event: !type:NinjaSmokeScreenEvent {}
+  - type: ActionBackground
+    background: { sprite: _Wega/Actions/ninja.rsi, state: background_green }
+    backgroundActive: { sprite: _Wega/Actions/ninja.rsi, state: background_green_active }
+
+- type: entity
+  parent: BaseAction
+  id: ActionChainKunai
+  name: Chain Kunai
+  description: "Get over here! Throws a chain kunai that pulls the target to you and knocks them down. Costs 20 charge. Cooldown: 5 seconds."
+  components:
+  - type: Action
+    useDelay: 5
+    itemIconStyle: NoItem
+    priority: -14
+  - type: Sprite
+    sprite: _Wega/Actions/ninja.rsi
+    layers:
+    - state: kunai
+  - type: TargetAction
+    checkCanAccess: false
+    range: 0
+  - type: WorldTargetAction
+    event: !type:ChainKunaiEvent {}
+  - type: ActionBackground
+    background: { sprite: _Wega/Actions/ninja.rsi, state: background_green }
+    backgroundActive: { sprite: _Wega/Actions/ninja.rsi, state: background_green_active }
+
+- type: entity
+  parent: BaseAction
+  id: ActionNinjaShuriken
+  name: Shuriken Volley
+  description: "Fire a volley of 3 shurikens toward a chosen spot. Each deals 5 shock and 15 stamina damage and flies through windows. Costs 30 charge. Cooldown: 1.5 seconds."
+  components:
+  - type: Action
+    useDelay: 1.5
+    itemIconStyle: NoItem
+    priority: -13
+  - type: Sprite
+    sprite: _Wega/Actions/ninja.rsi
+    layers:
+    - state: shuriken
+  - type: TargetAction
+    checkCanAccess: false
+    range: 0
+  - type: WorldTargetAction
+    event: !type:NinjaShurikenThrowEvent {}
+  - type: ActionBackground
+    background: { sprite: _Wega/Actions/ninja.rsi, state: background_green }
+    backgroundActive: { sprite: _Wega/Actions/ninja.rsi, state: background_green_active }
+
+- type: entity
+  parent: BaseAction
+  id: ActionNinjaEnergyClones
+  name: Energy Clones
+  description: "Expend suit power to summon two energy duplicates that hunt down enemies, prioritizing mind-shielded targets. Clones have 50 HP, deal 25 damage and last 20 seconds. Cost: 300 charge. Cooldown: 25 seconds."
+  components:
+  - type: Action
+    useDelay: 25
+    itemIconStyle: NoItem
+    priority: -17
+  - type: Sprite
+    sprite: _Wega/Actions/ninja.rsi
+    layers:
+    - state: ninja_clones
+  - type: InstantAction
+    event: !type:NinjaEnergyClonesEvent {}
+  - type: ActionBackground
+    background: { sprite: _Wega/Actions/ninja.rsi, state: background_green }
+    backgroundActive: { sprite: _Wega/Actions/ninja.rsi, state: background_green_active }
+
+- type: entity
+  parent: BaseAction
+  id: ActionNinjaAdrenalineBurst
+  name: Adrenaline Burst
+  description: "Consume 15 units of uranium from the suit's fuel tank to flood your bloodstream with 10u hyperzine and 5u uranium. Insert uranium sheets directly into the suit to refuel. Cooldown: 10 seconds."
+  components:
+  - type: Action
+    useDelay: 10
+    itemIconStyle: NoItem
+    priority: -19
+  - type: Sprite
+    sprite: _Wega/Actions/ninja.rsi
+    layers:
+    - state: adrenal
+  - type: InstantAction
+    event: !type:NinjaAdrenalineBurstEvent {}
+  - type: ActionBackground
+    background: { sprite: _Wega/Actions/ninja.rsi, state: background_green }
+    backgroundActive: { sprite: _Wega/Actions/ninja.rsi, state: background_green_active }
+
+- type: entity
+  parent: BaseAction
+  id: ActionNinjaHealingCocktail
+  name: Healing Cocktail
+  description: "Consume 15 units of uranium to inject 20u of Chiurizin — a powerful experimental reagent. Can restore lost limbs, heal bones and organs. WARNING: Chiurizin is slow to clear, expels other reagents, and overdoses at 30u. Overdose may be fatal. Cooldown: 15 seconds."
+  components:
+  - type: Action
+    useDelay: 15
+    itemIconStyle: NoItem
+    priority: -20
+  - type: Sprite
+    sprite: _Wega/Actions/ninja.rsi
+    layers:
+    - state: chem_injector
+  - type: InstantAction
+    event: !type:NinjaHealingCocktailEvent {}
+  - type: ActionBackground
+    background: { sprite: _Wega/Actions/ninja.rsi, state: background_green }
+    backgroundActive: { sprite: _Wega/Actions/ninja.rsi, state: background_green_active }
+
+- type: entity
+  parent: BaseMentalAction
+  id: ActionNinjaEmergencyTeleport
+  name: Emergency Teleport
+  description: "Blink to a random location within 4 meters. Can be used while unconscious. Cost: 150 charge. Cooldown: 10 seconds."
+  components:
+  - type: Action
+    useDelay: 10
+    itemIconStyle: NoItem
+    priority: -18
+  - type: Sprite
+    sprite: _Wega/Actions/ninja.rsi
+    layers:
+    - state: emergency_blink
+  - type: InstantAction
+    event: !type:NinjaEmergencyTeleportEvent {}
+  - type: ActionBackground
+    background: { sprite: _Wega/Actions/ninja.rsi, state: background_green }
+    backgroundActive: { sprite: _Wega/Actions/ninja.rsi, state: background_green_active }
+
+- type: entity
+  parent: BaseAction
+  id: ActionNinjaEnergyNet
+  name: Energy Net
+  description: "Ensnare a target in an energy net, preventing them from moving. The net is durable but can be broken by any melee hit. Destroys itself after 20 seconds. Costs 200 charge. Cooldown: 20 seconds."
+  components:
+  - type: Action
+    useDelay: 20
+    itemIconStyle: NoItem
+    priority: -15
+  - type: Sprite
+    sprite: _Wega/Actions/ninja.rsi
+    layers:
+    - state: energynet
+  - type: TargetAction
+    checkCanAccess: false
+    range: 0
+  - type: WorldTargetAction
+    event: !type:NinjaEnergyNetEvent {}
+  - type: ActionBackground
+    background: { sprite: _Wega/Actions/ninja.rsi, state: background_green }
+    backgroundActive: { sprite: _Wega/Actions/ninja.rsi, state: background_green_active }
+
+- type: entity
+  parent: BaseAction
+  id: ActionNinjaGetChameleonScanner
+  name: Chameleon Scanner
+  description: "Spawns a biometric scanner. Scan a humanoid to copy their appearance, voice and name, and create a holographic ID card. Small passive drain while active."
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    priority: -15
+  - type: Sprite
+    sprite: _Wega/Actions/ninja.rsi
+    layers:
+    - state: chameleon
+  - type: InstantAction
+    event: !type:NinjaGetChameleonScannerEvent {}
+  - type: ActionBackground
+    background: { sprite: _Wega/Actions/ninja.rsi, state: background_green }
+    backgroundActive: { sprite: _Wega/Actions/ninja.rsi, state: background_green_active }
+
+- type: entity
+  parent: BaseAction
+  id: ActionNinjaAutoDust
+  name: Auto Dust
+  description: "Cycle auto-dust trigger: Disabled → On Death → On Critical. When triggered, turns you to ash."
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    priority: -23
+  - type: Sprite
+    sprite: _Wega/Actions/ninja.rsi
+    layers:
+    - state: dust
+  - type: InstantAction
+    event: !type:ToggleAutoDustEvent {}
+  - type: ActionBackground
+    background: { sprite: _Wega/Actions/ninja.rsi, state: background_green }
+    backgroundActive: { sprite: _Wega/Actions/ninja.rsi, state: background_green_active }
+
+- type: entity
+  parent: BaseAction
+  id: ActionNinjaCaltrop
+  name: Electro-Caltrop
+  description: "Deploy 3 electrified caltrop traps in a row behind you. Anyone who steps on them takes 10 piercing damage and is knocked down for 2 seconds. The ninja who deployed them is immune. Cost: 100 charge. Cooldown: 5 seconds. Traps last 10 seconds."
+  components:
+  - type: Action
+    useDelay: 5
+    itemIconStyle: NoItem
+    priority: -15
+  - type: Sprite
+    sprite: _Wega/Actions/ninja.rsi
+    layers:
+    - state: caltrop
+  - type: InstantAction
+    event: !type:NinjaCaltropEvent {}
+  - type: ActionBackground
+    background: { sprite: _Wega/Actions/ninja.rsi, state: background_green }
+    backgroundActive: { sprite: _Wega/Actions/ninja.rsi, state: background_green_active }

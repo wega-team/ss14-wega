@@ -72,3 +72,35 @@
   - type: PhysicalComposition
     materialComposition:
       Steel: 500
+
+- type: entity
+  id: BorgNinjaKatana
+  parent: BaseItem
+  name: ninja katana
+  description: A razor-sharp katana blade built for the ninja borg's appendage.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Melee/energykatana.rsi
+    layers:
+    - state: icon-green
+  - type: MeleeWeapon
+    attackRate: 1.0
+    damage:
+      types:
+        Slash: 25
+    animation: WeaponArcSlash
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Item
+    size: Normal
+    inhandVisuals:
+      left:
+      - state: green-inhand-left
+      right:
+      - state: green-inhand-right
+    sprite: Objects/Weapons/Melee/energykatana.rsi
+  - type: Unremoveable
+  - type: Tag
+    tags:
+    - Itemborg

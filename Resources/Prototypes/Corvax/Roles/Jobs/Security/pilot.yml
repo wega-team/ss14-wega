@@ -30,7 +30,7 @@
 - type: startingGear
   id: PilotGear
   equipment:
-    eyes: ClothingEyesGlassesSecurity
+    # eyes: ClothingEyesGlassesSecurity # Corvax-Wega-SB-Loadouts-Edit
     id: PilotPDA
     ears: ClothingHeadsetSecurity
     pocket1: WeaponPistolMk58

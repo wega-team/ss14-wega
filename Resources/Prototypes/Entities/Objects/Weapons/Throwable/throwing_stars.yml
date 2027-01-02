@@ -50,3 +50,4 @@
   # also limits the crew's use
   - type: TimedDespawn
     lifetime: 30
+  - type: NinjaShuriken # Corvax-Wega-Ninja

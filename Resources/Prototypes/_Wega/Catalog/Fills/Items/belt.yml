@@ -84,3 +84,43 @@
     containers:
       item:
       - WeaponNullRodERT
+
+# Brigmedic
+
+- type: entityTable
+  id: BeltBrigmedicEntityLable
+  table: !type:AllSelector
+    children:
+    - id: MedicatedSuture
+    - id: RegenerativeMesh
+    - id: Bloodpack
+    - id: ChemistryBottleBruizine
+    - id: ChemistryBottlePuncturase
+    - id: ChemistryBottleLacerinol
+    - id: ChemistryBottleDermaline
+    - id: ChemistryBottleDexalinPlus
+    - id: ChemistryBottleEpinephrine
+
+- type: entity
+  id: ClothingBeltBrigmedicFilled
+  name: brigmedic belt
+  description: The brigmedics explosion resistant medical belt, which has been through dozens of battles and shootouts. Not a single bottle will break!
+  parent: ClothingBeltBrigmedic
+  suffix: Filled
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: BeltBrigmedicEntityLable
+
+- type: entity
+  id: ClothingBeltBrigmedicWebbingFilled
+  name: brigmedic webbing
+  description: A medical explosion resistant utility vest with straps and a belt. Designed for experienced brigmedics.
+  parent: ClothingBeltBrigmedicWebbing
+  suffix: Filled
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: BeltBrigmedicEntityLable

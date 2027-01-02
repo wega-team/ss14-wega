@@ -16,11 +16,11 @@ public sealed partial class MiningConsoleBoundInterface : BoundUserInterface
 
         _window = this.CreateWindow<MiningConsoleWindow>();
 
-        _window.ToggleModePressed += () =>
-            SendMessage(new MiningConsoleToggleModeMessage());
+        _window.ModeChangePressed += mode =>
+            SendMessage(new MiningConsoleSetGlobalModeMessage(mode));
 
-        _window.ToggleActivationPressed += () =>
-            SendMessage(new MiningConsoleToggleActivationMessage());
+        _window.ActivationChangePressed += active =>
+            SendMessage(new MiningConsoleSetGlobalActivationMessage(active));
 
         _window.ToggleUpdateRequested += () =>
             SendMessage(new MiningConsoleToggleUpdateMessage());
@@ -33,6 +33,12 @@ public sealed partial class MiningConsoleBoundInterface : BoundUserInterface
 
         _window.ServerStageChangePressed += (serverUid, delta) =>
             SendMessage(new MiningConsoleChangeServerStageMessage(serverUid, delta));
+
+        _window.AllStagesChangePressed += (stage, delta) =>
+            SendMessage(new MiningConsoleChangeAllStagesMessage(stage, delta));
+
+        _window.ServerModeTogglePressed += uid =>
+            SendMessage(new MiningConsoleToggleServerModeMessage(uid));
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)

@@ -219,13 +219,6 @@ public sealed partial class SoundInsulationSystem : SharedSoundInsulationSystem
             return;
         }
 
-        if (HasComp<IgnoreSoundInsulationComponent>(listenerEnt))
-        {
-            component.Occlusion = 0f;
-            component.Volume = component.Params.Volume;
-            return;
-        }
-
         if (HasComp<DeafnessComponent>(listenerEnt))
         {
             component.Gain = 0f;
@@ -234,10 +227,39 @@ public sealed partial class SoundInsulationSystem : SharedSoundInsulationSystem
             return;
         }
 
+        var ignoreInsulation = HasComp<IgnoreSoundInsulationComponent>(listenerEnt);
         var trace = _rayTracer.Trace(entity, listenerEnt, xform.MapID);
 
-        // If the sound did not reach the listener, mute it completely
-        var insulation = trace.ReachedListener ? trace.TotalAbsorption : 1f;
+        float insulation;
+        float wallAbsorption;
+
+        if (ignoreInsulation)
+        {
+            // The listener ignores insulation: wall absorption is ignored, but distance attenuation still applies.
+            insulation = Math.Clamp(distance * SoundRayTracer.DistanceAbsorptionPerMeter, 0f, 1f);
+            wallAbsorption = 0f;
+        }
+        else if (!trace.ReachedListener)
+        {
+            // Sound never reached the listener through walls, mute it completely.
+            insulation = 1f;
+            wallAbsorption = 1f;
+        }
+        else
+        {
+            // TotalAbsorption mixes wall insulation and distance absorption.
+            // Occlusion (the low-pass filter) must only react to walls, so the
+            // distance part is removed before feeding it to Occlusion.
+            var pathLength = 0f;
+            foreach (var segment in trace.Path)
+            {
+                pathLength += Vector2.Distance(segment.Start, segment.End);
+            }
+
+            var distanceAbsorption = pathLength * SoundRayTracer.DistanceAbsorptionPerMeter;
+            insulation = trace.TotalAbsorption;
+            wallAbsorption = Math.Clamp(trace.TotalAbsorption - distanceAbsorption, 0f, 1f);
+        }
 
         if (insulation >= FullyMuffledThreshold)
         {
@@ -247,7 +269,14 @@ public sealed partial class SoundInsulationSystem : SharedSoundInsulationSystem
             return;
         }
 
-        component.Occlusion = MathF.Min(insulation * OcclusionMultiplier, MaxOcclusion);
+        if (ignoreInsulation)
+        {
+            component.Occlusion = 0f;
+        }
+        else
+        {
+            component.Occlusion = MathF.Min(wallAbsorption * OcclusionMultiplier, MaxOcclusion);
+        }
 
         var totalVolume = component.Params.Volume - insulation * MaxVolumeAttenuationDb;
 

@@ -36,7 +36,7 @@
 - type: startingGear
   id: SecurityOfficerGear
   equipment:
-    eyes: ClothingEyesGlassesSecurity
+    # eyes: ClothingEyesGlassesSecurity # Corvax-Wega-SB-Loadouts-Edit
     ears: ClothingHeadsetSecurity
     pocket1: WeaponPistolMk58
   storage:

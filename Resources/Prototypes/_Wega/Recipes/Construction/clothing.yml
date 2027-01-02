@@ -29,3 +29,19 @@
   targetNode: voiceMasc
   category: construction-category-clothing
   objectType: Item
+
+- type: construction
+  id: HudMedChem
+  graph: HudMedChem
+  startNode: start
+  targetNode: medchemHud
+  category: construction-category-clothing
+  objectType: Item
+
+- type: construction
+  id: GlassesMedChem
+  graph: GlassesMedChem
+  startNode: start
+  targetNode: medchemGlasses
+  category: construction-category-clothing
+  objectType: Item

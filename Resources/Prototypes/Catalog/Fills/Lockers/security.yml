@@ -167,6 +167,8 @@
     - id: PowerCellHigh
       amount: 2
     - id: SurgerykitFilled
+    - id: SyringeCaseBlack
+      amount: 2
     # Corvax-Wega-Brigmedic-end
 
 - type: entity

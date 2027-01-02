@@ -49,6 +49,26 @@ public sealed partial class SpaceNinjaComponent : Component
     [DataField]
     public EntProtoId SpiderChargeObjective = "SpiderChargeObjective";
 
+    // Corvax-Wega-Ninja-start
+    /// <summary>
+    /// Objective to complete after hacking the cargo order console.
+    /// </summary>
+    [DataField]
+    public EntProtoId CargoHackObjective = "CargoHackObjective";
+
+    /// <summary>
+    /// Objective to complete after stealing a borg.
+    /// </summary>
+    [DataField]
+    public EntProtoId StealBorgObjective = "StealBorgObjective";
+
+    /// <summary>
+    /// Objective to complete after hacking the AI upload console.
+    /// </summary>
+    [DataField]
+    public EntProtoId AiSabotageObjective = "AiSabotageObjective";
+    // Corvax-Wega-Ninja-end
+
     /// <summary>
     /// Alert to show for suit power.
     /// </summary>

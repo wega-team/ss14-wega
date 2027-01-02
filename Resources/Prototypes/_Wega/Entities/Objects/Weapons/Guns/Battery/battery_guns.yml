@@ -5,6 +5,9 @@
   description: "Standard officer 'Blue Shield' laser with mode selector. Has non-lethal fire options for suppressing threats and lethal fire for neutralization. Chrome finish and ergonomic grip ensure accuracy and reliability in critical situations."
   suffix: Pistol
   components:
+  - type: StealTarget
+    stealGroup:
+    - WeaponBlueLaserPistol
   - type: Sprite
     sprite: _Wega/Objects/Weapons/Guns/Battery/bluerantiquelasergun.rsi
     layers:

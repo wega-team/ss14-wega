@@ -12,3 +12,5 @@ ent-JetpackBlackSyndicate = джетпак
     .desc = { ent-JetpackBlack.desc }
 ent-JetpackBlackSyndicateFilled = джетпак
     .desc = { ent-JetpackBlack.desc }
+ent-JetpackNinjaBorg = джетпак борга-ниндзя
+    .desc = { ent-JetpackBlack.desc }

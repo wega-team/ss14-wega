@@ -129,7 +129,7 @@ public abstract partial class SharedVisualBodySystem : EntitySystem
 
     protected virtual void SetOrganAppearance(Entity<VisualOrganComponent> ent, PrototypeLayerData data, ProtoId<DisplacementDataPrototype>? displacement)
     {
-        ent.Comp.Data = data;
+        ent.Comp.Data = ClonePrototypeLayerData(data); // Corvax-Wega-Edit
         ent.Comp.Displacement = displacement;
         Dirty(ent);
     }

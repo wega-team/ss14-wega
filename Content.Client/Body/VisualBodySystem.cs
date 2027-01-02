@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Client.Clothing; // Corvax-Wega-Ninja
 using Content.Client.DisplacementMap;
 using Content.Shared.Body;
 using Content.Shared.CCVar;
@@ -104,6 +105,11 @@ public sealed partial class VisualBodySystem : SharedVisualBodySystem
 
     private void ApplyVisual(Entity<VisualOrganComponent> ent, EntityUid target)
     {
+        // Corvax-Wega-Ninja-start
+        if (HasComp<SuppressClothingVisualsComponent>(target))
+            return;
+        // Corvax-Wega-Ninja-end
+
         if (!_sprite.LayerMapTryGet(target, ent.Comp.Layer, out var index, true))
             return;
 
@@ -127,6 +133,11 @@ public sealed partial class VisualBodySystem : SharedVisualBodySystem
 
     private void RemoveVisual(Entity<VisualOrganComponent> ent, EntityUid target)
     {
+        // Corvax-Wega-Ninja-start
+        if (HasComp<SuppressClothingVisualsComponent>(target))
+            return;
+        // Corvax-Wega-Ninja-end
+
         if (!_sprite.LayerMapTryGet(target, ent.Comp.Layer, out var index, true))
             return;
 
@@ -228,6 +239,11 @@ public sealed partial class VisualBodySystem : SharedVisualBodySystem
     {
         if (!Resolve(target, ref target.Comp))
             return;
+
+        // Corvax-Wega-Ninja-start
+        if (HasComp<SuppressClothingVisualsComponent>(target.Owner))
+            return;
+        // Corvax-Wega-Ninja-end
 
         var applied = new List<Marking>();
         foreach (var marking in AllMarkings(ent))
@@ -401,6 +417,11 @@ public sealed partial class VisualBodySystem : SharedVisualBodySystem
     {
         if (!Resolve(target, ref target.Comp))
             return;
+
+        // Corvax-Wega-Ninja-start
+        if (HasComp<SuppressClothingVisualsComponent>(target.Owner))
+            return;
+        // Corvax-Wega-Ninja-end
 
         foreach (var marking in ent.Comp.AppliedMarkings)
         {

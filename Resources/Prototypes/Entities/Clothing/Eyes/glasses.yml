@@ -261,6 +261,7 @@
       tags:
       - PetWearable
       - WhitelistChameleon
+      - ChemGlasses # Corvax-Wega-MedStuff-Edit
 
 - type: entity
   parent: [ClothingEyesBase, BaseHighlyIllegalContraband]
@@ -270,9 +271,61 @@
   components:
   - type: Sprite
     sprite: Clothing/Eyes/Glasses/ninjavisor.rsi
+    # Corvax-Wega-Ninja-start
+    layers:
+    - state: base
+    - state: icon-light
+      map: [ "light", "enum.ToggleableVisuals.Color" ]
+      shader: unshaded
+      color: "#00FF33"
+    # Corvax-Wega-Ninja-end
   - type: Clothing
     sprite: Clothing/Eyes/Glasses/ninjavisor.rsi
-  - type: FlashImmunity
+  # Corvax-Wega-Ninja-start
+  - type: ToggleableVisuals
+    spriteLayer: "light"
+    clothingVisuals:
+      eyes:
+      - state: equipped-EYES
+      - state: visor-unshaded
+        map: [ "enum.ToggleableVisuals.Color" ]
+        shader: unshaded
+      eyes-arachnid:
+      - state: equipped-EYES-arachnid
+      - state: visor-unshaded-arachnid
+        map: [ "enum.ToggleableVisuals.Color" ]
+        shader: unshaded
+    inhandVisuals:
+      left:
+      - state: inhand-left-light
+        map: [ "enum.ToggleableVisuals.Color" ]
+      right:
+      - state: inhand-right-light
+        map: [ "enum.ToggleableVisuals.Color" ]
+  - type: ModeHudSwitcher
+    modes:
+    - name: ninja-visor-mode-flash
+      components:
+      - type: FlashImmunity
+    - name: ninja-visor-mode-nightvision
+      components:
+      - type: ClothingNightVision
+        enabled: true
+        autoAddToggleAction: false
+        tint: "#00FF33"
+    - name: ninja-visor-mode-thermal
+      components:
+      - type: ThermalVision
+        enabled: true
+        autoAddToggleAction: false
+  - type: NinjaVisor
+  - type: ItemToggle
+    soundActivate: /Audio/_Wega/Items/activate.ogg
+    soundDeactivate: /Audio/_Wega/Items/deactivate.ogg
+    onUse: false
+    onActivate: false
+  - type: Appearance
+  # Corvax-Wega-Ninja-end
 
 - type: entity
   parent: [ClothingEyesSunglassesBase, ShowSecurityIcons, BaseSecurityContraband]

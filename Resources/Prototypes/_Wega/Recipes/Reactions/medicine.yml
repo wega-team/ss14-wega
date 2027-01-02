@@ -34,3 +34,33 @@
   products:
     Formaldehyde: 5
     Toxin: 3
+
+- type: reaction
+  id: BloodPowder
+  minTemp: 300
+  reactants:
+    Bicaridine:
+      amount: 2
+    Hydroxide:
+      amount: 2
+    TranexamicAcid:
+      amount: 1
+    SulfuricAcid:
+      amount: 1
+  products:
+    BloodPowder: 3
+
+- type: reaction
+  id: Sulfadiazine
+  minTemp: 370
+  reactants:
+    Dermaline:
+      amount: 2
+    Kelotane:
+      amount: 2
+    Silver:
+      amount: 1
+    Sugar:
+      amount: 1
+  products:
+    Sulfadiazine: 3

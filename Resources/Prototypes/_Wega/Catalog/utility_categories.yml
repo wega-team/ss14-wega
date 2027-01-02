@@ -1,6 +1,7 @@
 - type: utilityVendorCategory
   id: UtilityBasic
   name: utility-vendor-category-basic
+  icon: { entity: RadioHandheld }
   priority: 1
   inventory:
     Flare: 50
@@ -15,6 +16,7 @@
 - type: utilityVendorCategory
   id: UtilityGear
   name: utility-vendor-category-gear
+  icon: { entity: ClothingBeltSecondSalvageWebbing }
   priority: 2
   inventory:
     MineralScanner: 800
@@ -35,6 +37,7 @@
 - type: utilityVendorCategory
   id: UtilityConsumables
   name: utility-vendor-category-consumables
+  icon: { entity: Fulton }
   priority: 3
   inventory:
     HandheldBeacon: 20
@@ -55,6 +58,7 @@
 - type: utilityVendorCategory
   id: UtilityDiggingTools
   name: utility-vendor-category-digging
+  icon: { entity: Pickaxe }
   priority: 4
   inventory:
     Pickaxe: 100
@@ -75,6 +79,7 @@
 - type: utilityVendorCategory
   id: UtilityMisc
   name: utility-vendor-category-misc
+  icon: { entity: Soap }
   priority: 12
   inventory:
     SpaceCash1000: 2000

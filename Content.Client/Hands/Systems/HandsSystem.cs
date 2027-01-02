@@ -298,7 +298,10 @@ namespace Content.Client.Hands.Systems
             {
                 foreach (var key in revealedLayers)
                 {
-                    _sprite.RemoveLayer((ent, sprite), key);
+                    // Corvax-Wega-Ninja-Edit-start
+                    if (_sprite.LayerMapTryGet((ent, sprite), key, out _, false))
+                        _sprite.RemoveLayer((ent, sprite), key);
+                    // Corvax-Wega-Ninja-Edit-end
                 }
 
                 revealedLayers.Clear();

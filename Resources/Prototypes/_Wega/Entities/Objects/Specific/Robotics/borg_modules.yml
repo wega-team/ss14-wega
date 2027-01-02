@@ -29,6 +29,34 @@
       - state: base-stripes-inhand-right
 
 - type: entity
+  id: BaseBorgModuleNinja
+  parent: BaseBorgModule
+  abstract: true
+  components:
+  - type: Tag
+    tags:
+    - BorgModuleNinja
+  - type: BorgModule
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: base-icon-inhand-left
+        color: "#2d2d2d"
+      - state: base-module-inhand-left
+        color: "#1a1a1a"
+      - state: base-part-inhand-left
+      - state: base-stripes-inhand-left
+        color: "#66cc66"
+      right:
+      - state: base-icon-inhand-right
+        color: "#2d2d2d"
+      - state: base-module-inhand-right
+        color: "#1a1a1a"
+      - state: base-part-inhand-right
+      - state: base-stripes-inhand-right
+        color: "#66cc66"
+
+- type: entity
   id: BaseBorgModuleSyndicateMedical
   parent: BaseBorgModule
   abstract: true
@@ -742,8 +770,6 @@
     - item: BorgTrashBag
   - type: BorgModuleIcon
     icon: { sprite: _Wega/Interface/Actions/actions_borg.rsi, state: cleaning-module }
-
-# Servive Module
 
 # Servive Module
 - type: entity
@@ -2117,3 +2143,96 @@
     interfaces:
       enum.ItemSelectorUiKey.Key:
         type: ItemSelectorBoundUserInterface
+
+- type: entity
+  id: BorgModuleNinjaPinpointer
+  parent: [BaseBorgModuleNinja, BaseProviderBorgModule]
+  name: ninja pinpointer module
+  description: Provides a pinpointer locked onto the ninja master's signal.
+  components:
+  - type: Sprite
+    sprite: _Wega/Objects/Specific/Robotics/borgmodule.rsi
+    layers:
+    - state: generic
+    - state: icon-w
+  - type: ItemBorgModule
+    hands:
+    - item: PinpointerNinja
+  - type: BorgModuleIcon
+    icon: { sprite: Objects/Devices/pinpointer.rsi, state: pinpointer }
+
+- type: entity
+  id: BorgModuleNinjaKatana
+  parent: [BaseBorgModuleNinja, BaseProviderBorgModule]
+  name: ninja katana module
+  description: A retractable katana blade that deals 25 slashing damage per strike.
+  components:
+  - type: Sprite
+    sprite: _Wega/Objects/Specific/Robotics/borgmodule.rsi
+    layers:
+    - state: generic
+    - state: icon-fight-common
+  - type: ItemBorgModule
+    hands:
+    - item: BorgNinjaKatana
+      hand:
+        emptyLabel: borg-slot-katana-empty
+        emptyRepresentative: BorgNinjaKatana
+        whitelist:
+          tags:
+          - Itemborg
+  - type: BorgModuleIcon
+    icon: { sprite: Objects/Weapons/Melee/energykatana.rsi, state: icon-green }
+
+- type: entity
+  id: BorgModuleNinjaShurikenLauncher
+  parent: [BaseBorgModuleNinja, BaseProviderBorgModule]
+  name: shuriken launcher module
+  description: Grants the borg a wrist-mounted shuriken launcher. Holds 9 shurikens and recharges one every 2 seconds.
+  components:
+  - type: Sprite
+    sprite: _Wega/Objects/Specific/Robotics/borgmodule.rsi
+    layers:
+    - state: generic
+    - state: icon-fight-common
+  - type: ItemBorgModule
+    hands:
+    - item: WeaponNinjaBorgShurikenLauncher
+  - type: BorgModuleIcon
+    icon: { sprite: Objects/Weapons/Throwable/throwing_star.rsi, state: icon }
+
+- type: entity
+  id: BorgModuleNinjaChameleon
+  parent: BaseBorgModuleNinja
+  name: chameleon module
+  description: Allows the ninja borg to toggle its appearance to look like an ordinary service borg.
+  components:
+  - type: Sprite
+    sprite: _Wega/Objects/Specific/Robotics/borgmodule.rsi
+    layers:
+    - state: generic
+    - state: icon-dis
+  - type: ComponentBorgModule
+    components:
+    - type: NinjaBorgChameleon
+  - type: BorgModuleIcon
+    icon:
+      sprite: _Wega/Actions/ninja.rsi
+      state: chameleon
+
+- type: entity
+  id: BorgModuleNinjaJetpack
+  parent: [BaseBorgModuleNinja, BaseProviderBorgModule]
+  name: jetpack module
+  description: Grants the ninja borg a personal jetpack for zero-gravity movement.
+  components:
+  - type: Sprite
+    sprite: _Wega/Objects/Specific/Robotics/borgmodule.rsi
+    layers:
+    - state: generic
+    - state: icon-speed
+  - type: ItemBorgModule
+    hands:
+    - item: JetpackNinjaBorg
+  - type: BorgModuleIcon
+    icon: { sprite: Objects/Tanks/Jetpacks/black.rsi, state: icon }

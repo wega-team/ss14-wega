@@ -16,6 +16,9 @@ public sealed partial class StructuralEnzymesPrototype : IPrototype
     [DataField("addComponent")]
     public ComponentRegistry? AddComponent { get; private set; } = default!;
 
+    [DataField("permanentEffects")]
+    public HashSet<EntProtoId>? PermanentStatusEffects { get; set; }
+
     [DataField("costInstability")]
     public int CostInstability { get; set; } = 0;
 

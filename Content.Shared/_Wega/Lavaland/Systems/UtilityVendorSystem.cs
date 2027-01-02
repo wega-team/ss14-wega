@@ -15,8 +15,6 @@ public sealed partial class UtilityVendorSystem : EntitySystem
 
     public override void Initialize()
     {
-        base.Initialize();
-
         SubscribeLocalEvent<UtilityVendorComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<UtilityVendorComponent, BoundUIOpenedEvent>(UpdateUiState);
         SubscribeLocalEvent<UtilityVendorComponent, EntInsertedIntoContainerMessage>(UpdateUiState);
@@ -48,28 +46,28 @@ public sealed partial class UtilityVendorSystem : EntitySystem
 
     private void OnPurchaseMessage(EntityUid uid, UtilityVendorComponent component, UtilityVendorPurchaseMessage args)
     {
-        TryPurchaseItem(uid, args.ItemId, component);
+        TryPurchaseItem((uid, component), args.ItemId);
     }
 
-    public bool TryPurchaseItem(EntityUid uid, string itemId, UtilityVendorComponent? component = null)
+    private bool TryPurchaseItem(Entity<UtilityVendorComponent?> ent, string itemId)
     {
-        if (!Resolve(uid, ref component))
+        if (!Resolve(ent.Owner, ref ent.Comp))
             return false;
 
-        if (component.CardSlot.Item is not { } card || !TryComp<PointsCardComponent>(card, out var pointsCard))
+        if (ent.Comp.CardSlot.Item is not { } card || !TryComp<PointsCardComponent>(card, out var pointsCard))
             return false;
 
-        var price = FindItemPrice(itemId, component);
+        var price = FindItemPrice(itemId, ent.Comp);
         if (price == null || pointsCard.Points < price)
             return false;
 
         pointsCard.Points -= price.Value;
         Dirty(card, pointsCard);
 
-        UpdateUI(uid, component);
+        UpdateUI(ent.Owner, ent.Comp);
 
-        Spawn(itemId, Transform(uid).Coordinates);
-        _audio.PlayPvs(component.SoundVend, uid);
+        SpawnAtPosition(itemId, Transform(ent).Coordinates);
+        _audio.PlayPvs(ent.Comp.SoundVend, ent.Owner);
 
         return true;
     }
@@ -84,6 +82,7 @@ public sealed partial class UtilityVendorSystem : EntitySystem
             if (category.InventoryTemplate.TryGetValue(itemId, out var price))
                 return price;
         }
+
         return null;
     }
 
@@ -103,6 +102,7 @@ public sealed partial class UtilityVendorSystem : EntitySystem
                 category.ID,
                 category.Name,
                 category.Priority,
+                category.Icon,
                 category.InventoryTemplate
             ));
         }

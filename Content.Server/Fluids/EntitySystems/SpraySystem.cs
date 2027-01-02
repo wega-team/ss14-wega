@@ -128,7 +128,7 @@ public sealed partial class SpraySystem : SharedSpraySystem
             return;
         }
 
-        var selfAmount = entity.Comp.TransferAmount / 2;
+        var selfAmount = entity.Comp.TransferAmount; // Corvax-Wega-Medstuff-Edit
         var selfSolution = _solutionContainer.SplitSolution(soln.Value, selfAmount);
 
         if (selfSolution.Volume <= FixedPoint2.Zero)
@@ -234,6 +234,8 @@ public sealed partial class SpraySystem : SharedSpraySystem
         var amount = Math.Max(Math.Min((solution.Volume / entity.Comp.TransferAmount).Int(), entity.Comp.VaporAmount), 1);
         var spread = entity.Comp.VaporSpread / amount;
 
+        var reactedEntities = new HashSet<EntityUid>(); // Corvax-Wega-Medstuff-Edit
+
         for (var i = 0; i < amount; i++)
         {
             var rotation = new Angle(diffAngle + Angle.FromDegrees(spread * i) -
@@ -262,7 +264,7 @@ public sealed partial class SpraySystem : SharedSpraySystem
             var impulseDirection = rotation.ToVec();
             var time = diffLength / entity.Comp.SprayVelocity;
 
-            _vapor.Start(vapor, vaporXform, impulseDirection * diffLength, entity.Comp.SprayVelocity, target, time, user);
+            _vapor.Start(vapor, vaporXform, impulseDirection * diffLength, entity.Comp.SprayVelocity, target,time, user, reactedEntities); // Corvax-Wega-Medstuff-Edit
 
             var thingGettingPushed = entity.Owner;
             if (_container.TryGetOuterContainer(entity, sprayerXform, out var container))

@@ -25,6 +25,11 @@ public sealed partial class VoucherSystem : EntitySystem
 
     private void OnInteractUsing(Entity<VoucherComponent> entity, ref InteractUsingEvent args)
     {
+        if (args.Handled)
+            return;
+
+        args.Handled = true;
+
         if (!TryComp<VoucherCardComponent>(args.Used, out var cardComp) || cardComp.CurrentKit == null)
         {
             _popup.PopupEntity(Loc.GetString("voucher-need-card"), args.User, args.User);
@@ -44,13 +49,13 @@ public sealed partial class VoucherSystem : EntitySystem
         foreach (var item in kit.Items)
         {
             for (var i = 0; i < item.Amount; i++)
-                Spawn(item.Id, coords);
+                PredictedSpawnAtPosition(item.Id, coords);
         }
 
         QueueDel(args.Used);
 
         _popup.PopupEntity(Loc.GetString("voucher-kit-activated", ("kitName", Loc.GetString(kit.Name))), args.User, args.User);
-        _audio.PlayPvs(entity.Comp.SoundVend, entity);
+        _audio.PlayPredicted(entity.Comp.SoundVend, entity, args.User);
     }
 
     private void OnCardActivate(EntityUid uid, VoucherCardComponent component, UseInHandEvent args)
@@ -65,6 +70,7 @@ public sealed partial class VoucherSystem : EntitySystem
     private void OnKitSelected(EntityUid uid, VoucherCardComponent component, VoucherKitSelectedMessage args)
     {
         component.CurrentKit = args.KitId;
+        Dirty(uid, component);
         _popup.PopupEntity(Loc.GetString("voucher-kit-selected", ("kitName", Loc.GetString(ProtoMan.Index(args.KitId).Name))), uid, uid);
     }
 

@@ -31,6 +31,7 @@
       ClothingUniformJumpsuitCasualGreen: 2
     contrabandInventory:
       ClothingUniformJumpsuitTacticool: 1
+      ClothingUniformJumpsuitTurtleneckTactick: 2 # Corvax-Wega-Add
   - name: vending-machine-category-jumpskirts
     icon: { entity: ClothingUniformJumpskirtColorGrey }
     startingInventory:
@@ -53,9 +54,20 @@
       ClothingUniformJumpskirtCasualGreen: 2
     contrabandInventory:
       ClothingUniformJumpskirtTacticool: 1
+  # Corvax-Wega-Start
+  - name: vending-machine-category-uniforms
+    icon: { entity: ClothingUniformRandomBraWega }
+    startingInventory:
+      ClothingUniformRandomBraWega: 8
+      JumpsuitSelector: 4
+      TopSelector: 15
+      OtherJumpsuitSelector: 4
+      TurtleneckSelector: 15
+  # Corvax-Wega-End
   - name: vending-machine-category-footwear
     icon: { entity: ClothingShoesColorBlack }
     startingInventory:
+      ShooseSelector: 8 # Corvax-Wega-Add
       ClothingShoesColorBlack: 8
       ClothingShoesColorBrown: 4
       ClothingShoesColorWhite: 3
@@ -68,6 +80,7 @@
   - name: vending-machine-category-headwear
     icon: { entity: ClothingHeadHatGreysoft }
     startingInventory:
+      HatSelector: 4 # Corvax-Wega-Add
       ClothingHeadHatBeret: 4
       ClothingHeadBandBlack: 2
       ClothingHeadBandBlue: 2
@@ -91,6 +104,12 @@
       ClothingHeadPropellerHat: 2
     contrabandInventory:
       ClothingHeadHatSolidHeadband: 2
+  # Corvax-Wega-Start
+  - name: vending-machine-category-scarves
+    icon: { entity: ClothingNeckScarfStripedRed }
+    startingInventory:
+      ScarfSelector: 10
+  # Corvax-Wega-End
   - name: vending-machine-category-eyewear
     icon: { entity: ClothingEyesGlasses }
     startingInventory:
@@ -99,6 +118,7 @@
   - name: vending-machine-category-gloves
     icon: { entity: ClothingHandsGlovesColorBlack }
     startingInventory:
+      GlovesSelector: 4 # Corvax-Wega-Add
       ClothingHandsGlovesColorBlack: 4
       ClothingHandsGlovesColorGray: 4
       ClothingHandsGlovesColorBrown: 2
@@ -113,6 +133,13 @@
       ClothingMaskNeckGaiter: 2
       ToyFigurinePassenger: 1
       ToyFigurineGreytider: 1
+  # Corvax-Wega-Start
+  - name: vending-machine-category-accessories
+    icon: { entity: ClothingNeckDarkGreyCloak }
+    startingInventory:
+      ClothingNeckDarkGreyCloak: 3
+      ClothingNeckGothicCloak: 3
+  # Corvax-Wega-End
   - name: vending-machine-category-bags
     icon: { entity: ClothingBackpack }
     startingInventory:

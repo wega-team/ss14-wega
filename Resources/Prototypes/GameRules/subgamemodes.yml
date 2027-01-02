@@ -36,7 +36,7 @@
   components:
   - type: ChangelingRule
   - type: GameRule
-    minPlayers: 20
+    minPlayers: 10 # Corvax-Wega-Edit
     delay:
       min: 240
       max: 420

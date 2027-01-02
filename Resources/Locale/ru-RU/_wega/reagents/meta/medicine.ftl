@@ -8,3 +8,7 @@ reagent-name-mutadon = мутадон
 reagent-desc-mutadon = Экспериментальное лекарство, вызывающее обратные генетические мутации.
 reagent-name-lavaland-serum = сыворотка лаваленда
 reagent-desc-lavaland-serum = Странная жидкость с пепельным осадком.
+reagent-name-blood-powder = кровоостанавливающая пудра
+reagent-desc-blood-powder = При нанесении на кожу заживляет травмы.
+reagent-name-sulfadiazine = сульфадиазин серебра
+reagent-desc-sulfadiazine = При нанесении на кожу заживляет ожоги.

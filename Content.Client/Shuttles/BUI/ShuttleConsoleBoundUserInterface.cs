@@ -20,6 +20,11 @@ public sealed class ShuttleConsoleBoundUserInterface(EntityUid owner, Enum uiKey
     protected override void Open()
     {
         base.Open();
+        // Corvax-Wega-Add-start
+        if (_window != null)
+            return;
+        // Corvax-Wega-Add-end
+
         _window = this.CreateWindow<ShuttleConsoleWindow>();
 
         _window.RequestFTL += OnFTLRequest;

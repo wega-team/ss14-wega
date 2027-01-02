@@ -477,3 +477,45 @@
   name: stack-white-small-floor
   spawn: FloorTileItemWegaWhiteSmall
   maxCount: 30
+
+- type: stack
+  id: FloorTileItemConcreteGray
+  name: stack-concrete-gray-floor
+  spawn: FloorTileItemConcreteGray
+  maxCount: 30
+
+- type: stack
+  id: FloorTileItemConcreteGraySmooth
+  name: stack-concrete-gray-smooth-floor
+  spawn: FloorTileItemConcreteGraySmooth
+  maxCount: 30
+
+- type: stack
+  id: FloorTileItemConcreteGrayMono
+  name: stack-concrete-gray-mono-floor
+  spawn: FloorTileItemConcreteGrayMono
+  maxCount: 30
+
+- type: stack
+  id: FloorTileItemConcreteOld
+  name: stack-concrete-old-floor
+  spawn: FloorTileItemConcreteOld
+  maxCount: 30
+
+- type: stack
+  id: FloorTileItemConcreteOldSmooth
+  name: stack-concrete-old-smooth-floor
+  spawn: FloorTileItemConcreteOldSmooth
+  maxCount: 30
+
+- type: stack
+  id: FloorTileItemConcreteOldMono
+  name: stack-concrete-old-mono-floor
+  spawn: FloorTileItemConcreteOldMono
+  maxCount: 30
+
+- type: stack
+  id: FloorTileItemAsphalt
+  name: stack-asphalt-floor
+  spawn: FloorTileItemAsphalt
+  maxCount: 30

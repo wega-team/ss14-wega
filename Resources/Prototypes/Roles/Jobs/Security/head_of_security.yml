@@ -47,7 +47,7 @@
 - type: startingGear
   id: HoSGear
   equipment:
-    eyes: ClothingEyesGlassesSecurity
+    # eyes: ClothingEyesGlassesSecurity # Corvax-Wega-SB-Loadouts-Edit
     id: HoSPDA
     ears: ClothingHeadsetAltSecurity
     pocket1: WeaponPistolMk58

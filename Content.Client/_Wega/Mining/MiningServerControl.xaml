@@ -2,6 +2,7 @@
          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
          xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
          xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+         xmlns:mining="clr-namespace:Content.Client._Wega.Mining"
          HorizontalExpand="True">
     <BoxContainer Orientation="Vertical" Margin="0 2">
         <controls:StripeBack>
@@ -14,33 +15,65 @@
                     </PanelContainer.PanelOverride>
                 </PanelContainer>
 
-                <BoxContainer Orientation="Vertical" HorizontalExpand="True" Margin="4">
-                    <BoxContainer Orientation="Horizontal">
-                        <Label Name="ServerIdLabel" StyleClasses="LabelSmall"/>
+                <BoxContainer Orientation="Vertical" Margin="4" HorizontalExpand="True">
+                    <BoxContainer Orientation="Horizontal" Margin="2 0">
+                        <Label Name="ServerIdLabel"
+                               StyleClasses="LabelSubheading"
+                               VerticalAlignment="Center"/>
+                        <Label Name="StatusLabel"
+                               StyleClasses="LabelSubheading"
+                               VerticalAlignment="Center"
+                               Margin="8 0 0 0"/>
                         <Control HorizontalExpand="True"/>
-                        <Label Name="StatusLabel"/>
+                        <controls:SwitchButton Name="TogglePower"
+                                                MinWidth="90"
+                                                VerticalAlignment="Center"/>
                     </BoxContainer>
 
                     <BoxContainer Orientation="Horizontal" Margin="2 0">
-                        <Label Text="{Loc 'mining-server-stage'}" StyleClasses="LabelSmall" MinWidth="60"/>
-                        <Button Name="StageDown" Text="-" MinWidth="30" StyleClasses="ButtonSquare"/>
-                        <Label Name="StageLabel" MinWidth="30" HorizontalAlignment="Center"/>
-                        <Button Name="StageUp" Text="+" MinWidth="30" StyleClasses="ButtonSquare"/>
+                        <Label Text="{Loc 'mining-server-stage'}"
+                               StyleClasses="LabelSmall"
+                               VerticalAlignment="Center"/>
+                        <Label Name="StageLabel"
+                               StyleClasses="LabelSmall"
+                               VerticalAlignment="Center"
+                               Margin="6 0 0 0"/>
+                        <Button Name="StageDown" Text="-" MinWidth="24" Margin="6 0 0 0"/>
+                        <Button Name="StageUp" Text="+" MinWidth="24" Margin="4 0 0 0"/>
+                        <Button Name="ToggleMode" MinWidth="90" Margin="4 0 0 0"/>
                     </BoxContainer>
 
-                    <ProgressBar Name="TemperatureBar"
-                                 MinValue="293"
-                                 MaxValue="350"
-                                 Value="300"
-                                 Margin="2 0">
-                        <ProgressBar.ForegroundStyleBoxOverride>
+                    <Label Text="{Loc 'mining-server-temperature'}"
+                           StyleClasses="LabelSmall"
+                           Margin="2 0"/>
+                    <mining:ThresholdProgressBar Name="TemperatureBar"
+                                                 MinValue="250"
+                                                 MaxValue="360"
+                                                 Value="293"
+                                                 Margin="2 0"
+                                                 HorizontalExpand="True">
+                        <mining:ThresholdProgressBar.ForegroundStyleBoxOverride>
                             <gfx:StyleBoxFlat/>
-                        </ProgressBar.ForegroundStyleBoxOverride>
-                    </ProgressBar>
-                </BoxContainer>
+                        </mining:ThresholdProgressBar.ForegroundStyleBoxOverride>
+                    </mining:ThresholdProgressBar>
 
-                <BoxContainer Orientation="Vertical" MinWidth="100">
-                    <Button Name="TogglePower" Margin="2" StyleClasses="ButtonSquare"/>
+                    <BoxContainer Orientation="Horizontal" Margin="2 0">
+                        <Label Text="{Loc 'mining-server-damage'}"
+                               StyleClasses="LabelSmall"/>
+                        <Label Name="DamageLabel"
+                               Text="—"
+                               StyleClasses="LabelSmall"
+                               Margin="6 0 0 0"/>
+                    </BoxContainer>
+
+                    <BoxContainer Orientation="Horizontal" Margin="2 0">
+                        <Label Text="{Loc 'mining-server-stored-label'}"
+                               StyleClasses="LabelSmall"/>
+                        <Label Name="StoredLabel"
+                               Text="—"
+                               StyleClasses="LabelSmall"
+                               Margin="6 0 0 0"/>
+                    </BoxContainer>
                 </BoxContainer>
             </BoxContainer>
         </controls:StripeBack>

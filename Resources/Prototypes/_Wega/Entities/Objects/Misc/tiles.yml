@@ -1197,3 +1197,108 @@
       - FloorWegaWhiteSmall
   - type: Stack
     stackType: FloorTileItemWegaWhiteSmall
+
+- type: entity
+  parent: FloorTileItemBase
+  id: FloorTileItemConcreteGray
+  name: gray concrete tile
+  components:
+  - type: Sprite
+    sprite: _Wega/Objects/Tiles/tiles.rsi
+    state: tile_grayconcrete
+  - type: FloorTile
+    outputs:
+    - Plating
+    - FloorConcreteGray
+  - type: Stack
+    stackType: FloorTileItemConcreteGray
+
+- type: entity
+  parent: FloorTileItemBase
+  id: FloorTileItemConcreteGraySmooth
+  name: gray concrete smooth tile
+  components:
+  - type: Sprite
+    sprite: _Wega/Objects/Tiles/tiles.rsi
+    state: tile_grayconcrete-smooth
+  - type: FloorTile
+    outputs:
+    - Plating
+    - FloorConcreteGraySmooth
+  - type: Stack
+    stackType: FloorTileItemConcreteGraySmooth
+
+- type: entity
+  parent: FloorTileItemBase
+  id: FloorTileItemConcreteGrayMono
+  name: gray concrete mono tile
+  components:
+  - type: Sprite
+    sprite: _Wega/Objects/Tiles/tiles.rsi
+    state: tile_grayconcrete-mono
+  - type: FloorTile
+    outputs:
+    - Plating
+    - FloorConcreteGrayMono
+  - type: Stack
+    stackType: FloorTileItemConcreteGrayMono
+
+- type: entity
+  parent: FloorTileItemBase
+  id: FloorTileItemConcreteOld
+  name: old concrete tile
+  components:
+  - type: Sprite
+    sprite: _Wega/Objects/Tiles/tiles.rsi
+    state: tile_oldconcrete
+  - type: FloorTile
+    outputs:
+    - Plating
+    - FloorConcreteOld
+  - type: Stack
+    stackType: FloorTileItemConcreteOld
+
+- type: entity
+  parent: FloorTileItemBase
+  id: FloorTileItemConcreteOldSmooth
+  name: old concrete smooth tile
+  components:
+  - type: Sprite
+    sprite: _Wega/Objects/Tiles/tiles.rsi
+    state: tile_oldconcrete-smooth
+  - type: FloorTile
+    outputs:
+    - Plating
+    - FloorConcreteOldSmooth
+  - type: Stack
+    stackType: FloorTileItemConcreteOldSmooth
+
+- type: entity
+  parent: FloorTileItemBase
+  id: FloorTileItemConcreteOldMono
+  name: old concrete mono tile
+  components:
+  - type: Sprite
+    sprite: _Wega/Objects/Tiles/tiles.rsi
+    state: tile_oldconcrete-mono
+  - type: FloorTile
+    outputs:
+    - Plating
+    - FloorConcreteOldMono
+  - type: Stack
+    stackType: FloorTileItemConcreteOldMono
+
+- type: entity
+  parent: FloorTileItemBase
+  id: FloorTileItemAsphalt
+  name: asphalt tile
+  components:
+  - type: Sprite
+    sprite: _Wega/Objects/Tiles/tiles.rsi
+    state: tile_asphalt
+  - type: FloorTile
+    outputs:
+    - Plating
+    - FloorAsphalt
+  - type: Stack
+    stackType: FloorTileItemAsphalt

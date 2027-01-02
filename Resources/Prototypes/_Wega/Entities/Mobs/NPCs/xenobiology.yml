@@ -5,6 +5,8 @@
   name: basic slime
   description: "It looks so much like jelly. I wonder what it tastes like?"
   components:
+  - type: GuideHelp
+    guides: [ Xenobiology ]
   - type: Sprite
     sprite: _Wega/Mobs/Aliens/slimes.rsi
     state: gray_baby_slime

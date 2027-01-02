@@ -26,9 +26,9 @@ public sealed partial class SoundRayTracer : EntitySystem
     private const float MinLenSq = 1e-6f;
 
     // Path limits and absorption
-    private const int MaxBounces = 10;
+    public const float DistanceAbsorptionPerMeter = 0.02f;
     private const float MaxTotalDistance = 50f;
-    private const float DistanceAbsorptionPerMeter = 0.02f;
+    private const int MaxBounces = 10;
 
     // Cache settings and storage
     private static readonly TimeSpan CacheTtl = TimeSpan.FromMilliseconds(150);

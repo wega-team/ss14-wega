@@ -1,0 +1,110 @@
+- type: tile
+  id: FloorConcreteGray
+  parent: BaseStationTile
+  name: tiles-concrete-gray-tile
+  sprite: /Textures/_Wega/Tiles/Concrete/grayconcrete.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: FloorTileItemConcreteGray
+
+- type: tile
+  id: FloorConcreteGraySmooth
+  parent: BaseStationTile
+  name: tiles-concrete-gray-smooth-tile
+  sprite: /Textures/_Wega/Tiles/Concrete/grayconcrete_smooth.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: FloorTileItemConcreteGraySmooth
+
+- type: tile
+  id: FloorConcreteGrayMono
+  parent: BaseStationTile
+  name: tiles-concrete-gray-mono-tile
+  sprite: /Textures/_Wega/Tiles/Concrete/grayconcrete_mono.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: FloorTileItemConcreteGrayMono
+
+- type: tile
+  id: FloorConcreteOld
+  parent: BaseStationTile
+  name: tiles-concrete-old-tile
+  sprite: /Textures/_Wega/Tiles/Concrete/oldconcrete.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: FloorTileItemConcreteOld
+
+- type: tile
+  id: FloorConcreteOldSmooth
+  parent: BaseStationTile
+  name: tiles-concrete-old-smooth-tile
+  sprite: /Textures/_Wega/Tiles/Concrete/oldconcrete_smooth.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: FloorTileItemConcreteOldSmooth
+
+- type: tile
+  id: FloorConcreteOldMono
+  parent: BaseStationTile
+  name: tiles-concrete-old-mono-tile
+  sprite: /Textures/_Wega/Tiles/Concrete/oldconcrete_mono.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: FloorTileItemConcreteOldMono
+
+- type: tile
+  id: FloorAsphalt
+  parent: BaseStationTile
+  name: tiles-asphalt
+  sprite: /Textures/_Wega/Tiles/Concrete/asphalt.png
+  variants: 10
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: FloorTileItemAsphalt

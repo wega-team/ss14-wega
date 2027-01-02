@@ -737,20 +737,38 @@
     storedRotation: -90
 
 - type: entity
-  parent: ClothingMaskBase
+  parent: ClothingMaskPullableBase # Corvax-Wega-Ninja-Edit
   id: ClothingMaskNinja
   name: ninja mask
   description: A close-fitting nano-enhanced mask that acts both as an air filter and a post-modern fashion statement.
   components:
   - type: Sprite
     sprite: Clothing/Mask/ninja.rsi
+    # Corvax-Wega-Ninja-start
+    layers:
+    - state: icon_ninja_mask_classic_green
+      map: ["enum.NinjaColorLayer.MaskBase"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.NinjaColorVisuals.MaskVariant:
+        enum.NinjaColorLayer.MaskBase:
+          0: {state: icon_ninja_mask_classic_red}
+          1: {state: icon_ninja_mask_classic_blue}
+          2: {state: icon_ninja_mask_classic_green}
+          3: {state: icon_ninja_mask_new_red}
+          4: {state: icon_ninja_mask_new_blue}
+          5: {state: icon_ninja_mask_new_green}
+    # Corvax-Wega-Ninja-end
   - type: Clothing
     sprite: Clothing/Mask/ninja.rsi
+    equippedState: equipped-ninja_mask_classic_red # Corvax-Wega-Ninja
   - type: Item
     storedRotation: -90
   - type: EyeProtection
   - type: BreathMask
   - type: IdentityBlocker
+  - type: IngestionBlocker # Corvax-Wega-Ninja
 
 - type: entity
   parent: [ClothingMaskGas, WeldingMaskBase]

@@ -263,6 +263,27 @@
         },
         {
             "name": "tile_titaniumyellow"
+        },
+        {
+            "name": "tile_asphalt"
+        },
+        {
+            "name": "tile_grayconcrete"
+        },
+        {
+            "name": "tile_grayconcrete-mono"
+        },
+        {
+            "name": "tile_grayconcrete-smooth"
+        },
+        {
+            "name": "tile_oldconcrete"
+        },
+        {
+            "name": "tile_oldconcrete-mono"
+        },
+        {
+            "name": "tile_oldconcrete-smooth"
         }
     ]
 }

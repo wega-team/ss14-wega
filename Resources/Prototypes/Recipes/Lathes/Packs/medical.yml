@@ -82,6 +82,10 @@
   - MedkitAdvanced
   - MedkitRadiation
   - MedkitCombat
+  # Corvax-Wega-MedStuff-Start
+  - SyringeCaseBlue
+  - SyringeCaseBlack
+  # Corvax-Wega-MedStuff-End
 
 - type: latheRecipePack
   id: MedicalBoardsStatic

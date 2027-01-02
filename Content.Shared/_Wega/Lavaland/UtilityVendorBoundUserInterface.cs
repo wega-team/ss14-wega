@@ -1,6 +1,7 @@
 using Content.Shared.FixedPoint;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
 
 namespace Content.Shared.Lavaland;
 
@@ -16,13 +17,15 @@ public sealed partial class CategoryData
     public string Id { get; set; }
     public string Name { get; set; }
     public int Priority { get; set; }
+    public SpriteSpecifier Icon { get; set; }
     public Dictionary<EntProtoId, FixedPoint2> Inventory { get; set; }
 
-    public CategoryData(string id, string name, int priority, Dictionary<EntProtoId, FixedPoint2> inventory)
+    public CategoryData(string id, string name, int priority, SpriteSpecifier icon, Dictionary<EntProtoId, FixedPoint2> inventory)
     {
         Id = id;
         Name = name;
         Priority = priority;
+        Icon = icon;
         Inventory = inventory;
     }
 }

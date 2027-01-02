@@ -30,7 +30,7 @@ public abstract partial class SharedSoundInsulationSystem : EntitySystem
     /// A value of zero means the path is clear and a value of one means it is fully blocked.
     /// Deaf listeners always receive one.
     /// </summary>
-    public float GetSoundInsulation(EntityUid source, EntityUid listener)
+    public float GetSoundInsulation(EntityUid source, EntityUid listener, bool forEmotes = false)
     {
         if (source == listener)
             return 0f;
@@ -57,14 +57,14 @@ public abstract partial class SharedSoundInsulationSystem : EntitySystem
         if (TryComp<ListenUpComponent>(listener, out var listen) && distance <= listen.Radius)
             return 0f;
 
-        return GetSoundInsulation(source, listener, sourcePos, listenerPos);
+        return GetSoundInsulation(source, listener, sourcePos, listenerPos, forEmotes);
     }
 
     /// <summary>
     /// Performs a simple direct raycast for server side logic like chat obfuscation.
     /// The client system overrides this calculation via its own tracer.
     /// </summary>
-    private float GetSoundInsulation(EntityUid source, EntityUid listener, Vector2 sourcePos, Vector2 listenerPos)
+    private float GetSoundInsulation(EntityUid source, EntityUid listener, Vector2 sourcePos, Vector2 listenerPos, bool forEmotes)
     {
         var direction = listenerPos - sourcePos;
         var distance = direction.Length();
@@ -78,15 +78,18 @@ public abstract partial class SharedSoundInsulationSystem : EntitySystem
         var total = 0f;
         foreach (var hit in results)
         {
-            if (TryComp<SoundInsulationComponent>(hit.HitEntity, out var insulation) && insulation.Isolates)
-            {
-                if (insulation.BlocksTransmission)
-                    return 1f;
+            if (!TryComp<SoundInsulationComponent>(hit.HitEntity, out var insulation) || !insulation.Isolates)
+                continue;
 
-                total += insulation.AbsorptionFactor;
-                if (total >= 1f)
-                    return 1f;
-            }
+            if (forEmotes && insulation.PassEmotes)
+                continue;
+
+            if (insulation.BlocksTransmission)
+                return 1f;
+
+            total += insulation.AbsorptionFactor;
+            if (total >= 1f)
+                return 1f;
         }
 
         return Math.Clamp(total, 0f, 1f);

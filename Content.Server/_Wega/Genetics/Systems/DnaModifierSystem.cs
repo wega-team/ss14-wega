@@ -20,11 +20,13 @@ using Content.Shared.Humanoid.Markings;
 using Content.Shared.Mind;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
+using Content.Shared.StatusEffectNew;
 using Content.Shared.StatusEffectNew.Components;
 using Robust.Shared.Enums;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Robust.Shared.Timing;
 
 namespace Content.Server.Genetics.System;
 
@@ -47,6 +49,7 @@ public sealed partial class DnaModifierSystem : SharedDnaModifierSystem
     [Dependency] private ServerPrayerSystem _prayerSystem = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private StatusEffectsSystem _statusEffects = default!;
 
     private static readonly ProtoId<EmotePrototype> Scream = "Scream";
 
@@ -86,7 +89,7 @@ public sealed partial class DnaModifierSystem : SharedDnaModifierSystem
         }
     }
 
-    [SubscribeLocalEvent(after:[typeof(SharedVisualBodySystem)])]
+    [SubscribeLocalEvent(after:[typeof(SharedVisualBodySystem), typeof(PermanentStatusEffectsSystem)])]
     private void OnDnaModifierInit(EntityUid uid, DnaModifierComponent component, MapInitEvent args)
     {
         InitializeStructuralEnzymes(uid, component);
@@ -553,54 +556,52 @@ public sealed partial class DnaModifierSystem : SharedDnaModifierSystem
             if (!ProtoMan.TryIndex<StructuralEnzymesPrototype>(enzyme.EnzymesPrototypeId, out var proto))
                 continue;
 
-            var hasComponent = false;
+            var hasAnyPart = false;
+            var hasAllParts = true;
+            if (proto.PermanentStatusEffects is { Count: > 0 } effects)
+            {
+                hasAnyPart = true;
+                foreach (var effect in effects)
+                {
+                    if (_statusEffects.HasStatusEffect(uid, effect))
+                    {
+                        component.InitialPermanentEffects.Add(effect);
+                    }
+                    else
+                    {
+                        hasAllParts = false;
+                    }
+                }
+            }
+
             if (proto.AddComponent != null)
             {
+                hasAnyPart = true;
                 foreach (var entry in proto.AddComponent)
                 {
                     var type = entry.Value.Component?.GetType();
                     if (type == null)
                         continue;
 
-                    if (type == typeof(PermanentStatusEffectsComponent))
+                    if (HasComp(uid, type))
                     {
-                        var perm = entry.Value.Component as PermanentStatusEffectsComponent;
-                        if (perm?.StatusEffects != null)
-                        {
-                            foreach (var eff in perm.StatusEffects)
-                            {
-                                if (HasPermanentStatusEffect(uid, eff.Id))
-                                {
-                                    hasComponent = true;
-                                    break;
-                                }
-                            }
-                        }
+                        if (proto.TypeDeviation != EnzymesType.Disease)
+                            component.InitialAbilities.Add(type);
                     }
-                    else if (HasComp(uid, type))
+                    else
                     {
-                        hasComponent = true;
+                        hasAllParts = false;
                     }
-
-                    if (hasComponent)
-                        break;
                 }
             }
 
-            if (hasComponent)
+            if (!hasAnyPart)
+                continue;
+
+            if (hasAllParts)
             {
                 component.EnzymesPrototypes[i] = enzyme with { HexCode = GetHexCodeForType(proto.TypeDeviation) };
                 total += proto.CostInstability;
-
-                if (proto.TypeDeviation != EnzymesType.Disease && proto.AddComponent != null)
-                {
-                    foreach (var entry in proto.AddComponent)
-                    {
-                        var type = entry.Value.Component?.GetType();
-                        if (type != null && HasComp(uid, type))
-                            component.InitialAbilities.Add(type);
-                    }
-                }
             }
         }
 
@@ -835,94 +836,105 @@ public sealed partial class DnaModifierSystem : SharedDnaModifierSystem
                 continue;
 
             var meets = CheckHexCodeCondition(enzyme.HexCode, proto.TypeDeviation);
-            if (proto.AddComponent == null)
-                continue;
 
-            foreach (var entry in proto.AddComponent)
+            var geneActivated = false;
+            var geneDeactivated = false;
+            if (proto.PermanentStatusEffects is { Count: > 0 } effects)
             {
-                var type = entry.Value.Component?.GetType();
-                if (type == null)
-                    continue;
-
-                if (type == typeof(PermanentStatusEffectsComponent))
+                var allPresent = true;
+                foreach (var effect in effects)
                 {
-                    var perm = entry.Value.Component as PermanentStatusEffectsComponent;
-                    if (perm?.StatusEffects == null)
-                        continue;
-
-                    if (meets)
+                    if (!_statusEffects.HasStatusEffect(ent, effect))
                     {
-                        if (_random.NextFloat() <= proto.ChanceAssimilation)
-                        {
-                            foreach (var eff in perm.StatusEffects)
-                            {
-                                if (!HasPermanentStatusEffect(ent, eff.Id))
-                                    AddPermanentStatusEffect(ent, eff.Id);
-                            }
-                            total += proto.CostInstability;
-
-                            if (!string.IsNullOrEmpty(proto.Message))
-                                messages.Add(proto.Message);
-
-                            _admin.Add(LogType.Action, LogImpact.Medium,
-                                    $"{ToPrettyString(ent):user} acquires gene type: '{proto.ID}'.");
-                        }
+                        allPresent = false;
+                        break;
                     }
-                    else
-                    {
-                        var removed = false;
-                        foreach (var eff in perm.StatusEffects)
-                        {
-                            if (HasPermanentStatusEffect(ent, eff.Id) && !ent.Comp.InitialAbilities.Contains(type))
-                            {
-                                RemovePermanentStatusEffect(ent, eff.Id);
-                                removed = true;
-                            }
-                        }
-                        if (removed)
-                        {
-                            total -= proto.CostInstability;
-                            _admin.Add(LogType.Action, LogImpact.Medium,
-                                $"{ToPrettyString(ent):user} loses gene type: '{proto.ID}'.");
-                        }
-                    }
-                    continue;
                 }
 
                 if (meets)
                 {
-                    var hasAny = proto.AddComponent.Any(e =>
+                    if (!allPresent && _random.NextFloat() <= proto.ChanceAssimilation)
                     {
-                        var t = e.Value.Component?.GetType();
-                        return t != null && HasComp(ent, t);
-                    });
-
-                    if (!hasAny && _random.NextFloat() <= proto.ChanceAssimilation)
-                    {
-                        EntityManager.AddComponents(ent, proto.AddComponent, false);
-                        total += proto.CostInstability;
-                        if (!string.IsNullOrEmpty(proto.Message))
-                            messages.Add(proto.Message);
-
-                        _admin.Add(LogType.Action, LogImpact.Medium,
-                            $"{ToPrettyString(ent):user} acquires gene type: '{proto.ID}'.");
+                        foreach (var effect in effects)
+                        {
+                            if (!_statusEffects.HasStatusEffect(ent, effect))
+                                _statusEffects.TryAddStatusEffectDuration(ent, effect, null);
+                        }
+                        geneActivated = true;
                     }
                 }
                 else
                 {
-                    if (HasComp(ent, type) && !ent.Comp.InitialAbilities.Contains(type))
+                    if (allPresent)
                     {
-                        RemComp(ent, type);
-                        total -= proto.CostInstability;
-                        _admin.Add(LogType.Action, LogImpact.Medium,
-                            $"{ToPrettyString(ent):user} loses gene type: '{proto.ID}'.");
+                        var removedAny = false;
+                        foreach (var effect in effects)
+                        {
+                            if (ent.Comp.InitialPermanentEffects.Contains(effect))
+                                continue;
+
+                            if (_statusEffects.TryRemoveTime(ent, effect, null))
+                                removedAny = true;
+                        }
+                        if (removedAny)
+                            geneDeactivated = true;
                     }
                 }
+            }
+
+            if (proto.AddComponent != null)
+            {
+                if (meets)
+                {
+                    var hasAny = proto.AddComponent.Any(e =>
+                        e.Value.Component?.GetType() is { } t && HasComp(ent, t));
+
+                    if (!hasAny && _random.NextFloat() <= proto.ChanceAssimilation)
+                    {
+                        EntityManager.AddComponents(ent, proto.AddComponent, false);
+                        geneActivated = true;
+                    }
+                }
+                else
+                {
+                    var removedAny = false;
+                    foreach (var entry in proto.AddComponent)
+                    {
+                        var type = entry.Value.Component?.GetType();
+                        if (type == null)
+                            continue;
+
+                        if (HasComp(ent, type) && !ent.Comp.InitialAbilities.Contains(type))
+                        {
+                            RemComp(ent, type);
+                            removedAny = true;
+                        }
+                    }
+                    if (removedAny)
+                        geneDeactivated = true;
+                }
+            }
+
+            if (geneActivated)
+            {
+                total += proto.CostInstability;
+                if (!string.IsNullOrEmpty(proto.Message))
+                    messages.Add(proto.Message);
+
+                _admin.Add(LogType.Action, LogImpact.Medium,
+                    $"{ToPrettyString(ent):user} acquires gene type: '{proto.ID}'.");
+            }
+
+            if (geneDeactivated)
+            {
+                total -= proto.CostInstability;
+                _admin.Add(LogType.Action, LogImpact.Medium,
+                    $"{ToPrettyString(ent):user} loses gene type: '{proto.ID}'.");
             }
         }
 
         UpdateInstability(ent, ent.Comp, total);
-        if (messages.Count > 0) { _ = ShowMessagesWithDelay(ent, messages); }
+        if (messages.Count > 0) { ShowMessagesWithDelay(ent, messages); }
     }
 
     private void TryChangeLastBlock(EntityUid target, DnaModifierComponent component, EnzymesPrototypeInfo enzyme)
@@ -1077,15 +1089,28 @@ public sealed partial class DnaModifierSystem : SharedDnaModifierSystem
         }
     }
 
-    private async Task ShowMessagesWithDelay(EntityUid target, List<string> messages)
+    private void ShowMessagesWithDelay(EntityUid target, List<string> messages)
     {
-        if (!TryComp<ActorComponent>(target, out var actor))
-            return;
-
+        var delay = TimeSpan.Zero;
         foreach (var msg in messages)
         {
-            _prayerSystem.SendSubtleMessage(actor.PlayerSession, actor.PlayerSession, string.Empty, Loc.GetString(msg));
-            await Task.Delay(2000);
+            Timer.Spawn(delay,
+                () =>
+            {
+                if (TerminatingOrDeleted(target))
+                    return;
+
+                if (!TryComp<ActorComponent>(target, out var actor))
+                    return;
+
+                if (actor.PlayerSession.AttachedEntity != target)
+                    return;
+
+                _prayerSystem.SendSubtleMessage(actor.PlayerSession, actor.PlayerSession,
+                    string.Empty, Loc.GetString(msg));
+            });
+
+            delay += TimeSpan.FromSeconds(2);
         }
     }
 

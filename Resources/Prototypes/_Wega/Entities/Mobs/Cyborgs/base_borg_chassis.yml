@@ -1,0 +1,52 @@
+- type: entity
+  abstract: true
+  parent: BaseBorgChassis
+  id: BaseBorgChassisNinja
+  components:
+  - type: Sprite
+    sprite: _Wega/Mobs/Silicon/Chassis/ninja.rsi
+    layers:
+    - state: ninja
+      map: ["enum.BorgVisualLayers.Body", "movement"]
+    - state: ninja_e
+      map: ["enum.BorgVisualLayers.Light"]
+      shader: unshaded
+      visible: false
+    - state: ninja_e
+      map: ["light", "enum.BorgVisualLayers.LightStatus"]
+      shader: unshaded
+      visible: false
+  - type: NinjaBorgVisuals
+  - type: NpcFactionMember
+    factions:
+    - Ninja
+  - type: SiliconLawProvider
+    laws: SyndicateStatic
+    subverted: true
+  - type: Access
+    groups:
+    - AllAccess
+    tags:
+    - Borg
+    - BlueShieldOfficer # Corvax-Wega-BSO-Access
+  - type: AccessReader
+    access: [["SyndicateAgent"], ["NuclearOperative"]]
+  - type: IntrinsicRadioTransmitter
+    channels:
+    - Binary
+    - Ninja
+  - type: ActiveRadio
+    channels:
+    - Common
+    - Binary
+    - Ninja
+  - type: Speech
+    speechVerb: Robotic
+    speechSounds: SyndieBorg
+    allowedEmotes:
+    - Laugh
+  - type: Vocal
+    emoteSounds: UnisexSiliconSyndicate
+  - type: BypassLock
+    bypassDelay: 15
+  - type: MovementAlwaysTouching

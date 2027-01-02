@@ -4,6 +4,8 @@
   name: DNA-modifier console
   description: "This interface is used to change the structure of DNA."
   components:
+  - type: GuideHelp
+    guides: [ Genetic ]
   - type: DnaClient
   - type: DnaModifierConsole
   - type: DeviceList
@@ -45,9 +47,6 @@
     radius: 1.5
     energy: 1.6
     color: "#b53ca1"
-  - type: GuideHelp
-    guides:
-    - Science
 
 - type: entity
   parent: BaseComputerAiAccess
@@ -57,8 +56,11 @@
   components:
   - type: MiningConsole
   - type: DeviceList
+    deviceLimit: 100
   - type: DeviceNetwork
     deviceNetId: Wired
+    prefix: device-address-prefix-mining-console
+  - type: WiredNetwork
   - type: ComputerVisuals
     stateScreen: mining_screen
     stateKeys: power_key
@@ -138,3 +140,27 @@
     radius: 1.5
     energy: 1.6
     color: "#b53ca1"
+
+- type: entity
+  parent: BaseComputerShuttle
+  id: ComputerShuttleNinja
+  name: ninja shuttle console
+  description: Used to pilot a ninja shuttle.
+  components:
+  - type: ComputerVisuals
+    stateScreen: shuttle
+  - type: UserInterface
+    interfaces:
+      enum.ShuttleConsoleUiKey.Key:
+        type: ShuttleConsoleBoundUserInterface
+        requireInputValidation: False
+        interactionRange: -1
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: RadarConsole
+    maxRange: 384
+  - type: Computer
+    board: NinjaShuttleConsoleCircuitboard
+  - type: Tag
+    tags:
+    - Ninja

@@ -24,9 +24,8 @@
   costInstability: 10
   addComponent:
   - type: ColdResistanceGen
-  - type: PermanentStatusEffects
-    statusEffects:
-    - StatusEffectPressureImmunity
+  permanentEffects:
+  - StatusEffectPressureImmunity
 
 - type: structuralEnzymes
   id: GeneticsFlashImmunityIntermediate
