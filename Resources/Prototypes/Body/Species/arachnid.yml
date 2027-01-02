@@ -1,13 +1,13 @@
 - type: markingsGroup
   parent: None # Corvax-Wega-Edit
   id: Arachnid
-  onlyGroupWhitelisted: true
+  # onlyGroupWhitelisted: true  # Corvax-Wega-Arachnid-Hair-Edit
   limits:
     enum.HumanoidVisualLayers.Hair:
-      limit: 0
+      limit: 1 # Corvax-Wega-Arachnid-Hair-Edit
       required: false
     enum.HumanoidVisualLayers.FacialHair:
-      limit: 0
+      limit: 1 # Corvax-Wega-Arachnid-Hair-Edit
       required: false
     enum.HumanoidVisualLayers.Tail:
       limit: 1
@@ -200,6 +200,13 @@
 - type: entity
   parent: [ OrganBaseHead, OrganArachnidExternal ]
   id: OrganArachnidHead
+  # Corvax-Wega-Arachnid-Hair-Start
+  components:
+    - type: VisualOrganMarkings
+      hideableLayers:
+      - enum.HumanoidVisualLayers.Hair
+      - enum.HumanoidVisualLayers.FacialHair
+  # Corvax-Wega-Arachnid-Hair-End
 
 - type: entity
   parent: [ OrganBaseArmLeft, OrganArachnidExternal ]
